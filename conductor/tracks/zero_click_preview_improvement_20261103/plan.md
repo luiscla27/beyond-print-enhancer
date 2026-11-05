@@ -24,15 +24,18 @@
   - [x] Classifier falsified by its own suite: `test/unit/zero_click_classifier.test.js` (17 cases)
   - [x] Measured rate 1.0 → ≥95% band → cap 100, with the non-blocking trailing decoration page recorded as an observation
 
-- [ ] **Phase 3** — Guard-Discipline Continuity
-  - [ ] `test/unit/injected_scope_collision.test.js` passes
-  - [ ] Dead-exports tripod passes (audit + check scripts)
-  - [ ] `test/unit/scripts_hygiene.test.js` passes
-  - [ ] Full unit suite: ≥ 2229 passing, 0 new failures
-  - [ ] `npm run lint` clean
-  - [ ] `node scripts/smoke_low_risk.js` passes (11/11)
-  - [ ] Zero-click gate evidence artifact can be re-run by a fresh session
-  - [ ] Record in `phase3_full_suite.md`
+- [x] **Phase 3** — Guard-Discipline Continuity
+  - [x] `test/unit/injected_scope_collision.test.js` passes
+  - [x] Dead-exports tripod passes (audit + check scripts)
+  - [x] `test/unit/scripts_hygiene.test.js` passes
+  - [x] Full unit suite: ≥ 2229 passing, 0 new failures
+  - [x] `npm run lint` clean
+  - [x] `node scripts/smoke_low_risk.js` passes (11/11)
+  - [x] Zero-click gate evidence artifact can be re-run by a fresh session
+    (cold-start reproducibility fixed — `scripts/measure_zero_click.js` reopens a sheet's tab up to 3× on
+    injection failure; cold run 10/10, rate 1.0, every Phase 2 number reproduced; recorded in
+    `phase3_full_suite.md`)
+  - [x] Record in `phase3_full_suite.md`
 
 - [ ] **Phase 4** — Checkpoint + Review + Consultants
   - [ ] Checkpoint commit
