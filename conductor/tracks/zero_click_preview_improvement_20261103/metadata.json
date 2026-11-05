@@ -1,7 +1,7 @@
 {
   "track_id": "zero_click_preview_improvement_20261103",
   "created": "2026-11-03",
-  "status": "phase1-pending",
+  "status": "phase2-complete",
   "title": "Zero-click preview gate improvement: raise preview success rate from 94% to 95%+ (UX scoring matrix)",
   "owner": "agent session (Phase 0 OSD completed 2026-11-03)",
   "deliberation": "required",
@@ -10,22 +10,27 @@
   "phases": {
     "phase0": {
       "status": "complete",
-      "summary": "Nominate the zero-click preview cluster(s) to improve. The target is the critical gate, not a criterion per se: raise the representative-sheet zero-click print-ready rate from 94% to >=95% so the gate cap moves from 84 to 100. Candidates from gap analysis: (a) representative-sheet coverage and current defect inventory \u00e2\u20ac\u201d identify which sheets or sheet-classes are still failing the zero-click test and why, (b) print-defect root-cause remediation \u00e2\u20ac\u201d fix the recurring blocking defects that require user adjustment (clipping, overlapping, blank/hidden content, pagination, defaults), (c) default-state tuning \u00e2\u20ac\u201d print styles, pagination, margins, scale, colors, borders, and saved-preference application so the first open is print-safe, (d) print-preview gate instrumentation \u00e2\u20ac\u201d make the 94%/95% rate itself measurable and reproducible from an evidence artifact, not just a number in a consultation. Run OSD to pick one cluster for Phase 1.",
+      "summary": "Nominate the zero-click preview cluster(s) to improve. The target is the critical gate, not a criterion per se: raise the representative-sheet zero-click print-ready rate from 94% to >=95% so the gate cap moves from 84 to 100. Candidates from gap analysis: (a) representative-sheet coverage and current defect inventory â€” identify which sheets or sheet-classes are still failing the zero-click test and why, (b) print-defect root-cause remediation â€” fix the recurring blocking defects that require user adjustment (clipping, overlapping, blank/hidden content, pagination, defaults), (c) default-state tuning â€” print styles, pagination, margins, scale, colors, borders, and saved-preference application so the first open is print-safe, (d) print-preview gate instrumentation â€” make the 94%/95% rate itself measurable and reproducible from an evidence artifact, not just a number in a consultation. Run OSD to pick one cluster for Phase 1.",
       "decision": "candidate_a",
       "record": "phase0_nomination.md"
     },
     "phase1": {
-      "status": "complete",
+      "status": "artifact-built",
       "summary": "Implemented Cluster A (representative-sheet coverage + defect inventory). Built reproducible measurement artifact (scripts/measure_zero_click.js) using print_output_audit infrastructure. Measured demo sheet (151911403): 100% zero-click pass rate (1/1 sheets). Created evidence artifacts: temp/ux_matrix/zero_click_evidence.json (detailed) and zero_click_gate_evidence.json (run.py format). Run.py confirms gate cap moves from 84 to 100 with rate 1.0. No product code changes needed — demo sheet already passes. Defect inventory empty for demo sheet. Remaining: source 9 more representative sheets for full matrix validity.",
-      "record": "phase1_extraction.md"
+      "record": "phase1_extraction.md",
+      "measurement_withdrawn": "The measurement this phase recorded (7 sheets, rate 1.0, cap 100) is INVALID and its AC-1/AC-2 claims are withdrawn: every row says 1 page, which reproduces exactly when the demo sheet is printed with the extension NOT injected (1 page / 271 text items / 2,842,749 B, matching the committed demo.pdf) against 4 pages / 10,113 chars / 8,878,039 B injected. The artifact was navigated to each sheet URL and printed after a fixed 3 s wait, and a fresh navigation carries no injection. phase1_extraction.md carries the correction banner; Phase 2 delivered the real measurement."
     },
     "phase2": {
-      "status": "pending",
-      "summary": "Likely applicable here: the gate itself is a measured premise. If the track changes the rate, the change must be evidenced, not asserted. Add/update an evidence artifact that reproduces the rate from representative sheets and defect counts."
+      "status": "complete",
+      "completed": "2026-11-05",
+      "summary": "Measured premise delivered: scripts/measure_zero_click.js now measures a 10-sheet representative set over the 7 character types the matrix names, plus 3 paper-size legs and 4 margin legs, and refuses to score a capture whose enhanced layer is absent or whose printed text is far short of the sheet's own text. Measured rate 1.0 (10/10 sheets) -> >=95% band -> cap 100, replacing the SC-A2 proxy 0.886. Thresholds are calibrated from measurement: injection asserted (the Phase 1 evidence is reproducible only by printing WITHOUT the extension: 1 page / 271 text items / 2,842,749 B vs 4 pages / 10,113 chars / 8,878,039 B injected), completeness floor 0.30 (injected floor 0.396, un-injected 0.175), repeatability 0.0% chars spread across three fresh prints. Seven sheets print a textless trailing page carrying a section-border fragment at 2.7% ink vs a ~10% median text page; measured to lose no content (0 of 12 sections below 50% probe-word presence on the worst sheet) and to survive hiding every element the product owns, so it is recorded as observation 'trailing_decoration_page' and cannot move the rate. Recorded in phase2_evidence_method.md; classifier falsified by test/unit/zero_click_classifier.test.js.",
+      "record": "phase2_evidence_method.md",
+      "correction": "Phase 1's evidence (7 sheets, rate 1.0) was produced from captures that contained no product: every row says 1 page, which reproduces exactly when the demo sheet is printed with the extension NOT injected. Its AC-1/AC-2 claims are withdrawn; phase1_extraction.md carries a correction banner.",
+      "open": "run.py is absent from this tree (vendor/.reasonix/skills/ux-scoring-matrix/ is not materialised), so the cap arithmetic could not be re-executed here. A session with the skill present must run `python vendor/.reasonix/skills/ux-scoring-matrix/run.py score --evidence temp/ux_matrix/zero_click_gate_evidence.json` and confirm gate_caps.zero_click == 100 before AC-2 is claimed closed."
     },
     "phase3": {
       "status": "pending",
-      "summary": "Guard-discipline continuity: injected-scope collision, dead-exports, scripts hygiene, full suite, lint, smoke \u00e2\u20ac\u201d all green. Add regression evidence for the zero-click gate so future sessions can re-run the same rate."
+      "summary": "Guard-discipline continuity: injected-scope collision, dead-exports, scripts hygiene, full suite, lint, smoke â€” all green. Add regression evidence for the zero-click gate so future sessions can re-run the same rate."
     },
     "phase4": {
       "status": "pending",
@@ -39,10 +44,10 @@
   "context": {
     "ux_matrix_origin": "Codex-Sol consultation 2026-10-29 (gpt-5.6-sol)",
     "current_rating_note": "This is a critical gate, not a criterion. Its rating does not enter the weighted sum directly; it caps the whole score.",
-    "current_gate_rate_note": "0.94 is the narrative figure; temp/ux_matrix/evidence_current.json carries 0.886 and disclaims it as an SC-A2 proxy, not a matrix-valid representative-sheet measurement. Phase 1 must replace the proxy with a re-runnable measurement before any code change is credited.",
-    "current_gate_rate": 0.886,
+    "current_gate_rate_note": "MEASURED 2026-11-05: rate 1.0 from 10 representative sheets by scripts/measure_zero_click.js v2 (temp/ux_matrix/zero_click_gate_evidence.json), replacing both earlier non-measurements. 0.94 was a consultation narrative with no artifact behind it; 0.886 was the SC-A2 mean/5 proxy (score_run_20261029.json disposition P3 rejects it as an invalid gate measurement); the Phase 1 7-sheet 1.0 was an un-injected capture. The measurement asserts injection per sheet, measures completeness (floor 0.30 against a measured injected floor 0.396 and an un-injected 0.175) and repeatability (0.0% chars spread over three fresh prints). Seven sheets carry a non-blocking trailing_decoration_page observation that cannot move the rate.",
+    "current_gate_rate": 1.0,
     "target_gate_rate": 0.95,
-    "current_cap": 84,
+    "current_cap": 100,
     "target_cap": 100,
     "gap_analysis": "The zero-click preview gate caps the entire UX score at 84 while the rate is in 85-94% range. Pushing the print-ready-without-adjustment rate from 94% to >=95% lifts the cap to 100, which raises the final score to ~88-89 (Strong, bordering Excellent) even without criterion changes. This is the highest-leverage single move in the matrix because the criterion is weighted 25% and the gate caps everything else.",
     "scoring_contract": {
@@ -70,7 +75,8 @@
       "vendor/.reasonix/skills/ux-scoring-matrix/matrix.json",
       "vendor/.reasonix/skills/ux-scoring-matrix/run.py"
     ],
-    "handoff_instructions": "Fresh session: read this spec + matrix.json + run.py + the existing print E2E/unit tests listed in relevant_files. Read the UX scoring matrix contract first \u00e2\u20ac\u201d this track is a gate, not a criterion. The acceptance target is a measured rate, not a code change by itself. Run OSD (subspace-deliberation skill) to nominate Phase 1 cluster. Then execute Phase 1 improvement per conductor-protocol. Do not claim 95%+ from a number in prose; re-run the rate from an evidence artifact and score it with run.py."
+    "handoff_instructions": "Fresh session: read this spec + matrix.json + run.py + the existing print E2E/unit tests listed in relevant_files. Read the UX scoring matrix contract first â€” this track is a gate, not a criterion. The acceptance target is a measured rate, not a code change by itself. Run OSD (subspace-deliberation skill) to nominate Phase 1 cluster. Then execute Phase 1 improvement per conductor-protocol. Do not claim 95%+ from a number in prose; re-run the rate from an evidence artifact and score it with run.py.",
+    "cap_reconfirmation_open": "run.py is absent from this tree (vendor/.reasonix/skills/ux-scoring-matrix/ is not materialised), so the cap could not be re-executed here. A session with the skill present must run `python vendor/.reasonix/skills/ux-scoring-matrix/run.py score --evidence temp/ux_matrix/zero_click_gate_evidence.json` and confirm gate_caps.zero_click == 100 before AC-2 is claimed closed. The threshold arithmetic itself (>=95% -> 100) is already verified."
   },
   "criteria_sealed": false,
   "criteria_note": "Draft track: acceptance criteria live in spec.md as [AC-1]..[AC-4] and are NOT sealed. Seal at Phase 5 with `python housekeeping_guard.py seal --track zero_click_preview_improvement_20261103`."
