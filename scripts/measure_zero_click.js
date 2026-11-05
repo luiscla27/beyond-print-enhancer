@@ -450,22 +450,59 @@ async function openSheet(ctx, id) {
 
   // The real injection path: the same production file list a toolbar click runs. Retried, because
   // the service worker can still be starting on the very first sheet of a cold context — a user
-  // would simply click the icon again.
+  // would simply click the icon again. A retry on the same tab is bounded to 3 attempts; if the
+  // layer still isn't present after those, open a second tab on the same sheet and try once more,
+  // because a fresh tab gives the worker a clean start. Three total tabs failing means the sheet or
+  // the network is the problem, not the cold-start race — report it and move on rather than looping.
+  let injected = false;
   let lastErr = null;
-  for (let attempt = 0; attempt < 3 && lastErr !== "ok"; attempt++) {
-    try {
-      await reinject(ctx, page);
-      lastErr = "ok";
-    } catch (e) {
-      lastErr = e;
-      await page.waitForTimeout(4000);
+  let tabCount = 0;
+  const MAX_TABS = 3;
+  const MAX_ATTEMPTS_PER_TAB = 3;
+  for (let tab = 0; tab < MAX_TABS && !injected; tab++) {
+    tabCount++;
+    if (tab > 0) {
+      await page.close().catch(() => {});
+      const np = await ctx.newPage();
+      pageErrors.length = 0;
+      np.on("pageerror", (e) => pageErrors.push(e.message));
+      np.on("dialog", (d) => d.accept().catch(() => {}));
+      page = np;
+      try {
+        await page.goto(sheetUrl(id), { waitUntil: "domcontentloaded", timeout: 90000 });
+        await page.waitForTimeout(4000);
+      } catch (e) {
+        lastErr = e;
+        break;
+      }
+      // Re-accept consent on the new tab — the banner is per-page.
+      await page
+        .evaluate(() => {
+          const buttons = Array.from(document.querySelectorAll("#lanyard_root button"));
+          const accept = buttons.find((b) => (b.textContent || "").trim() === "Accept All");
+          if (accept) accept.click();
+        })
+        .catch(() => {});
+      await page.waitForTimeout(1500);
     }
-  }
 
-  const injected = await page.evaluate(
-    (sel) => !!document.querySelector(sel),
-    ENHANCED_SELECTOR,
-  );
+    // On the first tab we already navigated above; on retries we navigated just now.
+    let attemptErr = null;
+    for (let attempt = 0; attempt < MAX_ATTEMPTS_PER_TAB && !injected; attempt++) {
+      try {
+        await reinject(ctx, page);
+        injected = await page.evaluate(
+          (sel) => !!document.querySelector(sel),
+          ENHANCED_SELECTOR,
+        );
+        if (!injected) attemptErr = new Error("reinject returned but layer absent");
+      } catch (e) {
+        attemptErr = e;
+        await page.waitForTimeout(4000);
+      }
+    }
+    lastErr = attemptErr || lastErr;
+  }
 
   // The sheet's own on-screen text, measured with the same selector hierarchy every time so the
   // ratio is comparable across sheets. The product's chrome lives OUTSIDE this element, which is
@@ -486,7 +523,15 @@ async function openSheet(ctx, id) {
     return Object.keys(markers).filter((k) => text.includes(markers[k]));
   }, CHROME_MARKERS);
 
-  return { page, injected, domInfo, chromeOnScreen, pageErrors, reinjectError: lastErr === "ok" ? null : String(lastErr) };
+  return {
+    page,
+    injected,
+    domInfo,
+    chromeOnScreen,
+    pageErrors: pageErrors.slice(0, 10),
+    reinjectError: lastErr === null ? null : String(lastErr),
+    tabsOpened: tabCount,
+  };
 }
 
 /** Read a produced PDF: printed characters, per-page paper boxes, and its full text. */
