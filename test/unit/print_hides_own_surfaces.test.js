@@ -96,7 +96,9 @@ describe("print media hides the tool's own surfaces (issue print_output_never_as
     window.chrome = { runtime: { getURL: (p) => `chrome-extension://mock-id/${p}` } };
 
     // Same boot order as the other stylesheet suites: the modules `enforceFullHeight()` needs.
-    const src = ["js/print_styles.js", "js/section_utils.js", "js/dom/element_wrapper.js", "js/dom/dom_manager.js", "js/layout_ops.js", "js/main.js"]
+    // js/boot.js must be included because it calls enforceFullHeight() during boot (production
+    // injection order has boot.js before main.js; main.js only exposes enforceFullHeight on window).
+    const src = ["js/print_styles.js", "js/section_utils.js", "js/dom/element_wrapper.js", "js/dom/dom_manager.js", "js/layout_ops.js", "js/boot.js", "js/main.js"]
       .map((f) => fs.readFileSync(path.join(ROOT, f), "utf8"));
     const scriptEl = document.createElement("script");
     scriptEl.textContent = src.join("\n");
