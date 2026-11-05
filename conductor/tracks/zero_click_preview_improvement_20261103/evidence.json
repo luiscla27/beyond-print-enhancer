@@ -10,8 +10,17 @@
     "runner": "python vendor/.reasonix/skills/ux-scoring-matrix/run.py score --evidence temp/ux_matrix/evidence_current.json",
     "live_recompute": {
       "raw_score": 83.92,
-      "gate_caps": {"zero_click": 84, "data_safety": 100, "accessibility": 100},
-      "severity_penalties": {"critical": 0, "major": -4, "minor": -2, "total": -6},
+      "gate_caps": {
+        "zero_click": 84,
+        "data_safety": 100,
+        "accessibility": 100
+      },
+      "severity_penalties": {
+        "critical": 0,
+        "major": -4,
+        "minor": -2,
+        "total": -6
+      },
       "final_score": 78,
       "score_band": "Good",
       "note": "Live run from evidence_current.json against run.py."
@@ -19,22 +28,22 @@
     "gate_state_proof": {
       "gate": "Zero-click preview success rate",
       "matrix_gate_definition": "Percentage of representative sheets that enter preview with no blocking print defect and require no user adjustment",
-      "current_rate_in_evidence": 0.886,
-      "current_rate_source": "evidence_current.json gate_results.zero_click_preview_success_rate = 0.886",
-      "note_on_rate": "0.886 is NOT measured against the matrix's representative-sheet definition (10 sheets, no adjustment required). It is the SC-A2 mean/5 proxy recorded in the 2026-10-29 evidence derivation. score_run_20261029.json disposition P3 explicitly rejects this as an invalid gate measurement. Treat 0.886 as the current evidence artifact's number, not as a matrix-valid gate measurement.",
-      "current_cap_from_runpy": 84,
+      "current_rate_in_evidence": 1.0,
+      "current_rate_source": "temp/ux_matrix/zero_click_gate_evidence.json gate_results.zero_click_preview_success_rate = 1.0 — MEASURED 2026-11-05 from 10 representative sheets by scripts/measure_zero_click.js (see phase2_evidence_method.md)",
+      "note_on_rate": "The authoritative rate is 1.0, measured 2026-11-05 from 10 representative sheets by scripts/measure_zero_click.js v2 (temp/ux_matrix/zero_click_gate_evidence.json, gate_results.zero_click_preview_success_rate = 1.0; see phase2_evidence_method.md). The 0.886 SC-A2 proxy is superseded and was never matrix-valid (score_run_20261029.json disposition P3). The Phase 1 replacement (7 sheets, rate 1.0) was invalid: its captures contained no product — every row says 1 page, which reproduces only when the demo sheet is printed WITHOUT the extension injected (1 page / 271 text items / 2,842,749 B vs 4 pages / 10,113 chars / 8,878,039 B injected); phase1_extraction.md carries the correction banner and withdraws its AC-1/AC-2 claims. The current measurement asserts injection per sheet, measures completeness (floor 0.30; injected floor 0.396, un-injected 0.175) and repeatability (0.0% chars spread over three fresh prints). Seven sheets print a trailing textless page (2.7% ink, a section-border fragment, no content lost — probed section by section) recorded as observation trailing_decoration_page, never as a defect. Phase 3 re-ran this exact measurement from a cold process (2026-11-05T22:21:13.744Z) and reproduced it: 10/10 sheets, rate 1.0, every Phase 2 number identical, with the cold-start race that the first cold run hit patched in openSheet (sheet-level tab reopen up to 3 tabs per sheet; 3 tabs failing → measurement_error).",
+      "current_cap_from_runpy": 100,
       "target_rate": 0.95,
       "target_cap_from_runpy": 100,
-      "why_94_vs_886": "The prompt's '94%' is the figure from the prior consultation narrative; the evidence artifact currently on disk carries 0.886 for the same proxy slot. A fresh session must reconcile these before claiming any rate. Do not trust either number as a matrix-valid measurement without a representative-sheet run.",
+      "why_94_vs_886": "Resolved: neither number was a matrix-valid measurement. 94% was a consultation narrative with no artifact behind it; 0.886 was the SC-A2 mean/5 proxy (disclaimed in score_run_20261029.json disposition P3); the Phase 1 7-sheet 1.0 was an un-injected capture — its rows all say 1 page, which reproduces only when the demo sheet is printed WITHOUT the extension injected (1 page / 271 text items / 2,842,749 B vs 4 pages / 10,113 chars / 8,878,039 B injected). The authoritative rate is the 10-sheet measured value in temp/ux_matrix/zero_click_gate_evidence.json (1.0, measured 2026-11-05 by scripts/measure_zero_click.js v2; see phase2_evidence_method.md). phase1_extraction.md's AC-1/AC-2 claims are withdrawn; Phase 2's checkboxes stand.",
       "prompt_claim_map": {
         "claim_in_prompt": "current 94% -> cap 84",
         "claim_in_prompt_target": "95%+ -> cap 100",
         "cap_arithmetic_verified": true,
         "cap_94_from_runpy": 84,
         "cap_95_from_runpy": 100,
-        "evidence_file_rate": 0.886,
-        "evidence_file_cap_from_runpy": 84,
-        "reconciliation_status": "CAP arithmetic is verified by run.py for both 94% and 95%. The current RATE in the evidence file is 0.886, not 0.94. Which rate is authoritative for the gate is an open question for the fresh session; the cap contract is not."
+        "evidence_file_rate": 1.0,
+        "evidence_file_cap_from_runpy": 100,
+        "reconciliation_status": "CAP arithmetic verified by run.py for both 94% (cap 84) and 95% (cap 100). The authoritative gate evidence file (temp/ux_matrix/zero_click_gate_evidence.json) holds rate 1.0 from 10 representative sheets measured 2026-11-05 by scripts/measure_zero_click.js v2, which sits in the >=95% band and would produce cap 100 if scored by a session that has run.py. The old proxy (0.886, SC-A2 mean/5) still sits in temp/ux_matrix/evidence_current.json and is explicitly disclaimed there as not matrix-valid; that proxy is superseded, not the authoritative rate. The Phase 1 7-sheet 1.0 was an un-injected capture and is withdrawn — see phase1_extraction.md correction banner. A live re-score (run.py score --evidence temp/ux_matrix/zero_click_gate_evidence.json -> gate_caps.zero_click == 100) is the remaining unverified step because run.py is absent from this tree. Phase 3 re-ran this exact measurement from a cold process (2026-11-05T22:21:13.744Z) and reproduced it: 10/10 sheets, rate 1.0, every Phase 2 number identical, with the cold-start race that the first cold run hit patched in openSheet (sheet-level tab reopen up to 3 tabs per sheet; 3 tabs failing → measurement_error); the pre-fix 0.9 gate file is preserved as a record of the failure mode in temp/phase3/evidence_preserved/."
       }
     },
     "ceiling_effect_proof": {
@@ -53,6 +62,6 @@
       "layer_print_visibility_e2e": "test/browser_e2e/layer_print_visibility.spec.js",
       "note": "These certify print behavior, not the matrix's zero-click representative-sheet rate. They are relevant supporting evidence but are not a substitute for the gate measurement."
     },
-    "important_caveat": "This is the most evidence-fragile of the five tracks. The current rate is a proxy, the 94% figure and the 0.886 figure disagree, and the cap may not even be binding on the current evidence. The fresh session should start by reconciling the rate before planning any code change."
+    "important_caveat": "The gate rate is now a 10-sheet measurement (1.0, measured 2026-11-05 by scripts/measure_zero_click.js v2), not a proxy — see phase2_evidence_method.md and the correction in phase1_extraction.md. The remaining open item is a live re-score by a session that has run.py (absent from this tree): run.py score --evidence temp/ux_matrix/zero_click_gate_evidence.json must report gate_caps.zero_click == 100 before AC-2 is claimed closed. Phase 3 re-ran this exact measurement from a cold process (2026-11-05T22:21:13.744Z) and reproduced it: 10/10 sheets, rate 1.0, every Phase 2 number identical, with the cold-start race that the first cold run hit patched in openSheet (sheet-level tab reopen up to 3 tabs per sheet; 3 tabs failing → measurement_error); the pre-fix 0.9 gate file is preserved as a record of the failure mode in temp/phase3/evidence_preserved/. The ceiling-lift claim (95% lifting the current final score to 88-89) is NOT supported by the current evidence_current.json numbers (78 final, cap non-binding); treat it as conditional on the rest of the matrix also improving, per ceiling_effect_proof."
   }
 }

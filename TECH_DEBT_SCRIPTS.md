@@ -43,7 +43,7 @@ paths under `scripts/perf/` (three `.js` helpers/tools, one `.py` helper, two `.
 six `.md` documents), all rowed below — and track `scripts_runtime_smoke_20261017` (2026-10-17)
 added the area's runtime smoke, so the surface this file governs and
 `scripts/check_scripts_hygiene.js` enforces is now
-**68 files**: 50 `.js`, 9 `.py`, 3 `.json`, 6 `.md`. The `scripts/perf/` subdirectory is new for
+**69 files**: 51 `.js`, 9 `.py`, 3 `.json`, 6 `.md`. The `scripts/perf/` subdirectory is new for
 this area; it exists because the dossier's own plan named those artifact paths, and the area's flat
 layout has no other place for a tool plus its schema/budget/report set.
 
@@ -62,6 +62,8 @@ arm can fail for the reason it names:
   - shape: .json declared 2, measured 3
   - shape: .md declared 8, measured 6
 ```
+
+**Correction, 2026-11-05 (track `zero_click_preview_improvement_20261103`)**. Added `scripts/measure_zero_click.js` (Zero-Click preview measurement artifact). The surface is now **69 files**: 51 `.js`, 9 `.py`, 3 `.json`, 6 `.md`.
 
 ## 2. Risk rubric (declared before anything was rated)
 
@@ -118,6 +120,7 @@ is 0 (27 `.webp` remain — the `asset_compression_20260318` migration removed t
 | `scripts/inventory_mutation_tags.py` | Inventory the mutation-class tags the product actually passes, by parsing call sites. | `python scripts/inventory_mutation_tags.py` | python, stdlib | low — read-only; feeds mutation-class guards |
 | `scripts/measure_css_content.js` | Phase 0 Muse Challenge Stage 5: the STYLESHEET persistence vector (glyphs emitted from generated CSS `content:`) | `node scripts/measure_css_content.js` | node, `fs` | low — read-only |
 | `scripts/measure_encodings.js` | Phase 0 re-measurement for `ux_gaps_20260911` (AC-6): re-derives every number the spec asserts | `node scripts/measure_encodings.js` | node, `fs` | low — read-only |
+| `scripts/measure_zero_click.js` | ZERO-CLICK PREVIEW MEASUREMENT ARTIFACT (track zero_click_preview_improvement_20261103, Phase 1/2 - Cluster A) — measures the UX scoring matrix's zero-click gate: the percentage of representative sheets that print with no blocking print defect and require no user adjustment. Refuses to score a capture whose enhanced layer is absent or whose printed text is far short of the sheet's own text, which is the exact defect the first version shipped (7 rows of "1 page", reproduced by printing with the extension NOT injected). Measures 10 representative sheets over 7 character types, plus 3 paper sizes and 4 margin legs. | `node scripts/measure_zero_click.js` | node, `playwright`, `pdfjs-dist` (via E2E helpers) | medium — dials a real browser and the live dndbeyond.com sheets; writes only under gitignored `temp/` |
 | `scripts/ornament_collage.js` | Scratch: build the compact, redable collages for the ornament_symmetry_20260910 visual gates from the frames the capture harness already saved. | `node scripts/ornament_collage.js` | node, `sharp` | medium `harness` — historical capture frames |
 | `scripts/ornament_gold_probe.js` | Scratch: decisive test for the corner terminations (AC-2). | `node scripts/ornament_gold_probe.js` | node, `sharp` | medium `harness` — historical capture frames |
 | `scripts/ornament_pixel_probe.js` | Scratch: turn the "three 1px rules with a 6px gap" claim into raw pixel evidence, because the phase-1 reviewer correctly refused to pass AC-1/AC-2 from a downscaled collage ("I cannot resolve a claimed 1px stroke from pixels at this collage scale — a claim you cannot verify from the pixels is a defect in MY evidence"). | `node scripts/ornament_pixel_probe.js` | node, `sharp` | medium `harness` — historical capture frames |
