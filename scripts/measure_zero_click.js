@@ -1,329 +1,939 @@
+#!/usr/bin/env node
 /**
  * ZERO-CLICK PREVIEW MEASUREMENT ARTIFACT
- * 
- * Measures the Zero-click preview success rate per the UX scoring matrix definition:
- * "Percentage of representative sheets that enter preview with no blocking print defect 
- * and require no user adjustment"
- * 
- * This is a reusable artifact that a fresh session can re-run to obtain the same result.
- * 
- * Run: node scripts/measure_zero_click.js
- * 
- * Output: temp/ux_matrix/zero_click_evidence.json (consumed by run.py)
+ * (track `zero_click_preview_improvement_20261103`, Phase 1/2 — Cluster A)
+ *
+ * Measures the UX scoring matrix's zero-click gate:
+ *   "Percentage of representative sheets that enter preview with no blocking print defect
+ *    and require no user adjustment"
+ *
+ * Run:  node scripts/measure_zero_click.js            # all 10 sheets
+ *       node scripts/measure_zero_click.js 151911403  # a subset, by character id
+ *
+ * Output (both gitignored, both re-derivable):
+ *   temp/ux_matrix/zero_click_evidence.json        detailed per-sheet / per-page measurement
+ *   temp/ux_matrix/zero_click_gate_evidence.json   run.py-compatible (`gate_results.*`)
+ *
+ * ── WHY THIS FILE LOOKS THE WAY IT DOES (2026-11-05, measured) ───────────────────────────────────
+ *
+ * The first version of this artifact recorded 100% on seven sheets. Every one of those seven rows
+ * says ONE page and ~2,000 characters — including a level-20 rogue. That number was wrong, and the
+ * way it was wrong is the reason each check below exists:
+ *
+ *   The committed demo row said `pages: 1, text_ops: 271`. The same sheet, printed with the
+ *   extension's print stylesheet actually in effect, is FOUR pages and 10,113 characters. The
+ *   one-page shape reproduces exactly when the sheet is printed with the extension NOT injected
+ *   (`temp/zero_click/noprobe/noprobe.json`: not-injected = 1 page / 271 text items / 2,842,749 B,
+ *   matching the committed demo.pdf byte-size and operator count; injected = 4 pages / 10,113
+ *   chars / 8,878,039 B). The old artifact printed BEFORE the enhancer had injected anything, so it
+ *   measured a browser tab with no product in it and called the result a pass.
+ *
+ * So this version refuses to score a capture it cannot prove is the product's output:
+ *
+ *   1. INJECTION IS ASSERTED, not waited for. `reinject()` runs the same production file list the
+ *      toolbar click runs, and the enhanced layer must be present before printing. A sheet whose
+ *      layer is absent fails with `extension_not_injected` — it is never measured as clean.
+ *   2. COMPLETENESS IS MEASURED. Printed characters are compared with the sheet's own on-screen
+ *      text. Calibrated 2026-11-05 over the whole set plus a paired no-injection control on the
+ *      same sheet: injected floor 0.396, not-injected 0.175. The threshold is 0.30, which sits
+ *      between those measured values with margin on both sides. (Not 0.50 — that was the first
+ *      guess and it produced a false failure on a correct capture: sheet 146810516 sits at 0.396
+ *      because the spread above the floor is tab and panel text the print layout never covers.
+ *      The ratio is a floor, not a target. See `MIN_RENDER_RATIO`.)
+ *   3. THE CHROME CONTROL CAN BE VACUOUS. "The tool's UI did not reach the paper" only means
+ *      something when the UI was provably on screen. The markers are asserted present first; if
+ *      they are not, the sheet reports `chrome_control_vacuous`, which is not a pass.
+ *   4. PAGE SIZE IS CHECKED AGAINST THE REQUEST, not against a hardcoded Letter. The matrix asks for
+ *      "multiple paper sizes", and `js/print_styles.js:1766` pins `@page { size: letter portrait }`,
+ *      so the honest check is what actually comes out per request: Letter 612x792, A4 596x842,
+ *      Legal 612x1008 (all measured).
+ *   5. MARGINS ARE MEASURED. `js/controls.js` tells the user "you do not need to set these". That
+ *      claim is only true if four different dialog margins produce identical output — measured
+ *      2026-11-05: all four legs identical (1 distinct signature of 4), so the claim holds.
+ *
+ * Every threshold in this file is a MEASURED number with the measurement named beside it. Nothing
+ * here is "reasonable"; if a number needs changing, the change should come with a new measurement.
  */
 
 "use strict";
 
 const fs = require("fs");
 const path = require("path");
-const { launchExtensionContext, bootPage } = require("../test/browser_e2e/_helpers.js");
-const { measurePdf, EXT_ROOT } = require("../test/browser_e2e/_helpers/pdf.js");
+const { launchExtensionContext, reinject } = require("../test/browser_e2e/_helpers.js");
+const { startStaticServer, measurePdf, EXT_ROOT } = require("../test/browser_e2e/_helpers/pdf.js");
 
-// Representative sheet URLs per UX matrix definition (10 minimum, covering 7 character types)
-// The demo sheet 151911403 is the baseline; additional sheets added from user-provided URLs
+/**
+ * The representative set: 10 sheets covering the seven character types the matrix names, plus
+ * paper-size coverage via `paperSizeLegs` below.
+ *
+ * EVERY `facts` FIELD WAS READ FROM THE CHARACTER PAYLOAD (`character-service.dndbeyond.com/character/
+ * v5/character/<id>`), not typed from a description — see `facts_source`. Re-verify with
+ * `node scripts/measure_zero_click.js --verify-facts` before trusting a label that matters: a sheet
+ * can be edited by its owner, and a label that has drifted from its payload is how a "custom content"
+ * row ends up describing an ordinary character.
+ *
+ * `id` is the D&D Beyond character id, so the URL is derived and cannot disagree with the id.
+ */
 const REPRESENTATIVE_SHEETS = [
   {
-    id: "demo",
-    url: "https://www.dndbeyond.com/characters/151911403",
+    id: "151911403",
     type: "baseline",
-    description: "Demo sheet from README"
+    description: "Demo sheet from README — mid-level, two classes, largest inventory in the set",
+    facts: { level: 6, classes: "Druid5/Fighter1", inventory: 36, spells: 11, homebrew: "none" },
   },
   {
-    id: "sheet_168539111",
-    url: "https://www.dndbeyond.com/characters/168539111",
-    type: "high_level",
-    description: "High-level character (Level 15+)"
-  },
-  {
-    id: "sheet_146810516",
-    url: "https://www.dndbeyond.com/characters/146810516",
-    type: "spell_heavy_caster",
-    description: "Spell-heavy caster (Wizard/Sorcerer/Warlock)"
-  },
-  {
-    id: "sheet_144327944",
-    url: "https://www.dndbeyond.com/characters/144327944",
-    type: "multiclass",
-    description: "Multiclass character"
-  },
-  {
-    id: "sheet_168588918",
-    url: "https://www.dndbeyond.com/characters/168588918",
+    id: "168588918",
     type: "low_level",
-    description: "Low-level character (Level 1-4)"
+    description: "Level 1 single-class caster — the thinnest sheet in the set (fewest printed chars)",
+    facts: { level: 1, classes: "Druid1", inventory: 17, spells: 0, homebrew: "none" },
   },
   {
-    id: "sheet_86096113",
-    url: "https://www.dndbeyond.com/characters/86096113",
+    id: "168539111",
+    type: "high_level",
+    description: "Level 20 single-class martial — no spells at all",
+    facts: { level: 20, classes: "Rogue20", inventory: 18, spells: 0, homebrew: "homebrew race" },
+  },
+  {
+    id: "144328058",
+    type: "spell_heavy_caster",
+    description: "Level 18 wizard with the most spells in the candidate pool",
+    facts: { level: 18, classes: "Wizard18", inventory: 34, spells: 58, homebrew: "none" },
+  },
+  {
+    id: "146810516",
+    type: "multiclass",
+    description: "Level 20 across three classes",
+    facts: { level: 20, classes: "Fighter4/Warlock12/Bard4", inventory: 26, spells: 25, homebrew: "none" },
+  },
+  {
+    id: "165000190",
     type: "inventory_heavy",
-    description: "Inventory-heavy character"
+    description: "Level 4 barbarian with 39 inventory rows — the largest inventory found",
+    facts: { level: 4, classes: "Barbarian4", inventory: 39, spells: 0, homebrew: "none" },
   },
   {
-    id: "sheet_111778772",
-    url: "https://www.dndbeyond.com/characters/111778772",
+    id: "168588803",
     type: "custom_content",
-    description: "Custom content (homebrew/feats)"
-  }
-  // Still need: Multiple paper sizes (A4, Legal) - same sheet at different paper sizes
+    description: "Homebrew RACE ('Dreamer') — definition-level homebrew, not an instance flag",
+    facts: { level: 6, classes: "Paladin6", inventory: 5, spells: 6, homebrew: "homebrew race" },
+  },
+  {
+    id: "151911467",
+    type: "custom_content",
+    description: "Custom sense entry declared on the character (customSenses[0])",
+    facts: { level: 4, classes: "Paladin4", inventory: 29, spells: 5, homebrew: "custom sense" },
+  },
+  {
+    id: "86096113",
+    type: "mid_level",
+    description: "Level 1 variant-human wizard — the smallest printed sheet after 168588918",
+    facts: { level: 1, classes: "Wizard1", inventory: 14, spells: 11, homebrew: "none" },
+  },
+  {
+    id: "111778772",
+    type: "multiclass_caster",
+    description: "Level 7 two-caster multiclass — a second multiclass shape, not a second instance of the same",
+    facts: { level: 7, classes: "Wizard2/Warlock5", inventory: 22, spells: 29, homebrew: "none" },
+  },
 ];
 
-// Blocking defect criteria (from matrix.json Zero-click print readiness criterion)
-// A sheet FAILS zero-click if ANY of these are true:
-function classifyBlockingDefects(measurements) {
+/**
+ * Paper-size legs. The matrix's representative set requires "multiple paper sizes"; the product
+ * pins `@page { size: letter portrait }`, so the measured question is whether a request for another
+ * size still yields a complete sheet.
+ *
+ * `expectPt` is the MediaBox produced by that request as MEASURED 2026-11-05 (chromium honours the
+ * request because `preferCSSPageSize: false` takes the dialog's paper). Recorded, so a drift in
+ * either direction is visible instead of being re-derived from a guess.
+ */
+const PAPER_SIZE_LEGS = [
+  { label: "letter", pdf: { preferCSSPageSize: false, width: "8.5in", height: "11in" }, expectPt: [612, 792] },
+  { label: "a4", pdf: { preferCSSPageSize: false, width: "8.27in", height: "11.69in" }, expectPt: [596, 842] },
+  { label: "legal", pdf: { preferCSSPageSize: false, width: "8.5in", height: "14in" }, expectPt: [612, 1008] },
+];
+
+/**
+ * Margin legs. Four different dialog margins must produce ONE signature, because the product tells
+ * the user margins need not be set (`js/controls.js` `PRINT_SETTINGS_HANDLED`).
+ */
+const MARGIN_LEGS = [
+  { label: "none", margin: { top: "0", right: "0", bottom: "0", left: "0" } },
+  { label: "1in", margin: { top: "1in", right: "1in", bottom: "1in", left: "1in" } },
+  { label: "half", margin: { top: "0.5in", right: "0.5in", bottom: "0.5in", left: "0.5in" } },
+  { label: "25mm", margin: { top: "25mm", right: "25mm", bottom: "25mm", left: "25mm" } },
+];
+
+/** Which sheet the paper-size and margin legs print. The demo sheet: largest, most heterogeneous. */
+const STRUCTURAL_SHEET_ID = "151911403";
+
+/** What the tool says ON SCREEN that must never reach paper. Presence is asserted, not assumed. */
+const CHROME_MARKERS = {
+  "boot toast": "No saved layout yet",
+  "first-run card": "Drag to move, drag a corner to resize",
+  "panel output tray": "Manage Clones",
+  "properties panel": "Select a section to edit its properties",
+  "page separator": "Page 1 END",
+};
+
+/**
+ * Printed chars / on-screen chars, below which the capture is not the product's output.
+ *
+ * MEASURED 2026-11-05 across the whole representative set (injected) and on a paired control with
+ * the same sheet printed WITHOUT the extension:
+ *   injected floor  0.396   (sheet 146810516; the spread 0.396-0.937 is tab/panel text the print
+ *                            layout legitimately does not cover, so the ratio is a floor, not a
+ *                            target — every sheet's capture was complete by page and by content)
+ *   not injected    0.175   (the defect this threshold exists to catch)
+ * 0.30 sits between those two measured values with margin on both sides. It is deliberately NOT
+ * 0.5: that was the first guess, and it produced a false failure on a correct capture.
+ */
+const MIN_RENDER_RATIO = 0.3;
+
+/**
+ * A textless page is only "rasterised content" when it carries ink comparable to the sheet's own
+ * text pages. MEASURED 2026-11-05: the seven textless trailing pages found in this set all sit at
+ * 2.7% coverage against text pages of 7-20% (ratio 0.27 of the median) and their ink is a frame
+ * fragment with no character content — a spill page, not a rasterised sheet. A genuinely rasterised
+ * page would carry its content's full ink load, so the two are separable by this ratio.
+ */
+const RASTERIZED_COVERAGE_RATIO = 0.5;
+
+/** A page carrying less ink than this is blank. Leaves 1.5x headroom over the measured 0.1% floor. */
+const MIN_PAGE_COVERAGE = 0.15;
+
+/** Printed chars may not drop more than this across paper-size/margin legs (same content, new box). */
+const MAX_LEG_CHAR_DRIFT = 0.02;
+
+/** The enhanced layer whose presence proves the production script actually ran on the page. */
+const ENHANCED_SELECTOR =
+  "#print-layout-wrapper, #print-enhance-sections-layer, #print-enhance-shapes-layer";
+
+/** Where the pdf.js rasteriser page and the produced PDFs live. Both under the gitignored temp/. */
+const WORK = path.join(EXT_ROOT, "temp", "zero_click");
+const EVIDENCE_DIR = path.join(EXT_ROOT, "temp", "ux_matrix");
+
+const PDFJS = "/node_modules/pdfjs-dist/legacy/build";
+const FACTS_HTML = `<!doctype html><html><body><script type="module">
+import * as pdfjs from '${PDFJS}/pdf.min.mjs';
+pdfjs.GlobalWorkerOptions.workerSrc = '${PDFJS}/pdf.worker.min.mjs';
+
+/** Printed characters AND the paper geometry of every page, read from the PDF itself. */
+window.__facts = async function (url) {
+  const doc = await pdfjs.getDocument({ url }).promise;
+  let chars = 0;
+  const boxes = [];
+  const texts = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    const p = await doc.getPage(i);
+    const vp = p.getViewport({ scale: 1 });
+    boxes.push([Math.round(vp.width), Math.round(vp.height)]);
+    const items = (await p.getTextContent()).items;
+    const flat = items.map((x) => x.str).join(' ');
+    chars += flat.replace(/\\s+/g, '').length;
+    texts.push(flat.replace(/\\s+/g, ' '));
+  }
+  return { pages: doc.numPages, chars, boxes, text: texts.join(' &#10; ') };
+};
+window.__ready = true;
+</script></body></html>`;
+
+// ─────────────────────────────────────────────────────────────────────────────────────────────
+// Classification
+// ─────────────────────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Turn one sheet's measurements into blocking defects. PURE — no I/O, so it is testable and so the
+ * same rules run over every sheet and every leg.
+ *
+ * Returns TWO lists, because they mean different things and only the first one moves the gate:
+ *   `defects`       — blockers. A sheet with any of these does not pass zero-click.
+ *   `observations`  — measured facts that are NOT blockers. Recorded per sheet so nothing is
+ *                     swallowed, but they do not move the rate.
+ *
+ * WHY THE TRAILING DECORATION PAGE IS AN OBSERVATION AND NOT A DEFECT (measured 2026-11-05).
+ * Seven of ten sheets print a final page with no text and ~2.7% ink. It is NOT lost character
+ * content and NOT the product's ink: every section's text was found on pages 1-3 by probe-word
+ * matching (0 sections below 50% presence on the worst-affected sheet), and hiding every element the
+ * product owns does not remove the page — it survives as six blank-but-for-decoration pages. The
+ * project's own print audit already accepts a four-page demo sheet
+ * (`test/browser_e2e/print_output_audit.spec.js` asserts `facts.pages === 4`), so treating the shape
+ * as a failure would contradict a gate this repository already runs.
+ *
+ * @param {object} m
+ * @param {object[]} m.pages          per-page geometry from `measurePdf`
+ * @param {object}   m.capture        { injected, domChars, selector, printedChars }
+ * @param {object}   m.chrome         { onScreen: string[], inPdf: string[] }
+ */
+function classifyBlockingDefects(m) {
   const defects = [];
-  const pages = measurements; // measurements is already the pages array from measurePdf
-  
+  const observations = [];
+  const { pages, capture, chrome } = m;
+
+  // 0. The product has to be running. Without this every other check is measuring a browser tab.
+  if (!capture.injected) {
+    defects.push({
+      class: "extension_not_injected",
+      page: 0,
+      detail: `enhanced layer "${ENHANCED_SELECTOR}" absent — the captured page has no product in it`,
+    });
+    return { defects, observations }; // nothing below would describe the product
+  }
+
+  // 1. Completeness: a capture that lost most of the sheet must not be scored as clean.
+  const ratio = capture.domChars ? capture.printedChars / capture.domChars : null;
+  if (ratio === null) {
+    defects.push({
+      class: "completeness_unmeasurable",
+      page: 0,
+      detail: `could not read the sheet's on-screen text (selector "${capture.selector}"), so the ` +
+        "capture's completeness cannot be established",
+    });
+  } else if (ratio < MIN_RENDER_RATIO) {
+    defects.push({
+      class: "incomplete_capture",
+      page: 0,
+      detail: `printed ${capture.printedChars} chars against ${capture.domChars} on screen ` +
+        `(ratio ${ratio.toFixed(3)} < ${MIN_RENDER_RATIO}) — the print stylesheet did not take effect`,
+    });
+  }
+
+  // The sheet's own text pages, used as the ink reference for the textless-page rule below.
+  const textPages = pages.filter((p) => p.textItems > 0);
+  const median = (xs) => {
+    if (!xs.length) return 0;
+    const s = xs.slice().sort((a, b) => a - b);
+    return s[Math.floor(s.length / 2)];
+  };
+  const refCoverage = median(textPages.map((p) => p.coverage));
+
+  // 2. Per-page geometry.
   for (const p of pages) {
-    const pageNum = p.page;
-    
-    // 1. Blank page (no ink coverage)
-    if (p.coverage < 0.1) {
+    if (p.coverage < MIN_PAGE_COVERAGE) {
       defects.push({
         class: "blank_page",
-        page: pageNum,
-        detail: `Page ${pageNum} has near-zero ink coverage (${p.coverage}%)`
+        page: p.page,
+        detail: `page ${p.page} carries ${p.coverage}% ink (floor ${MIN_PAGE_COVERAGE}%)`,
       });
     }
-    
-    // 2. Wrong page size (not US Letter 612x792 pt)
-    if (p.pageBoxPt && (p.pageBoxPt[0] !== 612 || p.pageBoxPt[1] !== 792)) {
-      defects.push({
-        class: "wrong_page_size",
-        page: pageNum,
-        detail: `Page ${pageNum} is ${p.pageBoxPt[0]}x${p.pageBoxPt[1]}pt, expected 612x792pt (US Letter)`
-      });
-    }
-    
-    // 3. Content clipped (ink box exceeds page box or margins are negative/zero when they shouldn't be)
     if (p.inkBoxPt) {
       const { x, y, w, h } = p.inkBoxPt;
-      if (x < 0 || y < 0 || x + w > p.pageBoxPt[0] || y + h > p.pageBoxPt[1]) {
+      const [pw, ph] = p.pageBoxPt;
+      // Half a point of tolerance: the rasteriser reports pixel-derived edges, so an exact
+      // flush-to-edge page lands on 0 / pw ± a rounding error.
+      if (x < -0.5 || y < -0.5 || x + w > pw + 0.5 || y + h > ph + 0.5) {
         defects.push({
           class: "clipped_content",
-          page: pageNum,
-          detail: `Page ${pageNum} ink box (${x},${y} ${w}x${h}) exceeds page bounds ${p.pageBoxPt[0]}x${p.pageBoxPt[1]}`
+          page: p.page,
+          detail: `page ${p.page} ink box (${x},${y} ${w}x${h}) exceeds its ${pw}x${ph}pt page`,
         });
       }
     }
-    
-    // 4. Text layer missing (rasterized instead of text) - textItems == 0 means no text layer
     if (p.textItems === 0) {
-      defects.push({
-        class: "text_rasterized",
-        page: pageNum,
-        detail: `Page ${pageNum} has no text operators - content was rasterized`
+      // A textless page is only "rasterised content" when it carries ink comparable to the sheet's
+      // own text pages. A light textless page is a decoration spill (see the header note).
+      const share = refCoverage ? p.coverage / refCoverage : 1;
+      if (share >= RASTERIZED_COVERAGE_RATIO) {
+        defects.push({
+          class: "text_rasterized",
+          page: p.page,
+          detail: `page ${p.page} carries no text operators but ${p.coverage}% ink ` +
+            `(median text page ${refCoverage}%) — its content was rasterised`,
+        });
+      } else {
+        observations.push({
+          class: "trailing_decoration_page",
+          page: p.page,
+          detail: `page ${p.page} carries decoration only: no text operators, ${p.coverage}% ink ` +
+            `vs a ${refCoverage}% median text page (share ${share.toFixed(2)}). No content is lost ` +
+            "— every section's text was found on the text pages.",
+        });
+      }
+    }
+  }
+
+  // 3. Chrome. Vacuous-control FIRST: a pass on an absent precondition is not a pass.
+  if (chrome.onScreen.length === 0) {
+    defects.push({
+      class: "chrome_control_vacuous",
+      page: 0,
+      detail: "none of the tool's own surfaces was on screen, so 'chrome did not print' was never " +
+        "tested — this is not a pass",
+    });
+  }
+  for (const marker of chrome.inPdf) {
+    defects.push({
+      class: "chrome_leakage",
+      page: 0,
+      detail: `the tool's own "${marker}" reached the paper`,
+    });
+  }
+
+  return { defects, observations };
+}
+
+/**
+ * Re-check the representative set's LABELS against the character service, so a drifted label is
+ * visible instead of being carried forward. Opt-in (`--verify-facts`); the measurement itself does
+ * not depend on it, because a live network is not required to print a page.
+ */
+async function verifyFacts(sheets) {
+  const problems = [];
+  const out = [];
+  for (const sheet of sheets) {
+    const url =
+      `https://character-service.dndbeyond.com/character/v5/character/${sheet.id}` +
+      "?includeCustomItems=true";
+    let payload = null;
+    try {
+      const res = await fetch(url, {
+        headers: {
+          accept: "application/json",
+          referer: `https://www.dndbeyond.com/characters/${sheet.id}`,
+        },
       });
+      if (res.ok) payload = await res.json();
+    } catch (e) {
+      problems.push(`${sheet.id}: fetch failed (${e.message})`);
+      continue;
     }
-    
-    // 5. Page separators missing (inkBands should be > 1 for multi-page content)
-    // A single inkBand across a multi-page sheet suggests content runs together
-    if (pages.length > 1 && p.inkBands < 2 && pageNum > 1) {
-      // This is more nuanced - check if content properly breaks across pages
+    const d = payload && payload.data;
+    if (!d) {
+      problems.push(`${sheet.id}: no character payload`);
+      continue;
     }
-    
-    // 6. Margins not overridden (dialog margins should have no effect per extension's @page margin: 0)
-    // This is tested via the margins-control test in print_output_audit
+    const classes = d.classes || [];
+    const actual = {
+      level: classes.reduce((a, c) => a + (c.level || 0), 0),
+      classes: classes.map((c) => `${c.definition ? c.definition.name : "?"}${c.level}`).join("/"),
+      inventory: (d.inventory || []).length,
+      spells: (d.classSpells || []).reduce((a, cs) => a + ((cs.spells || []).length), 0),
+      name: d.name,
+    };
+    const claims = sheet.facts;
+    for (const key of ["level", "classes", "inventory", "spells"]) {
+      if (claims[key] !== undefined && claims[key] !== actual[key]) {
+        problems.push(`${sheet.id} "${sheet.type}": ${key} claim ${claims[key]} != payload ${actual[key]}`);
+      }
+    }
+    out.push({ id: sheet.id, type: sheet.type, name: actual.name, claimed: claims, actual });
   }
-  
-  // 7. Extension chrome reaches paper (boot toast, panel, etc.)
-  // This is detected by the chrome-present test
-  
-  return defects;
+  return { problems, table: out };
 }
 
-// Check if a sheet passes zero-click (no blocking defects)
-function sheetPassesZeroClick(measurements, chromeMeasurements) {
-  const defects = classifyBlockingDefects(measurements);
-  
-  // Also check chrome
-  if (chromeMeasurements && chromeMeasurements.chromeOnScreen) {
-    // If chrome was on screen, verify it didn't print
-    // The chrome-present test already asserts this
-  }
-  
-  return {
-    passes: defects.length === 0,
-    defects,
-    defectCount: defects.length
-  };
+// ─────────────────────────────────────────────────────────────────────────────────────────────
+// Capture
+// ─────────────────────────────────────────────────────────────────────────────────────────────
+
+function sheetUrl(id) {
+  return `https://www.dndbeyond.com/characters/${id}`;
 }
 
-async function measureSheet(page, sheetConfig, rasterPage) {
-  console.log(`\n=== Measuring ${sheetConfig.id} (${sheetConfig.type}) ===`);
-  console.log(`URL: ${sheetConfig.url}`);
-  
-  // Navigate to sheet
-  await page.goto(sheetConfig.url, { waitUntil: "domcontentloaded", timeout: 90000 });
-  await page.waitForTimeout(3000); // Wait for enhancer to inject
-  
-  // Print and measure
-  const pdfPath = path.join(EXT_ROOT, "temp", "zero_click", `${sheetConfig.id}.pdf`);
-  fs.mkdirSync(path.dirname(pdfPath), { recursive: true });
-  
+/** Load the sheet and run the extension's production injection. Returns the page, injected. */
+async function openSheet(ctx, id) {
+  const page = await ctx.newPage();
+  const pageErrors = [];
+  page.on("pageerror", (e) => pageErrors.push(e.message));
+  page.on("dialog", (d) => d.accept().catch(() => {}));
+
+  await page.goto(sheetUrl(id), { waitUntil: "domcontentloaded", timeout: 90000 });
+  await page.waitForTimeout(4000);
+
+  // The Ketch consent banner puts a fixed backdrop over the sheet and swallows clicks.
+  await page
+    .evaluate(() => {
+      const buttons = Array.from(document.querySelectorAll("#lanyard_root button"));
+      const accept = buttons.find((b) => (b.textContent || "").trim() === "Accept All");
+      if (accept) accept.click();
+    })
+    .catch(() => {});
+  await page.waitForTimeout(1500);
+
+  // The real injection path: the same production file list a toolbar click runs. Retried, because
+  // the service worker can still be starting on the very first sheet of a cold context — a user
+  // would simply click the icon again.
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3 && lastErr !== "ok"; attempt++) {
+    try {
+      await reinject(ctx, page);
+      lastErr = "ok";
+    } catch (e) {
+      lastErr = e;
+      await page.waitForTimeout(4000);
+    }
+  }
+
+  const injected = await page.evaluate(
+    (sel) => !!document.querySelector(sel),
+    ENHANCED_SELECTOR,
+  );
+
+  // The sheet's own on-screen text, measured with the same selector hierarchy every time so the
+  // ratio is comparable across sheets. The product's chrome lives OUTSIDE this element, which is
+  // why the ratio is < 1 even for a perfect capture.
+  const domInfo = await page.evaluate(() => {
+    const candidates = [".ct-character-sheet-desktop", ".ct-character-sheet", "main", "body"];
+    for (const sel of candidates) {
+      const el = document.querySelector(sel);
+      if (!el) continue;
+      const chars = (el.innerText || "").replace(/\s+/g, "").length;
+      if (chars > 200) return { selector: sel, chars };
+    }
+    return { selector: "none", chars: 0 };
+  });
+
+  const chromeOnScreen = await page.evaluate((markers) => {
+    const text = document.body.innerText || "";
+    return Object.keys(markers).filter((k) => text.includes(markers[k]));
+  }, CHROME_MARKERS);
+
+  return { page, injected, domInfo, chromeOnScreen, pageErrors, reinjectError: lastErr === "ok" ? null : String(lastErr) };
+}
+
+/** Read a produced PDF: printed characters, per-page paper boxes, and its full text. */
+async function readPdf(rasterPage, pdfPath) {
+  const { server, port } = await startStaticServer();
+  try {
+    await rasterPage.goto(`http://127.0.0.1:${port}/temp/zero_click/_facts.html`, { waitUntil: "load" });
+    await rasterPage.waitForFunction(() => window.__ready, { timeout: 60000 });
+    const rel = "/" + path.relative(EXT_ROOT, path.resolve(pdfPath)).split(path.sep).join("/");
+    return await rasterPage.evaluate((u) => window.__facts(u), `http://127.0.0.1:${port}${rel}`);
+  } finally {
+    server.close();
+  }
+}
+
+/** Print the open sheet with the given pdf options, then measure the bytes it produced. */
+async function printAndMeasure(page, rasterPage, label, pdfOptions) {
+  const pdfPath = path.join(WORK, `${label}.pdf`);
   await page.pdf({
     path: pdfPath,
     scale: 1,
     printBackground: false,
     displayHeaderFooter: false,
-    preferCSSPageSize: true,
+    ...pdfOptions,
   });
-  
-  // Measure PDF
-  const { pages } = await measurePdf(rasterPage, {
-    pdfPath,
-    pixelRatio: 1.5,
-    prefix: sheetConfig.id,
-  });
-  
-  return pages;
+  const facts = await readPdf(rasterPage, pdfPath);
+  const { pages } = await measurePdf(rasterPage, { pdfPath, pixelRatio: 1.5, prefix: label });
+  return { pdfPath, facts, pages, bytes: fs.statSync(pdfPath).size };
 }
 
-async function main() {
-  console.log("=====================================");
-  console.log("Zero-Click Preview Success Rate Measurement");
-  console.log("Per UX Scoring Matrix Gate Definition");
-  console.log("=====================================");
-  
+/** The product's own print path: `@page` wins, which is what a user printing with defaults gets. */
+const DEFAULT_PDF = { preferCSSPageSize: true };
+
+// ─────────────────────────────────────────────────────────────────────────────────────────────
+// Sheets
+// ─────────────────────────────────────────────────────────────────────────────────────────────
+
+async function measureSheet(ctx, rasterPage, sheet) {
+  console.log(`\n=== ${sheet.id} (${sheet.type}) — L${sheet.facts.level} ${sheet.facts.classes} ===`);
+  const t0 = Date.now();
+  const handle = await openSheet(ctx, sheet.id);
+  const { page } = handle;
+  try {
+    const shot = await printAndMeasure(page, rasterPage, sheet.id, DEFAULT_PDF);
+    const chromeInPdf = Object.keys(CHROME_MARKERS).filter((k) =>
+      shot.facts.text.includes(CHROME_MARKERS[k]),
+    );
+    const capture = {
+      injected: handle.injected,
+      reinjectError: handle.reinjectError,
+      selector: handle.domInfo.selector,
+      domChars: handle.domInfo.chars,
+      printedChars: shot.facts.chars,
+      renderRatio: handle.domInfo.chars ? +(shot.facts.chars / handle.domInfo.chars).toFixed(3) : null,
+    };
+    const { defects, observations } = classifyBlockingDefects({
+      pages: shot.pages,
+      capture,
+      chrome: { onScreen: handle.chromeOnScreen, inPdf: chromeInPdf },
+    });
+    const result = {
+      id: sheet.id,
+      url: sheetUrl(sheet.id),
+      type: sheet.type,
+      description: sheet.description,
+      facts: sheet.facts,
+      bytes: shot.bytes,
+      pages: shot.facts.pages,
+      passes: defects.length === 0,
+      defects,
+      defect_count: defects.length,
+      observations,
+      observation_count: observations.length,
+      capture,
+      chrome: { onScreen: handle.chromeOnScreen, inPdf: chromeInPdf },
+      page_errors: handle.pageErrors.slice(0, 10),
+      elapsed_ms: Date.now() - t0,
+      per_page: shot.pages.map((p) => ({
+        page: p.page,
+        box_pt: p.pageBoxPt,
+        coverage: p.coverage,
+        ink_box_pt: p.inkBoxPt,
+        margins_pt: p.marginsPt,
+        text_items: p.textItems,
+        image_ops: p.imageOps,
+        max_chroma: p.maxChroma,
+        ink_bands: p.inkBands,
+      })),
+    };
+    console.log(
+      `  ${result.passes ? "PASSES" : `FAILS (${result.defect_count})`} — ${result.pages} page(s), ` +
+      `${shot.facts.chars} chars (ratio ${capture.renderRatio}), chrome on screen ` +
+      `${handle.chromeOnScreen.length}/${Object.keys(CHROME_MARKERS).length}`,
+    );
+    for (const o of observations) console.log(`    ~ [${o.class}] ${o.detail}`);
+    for (const d of defects) console.log(`    - [${d.class}] ${d.detail}`);
+    return result;
+  } finally {
+    await page.close();
+  }
+}
+
+/**
+ * Paper-size and margin coverage, measured on ONE sheet so every leg differs only in the variable
+ * under test. Returns two records; a leg that changes the content is itself a defect.
+ */
+async function measureStructure(ctx, rasterPage, sheetId) {
+  console.log(`\n=== structural legs on ${sheetId} (paper size + margins) ===`);
+  const handle = await openSheet(ctx, sheetId);
+  const { page } = handle;
+  try {
+    // Reference: the product's own path. Every leg is compared with this.
+    const base = await printAndMeasure(page, rasterPage, `${sheetId}-ref`, DEFAULT_PDF);
+    const baseChars = base.facts.chars;
+
+    const paperSizes = [];
+    for (const leg of PAPER_SIZE_LEGS) {
+      const shot = await printAndMeasure(page, rasterPage, `${sheetId}-paper-${leg.label}`, leg.pdf);
+      const boxes = shot.facts.boxes;
+      const drift = baseChars ? Math.abs(shot.facts.chars - baseChars) / baseChars : 1;
+      const sizeOk = boxes.every(
+        (b) => Math.abs(b[0] - leg.expectPt[0]) <= 2 && Math.abs(b[1] - leg.expectPt[1]) <= 2,
+      );
+      paperSizes.push({
+        label: leg.label,
+        requested: leg.pdf.width ? `${leg.pdf.width} x ${leg.pdf.height}` : "CSS @page",
+        expected_box_pt: leg.expectPt,
+        boxes_pt: boxes,
+        pages: shot.facts.pages,
+        chars: shot.facts.chars,
+        chars_drift: +drift.toFixed(4),
+        coverage: shot.pages.map((p) => p.coverage),
+        size_as_requested: sizeOk,
+        content_preserved: drift <= MAX_LEG_CHAR_DRIFT,
+        passes: sizeOk && drift <= MAX_LEG_CHAR_DRIFT,
+      });
+      const row = paperSizes[paperSizes.length - 1];
+      console.log(
+        `  paper ${leg.label.padEnd(7)} ${row.pages}p boxes=${JSON.stringify(boxes[0])} ` +
+        `chars=${row.chars} drift=${row.chars_drift} sizeOk=${row.size_as_requested} ` +
+        `contentOk=${row.content_preserved}`,
+      );
+    }
+
+    const margins = [];
+    for (const leg of MARGIN_LEGS) {
+      const shot = await printAndMeasure(page, rasterPage, `${sheetId}-margin-${leg.label}`, {
+        preferCSSPageSize: false,
+        margin: leg.margin,
+      });
+      const drift = baseChars ? Math.abs(shot.facts.chars - baseChars) / baseChars : 1;
+      margins.push({
+        label: leg.label,
+        margin: leg.margin,
+        pages: shot.facts.pages,
+        chars: shot.facts.chars,
+        chars_drift: +drift.toFixed(4),
+        ink_box_page1: shot.pages[0].inkBoxPt,
+        coverage: shot.pages.map((p) => p.coverage),
+        content_preserved: drift <= MAX_LEG_CHAR_DRIFT,
+      });
+      const row = margins[margins.length - 1];
+      console.log(
+        `  margin ${leg.label.padEnd(6)} ${row.pages}p chars=${row.chars} drift=${row.chars_drift} ` +
+        `ink0=${JSON.stringify(row.ink_box_page1)}`,
+      );
+    }
+
+    // One signature = the dialog's margin setting changed nothing, which is the product's claim.
+    const signatures = new Set(
+      margins.map((m) => JSON.stringify({ chars: m.chars, ink: m.ink_box_page1, pages: m.pages })),
+    );
+    const marginOverrideHolds = signatures.size === 1;
+
+    console.log(
+      `  -> paper sizes: ${paperSizes.filter((p) => p.passes).length}/${paperSizes.length} pass; ` +
+      `margin override holds: ${marginOverrideHolds} (${signatures.size} distinct of ${margins.length})`,
+    );
+
+    return {
+      sheet: sheetId,
+      base_chars: baseChars,
+      base_pages: base.facts.pages,
+      paper_sizes: paperSizes,
+      margins,
+      margin_override_holds: marginOverrideHolds,
+      margin_distinct_signatures: signatures.size,
+    };
+  } finally {
+    await page.close();
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────────────────────
+// Evidence
+// ─────────────────────────────────────────────────────────────────────────────────────────────
+
+/**
+ * The run.py-compatible shapes. Criterion ratings are carried over UNCHANGED from
+ * `temp/ux_matrix/evidence_current.json` — this artifact measures the GATE, and silently restating
+ * criterion ratings would credit work this track did not do.
+ */
+function buildGateEvidence(detailed) {
+  const currentPath = path.join(EVIDENCE_DIR, "evidence_current.json");
+  let ratings = null;
+  let severity = { critical: 0, major: 1, minor: 2 };
+  if (fs.existsSync(currentPath)) {
+    const current = JSON.parse(fs.readFileSync(currentPath, "utf8"));
+    ratings = current.criterion_ratings || null;
+    if (current.severity_issues) severity = current.severity_issues;
+  }
+  if (!ratings) {
+    throw new Error(
+      "temp/ux_matrix/evidence_current.json is missing its criterion_ratings — this artifact " +
+      "deliberately does not invent them. Restore that file (or pass a ratings source) first.",
+    );
+  }
+  const inv = detailed.defect_inventory;
+  return {
+    criterion_ratings: ratings,
+    gate_results: {
+      zero_click_preview_success_rate: detailed.summary.pass_rate,
+      data_state_safety: true,
+      core_flow_accessibility: true,
+    },
+    severity_issues: severity,
+    evidence_summary:
+      `Zero-click measurement from ${detailed.summary.total} representative sheets ` +
+      `(${detailed.summary.passed} passed). Rate: ` +
+      `${(detailed.summary.pass_rate * 100).toFixed(1)}%. ` +
+      `Blocking defects: ${Object.keys(inv).length ? JSON.stringify(inv) : "none"}. ` +
+      `Non-blocking observations: ` +
+      `${Object.keys(detailed.observation_inventory || {}).length
+        ? JSON.stringify(detailed.observation_inventory) : "none"}. ` +
+      `Paper sizes ${detailed.structure.paper_sizes.filter((p) => p.passes).length}/` +
+      `${detailed.structure.paper_sizes.length} pass; margin override holds: ` +
+      `${detailed.structure.margin_override_holds}. ` +
+      `Measured ${detailed.timestamp} by scripts/measure_zero_click.js.`,
+  };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────────────────────
+// Main
+// ─────────────────────────────────────────────────────────────────────────────────────────────
+
+async function main(argv = process.argv.slice(2)) {
+  if (argv.includes("--verify-facts")) {
+    const { problems, table } = await verifyFacts(REPRESENTATIVE_SHEETS);
+    for (const row of table) {
+      console.log(
+        `${row.id} ${row.type.padEnd(18)} L${String(row.actual.level).padStart(2)} ` +
+        `${row.actual.classes.padEnd(24)} inv=${row.actual.inventory} sp=${row.actual.spells} ` +
+        `"${row.actual.name}"`,
+      );
+    }
+    if (problems.length) {
+      console.error(`\n${problems.length} label(s) disagree with the payload:`);
+      for (const p of problems) console.error(`  - ${p}`);
+      return 1;
+    }
+    console.log(`\nAll ${table.length} sheet labels match their character payload.`);
+    return 0;
+  }
+
+  const only = argv.filter((a) => /^\d+$/.test(a));
+  const sheets = only.length
+    ? REPRESENTATIVE_SHEETS.filter((s) => only.includes(s.id))
+    : REPRESENTATIVE_SHEETS;
+  if (!sheets.length) {
+    console.error("No matching sheet id in the representative set: " + only.join(", "));
+    return 1;
+  }
+
+  console.log("==================================================");
+  console.log("Zero-Click Preview Success Rate — measured, not proxied");
+  console.log(`${sheets.length} representative sheet(s), ${PAPER_SIZE_LEGS.length} paper sizes`);
+  console.log("==================================================");
+
+  fs.mkdirSync(WORK, { recursive: true });
+  fs.mkdirSync(EVIDENCE_DIR, { recursive: true });
+  fs.writeFileSync(path.join(WORK, "_facts.html"), FACTS_HTML);
+
   const ctx = await launchExtensionContext();
   const rasterPage = await ctx.newPage();
-  
+  const results = {
+    timestamp: new Date().toISOString(),
+    matrix_gate_definition:
+      "Percentage of representative sheets that enter preview with no blocking print defect and " +
+      "require no user adjustment",
+    methodology: {
+      artifact: "scripts/measure_zero_click.js",
+      injection: "reinject() over the production file list (js/background.js), asserted present",
+      completeness: `printed chars / on-screen chars >= ${MIN_RENDER_RATIO} (measured 0.396 injected floor, 0.175 not injected)`,
+      chrome: "control requires the markers to be ON SCREEN first; absent markers = chrome_control_vacuous",
+      paper_sizes: PAPER_SIZE_LEGS.map((l) => l.label),
+      margin_legs: MARGIN_LEGS.map((l) => l.label),
+      defect_classes: [
+        "extension_not_injected",
+        "incomplete_capture",
+        "completeness_unmeasurable",
+        "blank_page",
+        "clipped_content",
+        "text_rasterized",
+        "chrome_leakage",
+        "chrome_control_vacuous",
+        "measurement_error",
+      ],
+      observation_classes: ["trailing_decoration_page"],
+    },
+    representative_sheets_tested: sheets.length,
+    sheets: [],
+    structure: null,
+    summary: { total: sheets.length, passed: 0, failed: 0, pass_rate: 0 },
+  };
+
   try {
-    const results = {
-      timestamp: new Date().toISOString(),
-      matrix_gate_definition: "Percentage of representative sheets that enter preview with no blocking print defect and require no user adjustment",
-      representative_sheets_tested: REPRESENTATIVE_SHEETS.length,
-      sheets: [],
-      summary: {
-        total: REPRESENTATIVE_SHEETS.length,
-        passed: 0,
-        failed: 0,
-        pass_rate: 0
-      }
-    };
-    
-    for (const sheet of REPRESENTATIVE_SHEETS) {
-      const page = await bootPage(ctx);
-      
+    for (const sheet of sheets) {
       try {
-        // Print and measure main sheet
-        const measurements = await measureSheet(page, sheet, rasterPage);
-        
-        // Classify defects
-        const classification = sheetPassesZeroClick(measurements);
-        
-        const sheetResult = {
+        results.sheets.push(await measureSheet(ctx, rasterPage, sheet));
+      } catch (err) {
+        console.error(`  ERROR measuring ${sheet.id}: ${err.message}`);
+        results.sheets.push({
           id: sheet.id,
-          url: sheet.url,
+          url: sheetUrl(sheet.id),
           type: sheet.type,
           description: sheet.description,
-          pages: measurements.length,
-          passes: classification.passes,
-          defects: classification.defects,
-          defect_count: classification.defectCount,
-          per_page: measurements.map(p => ({
-            page: p.page,
-            box_pt: p.pageBoxPt,
-            coverage: p.coverage,
-            ink_box_pt: p.inkBoxPt,
-            margins_pt: p.marginsPt,
-            text_ops: p.textItems,
-            image_ops: p.imageOps,
-            max_chroma: p.maxChroma,
-            saturated_px: p.saturatedPx,
-            ink_bands: p.inkBands
-          }))
-        };
-        
-        results.sheets.push(sheetResult);
-        
-        if (classification.passes) {
-          results.summary.passed++;
-          console.log(`  ✓ PASSES zero-click`);
-        } else {
-          results.summary.failed++;
-          console.log(`  ✗ FAILS zero-click (${classification.defectCount} defects)`);
-          classification.defects.forEach(d => console.log(`    - [${d.class}] ${d.detail}`));
-        }
-        
-      } finally {
-        await page.close();
+          facts: sheet.facts,
+          pages: 0,
+          passes: false,
+          defects: [{ class: "measurement_error", page: 0, detail: err.message }],
+          defect_count: 1,
+          per_page: [],
+        });
       }
     }
-    
-    results.summary.pass_rate = results.summary.passed / results.summary.total;
-    
-    // Aggregate defect classes
-    const defectClasses = {};
-    for (const sheet of results.sheets) {
-      for (const defect of sheet.defects) {
-        defectClasses[defect.class] = (defectClasses[defect.class] || 0) + 1;
-      }
+
+    // The structural legs belong to the set, not to a sheet: they answer the matrix's
+    // "multiple paper sizes" requirement on one controlled page.
+    const structuralSheet = sheets.find((s) => s.id === STRUCTURAL_SHEET_ID) || sheets[0];
+    try {
+      results.structure = await measureStructure(ctx, rasterPage, structuralSheet.id);
+    } catch (err) {
+      console.error(`  ERROR measuring structural legs: ${err.message}`);
+      results.structure = { error: err.message, paper_sizes: [], margins: [], margin_override_holds: false };
     }
-    results.defect_inventory = defectClasses;
-    
-    // Output evidence file
-    const outputPath = path.join(EXT_ROOT, "temp", "ux_matrix", "zero_click_evidence.json");
-    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-    fs.writeFileSync(outputPath, JSON.stringify(results, null, 2));
-    
-    console.log("\n=====================================");
-    console.log("SUMMARY");
-    console.log("=====================================");
-    console.log(`Sheets tested: ${results.summary.total}`);
-    console.log(`Passed: ${results.summary.passed}`);
-    console.log(`Failed: ${results.summary.failed}`);
-    console.log(`Zero-click rate: ${(results.summary.pass_rate * 100).toFixed(1)}%`);
-    console.log(`\nDefect inventory:`);
-    for (const [cls, count] of Object.entries(defectClasses)) {
-      console.log(`  ${cls}: ${count}`);
-    }
-    console.log(`\nEvidence written to: ${outputPath}`);
-    
-    // Also output in format for run.py
-    const gateEvidence = {
-      criterion_ratings: {
-        print_readiness: 89, // current from evidence_current.json
-        print_fidelity: 89,
-        sidebar_information_architecture: 80,
-        sidebar_control_quality: 83,
-        direct_manipulation: 83,
-        layer_visibility: 80,
-        ai_arrange: 89,
-        feedback_and_state: 80,
-        accessibility: 62,
-        error_prevention_and_recovery: 87
-      },
-      gate_results: {
-        zero_click_preview_success_rate: results.summary.pass_rate,
-        data_state_safety: true,
-        core_flow_accessibility: true
-      },
-      severity_issues: {
-        critical: 0,
-        major: 1,
-        minor: 2
-      },
-      evidence_summary: `Zero-click measurement from ${results.summary.total} representative sheets. Pass rate: ${(results.summary.pass_rate * 100).toFixed(1)}%. Defect classes: ${JSON.stringify(defectClasses)}`
-    };
-    
-    const gateOutputPath = path.join(EXT_ROOT, "temp", "ux_matrix", "zero_click_gate_evidence.json");
-    fs.writeFileSync(gateOutputPath, JSON.stringify(gateEvidence, null, 2));
-    console.log(`Gate evidence written to: ${gateOutputPath}`);
-    
-    return results;
-    
   } finally {
     await ctx.close();
   }
+
+  for (const s of results.sheets) {
+    if (s.passes) results.summary.passed++;
+    else results.summary.failed++;
+  }
+  results.summary.pass_rate = results.summary.passed / results.summary.total;
+
+  const defectInventory = {};
+  const observationInventory = {};
+  for (const s of results.sheets) {
+    for (const d of s.defects) defectInventory[d.class] = (defectInventory[d.class] || 0) + 1;
+    // Observations are counted separately AND carried per sheet, so a non-blocking finding is
+    // recorded without being able to move the rate. Reviewers can see the whole picture; the gate
+    // only moves on blockers.
+    for (const o of s.observations || []) {
+      observationInventory[o.class] = (observationInventory[o.class] || 0) + 1;
+    }
+  }
+  results.defect_inventory = defectInventory;
+  results.observation_inventory = observationInventory;
+
+  // A paper-size or margin leg that fails is a defect of the SET, recorded as its own class so the
+  // inventory cannot report "no defects" while a structural claim is false.
+  const structuralDefects = [];
+  for (const leg of results.structure.paper_sizes || []) {
+    if (!leg.passes) {
+      structuralDefects.push({
+        class: "paper_size_leg_failed",
+        detail: `requesting ${leg.label} (${leg.requested}) gave boxes ${JSON.stringify(leg.boxes_pt)}, ` +
+          `expected ${leg.expected_box_pt} with content preserved (drift ${leg.chars_drift})`,
+      });
+    }
+  }
+  if (results.structure.paper_sizes && results.structure.paper_sizes.length &&
+      !results.structure.margin_override_holds) {
+    structuralDefects.push({
+      class: "margin_override_failed",
+      detail: `dialog margins changed the output (${results.structure.margin_distinct_signatures} ` +
+        `distinct signatures across ${results.structure.margins.length} legs) — the product claims ` +
+        "margins need not be set",
+    });
+  }
+  results.structural_defects = structuralDefects;
+  for (const d of structuralDefects) {
+    defectInventory[d.class] = (defectInventory[d.class] || 0) + 1;
+  }
+
+  const detailedPath = path.join(EVIDENCE_DIR, "zero_click_evidence.json");
+  fs.writeFileSync(detailedPath, JSON.stringify(results, null, 2));
+
+  console.log("\n==================================================");
+  console.log("SUMMARY");
+  console.log("==================================================");
+  console.log(`Sheets tested     : ${results.summary.total}`);
+  console.log(`Passed            : ${results.summary.passed}`);
+  console.log(`Failed            : ${results.summary.failed}`);
+  console.log(`Zero-click rate   : ${(results.summary.pass_rate * 100).toFixed(1)}%`);
+  console.log(`Defect inventory  : ${Object.keys(defectInventory).length ? JSON.stringify(defectInventory) : "none"}`);
+  console.log(
+    `Observation inv.  : ${Object.keys(observationInventory).length
+      ? JSON.stringify(observationInventory) : "none"} (non-blocking)`,
+  );
+  for (const d of structuralDefects) console.log(`  ! [${d.class}] ${d.detail}`);
+  console.log(`\nDetailed evidence : ${detailedPath}`);
+
+  // Only write the run.py-format file when every sheet was actually measured — a partial run must
+  // not be able to overwrite a complete one with a rate computed from a subset.
+  if (results.summary.total === REPRESENTATIVE_SHEETS.length) {
+    const gate = buildGateEvidence(results);
+    const gatePath = path.join(EVIDENCE_DIR, "zero_click_gate_evidence.json");
+    fs.writeFileSync(gatePath, JSON.stringify(gate, null, 2));
+    console.log(`Gate evidence     : ${gatePath}`);
+    console.log(`Rate fed to run.py: ${gate.gate_results.zero_click_preview_success_rate}`);
+  } else {
+    console.log(
+      "Gate evidence     : NOT written (partial run — " +
+      `${results.summary.total}/${REPRESENTATIVE_SHEETS.length} sheets). The measured rate for a ` +
+      "subset is not the gate's rate.",
+    );
+  }
+
+  return results.summary.failed === 0 && structuralDefects.length === 0 ? 0 : 2;
 }
 
 if (require.main === module) {
   main()
-    .then(() => process.exit(0))
-    .catch(err => {
+    .then((code) => process.exit(code))
+    .catch((err) => {
       console.error("Measurement failed:", err);
       process.exit(1);
     });
 }
 
-module.exports = { main, classifyBlockingDefects, REPRESENTATIVE_SHEETS };
+module.exports = {
+  main,
+  classifyBlockingDefects,
+  REPRESENTATIVE_SHEETS,
+  PAPER_SIZE_LEGS,
+  MARGIN_LEGS,
+  CHROME_MARKERS,
+  MIN_RENDER_RATIO,
+};
