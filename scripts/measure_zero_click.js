@@ -430,7 +430,7 @@ function sheetUrl(id) {
 
 /** Load the sheet and run the extension's production injection. Returns the page, injected. */
 async function openSheet(ctx, id) {
-  const page = await ctx.newPage();
+  let page = await ctx.newPage();
   const pageErrors = [];
   page.on("pageerror", (e) => pageErrors.push(e.message));
   page.on("dialog", (d) => d.accept().catch(() => {}));
