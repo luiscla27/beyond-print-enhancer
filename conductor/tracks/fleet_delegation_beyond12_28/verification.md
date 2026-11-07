@@ -66,3 +66,30 @@ mis-dropped one of the twelve surviving issues. No artifact was deleted; the cor
   "Managers running" level — that is Phase 2 and is ORCH-3/ORCH-4's subject.
 - The worktrees are at `master_nov04` (detached). They carry no Manager track folder of their own yet; each
   Manager creates its own copy inside its worktree in Phase 2 (plan step 2.2).
+
+## Blocker discovered for Phase 3 (measured, not inferred)
+
+`fleet-orchestrator` / `fleet-manager` / `fleet-builder` (the three lanes Phase 3.3/3.4 read thresholds
+from) are declared in `prompts/orchestrator_prompt.md:39` and in every Manager `spec.md:22` as "derived from
+`vendor/lanes.yaml`", but **the lane file does not exist in this tree**:
+
+- `test -f vendor/lanes.yaml` → absent; `test -f lanes.yaml` → absent (`no lanes.yaml`)
+- `scripts/verify_lanes.py` hard-fails when neither resolves — that is the lanes gate that actually checks
+  anything here (per the root `AGENTS.md` path corrections)
+- the only budget numbers available are `scripts/input_budget_report.py`'s measured five-term floor
+  (99,498 for the active session, per `temp/input_budget_armed.json`) and this project's own configured
+  `soft = 150000` / `hard = 240000`
+
+So Phase 3 cannot be executed without an operator decision on where the three fleet lanes' numbers come
+from. Writing invented thresholds would repeat exactly the failure class deliberation C rejected
+("untestable thresholds"), which is why this is recorded as a blocker instead of being filled in.
+
+## Phase 2 go-ahead (why this session stopped at Phase 1)
+
+Phase 2 spawns 12 external `reasonix` processes (`reasonix.exe` is present in this tree; not on PATH),
+each of which spawns its own Builders — real processes, real token spend, hours of runtime, and a
+`--permission-mode` choice that touches the product tree. That is not a reversible default, so this
+session stopped at the Phase 1 boundary and committed it (`b0c70db`) rather than launching a fleet
+unattended. Phase 2 also needs the lane decision above, because the Manager prompt it hands out cites
+`fleet-manager`.
+
