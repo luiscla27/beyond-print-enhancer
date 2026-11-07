@@ -5,6 +5,15 @@
 
 ## Active
 
+### beyond11_high_contrast_a11y — SC-H3: high-contrast accessibility mode (BEYOND-11)
+
+- **Created**: 2026-11-01
+- **Status**: [x] complete — AC-1..AC-5 MET, measured. Product: nine `hc*` tokens in `js/ui_theme.js` plus a `body.hc-mode` override block (the base palette is extended, never replaced); the `#be-btn-high-contrast` OUTPUT tray row in `js/controls.js` with `aria-pressed` + `be-ctl-on` state; the first `be.ui` record (`{ highContrast: boolean }` in `chrome.storage.local`, resolved at call time with a `localStorage` fallback and the "empty store is not proof of no choice" read-through rule); the print half of AC-3 in `js/print_styles.js` plus a `be-hc-changed` refresh listener. Gate: `scripts/high_contrast_gcontrast.js` (G-CONTRAST) — the card's gate name existed NOWHERE in this repo, so this script is its real replacement (BEYOND-10 / G-DETECT precedent): it boots Chromium, injects the product's own emitted stylesheet, toggles the real class and reads `getComputedStyle` for **41 pairs**, requiring ≥4.5:1, token identity, pixel agreement and a non-vacuous "`.hc-mode` changed ≥20 pairs" rule. **MEASURED: 41/41 pairs ≥ 4.5:1, minimum 6.41:1 (`layer-ctl-off`), 39/41 AAA, 39 pairs changed by the mode — PASS**; the same gate on the pre-implementation stylesheet fails with `MODE-IS-A-NO-OP`, so it can fail. E2E: `test/browser_e2e/high_contrast_accessibility.spec.js` **5 passing**; full unit suite green apart from the pre-existing `housekeeping_guard.test.js` load refusal (no `vendor/housekeeping_guard.py` in this tree); guard debt **20 vs a measured baseline of 25** at `3d77ab7`, deliberation record ADMITTED. Dispositions: matrix SC-H3 asks ≥7:1 → gate floors at the card's own 4.5:1 and reports 7:1 per pair; "borders darken" implemented as contrast gain on a leather-black ground. Archive DEFERRED to the completion sweep (plan amendment 2026-11-06).
+- **Owner**: agent session (external reasonix, 2026-11-06)
+- **Analysis**: `temp/e2e_test_matrix_scored.md` §SC-H3 (373-385) + the card's five ACs
+- **Track folder**: `conductor/tracks/beyond11_high_contrast_a11y/` (metadata.json, spec.md, plan.md, verification.md, final_report.md, deliberation/)
+- **Target**: WCAG 2.1 AA 4.5:1 on every measured text/glyph pair in HC mode, a toggle reachable in the settings surface, a durable preference, print that honours the mode, a real E2E spec, and a gate that MEASURES rendered contrast instead of asserting it.
+
 ### orchestrator_backlog_sweep_20261101 — ...
 
 ### ux_feature_fleet_20261029 — ...
@@ -17,6 +26,7 @@
 - **Analysis**: `vendor/.reasonix/skills/ux-scoring-matrix/matrix.json`
 - **Track folder**: `conductor/tracks/zero_click_preview_improvement_20261103/` (metadata.json, spec.md, plan.md, phase0_nomination.md, phase1_extraction.md, phase2_evidence_method.md, phase3_full_suite.md, evidence.json, deliberation/)
 - **Target**: Zero-click preview success rate ≥ 95% → gate cap 100 (measured 10/10 = 1.0); reproducible evidence, not assertion; no regressions. Gate re-score pending: `run.py` absent from this tree.
+- **Execution protocol**: three-level default (MSF-318) — this track runs under the default three-level hierarchy (orchestrator → managers → coders); see `temp/issues/ISSUE_MSF318_three_level_orchestration_default_20261103.md` for the item that made it the default.
 
 ### accessibility_improvement_20261103 — Accessibility improvement: raise criterion from 75 to 90+ (UX scoring matrix)
 
@@ -26,6 +36,7 @@
 - **Analysis**: `vendor/.reasonix/skills/ux-scoring-matrix/matrix.json`
 - **Track folder**: `conductor/tracks/accessibility_improvement_20261103/` (metadata.json, spec.md, plan.md, phase0_nomination.md, phase1_extraction.md, phase3_full_suite.md, final_report.md)
 - **Target**: Accessibility criterion ≥ 90 on UX scoring matrix; core-flow accessibility gate PASS; no regressions. (AC-1 deferred — see above; AC-2/AC-3/AC-4 closed.)
+- **Execution protocol**: three-level default (MSF-318) — this track runs under the default three-level hierarchy (orchestrator → managers → coders); see `temp/issues/ISSUE_MSF318_three_level_orchestration_default_20261103.md` for the item that made it the default.
 
 ### ai_arrange_improvement_20261103 — AI Arrange improvement: raise criterion from 78 to 90+ (UX scoring matrix)
 
@@ -35,6 +46,7 @@
 - **Analysis**: `vendor/.reasonix/skills/ux-scoring-matrix/matrix.json`
 - **Track folder**: `conductor/tracks/ai_arrange_improvement_20261103/` (metadata.json, spec.md, plan.md)
 - **Target**: AI Arrange criterion ≥ 90; existing certs (ai_layout_schema 142, byok_arrange_roundtrip 6) stay green; no regressions.
+- **Execution protocol**: three-level default (MSF-318) — this track runs under the default three-level hierarchy (orchestrator → managers → coders); see `temp/issues/ISSUE_MSF318_three_level_orchestration_default_20261103.md` for the item that made it the default.
 
 ### direct_manipulation_improvement_20261103 — Direct Manipulation improvement: raise criterion from 80 to 90+ (UX scoring matrix)
 
@@ -44,6 +56,7 @@
 - **Analysis**: `vendor/.reasonix/skills/ux-scoring-matrix/matrix.json`
 - **Track folder**: `conductor/tracks/direct_manipulation_improvement_20261103/` (metadata.json, spec.md, plan.md)
 - **Target**: Direct Manipulation criterion ≥ 90; existing certs (dnd 33, controls_panel 63) stay green; no regressions.
+- **Execution protocol**: three-level default (MSF-318) — this track runs under the default three-level hierarchy (orchestrator → managers → coders); see `temp/issues/ISSUE_MSF318_three_level_orchestration_default_20261103.md` for the item that made it the default.
 
 ### sidebar_controls_improvement_20261103 — Sidebar Controls improvement: raise criterion from 82 to 90+ (UX scoring matrix)
 
@@ -53,6 +66,7 @@
 - **Analysis**: `vendor/.reasonix/skills/ux-scoring-matrix/matrix.json`
 - **Track folder**: `conductor/tracks/sidebar_controls_improvement_20261103/` (metadata.json, spec.md, plan.md)
 - **Target**: Sidebar Control Quality criterion ≥ 90; existing certs (controls_panel 63, properties_panel 38) stay green; no regressions.
+- **Execution protocol**: three-level default (MSF-318) — this track runs under the default three-level hierarchy (orchestrator → managers → coders); see `temp/issues/ISSUE_MSF318_three_level_orchestration_default_20261103.md` for the item that made it the default.
 
 ## Archived
 
