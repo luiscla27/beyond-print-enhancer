@@ -43,7 +43,7 @@ paths under `scripts/perf/` (three `.js` helpers/tools, one `.py` helper, two `.
 six `.md` documents), all rowed below — and track `scripts_runtime_smoke_20261017` (2026-10-17)
 added the area's runtime smoke, so the surface this file governs and
 `scripts/check_scripts_hygiene.js` enforces is now
-**69 files**: 51 `.js`, 9 `.py`, 3 `.json`, 6 `.md`. The `scripts/perf/` subdirectory is new for
+**70 files**: 52 `.js`, 9 `.py`, 3 `.json`, 6 `.md`. The `scripts/perf/` subdirectory is new for
 this area; it exists because the dossier's own plan named those artifact paths, and the area's flat
 layout has no other place for a tool plus its schema/budget/report set.
 
@@ -64,6 +64,8 @@ arm can fail for the reason it names:
 ```
 
 **Correction, 2026-11-05 (track `zero_click_preview_improvement_20261103`)**. Added `scripts/measure_zero_click.js` (Zero-Click preview measurement artifact). The surface is now **69 files**: 51 `.js`, 9 `.py`, 3 `.json`, 6 `.md`.
+
+**Correction, 2026-11-06 (track `beyond11_high_contrast_a11y`)**. Added `scripts/high_contrast_gcontrast.js` (G-CONTRAST, the measured high-contrast accessibility gate — BEYOND-11 AC-5), which supersedes the total above. The surface is now **70 files**: 52 `.js`, 9 `.py`, 3 `.json`, 6 `.md`.
 
 ## 2. Risk rubric (declared before anything was rated)
 
@@ -115,6 +117,7 @@ is 0 (27 `.webp` remain — the `asset_compression_20260318` migration removed t
 | `scripts/freeze_border_corpus.js` | freeze_border_corpus.js — freeze the BYOK border design corpus into a TRACKED fixture. | `node scripts/freeze_border_corpus.js [--check]` | node, `crypto`, `fs`, `path` (module: `require`d by `test/unit/byok_border_corpus.test.js`) | **high** — writes `test/fixtures/byok_border_corpus.json` |
 | `scripts/gen_spec_inventory.js` | Regenerate `test/browser_e2e/spec_inventory.json` — the EXPECTED browser-suite inventory. | `node scripts/gen_spec_inventory.js` | node, `child_process`, `fs`, `path` | **high** — writes a tracked file that must be reviewed as a diff |
 | `scripts/get_image_metadata.js` | get_image_metadata.js - print sharp's metadata (dimensions, format, channels) for the image given on argv, defaulting to the demo sheet. Read-only and argument-driven. | `node scripts/get_image_metadata.js [file]` | node, `sharp` | low — read-only, argument-driven |
+| `scripts/high_contrast_gcontrast.js` | high_contrast_gcontrast.js — G-CONTRAST, MEASURED: does high-contrast mode actually clear WCAG AA in the browser? Injects the product's OWN emitted stylesheet (`require` of `js/ui_theme.js` and its `css` export — not a copy), builds the chrome's class contract, toggles the product's own `body.hc-mode` class and reads `getComputedStyle` for 41 declared text/glyph pairs with the ground resolved by compositing the ancestor background chain — then crops each visible pair out of a real screenshot and requires the PIXELS to agree (pngjs). BEYOND-11 AC-5, track `beyond11_high_contrast_a11y`; the card's `G-CONTRAST` name existed nowhere in this repo, so this script is its real replacement (the BEYOND-10 / G-DETECT precedent). Its pass rule is stated in code: >=4.5:1 on every measured pair with `.hc-mode` on, token identity per pair, no vacuous run, and `.hc-mode` must change at least 20 pairs. Writes `temp/visual_logs/beyond11_gcontrast/report.json` + one screenshot per mode, and exits non-zero on failure. `--stylesheet <path>` points it at any theme version so its RED evidence is reproducible. | `node scripts/high_contrast_gcontrast.js [--stylesheet temp/x/ui_theme_pre.js] [--quiet]` | node, `playwright`, `pngjs`, `js/ui_theme.js` (the module's own emitted CSS + tokens) | **medium** — dials a real Chromium through `playwright`; writes only under gitignored `temp/visual_logs/`, and its exit status is the AC-5 verdict |
 | `scripts/idlegate_census_v2.py` | idlegate_census_v2.py - reduce the idle gate's typed event stream into one census. | `python scripts/idlegate_census_v2.py <args>` | python, stdlib | medium — reads `temp/idlegate/**` (ignored, machine-local); `require`d by a unit test |
 | `scripts/idlegate_events.py` | idlegate_events.py - derive a TYPED event stream from the idle gate's log footprints. | `python scripts/idlegate_events.py <args>` | python, stdlib | medium — reads `temp/idlegate/**`; `require`d by a unit test |
 | `scripts/inventory_mutation_tags.py` | Inventory the mutation-class tags the product actually passes, by parsing call sites. | `python scripts/inventory_mutation_tags.py` | python, stdlib | low — read-only; feeds mutation-class guards |

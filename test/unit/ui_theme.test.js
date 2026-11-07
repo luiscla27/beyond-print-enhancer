@@ -37,6 +37,18 @@ const EXPECTED_TOKENS = {
   thumbInner: "#4A3E2B",
   focusRing: "#E9D6A4",
   focusInk: "#0C0907",
+  // High-contrast mode (track beyond11_high_contrast_a11y, BEYOND-11 AC-2). Pinned here for the
+  // same reason every other value is: the HC block re-reads these at build time, so a drifted value
+  // is a silently sub-AA pair on screen. The gate (scripts/high_contrast_gcontrast.js) measures the
+  // same numbers through the browser.
+  hcBone: "#FFFFFF",
+  hcBoneDim: "#F5EFE0",
+  hcTaupe: "#EDE3CB",
+  hcTaupeFaint: "#D8CBAC",
+  hcGold: "#F2D79A",
+  hcGoldShadow: "#D3AE67",
+  hcEmber: "#FF9E72",
+  hcEmberDim: "#E08A64",
   radius: "10px",
   radiusInner: "6px",
   shadowPanel: "0 6px 24px rgba(0,0,0,0.55)",

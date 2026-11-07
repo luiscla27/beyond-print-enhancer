@@ -257,6 +257,26 @@ function createControls() {
       id: "be-btn-print-settings",
       action: () => window.showPrintSettingsSurface(),
     },
+    {
+      // BEYOND-11 / SC-H3 (track beyond11_high_contrast_a11y) AC-1: the high-contrast toggle.
+      //
+      // WHY THE OUTPUT TRAY AND NOT A MODAL. This product has no options page (manifest.json has
+      // no options_page / options_ui / default_popup), so "the settings panel" the card names IS
+      // the injected control panel's trays. A toggle is a one-bit preference: burying it behind a
+      // modal would cost a click and a dialog for something a user may want to flip WHILE reading
+      // the sheet, which is also why it sits in the tray a user looks at before printing.
+      //
+      // The label is 13 characters, shorter than Export Settings (15) which already fits the
+      // 232px tray, so it cannot wrap — a wrapping label is a defect here, not a preference.
+      // The state is carried by aria-pressed and the be-ctl-on class (js/ui_theme.js), so the
+      // row does not rely on colour alone.
+      label: "High Contrast",
+      title: "Raise text and icon contrast to WCAG AA across the panel and the print preview",
+      iconKey: "eye",
+      tray: "output",
+      id: "be-btn-high-contrast",
+      action: () => toggleHighContrast(),
+    },
     { label: "Save to Browser", iconKey: "download", tray: "output", action: () => window.handleSaveBrowser() },
     { label: "Save to PC", iconKey: "savePc", tray: "output", action: () => window.handleSavePC() },
     {
@@ -910,6 +930,13 @@ function createControls() {
   window.safeLog?.("log", "[DDB Print] createControls: appending to body...");
   document.body.appendChild(container);
 
+  // BEYOND-11 AC-1: the boot that resolved the high-contrast preference can run BEFORE this panel
+  // exists, and hcSyncRow() resolves its target with document.getElementById - which does NOT see a
+  // detached node. Measured (the AC-1 spec's first run): syncing before this append left the row
+  // with no aria-pressed at all. So the sync happens here, after the panel is really in the
+  // document, and a restored preference and the row's pressed state agree from the first frame.
+  hcSyncRow();
+
   // Verify visibility after a tiny delay
   setTimeout(() => {
     const el = document.getElementById("print-enhance-controls");
@@ -1181,6 +1208,190 @@ function rememberHintDismissed() {
       /* blocked storage: the in-memory flag still holds for this session */
     }
   }
+}
+
+/* ------------------------------------------------------------------------------------------
+ * UI PREFERENCES — the first `be.ui` record (track beyond11_high_contrast_a11y, BEYOND-11 AC-1)
+ *
+ * WHY A NEW KEY FAMILY, NAMED DELIBERATELY. The only content-script-durable record today is
+ * `be.ai` (js/ai_settings.js), and `be.<area>` is the shape that record established. This is the
+ * FIRST record in the `be.ui` area — chrome appearance, as opposed to AI behaviour — so the name is
+ * chosen here rather than inherited: `ui` scopes the record to what the panel LOOKS like, which is
+ * what a high-contrast toggle is, and leaves an unvalidated `be.prefs` junk drawer for nobody. The
+ * record is an OBJECT (`{ highContrast: boolean }`) so the next appearance preference is a field,
+ * not a key migration.
+ *
+ * WHY THE STORE IS RESOLVED AT CALL TIME. Same reason hintStore() exists: this file is a content
+ * script and `chrome.storage` is only sometimes there (a page without the extension runtime, a
+ * permission the user has revoked). Resolving it at call time means the pref works under whichever
+ * permission state the browser is actually in, instead of being frozen at parse time.
+ *
+ * THE READ-THROUGH RULE (transcribed from hintDismissed()). A store that answers successfully and
+ * EMPTY is NOT proof the user never chose: it is the normal state of every user who turned the mode
+ * on under the `localStorage` fallback, and of every user who has never opened the panel. An empty
+ * `be.ui` therefore falls through to the host-origin key instead of ending the lookup. Only BOTH
+ * answering empty means "no choice was ever made" — and that is the one case where the OS
+ * preference (prefers-contrast: more) is allowed to decide, so a user who has asked their operating
+ * system for more contrast gets it without touching the panel.
+ *
+ * The host-origin key is WRITTEN as well as read, for the same reason rememberHintDismissed()
+ * writes both: if `storage` is ever revoked, the choice must not silently revert.
+ * ------------------------------------------------------------------------------------------ */
+const UI_PREFS_KEY = "be.ui";
+const HC_LS_KEY = "ddbPrintEnhancer.highContrast";
+
+/** Last RESOLVED high-contrast state in this frame. The row, the body class and the print path all
+ *  read this one value, so they cannot disagree with each other mid-boot. */
+let hcActive = false;
+
+/** Does the OS ask for more contrast? Only consulted when the user has never made a choice. */
+function prefersContrastMore() {
+  try {
+    if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+      return window.matchMedia("(prefers-contrast: more)").matches === true;
+    }
+  } catch {
+    /* no matchMedia (very old engine): the mode stays off by default */
+  }
+  return false;
+}
+
+/** Paint the state: the body class the theme's override block keys off, the row's pressed state,
+ *  and a DOM event the print path / specs can react to. Safe to call before the panel exists. */
+function hcApplyState(on) {
+  hcActive = !!on;
+  try {
+    if (typeof document !== "undefined" && document.body) {
+      document.body.classList.toggle("hc-mode", hcActive);
+    }
+  } catch {
+    /* no body yet: hcSyncRow still runs when the panel mounts */
+  }
+  hcSyncRow();
+  try {
+    document.dispatchEvent(new CustomEvent("be-hc-changed", { detail: { on: hcActive } }));
+  } catch {
+    /* CustomEvent missing (non-browser harness): the class is the contract, not the event */
+  }
+}
+
+/** Mirror the state onto the OUTPUT tray row. Resolved by id at CALL time: the row is built by
+ *  createControls() and a boot that resolves earlier must not write into a detached node. */
+function hcSyncRow() {
+  try {
+    const btn = document.getElementById("be-btn-high-contrast");
+    if (!btn) return;
+    btn.setAttribute("aria-pressed", String(hcActive));
+    btn.classList.toggle("be-ctl-on", hcActive);
+  } catch {
+    /* a page without the panel simply has no row to sync */
+  }
+}
+
+/** The host-origin fallback value: true/false when the key exists, null when it does not. */
+function hcPrefFromLocalStorage() {
+  const ls = hintLocalStorage();
+  if (!ls) return null;
+  try {
+    const raw = ls.getItem(HC_LS_KEY);
+    if (raw === null || raw === undefined) return null;
+    return raw === "true";
+  } catch {
+    return null;
+  }
+}
+
+/** Read the preference. Resolves to true/false, or null when NEITHER store has ever recorded one. */
+function hcPrefRead() {
+  const store = hintStore();
+  const local = () => Promise.resolve(hcPrefFromLocalStorage());
+  /** Turn a store answer into the decision: a boolean wins, an EMPTY record reads through. */
+  const decide = (res) => {
+    const rec = res && res[UI_PREFS_KEY];
+    if (rec && typeof rec.highContrast === "boolean") return Promise.resolve(rec.highContrast);
+    return local();
+  };
+  if (store && typeof store.get === "function") {
+    try {
+      const maybe = store.get(UI_PREFS_KEY);
+      if (maybe && typeof maybe.then === "function") return maybe.then(decide, local);
+      return new Promise((resolve) => {
+        try {
+          store.get(UI_PREFS_KEY, (res) => resolve(decide(res)));
+        } catch {
+          resolve(hcPrefFromLocalStorage());
+        }
+      });
+    } catch {
+      /* an unreadable store falls through to the host-origin key below */
+    }
+  }
+  return local();
+}
+
+/** Record the preference in BOTH stores. The read-merge keeps any future `be.ui` field intact: this
+ *  writer owns `highContrast` and must never be the reason another appearance pref disappears. */
+function hcPrefWrite(on) {
+  const value = !!on;
+  const store = hintStore();
+  if (store && typeof store.set === "function") {
+    const merge = (res) => {
+      const prev = (res && res[UI_PREFS_KEY]) || {};
+      const next = Object.assign({}, prev, { highContrast: value });
+      try {
+        const maybe = store.set({ [UI_PREFS_KEY]: next });
+        if (maybe && typeof maybe.catch === "function") maybe.catch(() => {});
+      } catch {
+        /* a store that cannot persist must not break the toggle itself */
+      }
+    };
+    try {
+      const maybe = store.get(UI_PREFS_KEY);
+      if (maybe && typeof maybe.then === "function") maybe.then(merge, () => merge(null));
+      else merge(null);
+    } catch {
+      merge(null);
+    }
+  }
+  const ls = hintLocalStorage();
+  if (ls) {
+    try {
+      ls.setItem(HC_LS_KEY, value ? "true" : "false");
+    } catch {
+      /* blocked storage: the in-memory state still holds for this session */
+    }
+  }
+}
+
+/** Flip the mode. Paint first, persist second: the click must not wait on a store write, and a
+ *  store that fails cannot leave the UI claiming the opposite of what is painted. */
+function toggleHighContrast() {
+  const next = !hcActive;
+  hcApplyState(next);
+  hcPrefWrite(next);
+  try {
+    if (typeof window.showFeedback === "function") {
+      window.showFeedback(next ? "High contrast on" : "High contrast off");
+    }
+  } catch {
+    /* feedback is a courtesy, never a condition */
+  }
+  return Promise.resolve(next);
+}
+
+/** Resolve the preference and paint it. Called once at module load so the mode is already on when
+ *  the panel first appears (no flash of the base theme for a user who chose HC). */
+function hcBoot() {
+  return hcPrefRead().then(
+    (stored) => {
+      hcApplyState(stored === null ? prefersContrastMore() : stored);
+      return hcActive;
+    },
+    () => {
+      hcApplyState(prefersContrastMore());
+      return hcActive;
+    },
+  );
 }
 
 /**
@@ -1599,3 +1810,10 @@ if (typeof window !== "undefined") {
   // and a suite open the SAME dialog.
   window.showTurnOffSurface = showTurnOffSurface;
 }
+
+// BEYOND-11 AC-1 (track beyond11_high_contrast_a11y): resolve and PAINT the high-contrast
+// preference at module load, not when the panel mounts. A user who chose HC must not see a frame of
+// the base theme while the panel is being built, and the print path reads the same body class — so
+// the state has to be on the document before either of them looks. hcBoot() is fire-and-forget by
+// design: a store that never answers leaves the mode off rather than blocking the content script.
+hcBoot();
