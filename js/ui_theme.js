@@ -62,6 +62,32 @@ const TOKENS = {
   // Focus ring
   focusRing: "#E9D6A4",
   focusInk: "#0C0907",
+  // ---------------------------------------------------------------------------
+  // High-contrast accessibility mode (track beyond11_high_contrast_a11y, BEYOND-11 / SC-H3).
+  //
+  // These are the SAME eight text/glyph families as above, lifted until every one of them clears
+  // WCAG 2.1 AA 4.5:1 against the chrome grounds — measured, not chosen by eye
+  // (temp/be11_probe/hc_design.py, and re-measured through the browser by
+  // scripts/high_contrast_gcontrast.js, which is the gate). The base palette is NOT replaced: it
+  // stays the identity, and HC is a second, opt-in reading of the same nine roles.
+  //
+  // NO NEW GROUNDS ARE ADDED, deliberately. "Backgrounds simplify" (the scored matrix's SC-H3
+  // wording) is implemented as a FLATTENING in the override block below: the tray, well and modal
+  // grounds all collapse onto groundPanel, so HC has one surface family instead of four and every
+  // value here is measured against a single ground instead of four.
+  //
+  // goldShadow and taupeFaint are included precisely because the base values are the two families
+  // this file's own comments forbid as text and the only ones that fail AA today (2.52-2.89:1 and
+  // 3.66-4.19:1): those are the families HC exists to lift, so shipping HC without them would be
+  // the "relabel" this card was filed against.
+  hcBone: "#FFFFFF", // body/title ink — 19.3:1 on groundPanel
+  hcBoneDim: "#F5EFE0", // secondary ink — 17.4:1
+  hcTaupe: "#EDE3CB", // tool labels/values — 13.4:1
+  hcTaupeFaint: "#D8CBAC", // icons/ticks/reset — 11.4:1 (base was 3.96:1: the AA failure this fixes)
+  hcGold: "#F2D79A", // focus/light/plaque fill + gold text — 11.4:1
+  hcGoldShadow: "#D3AE67", // hairlines/seams — 8.7:1 (AAA, and it is what "borders darken" means on a leather-black ground)
+  hcEmber: "#FF9E72", // error ink — 9.6:1
+  hcEmberDim: "#E08A64", // error hairline/dismissible ink — 6.9:1 (AA; NOT AAA, see the track's 7:1 report)
   // Radii (mostly-square, 3-4px buttons per trap 3)
   radius: "10px",
   radiusInner: "6px",
@@ -708,6 +734,21 @@ const THEME_CSS = `
   color: ${TOKENS.taupe};
 }
 .be-ctl-btn:hover .be-ctl-ico {
+  color: ${TOKENS.goldHi};
+}
+/* --- a STATEFUL tray row (track beyond11_high_contrast_a11y, BEYOND-11 AC-1) ---
+ * The OUTPUT tray's rows are stateless verbs; the high-contrast row is the panel's
+ * first TOGGLE, so it needs an "on" reading that survives without colour alone
+ * (an inset 2px gold bar, the same rank as a selected layer row) and mirrors it
+ * into aria-pressed for assistive tech. The be-ctl-on class is what the row's own
+ * handler keeps in sync; nothing here is HC-specific, so the state is legible in
+ * the base theme too. */
+.be-ctl-btn.be-ctl-on {
+  background: ${TOKENS.rowSelected} !important;
+  border-color: ${TOKENS.gold} !important;
+  box-shadow: inset 2px 0 0 ${TOKENS.gold};
+}
+.be-ctl-btn.be-ctl-on .be-ctl-ico {
   color: ${TOKENS.goldHi};
 }
 /* AC-5: a long label can never change a tiered control's height. The label
@@ -2229,6 +2270,283 @@ ${ornamentSurface(
  * probe. */
 .be-ctl-collapsed .be-ctl-topbar::before {
   display: none !important;
+}
+
+/* ==========================================================================
+ * HIGH CONTRAST MODE — track beyond11_high_contrast_a11y (BEYOND-11 / SC-H3)
+ *
+ * WHY A CLASS AND NOT ONLY A MEDIA QUERY. The card's AC-1 is a TOGGLE in the
+ * settings surface, and this product has no options page: its settings live in
+ * the injected control panel's trays (js/controls.js), so the mode must be
+ * switchable by a click. The body.hc-mode class is that switch; the OS preference
+ * (prefers-contrast: more) is honoured as the DEFAULT for a user who has never
+ * chosen, in js/controls.js, rather than as the only path.
+ *
+ * WHY EVERY RULE BELOW RESTATES ITS SELECTOR. The component rules in this sheet
+ * interpolate the palette at BUILD time — they carry literal hexes, not
+ * var(--be-*) — so re-declaring custom properties alone would change nothing
+ * on screen. The --be-hc-* vars exist so the nine HC values have ONE home in
+ * this sheet; the selectors are the emitted sheet's own selector lists for every
+ * color declaration it makes (95 of them, enumerated from the emitted CSS,
+ * grouped by the token that produced each one). A base rule that later gains
+ * !important and outranks this block turns the G-CONTRAST gate red rather than
+ * silently shipping a sub-4.5:1 pair — that is why the gate measures the
+ * browser and not this text.
+ *
+ * MEASURED FLOOR: every value here clears WCAG 2.1 AA 4.5:1 on the grounds it
+ * is used against (temp/be11_probe/hc_design.py for the design, and
+ * scripts/high_contrast_gcontrast.js for the rendered proof, which is the gate).
+ * Seven of nine clear AAA 7:1; hcEmberDim is the one AA-only value (6.9:1) and
+ * the gate reports it as such instead of rounding it up.
+ *
+ * NO @media screen GUARD, deliberately: AC-3 requires the mode to survive into
+ * print, so these rules apply in every media. js/print_styles.js carries the
+ * print-time half (the surface the extension actually paints on paper).
+ * ========================================================================== */
+body.hc-mode {
+  --be-hc-bone: ${TOKENS.hcBone};
+  --be-hc-bone-dim: ${TOKENS.hcBoneDim};
+  --be-hc-taupe: ${TOKENS.hcTaupe};
+  --be-hc-taupe-faint: ${TOKENS.hcTaupeFaint};
+  --be-hc-gold: ${TOKENS.hcGold};
+  --be-hc-gold-shadow: ${TOKENS.hcGoldShadow};
+  --be-hc-ember: ${TOKENS.hcEmber};
+  --be-hc-ember-dim: ${TOKENS.hcEmberDim};
+}
+
+/* ---------- 1. backgrounds simplify: four ground families become two ----------
+ * The chrome used four grounds (panel, tray, well, modal). HC collapses the
+ * CONTAINERS onto groundPanel and the INTERACTIVE surfaces onto groundTray, so
+ * a user reads two surfaces instead of four and every text value below is
+ * measured against a ground it actually sits on. */
+body.hc-mode #print-enhance-controls,
+body.hc-mode #print-enhance-layer-manager,
+body.hc-mode .be-layer-panel,
+body.hc-mode #print-enhance-properties-panel,
+body.hc-mode .be-modal,
+body.hc-mode .be-context-menu,
+body.hc-mode .be-color-picker-popup,
+body.hc-mode div[style*="z-index: 20000"],
+body.hc-mode #be-onboarding-hint,
+body.hc-mode .be-feedback,
+body.hc-mode .be-progress,
+body.hc-mode .be-ai-busy,
+body.hc-mode .be-activation-overlay-card,
+body.hc-mode .be-ctl-hero-wrap {
+  background: ${TOKENS.groundPanel} !important;
+}
+body.hc-mode .be-modal-tags button,
+body.hc-mode .be-border-option button,
+body.hc-mode .be-border-options button,
+body.hc-mode .be-border-option,
+body.hc-mode .be-restore-row {
+  background: ${TOKENS.groundTray} !important;
+}
+
+/* ---------- 2. borders gain contrast ("borders darken", on a dark ground) ----------
+ * The matrix asks for darker borders; on leather-black the contrast-equivalent is
+ * a brighter hairline. Decorative hairGold (1.6:1) would be invisible to a
+ * low-vision user, so the chrome's frames take hcGoldShadow (8.7:1) — the same
+ * direction of change (more non-text contrast), inverted pigment. */
+body.hc-mode #print-enhance-controls,
+body.hc-mode #print-enhance-layer-manager,
+body.hc-mode .be-layer-panel,
+body.hc-mode .be-modal,
+body.hc-mode .be-context-menu,
+body.hc-mode .be-feedback,
+body.hc-mode .be-ctl-btn {
+  border-color: ${TOKENS.hcGoldShadow} !important;
+}
+
+/* ---------- 3. ink, grouped by the token family it replaces ---------- */
+/* hcBone (was bone) — titles, rows, controls, modal bodies */
+body.hc-mode .be-ctl-title,
+body.hc-mode #be-ctl-collapse:hover,
+body.hc-mode .be-help-what,
+body.hc-mode .be-ctl-templates,
+body.hc-mode .be-ctl-fold:hover,
+body.hc-mode .be-ctl-btn,
+body.hc-mode #be-btn-add-shape,
+body.hc-mode #print-enhance-properties-panel label,
+body.hc-mode #print-enhance-properties-panel div,
+body.hc-mode #print-enhance-properties-panel h4,
+body.hc-mode .be-prop-control button,
+body.hc-mode .be-prop-panel-empty + * button,
+body.hc-mode .be-prop-panel-empty,
+body.hc-mode #print-enhance-layer-manager,
+body.hc-mode .be-layer-panel,
+body.hc-mode .be-layer-panel-header,
+body.hc-mode .be-layer-row,
+body.hc-mode .be-add-layer-btn,
+body.hc-mode .be-layer-mode-seg.be-layer-mode-on,
+body.hc-mode .be-context-menu,
+body.hc-mode .be-context-menu-item,
+body.hc-mode .be-context-menu-item:hover,
+body.hc-mode .be-more-options-button,
+body.hc-mode .be-section-actions button,
+body.hc-mode .be-modal,
+body.hc-mode .be-modal h3,
+body.hc-mode .be-modal input[type="text"],
+body.hc-mode .be-modal input[type="number"],
+body.hc-mode .be-modal input[type="search"],
+body.hc-mode .be-modal textarea,
+body.hc-mode .be-picker-search,
+body.hc-mode .be-modal-cancel:hover,
+body.hc-mode .be-modal select,
+body.hc-mode .be-modal input[type="password"],
+body.hc-mode .be-modal textarea.be-ai-instruction,
+body.hc-mode .be-activation-overlay-line,
+body.hc-mode .be-modal-tabs button:hover,
+body.hc-mode .be-modal-tags button:hover,
+body.hc-mode .be-border-option button:hover,
+body.hc-mode #be-reset-all-filters:hover,
+body.hc-mode #be-onboarding-hint,
+body.hc-mode #be-onboarding-hint .be-onboarding-hint-text,
+body.hc-mode #be-onboarding-hint .be-onboarding-hint-more,
+body.hc-mode .be-restore-what,
+body.hc-mode .be-feedback,
+body.hc-mode .be-feedback-error,
+body.hc-mode .be-color-picker-title {
+  color: var(--be-hc-bone) !important;
+}
+/* hcBoneDim (was boneDim) — secondary/body copy */
+body.hc-mode .be-help-lead,
+body.hc-mode .be-help-note,
+body.hc-mode .be-help-how,
+body.hc-mode .be-ctl-tray-head,
+body.hc-mode .be-layer-section-header,
+body.hc-mode .be-ai-busy,
+body.hc-mode .be-progress,
+body.hc-mode .be-ai-preview-list,
+body.hc-mode #be-reset-all-filters,
+body.hc-mode .be-restore-status {
+  color: var(--be-hc-bone-dim) !important;
+}
+/* hcTaupe (was taupe) — tool labels, values, modal prose */
+body.hc-mode .be-ctl-ico,
+body.hc-mode .be-filters-container label,
+body.hc-mode div[style*="z-index: 20000"] label,
+body.hc-mode .be-layer-row-hidden > span:first-child,
+body.hc-mode .be-layer-controls button,
+body.hc-mode .be-layer-mode-seg,
+body.hc-mode .be-modal p,
+body.hc-mode .be-modal-message,
+body.hc-mode .be-modal-cancel,
+body.hc-mode .be-field-label,
+body.hc-mode .be-activation-overlay-sub,
+body.hc-mode .be-modal-hint,
+body.hc-mode .be-modal-tabs button,
+body.hc-mode .be-modal-tags button,
+body.hc-mode .be-border-option button,
+body.hc-mode .be-border-options button,
+body.hc-mode .be-restore-when {
+  color: var(--be-hc-taupe) !important;
+}
+/* hcTaupeFaint (was taupeFaint) — the AA failure family the card was filed on:
+ * 3.66-4.19:1 in the base theme, 11.4:1 here. Icons/ticks/reset controls are
+ * meaningful glyphs, so they take the TEXT floor, not the 3:1 non-text floor. */
+body.hc-mode #be-ctl-collapse,
+body.hc-mode #be-ctl-help,
+body.hc-mode #be-ctl-off,
+body.hc-mode .be-filters-container button,
+body.hc-mode .be-layer-panel-header button,
+body.hc-mode .be-layer-controls button[data-state="locked"],
+body.hc-mode .be-feedback-dismiss {
+  color: var(--be-hc-taupe-faint) !important;
+}
+/* hcGold (was gold / goldHi / focusRing) — light, focus and hover states */
+body.hc-mode #be-btn-add-shape .be-ctl-ico,
+body.hc-mode .be-modal-tabs button.be-active,
+body.hc-mode .be-modal-tabs button.active,
+body.hc-mode #be-ctl-help:hover,
+body.hc-mode #be-ctl-off:hover,
+body.hc-mode .be-ctl-templates:hover,
+body.hc-mode .be-ctl-btn:hover .be-ctl-ico,
+body.hc-mode #be-btn-add-shape:hover .be-ctl-ico,
+body.hc-mode .be-filters-container button:hover,
+body.hc-mode .be-layer-panel-header button:hover,
+body.hc-mode .be-layer-controls button:hover,
+body.hc-mode .be-layer-mode-seg:hover,
+body.hc-mode .be-add-layer-btn:hover,
+body.hc-mode .be-more-options-button:hover,
+body.hc-mode .be-section-actions button:hover,
+body.hc-mode .be-ai-ghost-label,
+body.hc-mode #be-onboarding-hint .be-onboarding-hint-more:hover,
+body.hc-mode .be-feedback-dismiss:hover,
+body.hc-mode .be-feedback-dismiss:focus-visible {
+  color: var(--be-hc-gold) !important;
+}
+/* hcEmber / hcEmberDim (was ember / emberDim) — error and destructive ink */
+body.hc-mode .be-layer-controls .be-delete-layer-btn:hover,
+body.hc-mode .be-context-menu-item.be-danger-item,
+body.hc-mode .be-context-menu-item[data-danger="true"],
+body.hc-mode .be-context-menu-item.be-danger-item:hover,
+body.hc-mode .be-context-menu-item[data-danger="true"]:hover,
+body.hc-mode .be-section-actions button[data-danger="true"]:hover,
+body.hc-mode .be-more-options-button[data-danger="true"]:hover,
+body.hc-mode .be-modal-message-error,
+body.hc-mode .be-feedback-error .be-feedback-dismiss:hover,
+body.hc-mode .be-feedback-error .be-feedback-dismiss:focus-visible {
+  color: var(--be-hc-ember) !important;
+}
+body.hc-mode .be-layer-controls button[data-state="off"],
+body.hc-mode .be-layer-controls button[data-state="hidden"],
+body.hc-mode .be-feedback-error .be-feedback-dismiss {
+  color: var(--be-hc-ember-dim) !important;
+}
+
+/* ---------- 4. the filled "light" plaques keep dark ink ON the fill ----------
+ * goldInk is the one token that is SUPPOSED to be dark: it is text on a gold
+ * fill. HC keeps it and brightens the fill instead (11.5:1), because swapping it
+ * for light ink would invert the product's one gold-fill surface. */
+body.hc-mode .be-ctl-btn.be-ctl-hero,
+body.hc-mode .be-modal-ok,
+body.hc-mode .be-modal-actions .be-modal-ok,
+body.hc-mode #be-onboarding-hint .be-onboarding-hint-dismiss,
+body.hc-mode .be-feedback-undo-btn {
+  background: ${TOKENS.hcGold} !important;
+  color: ${TOKENS.goldInk} !important;
+}
+body.hc-mode .be-ctl-btn.be-ctl-hero:hover,
+body.hc-mode .be-modal-ok:hover,
+body.hc-mode #be-onboarding-hint .be-onboarding-hint-dismiss:hover,
+body.hc-mode .be-feedback-undo-btn:hover {
+  background: ${TOKENS.hcBone} !important;
+  color: ${TOKENS.goldInk} !important;
+}
+body.hc-mode .be-ctl-btn.be-ctl-hero .be-ctl-ico {
+  color: ${TOKENS.goldInk} !important;
+}
+
+/* ---------- 5. glyphs that are backgrounds, not text ----------
+ * The toast tick/drain and the stateful row's gold bar are meaningful shapes; a
+ * low-vision user must still see them, so they take the lifted values too. */
+body.hc-mode .be-feedback-tick,
+body.hc-mode .be-feedback-success .be-feedback-tick {
+  background: ${TOKENS.hcGold} !important;
+}
+body.hc-mode .be-feedback-drain {
+  background: ${TOKENS.hcGoldShadow} !important;
+}
+body.hc-mode .be-feedback-error .be-feedback-tick,
+body.hc-mode .be-feedback-error .be-feedback-drain {
+  background: ${TOKENS.hcEmber} !important;
+}
+body.hc-mode .be-ctl-btn.be-ctl-on {
+  border-color: ${TOKENS.hcGold} !important;
+  box-shadow: inset 2px 0 0 ${TOKENS.hcGold};
+}
+
+/* ---------- 6. opacity is a contrast multiplier, and the one place it hurt ----------
+ * MEASURED by the gate (pair layer-row-hidden): the base sheet dims that row to opacity 0.4, so its
+ * label PAINTED 3.01:1 while its computed color claimed 13.21:1. A computed-style audit cannot see
+ * opacity; a user can. The label is a live control's label (a hidden layer row is still clickable),
+ * so it takes the AA floor: HC removes the dimming and keeps the row's existing non-colour cues —
+ * the italic label and the eye-off state button — which is what the state actually means. Disabled
+ * controls (.be-ctl-btn.be-ctl-ai-off) are deliberately NOT lifted: WCAG 1.4.3 exempts inactive
+ * components, and a disabled row that reads as enabled is its own defect. */
+body.hc-mode .be-layer-row-hidden {
+  opacity: 1 !important;
 }
 
 /* Print reinforcement: the ornament lives on chrome that is already hidden in
