@@ -1,0 +1,2 @@
+sues delivered to integration-ready state (ORCH-1..8 in metadata.json); budget protocol YELLOW ≥80% soft / RED ≥100% hard with interrupter-side handoff MDs; MSF YouTrack issue filed for fleet delegation as msf vendor-consumer default
+- **Execution protocol**: three-level external-agent hierarchy (Orchestrator → Managers → Builders), per-Manager git worktree off `master_nov04`, structured `fleet_progress.jsonl` log contract, collision-ordered sequential integration, local commits only (no pushes)

@@ -1,0 +1,47 @@
+{
+  "name": "beyond21_print_path_e2e",
+  "id": "beyond21_print_path_e2e",
+  "msf_key": "BEYOND-21",
+  "parent": "fleet_delegation_beyond12_28",
+  "tracked_issue": "BEYOND-21",
+  "type": "manager",
+  "deliberation": "inherited_per_ac (single-issue Manager; per-AC Builder verdict from orchestrator deliberation B)",
+  "created": "2026-11-07",
+  "completed": null,
+  "status": "ACTIVE",
+  "goal": "Deliver BEYOND-21 (print path e2e) to integration-ready state in its own worktree off master_nov04. Spawn Builders per per-AC unit, monitor Builder token budgets, generate handoff MDs on YELLOW/RED, report progress to the Orchestrator via fleet_progress.jsonl.",
+  "issues": [],
+  "acceptance_criteria": {
+    "track": "beyond21_print_path_e2e",
+    "criteria": {
+      "AC-1": "Manager track folder created in worktree with metadata.json, spec.md, plan.md",
+      "AC-2": "Manager track registered in worktree's conductor/tracks.md",
+      "AC-3": "Builders spawned per per-AC unit; fleet_progress.jsonl appended per completed unit",
+      "AC-4": "Builder token budgets monitored (poll every 3 turns); YELLOW/RED interrupt + handoff tested",
+      "AC-5": "Guard suite green in worktree: npm run lint + unit + e2e",
+      "AC-6": "All BEYOND ACs measured (command + count), worktree integration-ready",
+      "AC-7": "Local commits only; no pushes"
+    }
+  },
+  "evidence": {
+    "registry": "conductor/tracks.md entry beyond21_print_path_e2e",
+    "worktree": "../dndbeyond-printenhance-21",
+    "progress_log": "fleet_progress.jsonl"
+  },
+  "non_goals": [
+    "This Manager does NOT implement product code directly — Builders do, in the worktree only",
+    "This Manager does NOT modify the Orchestrator's track folder",
+    "This Manager does NOT push to any remote"
+  ],
+  "delivery": {
+    "commits": [],
+    "pushed": false
+  },
+  "environment": {
+    "os": "windows/amd64",
+    "python": "python3",
+    "npm": "npm",
+    "node": "node"
+  },
+  "metadata_version": "1.0"
+}

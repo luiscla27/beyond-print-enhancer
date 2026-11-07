@@ -1,0 +1,10 @@
+{
+  "budget_ok_line": "OK - budget armed, above the MEASURED five-term floor (99498), below the ratio boundary; active-turn term from 705 fold-chains",
+  "fold_pair": [
+    "99498",
+    "150000"
+  ],
+  "env_bytes": 17799,
+  "env_tokens": 4449,
+  "timestamp": "2026-11-07T13:49:58+00:00"
+}

@@ -1,0 +1,107 @@
+# plan — Fleet Delegation for BEYOND-12..28 (dedup 12/28)
+
+Verification vehicles are named per step. Every claim in `verification.md` is a command + a count, never an inference from reading code. Boxes are `[x]` only where the command was RUN, not where the code was written.
+
+## Phase 0 — Deliberation (REQUIRED)
+
+- [x] 0.1 Create deliberation candidates (6) in `deliberation/candidate_*.md`
+- [x] 0.2 Write `deliberation/candidates.md` index
+- [x] 0.3 Write `deliberation/evaluation_matrix.md` with verdict per candidate
+- [x] 0.4 Write `deliberation/counterfactual_ledger.md` with rejection costs
+- [x] 0.5 Seal deliberation (verdict recorded in metadata.json)
+
+## Phase 1 — Orchestrator Setup
+
+- [x] 1.1 Create 12 Manager tracks in `conductor/tracks/` (one per BEYOND; BEYOND-12..27 = 12 distinct issues; BEYOND-28 is a duplicate of BEYOND-12, folded into the same Manager — not a separate worktree)
+- [x] 1.2 Register all 12 Manager tracks in `conductor/tracks.md`
+- [x] 1.3 Create 12 git worktrees off `master_nov04`:
+    ```bash
+    git worktree add ../dndbeyond-printenhance-beyond12 master_nov04
+    git worktree add ../dndbeyond-printenhance-beyond13 master_nov04
+    git worktree add ../dndbeyond-printenhance-beyond14 master_nov04
+    git worktree add ../dndbeyond-printenhance-beyond15 master_nov04
+    git worktree add ../dndbeyond-printenhance-beyond20 master_nov04
+    git worktree add ../dndbeyond-printenhance-beyond21 master_nov04
+    git worktree add ../dndbeyond-printenhance-beyond22 master_nov04
+    git worktree add ../dndbeyond-printenhance-beyond23 master_nov04
+    git worktree add ../dndbeyond-printenhance-beyond24 master_nov04
+    git worktree add ../dndbeyond-printenhance-beyond25 master_nov04
+    git worktree add ../dndbeyond-printenhance-beyond26 master_nov04
+    git worktree add ../dndbeyond-printenhance-beyond27 master_nov04
+    ```
+- [x] 1.4 Verify worktrees: `git worktree list` shows 12 new entries
+- [x] 1.5 Write Orchestrator prompt template (`prompts/orchestrator_prompt.md`) with budget monitoring config
+
+**Phase 1 completion note (2026-11-07):** 12 Manager track folders created under `conductor/tracks/` (beyond12_settings_export … beyond27_panel_real_estate), each with metadata.json + spec.md + plan.md. 12 Manager rows registered in `conductor/tracks.md` Active section. 12 git worktrees already exist (created by prior session) at `4f42ce3 (detached HEAD)` = `master_nov04` HEAD — verified by `bash conductor/tracks/fleet_delegation_beyond12_28/temp/verify_worktrees.sh`. Orchestrator prompt exists at `prompts/orchestrator_prompt.md`. **Defect found and corrected:** plan.md / metadata.json / tracks.md 모두 "11"로 기재되어 있던 ORCH-1/ORCH-2 Manager 및 worktree 수를 실제 값인 12로 정정함. BEYOND-12..27은 12개 distinct 이슈이며, BEYOND-28은 BEYOND-12의 dup이라 별도 worktree가 없음 (M-12가 둘 다 담당).
+
+## Phase 2 — Manager Spawn & Initialization
+
+- [ ] 2.1 Spawn 12 Manager agents (external `reasonix` processes) — one per worktree
+- [ ] 2.2 Each Manager creates its track folder in its worktree: `conductor/tracks/beyondXX_<name>/`
+- [ ] 2.3 Each Manager writes its `metadata.json`, `spec.md`, `plan.md` (deliberation not required for Managers unless they nominate >1 cluster)
+- [ ] 2.4 Each Manager registers its track in its worktree's `conductor/tracks.md`
+- [ ] 2.5 Each Manager spawns initial Builders (per deliberation verdict on granularity)
+
+## Phase 3 — Budget Monitoring Infrastructure
+
+- [ ] 3.1 Deploy token budget monitor for Orchestrator (polls Managers every 5 turns)
+- [ ] 3.2 Deploy token budget monitor for each Manager (polls Builders every 3 turns)
+- [ ] 3.3 Define YELLOW threshold: 80% of lane soft limit (from `vendor/lanes.yaml`)
+- [ ] 3.4 Define RED threshold: 100% of lane hard limit
+- [ ] 3.5 Implement interrupt signal: `SIGUSR1` to agent process + handoff generation
+- [ ] 3.6 Test YELLOW interrupt on one Manager fleet (simulated budget pressure)
+- [ ] 3.7 Verify handoff MD generated in `prompts/handoff_<manager>_<timestamp>.md`
+
+## Phase 4 — Execution (Parallel Fleet Work)
+
+- [ ] 4.1 Managers execute their BEYOND plans via Builders
+- [ ] 4.2 Orchestrator monitors aggregate budget + progress via structured logs
+- [ ] 4.3 On any YELLOW: interrupt → handoff → fresh session resume (tracked in `reports/`)
+- [ ] 4.4 On any RED: immediate interrupt → handoff marked `RED-INTERRUPT` → Orchestrator decision
+- [ ] 4.5 Progress checkpoints: every 50k tokens or 30 min, whichever first
+- [ ] 4.6 Integration readiness: each Manager produces integration-ready commits in its worktree
+
+## Phase 5 — Integration & Close-out
+
+- [ ] 5.1 Orchestrator reviews each Manager's worktree commits
+- [ ] 5.2 Sequential PRs or batched integration (per deliberation verdict)
+- [ ] 5.3 Full guard suite on integrated tree: `npm run lint` + unit + e2e
+- [ ] 5.4 Verify all 12 BEYOND acceptance criteria met (measured, not claimed)
+- [ ] 5.5 Clean up worktrees: `git worktree remove <path>` for all 12
+- [ ] 5.6 Archive this track to `conductor/archive/fleet_delegation_beyond12_28/`
+
+## Phase 6 — MSF YouTrack Issue
+
+- [ ] 6.1 Draft issue template for "default fleet delegation for vendor consumers"
+- [ ] 6.2 File in MSF YouTrack project with:
+    - Problem: vendor consumers have no default fleet delegation behavior
+    - Proposal: msf spawn-fleet / msf fleet-monitor / msf fleet-integrate commands
+    - Precedent: this track's architecture + BEYOND-11 single-agent delivery
+    - Acceptance: msf fleet commands work out-of-the-box for any vendor consumer
+- [ ] 6.3 Link issue from this track's `reports/msf_youtrack_issue.md`
+
+## Plan amendments
+
+None yet.
+
+## Dispositions this plan records rather than hides
+
+1. **BEYOND-12 = BEYOND-28** — tracked as a single issue; 12 Managers for BEYOND-12..27 (M-12 carries both BEYOND-12 and BEYOND-28; no 13th worktree)
+2. **Manager clustering** — deliberation will decide if BEYOND-22/24/25 cluster ("canvas/surface"), BEYOND-15/24 cluster ("drag/nudge"), etc.
+3. **Builder granularity** — deliberation will decide per-file vs per-AC vs per-layer
+4. **Worktree cleanup** — only on full track completion; partial completion preserves worktrees for resume
+5. **MSF YouTrack** — filing is in-scope; resolution is out-of-scope (MSF team owns it)
+6. **Token budget tooling** — uses existing `scripts/input_budget_report.py` (5-term floor, 8 findings); lane config from `vendor/lanes.yaml`
+7. **Interrupt mechanism** — `SIGUSR1` + handoff MD is the contract; agents must handle gracefully
+8. **Handoff format** — strictly Markdown with measured results, failing criteria, executable next steps, token state
+
+## Deliberation candidates (to be created in Phase 0)
+
+| Candidate | Decision | Options |
+|-----------|----------|---------|
+| A: Manager clustering | How many Managers? | 12 (one per BEYOND; BEYOND-28 folded into BEYOND-12) vs 7-8 (clusters) vs 3 (super-clusters) |
+| B: Builder granularity | What is a Builder unit? | per-file vs per-AC vs per-layer (impl/test/gate/doc) |
+| C: Budget lanes | Lane assignment for Manager/Builder | Use existing MSF lanes vs define fleet-specific lanes |
+| D: Interrupt mechanism | How to interrupt agents? | SIGUSR1 + handoff vs polling + handoff vs token-callback hook |
+| E: Merge strategy | How to integrate worktrees? | Sequential PRs vs batched PR vs single integration commit |
+| F: MSF YouTrack template | What to request? | msf spawn-fleet / msf fleet-monitor / msf fleet-integrate vs config-only |

@@ -14,6 +14,136 @@
 - **Track folder**: `conductor/tracks/beyond11_high_contrast_a11y/` (metadata.json, spec.md, plan.md, verification.md, final_report.md, deliberation/)
 - **Target**: WCAG 2.1 AA 4.5:1 on every measured text/glyph pair in HC mode, a toggle reachable in the settings surface, a durable preference, print that honours the mode, a real E2E spec, and a gate that MEASURES rendered contrast instead of asserting it.
 
+### fleet_delegation_beyond12_28 — Fleet delegation orchestration: deliver BEYOND-12..28 via external agent fleets
+
+- **Created**: 2026-11-07
+- **Status**: [ ] active — Phase 0 deliberation DONE (6 candidates ADOPTED, sealed: `deliberation/` holds candidates.md + 6 candidate files + evaluation_matrix.md + counterfactual_ledger.md); architecture documents written (metadata.json, spec.md, plan.md, prompts/orchestrator_prompt.md, reports/msf_youtrack_issue.md template for Phase 6 filing). **Phase 1 DONE (2026-11-07)**: 12 Manager tracks created + registered, 12 worktrees off `master_nov04` verified at `4f42ce3`; measured proof at `verification.md` (87 checks, 0 failures) and `temp/verify_phase1.sh`. Phases 2-6 pending (Manager spawn, monitoring, execution, integration, YouTrack filing).
+- **Owner**: agent session (orchestrator, 2026-11-07)
+- **Issues**: BEYOND-12/13/14/15/20/21/22/23/24/25/26/27 — 12 distinct (BEYOND-28 is a duplicate of BEYOND-12, folded into M-12; no separate worktree)
+- **Track folder**: `conductor/tracks/fleet_delegation_beyond12_28/` (metadata.json, spec.md, plan.md, deliberation/ 7 files, prompts/, reports/)
+- **Target**: 12 BEYOND issues delivered to integration-ready state (ORCH-1..8 in metadata.json); budget protocol YELLOW ≥80% soft / RED ≥100% hard with interrupter-side handoff MDs; MSF YouTrack issue filed for fleet delegation as msf vendor-consumer default
+- **Execution protocol**: three-level external-agent hierarchy (Orchestrator → Managers → Builders), per-Manager git worktree off `master_nov04`, structured `fleet_progress.jsonl` log contract, collision-ordered sequential integration, local commits only (no pushes)
+
+### beyond12_settings_export — M-12: settings export/import (Manager; BEYOND-12)
+
+- **Created**: 2026-11-07
+- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md); parent fleet: fleet_delegation_beyond12_28; worktree: ../dndbeyond-printenhance-12 off master_nov04. Phases 2-6 pending (Builder spawn, execution, integration readiness, handoff test).
+- **Owner**: agent session (Manager M-12, 2026-11-07)
+- **Issues**: BEYOND-12 (settings export/import) — single issue; BEYOND-28 is a duplicate folded into the same Manager
+- **Track folder**: `conductor/tracks/beyond12_settings_export/` (metadata.json, spec.md, plan.md)
+- **Target**: BEYOND-12 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets (poll every 3 turns); YELLOW/RED interrupt + handoff MD; local commits only.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B (per-AC granularity); worktree isolated off master_nov04.
+
+### beyond13_ai_network_error — M-13: AI network error handling (Manager; BEYOND-13)
+
+- **Created**: 2026-11-07
+- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md); parent fleet: fleet_delegation_beyond12_28; worktree: ../dndbeyond-printenhance-13 off master_nov04. Phases 2-6 pending.
+- **Owner**: agent session (Manager M-13, 2026-11-07)
+- **Issues**: BEYOND-13 (AI network error handling) — single issue
+- **Track folder**: `conductor/tracks/beyond13_ai_network_error/` (metadata.json, spec.md, plan.md)
+- **Target**: BEYOND-13 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+
+### beyond14_extension_reload — M-14: extension reload persistence (Manager; BEYOND-14)
+
+- **Created**: 2026-11-07
+- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md); parent fleet: fleet_delegation_beyond12_28; worktree: ../dndbeyond-printenhance-14 off master_nov04. Phases 2-6 pending.
+- **Owner**: agent session (Manager M-14, 2026-11-07)
+- **Issues**: BEYOND-14 (extension reload persistence) — single issue
+- **Track folder**: `conductor/tracks/beyond14_extension_reload/` (metadata.json, spec.md, plan.md)
+- **Target**: BEYOND-14 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+
+### beyond15_layer_reorder — M-15: layer reorder drag-and-drop (Manager; BEYOND-15)
+
+- **Created**: 2026-11-07
+- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md); parent fleet: fleet_delegation_beyond12_28; worktree: ../dndbeyond-printenhance-15 off master_nov04. Phases 2-6 pending.
+- **Owner**: agent session (Manager M-15, 2026-11-07)
+- **Issues**: BEYOND-15 (layer reorder drag-and-drop) — single issue
+- **Track folder**: `conductor/tracks/beyond15_layer_reorder/` (metadata.json, spec.md, plan.md)
+- **Target**: BEYOND-15 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+
+### beyond20_success_confirmation — M-20: success confirmation after Save (Manager; BEYOND-20)
+
+- **Created**: 2026-11-07
+- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md); parent fleet: fleet_delegation_beyond12_28; worktree: ../dndbeyond-printenhance-20 off master_nov04. Phases 2-6 pending.
+- **Owner**: agent session (Manager M-20, 2026-11-07)
+- **Issues**: BEYOND-20 (success confirmation after Save) — single issue
+- **Track folder**: `conductor/tracks/beyond20_success_confirmation/` (metadata.json, spec.md, plan.md)
+- **Target**: BEYOND-20 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+
+### beyond21_print_path_e2e — M-21: print path e2e (Manager; BEYOND-21)
+
+- **Created**: 2026-11-07
+- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md); parent fleet: fleet_delegation_beyond12_28; worktree: ../dndbeyond-printenhance-21 off master_nov04. Phases 2-6 pending.
+- **Owner**: agent session (Manager M-21, 2026-11-07)
+- **Issues**: BEYOND-21 (print path e2e) — single issue
+- **Track folder**: `conductor/tracks/beyond21_print_path_e2e/` (metadata.json, spec.md, plan.md)
+- **Target**: BEYOND-21 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+
+### beyond22_canvas_filters — M-22: Canvas Filters surface (Manager; BEYOND-22)
+
+- **Created**: 2026-11-07
+- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md); parent fleet: fleet_delegation_beyond12_28; worktree: ../dndbeyond-printenhance-22 off master_nov04. Phases 2-6 pending.
+- **Owner**: agent session (Manager M-22, 2026-11-07)
+- **Issues**: BEYOND-22 (Canvas Filters surface) — single issue
+- **Track folder**: `conductor/tracks/beyond22_canvas_filters/` (metadata.json, spec.md, plan.md)
+- **Target**: BEYOND-22 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+
+### beyond23_undo_stack — M-23: undo stack depth/history (Manager; BEYOND-23)
+
+- **Created**: 2026-11-07
+- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md); parent fleet: fleet_delegation_beyond12_28; worktree: ../dndbeyond-printenhance-23 off master_nov04. Phases 2-6 pending.
+- **Owner**: agent session (Manager M-23, 2026-11-07)
+- **Issues**: BEYOND-23 (undo stack depth/history) — single issue
+- **Track folder**: `conductor/tracks/beyond23_undo_stack/` (metadata.json, spec.md, plan.md)
+- **Target**: BEYOND-23 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+
+### beyond24_rotate_keyboard — M-24: rotate + keyboard-nudge (Manager; BEYOND-24)
+
+- **Created**: 2026-11-07
+- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md); parent fleet: fleet_delegation_beyond12_28; worktree: ../dndbeyond-printenhance-24 off master_nov04. Phases 2-6 pending.
+- **Owner**: agent session (Manager M-24, 2026-11-07)
+- **Issues**: BEYOND-24 (rotate + keyboard-nudge) — single issue
+- **Track folder**: `conductor/tracks/beyond24_rotate_keyboard/` (metadata.json, spec.md, plan.md)
+- **Target**: BEYOND-24 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+
+### beyond25_upload_lifecycle — M-25: upload lifecycle states (Manager; BEYOND-25)
+
+- **Created**: 2026-11-07
+- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md); parent fleet: fleet_delegation_beyond12_28; worktree: ../dndbeyond-printenhance-25 off master_nov04. Phases 2-6 pending.
+- **Owner**: agent session (Manager M-25, 2026-11-07)
+- **Issues**: BEYOND-25 (upload lifecycle states) — single issue
+- **Track folder**: `conductor/tracks/beyond25_upload_lifecycle/` (metadata.json, spec.md, plan.md)
+- **Target**: BEYOND-25 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+
+### beyond26_spells_ui — M-26: Spells UI Details (Manager; BEYOND-26)
+
+- **Created**: 2026-11-07
+- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md); parent fleet: fleet_delegation_beyond12_28; worktree: ../dndbeyond-printenhance-26 off master_nov04. Phases 2-6 pending.
+- **Owner**: agent session (Manager M-26, 2026-11-07)
+- **Issues**: BEYOND-26 (Spells UI Details) — single issue
+- **Track folder**: `conductor/tracks/beyond26_spells_ui/` (metadata.json, spec.md, plan.md)
+- **Target**: BEYOND-26 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+
+### beyond27_panel_real_estate — M-27: panel real-estate (Manager; BEYOND-27)
+
+- **Created**: 2026-11-07
+- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md); parent fleet: fleet_delegation_beyond12_28; worktree: ../dndbeyond-printenhance-27 off master_nov04. Phases 2-6 pending.
+- **Owner**: agent session (Manager M-27, 2026-11-07)
+- **Issues**: BEYOND-27 (panel real-estate) — single issue
+- **Track folder**: `conductor/tracks/beyond27_panel_real_estate/` (metadata.json, spec.md, plan.md)
+- **Target**: BEYOND-27 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+
 ### orchestrator_backlog_sweep_20261101 — ...
 
 ### ux_feature_fleet_20261029 — ...
