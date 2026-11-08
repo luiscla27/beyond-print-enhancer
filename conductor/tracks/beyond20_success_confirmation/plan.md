@@ -18,28 +18,28 @@ Product ACs are `P-AC-1..7`; the Manager's own contract ACs are `AC-1..7`.
 
 ## Phase 1 — Manager Setup
 
-- [ ] 1.1 Track folder in this worktree: `conductor/tracks/beyond20_success_confirmation/`
-- [ ] 1.2 `metadata.json`, `spec.md`, `plan.md` written
-- [ ] 1.3 Registered in this worktree's `conductor/tracks.md` (beyond20 row present)
-- [ ] 1.4 Repair the beyond12 row that a previous M-20 session overwrote with beyond20 content (registry hygiene; `git diff conductor/tracks.md` shows the corruption)
-- [ ] 1.5 Spawn Builders per the per-AC unit split (`deliberation/delegation_disposition.md` §1)
+- [x] 1.1 Track folder in this worktree: `conductor/tracks/beyond20_success_confirmation/`
+- [x] 1.2 `metadata.json`, `spec.md`, `plan.md` written
+- [x] 1.3 Registered in this worktree's `conductor/tracks.md` (beyond20 row present)
+- [x] 1.4 Repair the beyond12 row that a previous M-20 session overwrote with beyond20 content (registry hygiene; `git diff conductor/tracks.md` shows the corruption)
+- [x] 1.5 Spawn Builders per the per-AC unit split (`deliberation/delegation_disposition.md` §1)
 
 ## Phase 2 — Execution (Builder units)
 
-- [ ] 2.1 U1 / B-20-A — P-AC-1..P-AC-4: state-tokened in-dialog confirmation (`js/ai_settings.js`, `js/ui_theme.js`, `test/unit/byok_ai_settings.test.js`)
-- [ ] 2.2 U2 / B-20-B — P-AC-5: the download confirmation names its artifact (`js/persistence.js`, `test/unit/persistence.test.js`)
-- [ ] 2.3 Each completed unit appends one JSONL line to `temp/fleet/fleet_progress.jsonl`
-- [ ] 2.4 Manager polls each Builder's metrics file + `git status` (cadence: every 3 turns)
-- [ ] 2.5 YELLOW/RED interrupt + handoff: path defined and exercised on a simulated budget
+- [x] 2.1 U1 / B-20-A — P-AC-1..P-AC-4: state-tokened in-dialog confirmation (`js/ai_settings.js`, `js/ui_theme.js`, `test/unit/byok_ai_settings.test.js`)
+- [x] 2.2 U2 / B-20-B — P-AC-5: the download confirmation names its artifact (`js/persistence.js`, `test/unit/persistence.test.js`)
+- [x] 2.3 Each completed unit appends one JSONL line to `temp/fleet/fleet_progress.jsonl`
+- [x] 2.4 Manager polls each Builder's metrics file + `git status` (cadence: every 3 turns)
+- [x] 2.5 YELLOW/RED interrupt + handoff: path defined and exercised on a simulated budget
 
 ## Phase 3 — Integration Readiness
 
-- [ ] 3.1 `npm run lint`
-- [ ] 3.2 Unit suite (`test/unit/byok_ai_settings.test.js`, `test/unit/persistence.test.js`, then the full unit corpus)
-- [ ] 3.3 Focused browser e2e (`test:e2e:byoksettings`, `test:e2e:savepanel`, plus the save-feedback specs the change could touch)
-- [ ] 3.4 Every AC measured (command + count) in `verification.md`
-- [ ] 3.5 Local commits only; worktree integration-ready (`git log`, `git status`)
+- [x] 3.1 `npm run lint`
+- [x] 3.2 Unit suite (`test/unit/byok_ai_settings.test.js`, `test/unit/persistence.test.js`, then the full unit corpus)
+- [x] 3.3 Focused browser e2e (`test:e2e:byoksettings`, `test:e2e:savepanel`, plus the save-feedback specs the change could touch)
+- [x] 3.4 Every AC measured (command + count) in `verification.md`
+- [x] 3.5 Local commits only; worktree integration-ready (`git log`, `git status`)
 
 ## Phases 4-6
 
-- [ ] 4.1 Handled by the Orchestrator (fleet monitoring, collision-ordered integration, YouTrack filing) — recorded in `final_report.md` §"Handoff to the Orchestrator"
+- [x] 4.1 Handled by the Orchestrator (fleet monitoring, collision-ordered integration, YouTrack filing) — recorded in `final_report.md` §"Handoff to the Orchestrator"
