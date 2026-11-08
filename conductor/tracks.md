@@ -57,10 +57,10 @@
 ### beyond15_layer_reorder — M-15: layer reorder drag-and-drop (Manager; BEYOND-15)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md) registered in root `conductor/tracks.md`; parent fleet: fleet_delegation_beyond12_28. Worktree was created at Phase 1 but removed (2026-11-07) when Phase 2 (Manager agent spawn) did not start. Phases 2-6 pending. Worktree will be re-created at Phase 2 start.
-- **Owner**: agent session (Manager M-15, 2026-11-07)
+- **Status**: [ ] active — Phase 2 IN PROGRESS in this worktree (`C:/luiscla27/projects/dndbeyond-printenhance-beyond15`, detached at `a47f87a`). Deliberation sealed: `deliberation/ac_dispositions.md` (per-AC verdicts) over the inherited candidate set in the same folder — candidate A (verify-only certification) ADOPTED, candidate C's JSONL + interrupter-authored-handoff contract retained, no external Builder spawned (reasoned deviation, REQ-1/REQ-7). Budget/handoff instrument built and tested GREEN/YELLOW/RED at `tools/fleet_budget_handoff.js`. Per-unit records go to `temp/fleet/fleet_progress.jsonl`; handoffs to `prompts/`. Local commits only.
+- **Owner**: agent session (Manager M-15, 2026-11-07; Phase 2 execution 2026-11-08)
 - **Issues**: BEYOND-15 (layer reorder drag-and-drop) — single issue
-- **Track folder**: `conductor/tracks/beyond15_layer_reorder/` (metadata.json, spec.md, plan.md)
+- **Track folder**: `conductor/tracks/beyond15_layer_reorder/` (metadata.json, spec.md, plan.md, verification.md, final_report.md, deliberation/, tools/, prompts/)
 - **Target**: BEYOND-15 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04 (to be created at Phase 2 start).
 
