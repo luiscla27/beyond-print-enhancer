@@ -5,10 +5,10 @@
   "parent": "fleet_delegation_beyond12_28",
   "tracked_issue": "BEYOND-26",
   "type": "manager",
-  "deliberation": "inherited_per_ac (single-issue Manager; per-AC Builder verdict from orchestrator deliberation B)",
+  "deliberation": "required — 3 decision points deliberated 2026-11-08 (see deliberation/): A1 one-page-two-phase demonstration ADOPTED, B1 flag-gated capture into the track's own artifacts/ ADOPTED, C1 coverage-only/no-product-change ADOPTED; 6 candidates rejected with costs in counterfactual_ledger.md. Builder granularity inherited from orchestrator deliberation B (per-AC units).",
   "created": "2026-11-07",
-  "completed": null,
-  "status": "ACTIVE",
+  "completed": "2026-11-08",
+  "status": "COMPLETE",
   "goal": "Deliver BEYOND-26 (Spells UI Details) to integration-ready state in its own worktree off master_nov04. Spawn Builders per per-AC unit, monitor Builder token budgets, generate handoff MDs on YELLOW/RED, report progress to the Orchestrator via fleet_progress.jsonl.",
   "issues": [],
   "acceptance_criteria": {
@@ -25,8 +25,18 @@
   },
   "evidence": {
     "registry": "conductor/tracks.md entry beyond26_spells_ui",
-    "worktree": "../dndbeyond-printenhance-26",
-    "progress_log": "fleet_progress.jsonl"
+    "worktree": "C:/luiscla27/projects/dndbeyond-printenhance-beyond26",
+    "progress_log": "temp/fleet/fleet_progress.jsonl",
+    "verification": "conductor/tracks/beyond26_spells_ui/verification.md",
+    "final_report": "conductor/tracks/beyond26_spells_ui/final_report.md",
+    "closure_artifacts": "conductor/tracks/beyond26_spells_ui/artifacts/ (be26-01/02/03 .png + be26-measurements.json)",
+    "demonstration_spec": "test/browser_e2e/spells_tab_details_flow.spec.js",
+    "closure_camera": "test/browser_e2e/beyond26_spells_details_capture.spec.js (SPELL_SHOTS=1)",
+    "budget_instrument": "conductor/tracks/beyond26_spells_ui/temp/lane_gate.js"
+  },
+  "card_acs": {
+    "AC-card-1": "MET - reproduced/confirmed by the project's own in-product e2e, not by re-reading the judge record: pre-injection 1 SPELLS tab button / 0 spell rows / 0 Details buttons; post-boot 24 rows (24 visible, 24 inside the layout wrapper) / 24 armed Details buttons / 0 visible at rest / 1 visible on hover; a hit-tested click opens a .be-spell-detail titled with the clicked row in the sections layer. npx mocha test/browser_e2e/spells_tab_details_flow.spec.js -> 5 passing (2m)",
+    "AC-card-2": "MET - closure evidence committed: SPELL_SHOTS=1 npx mocha test/browser_e2e/beyond26_spells_details_capture.spec.js -> 1 passing (21s), 3 PNG frames (30690 / 28637 / 22041 B) + be26-measurements.json (901 B) under the track's artifacts/"
   },
   "non_goals": [
     "This Manager does NOT implement product code directly — Builders do, in the worktree only",

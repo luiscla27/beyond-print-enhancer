@@ -9,8 +9,8 @@ per work unit, monitors their token budgets, and reports progress to the Orchest
 
 ## 2. Worktree
 
-- Worktree: `../dndbeyond-printenhance-26`
-- Base ref: `master_nov04`
+- Worktree: `C:/luiscla27/projects/dndbeyond-printenhance-beyond26` (branch `beyond26_spells_ui`)
+- Base ref: `master_nov04` (`a47f87a`)
 - Local commits ONLY — never push to any remote
 
 ## 3. Builder Granularity
@@ -36,4 +36,12 @@ Markdown at `prompts/handoff_M-26_<timestamp>.md`:
 ## 6. Acceptance Criteria
 
 Set by this Manager's spec + the BEYOND card's ACs. Every AC is verified by a command + a count.
+
+## 7. Delivery Status (2026-11-08)
+
+COMPLETE — integration-ready. Both card ACs are measured in `verification.md` and summarized in
+`final_report.md`: the SPELLS tab / 24 rows / armed Details affordance are now demonstrated by
+`test/browser_e2e/spells_tab_details_flow.spec.js` (5 passing), and closure evidence (three PNG
+frames + `be26-measurements.json`) is committed in `artifacts/`. No product code was changed —
+this card is a coverage/certification gap, not a missing feature (deliberation C1).
 
