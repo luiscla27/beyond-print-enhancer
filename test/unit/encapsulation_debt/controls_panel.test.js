@@ -638,6 +638,47 @@ describe("feature_05_controls_panel — color picker", function () {
     assert.ok(keys.includes("greyscale"), "should persist greyscale");
     assert.strictEqual(picker.style.getPropertyValue("display"), "none");
   });
+
+  it("BEYOND-22: a greyscale of 0 survives the picker's snapshot, its dismiss AND its Continue", async function () {
+    // THE RULE: 0 is a value, absent is not. `currentFilters.greyscale || 100` used to read a
+    // deliberate 0 as "unset", so the picker opened showing 100 next to a label saying 0%, and
+    // dismissing it re-applied grayscale(100%) over a sheet the user had deliberately un-greyed.
+    const saved = [];
+    const applied = [];
+    window.Storage.saveFilter = async (k, v) => { saved.push([k, v]); };
+    window.applyGlobalFilters = (f) => { applied.push({ ...f }); };
+    const filters = document.querySelector(".be-filters-container");
+    const mainGrey = getSliderForLabel(filters, "Greyscale");
+    mainGrey.value = "0";
+    mainGrey.dispatchEvent(new window.Event("input", { bubbles: true }));
+
+    const pickerGreyscale = picker.querySelector('input[type="range"]');
+    const pickerGreyLabel = Array.from(picker.querySelectorAll("label")).find((l) =>
+      l.textContent.startsWith("Greyscale:"),
+    );
+    const acceptBtn = Array.from(picker.querySelectorAll("button")).find((b) => b.textContent === "Continue");
+
+    // 1. open: the picker's own controls must show the sheet's 0, not a defaulted 100
+    cpBtn.click();
+    assert.strictEqual(pickerGreyscale.value, "0", "picker slider must show the sheet's greyscale 0");
+    assert.strictEqual(pickerGreyLabel.textContent, "Greyscale: 0%", "picker label must agree with it");
+
+    // 2. dismiss (the product's undo door): the sheet and the panel go back to the 0 they had
+    cpBtn.click();
+    assert.strictEqual(picker.style.getPropertyValue("display"), "none");
+    assert.strictEqual(mainGrey.value, "0", "dismiss must not resurrect 100 over a deliberate 0");
+    assert.ok(getLabel(filters, "Greyscale").textContent.includes("0%"));
+    assert.strictEqual(applied[applied.length - 1].greyscale, 0, "the re-applied filters still say 0");
+
+    // 3. Continue without touching the picker: what it commits is the value it opened with
+    applied.length = 0;
+    cpBtn.click();
+    acceptBtn.click();
+    await new Promise((r) => setTimeout(r, 20));
+    const greySave = saved.find(([k]) => k === "greyscale");
+    assert.ok(greySave, "Continue must persist greyscale: " + JSON.stringify(saved));
+    assert.strictEqual(greySave[1], 0, "Continue must commit the sheet's 0, not a defaulted 100");
+  });
 });
 
 // ---------------------------------------------------------------------------
