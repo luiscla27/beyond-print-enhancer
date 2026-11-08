@@ -97,12 +97,12 @@
 ### beyond23_undo_stack — M-23: undo stack depth/history (Manager; BEYOND-23)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md) registered in root `conductor/tracks.md`; parent fleet: fleet_delegation_beyond12_28. Worktree was created at Phase 1 but removed (2026-11-07) when Phase 2 (Manager agent spawn) did not start. Phases 2-6 pending. Worktree will be re-created at Phase 2 start.
-- **Owner**: agent session (Manager M-23, 2026-11-07)
+- **Status**: [x] delivered to integration-ready state (2026-11-08) in worktree `../dndbeyond-printenhance-beyond23` — the card's three defect classes (zero-depth-after-reload invisible, clamped undo labels, stacked undo/redo toasts) are fixed and measured: `verification.md` §1 gives a command + a count per criterion. Local commits only; nothing pushed.
+- **Owner**: agent session (Manager M-23, 2026-11-08)
 - **Issues**: BEYOND-23 (undo stack depth/history) — single issue
-- **Track folder**: `conductor/tracks/beyond23_undo_stack/` (metadata.json, spec.md, plan.md)
+- **Track folder**: `conductor/tracks/beyond23_undo_stack/` (metadata.json, spec.md, plan.md, verification.md, final_report.md, deliberation/)
 - **Target**: BEYOND-23 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04 (to be created at Phase 2 start).
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04 at `C:/luiscla27/projects/dndbeyond-printenhance-beyond23` (the per-AC units were executed by the Manager session itself — recorded in `plan.md` 1.4, not ticked silently).
 
 ### beyond24_rotate_keyboard — M-24: rotate + keyboard-nudge (Manager; BEYOND-24)
 
