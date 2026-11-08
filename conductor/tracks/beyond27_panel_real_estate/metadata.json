@@ -7,8 +7,8 @@
   "type": "manager",
   "deliberation": "run_2026-11-08: Manager-level OSD deliberation, 6 decision points / 6 ADOPTED (deliberation/candidates.md, candidate_d1..d6, evaluation_matrix.md, counterfactual_ledger.md); D1-D5 own the product criteria and the Builder split, D6 owns this track's own evidence vehicle; inherits orchestrator deliberation B for per-AC Builder granularity",
   "created": "2026-11-07",
-  "completed": null,
-  "status": "ACTIVE",
+  "completed": "2026-11-08",
+  "status": "INTEGRATION_READY",
   "goal": "Deliver BEYOND-27 (panel real-estate) to integration-ready state in its own worktree off master_nov04. Spawn Builders per per-AC unit, monitor Builder token budgets, generate handoff MDs on YELLOW/RED, report progress to the Orchestrator via fleet_progress.jsonl.",
   "issues": [],
   "acceptance_criteria": {
@@ -37,8 +37,15 @@
     "This Manager does NOT push to any remote"
   ],
   "delivery": {
-    "commits": [],
-    "pushed": false
+    "commits": [
+      "8bb2e26 feat(beyond27): resizable persisted panel widths, denser layer groups, full-text row labels",
+      "1c26939 docs(beyond27): seal the 6/6 deliberation, register the track, record the Builder attempts",
+      "73f5c63 fix(beyond27): export the seam under the name the boot step resolves"
+    ],
+    "pushed": false,
+    "verification": "verification.md",
+    "final_report": "final_report.md",
+    "product_criteria": "BEYOND-27/AC-1..AC-4 all measured (command + count) in verification.md"
   },
   "environment": {
     "os": "windows/amd64",
