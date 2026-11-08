@@ -7,9 +7,19 @@
   "type": "manager",
   "deliberation": "inherited_per_ac (single-issue Manager; per-AC Builder verdict from orchestrator deliberation B)",
   "created": "2026-11-07",
-  "completed": null,
-  "status": "ACTIVE",
+  "completed": "2026-11-08",
+  "status": "COMPLETE",
   "goal": "Deliver BEYOND-25 (upload lifecycle states) to integration-ready state in its own worktree off master_nov04. Spawn Builders per per-AC unit, monitor Builder token budgets, generate handoff MDs on YELLOW/RED, report progress to the Orchestrator via fleet_progress.jsonl.",
+  "outcome": {
+    "card_finding": "upload lifecycle states not demonstrated (file-selection, placed, cancel-after-upload)",
+    "delivered": "UPLOAD_LIFECYCLE_EDGES transition machine in js/shape_picker.js projected onto a role=status/aria-live=polite region with data-upload-state; `placed` read back through the frozen ShapePicker.uploadLifecycle() snapshot getter; a distinct Cancel upload affordance that unwinds the library row (new Storage.deleteCustomShape) and the layout mirror",
+    "adapted": {
+      "AC-3": "Builder spawn — no spawn instrument exists in this tree; per-AC units delivered in-session, JSONL contract honoured (7 lines)",
+      "AC-4": "Builder budget polling / YELLOW-RED interrupt — no subordinate process exists; not claimed as tested"
+    },
+    "report": "conductor/tracks/beyond25_upload_lifecycle/final_report.md",
+    "verification": "conductor/tracks/beyond25_upload_lifecycle/verification.md"
+  },
   "issues": [],
   "acceptance_criteria": {
     "track": "beyond25_upload_lifecycle",
@@ -24,18 +34,30 @@
     }
   },
   "evidence": {
-    "registry": "conductor/tracks.md entry beyond25_upload_lifecycle",
-    "worktree": "../dndbeyond-printenhance-25",
-    "progress_log": "fleet_progress.jsonl"
+    "registry": "conductor/tracks.md entry beyond25_upload_lifecycle (line 117)",
+    "worktree": "C:/luiscla27/projects/dndbeyond-printenhance-beyond25",
+    "branch": "beyond25_upload_lifecycle",
+    "base_commit": "a47f87a",
+    "progress_log": "temp/fleet/fleet_progress.jsonl (7 lines, one per AC; gitignored under /temp/)"
   },
   "non_goals": [
-    "This Manager does NOT implement product code directly — Builders do, in the worktree only",
+    "This Manager does NOT implement product code directly — Builders do, in the worktree only (ADAPTED: no Builder instrument exists in this tree, units delivered in-session; see outcome.adapted)",
     "This Manager does NOT modify the Orchestrator's track folder",
     "This Manager does NOT push to any remote"
   ],
   "delivery": {
-    "commits": [],
-    "pushed": false
+    "commits": [
+      "fffb5e9 feat(beyond25): upload lifecycle states — machine, announced status region, cancel-after-upload discard",
+      "0aef802 test(beyond25): demonstrate file-selection / placed / cancel-after-upload (unit + e2e)",
+      "docs commit that carries this file: the track record (deliberation, verification, plan, registry, final report)"
+    ],
+    "pushed": false,
+    "integration_touched": [
+      "js/shape_picker.js",
+      "js/storage.js",
+      "test/browser_e2e/_helpers/inject.js",
+      "conductor/tracks.md"
+    ]
   },
   "environment": {
     "os": "windows/amd64",
