@@ -44,7 +44,9 @@
     "This Manager does NOT push to any remote"
   ],
   "delivery": {
-    "commits": [],
+    "commits": [
+      "77a24a5 test(e2e): demonstrate the SPELLS tab, its rows and the Details affordance (BEYOND-26)"
+    ],
     "pushed": false
   },
   "environment": {

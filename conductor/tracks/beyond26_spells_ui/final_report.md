@@ -6,6 +6,13 @@ Track: `beyond26_spells_ui` · issue **BEYOND-26** (`3-928`, msf_key
 branch `beyond26_spells_ui` off `master_nov04` (`a47f87a`).
 Status: **COMPLETE — integration-ready.** Delivered as local commits only; nothing pushed.
 
+Delivery commits (local, on `beyond26_spells_ui`):
+
+- `77a24a5` — test(e2e): demonstrate the SPELLS tab, its rows and the Details affordance (BEYOND-26)
+  — 19 files, 1683 insertions: the two new specs, the three evidence frames + measurements, the
+  regenerated `spec_inventory.json`, the track record and `conductor/tracks.md`.
+- a follow-up `docs(track): record the delivery commit` for this hash.
+
 ## What the card asked for, and what was delivered
 
 > "Add e2e coverage that opens the SPELLS tab, shows spell rows, and exercises Details."
