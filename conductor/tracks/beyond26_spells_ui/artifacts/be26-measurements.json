@@ -1,0 +1,41 @@
+{
+  "measuredUtc": "2026-11-08T17:35:41.497Z",
+  "demoUrl": "https://www.dndbeyond.com/characters/151911403",
+  "ticket": "BEYOND-26",
+  "track": "beyond26_spells_ui",
+  "pre": {
+    "spellsTabCount": 1,
+    "rowTotal": 0,
+    "rowVisible": 0,
+    "detailsTotal": 0
+  },
+  "post": {
+    "rowTotal": 24,
+    "rowVisible": 24,
+    "detailsTotal": 24,
+    "detailsVisibleBeforeHover": 0,
+    "detailsVisibleAfterHover": 1,
+    "hoveredRowLabel": "Concealed Shot",
+    "buttonDisplayOnHover": "block"
+  },
+  "section": {
+    "sectionTitle": "Concealed Shot",
+    "bodyChars": 544,
+    "outcome": "spell-text",
+    "retryControl": false
+  },
+  "frames": [
+    {
+      "file": "be26-01-host-tab-no-rows.png",
+      "bytes": 30690
+    },
+    {
+      "file": "be26-02-spells-rows-details-armed.png",
+      "bytes": 28637
+    },
+    {
+      "file": "be26-03-details-open.png",
+      "bytes": 22041
+    }
+  ]
+}
