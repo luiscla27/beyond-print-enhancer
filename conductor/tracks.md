@@ -87,12 +87,12 @@
 ### beyond22_canvas_filters — M-22: Canvas Filters surface (Manager; BEYOND-22)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md) registered in root `conductor/tracks.md`; parent fleet: fleet_delegation_beyond12_28. Worktree was created at Phase 1 but removed (2026-11-07) when Phase 2 (Manager agent spawn) did not start. Phases 2-6 pending. Worktree will be re-created at Phase 2 start.
+- **Status**: [ ] active — Phase 2 IN PROGRESS in worktree `C:/luiscla27/projects/dndbeyond-printenhance-beyond22` (branch detached at a47f87a, base ref `master_nov04`). Track folder `conductor/tracks/beyond22_canvas_filters/` carries metadata.json, spec.md, plan.md, the sealed deliberation and `verification.md`. Witness spec `test/browser_e2e/canvas_filters_surface.spec.js` is RED-before / GREEN-after against the measured product defect (falsy-zero in the Tint picker). Local commits only.
 - **Owner**: agent session (Manager M-22, 2026-11-07)
-- **Issues**: BEYOND-22 (Canvas Filters surface) — single issue
+- **Issues**: BEYOND-22 (Canvas Filters surface) — single issue; BEYOND-28 is a duplicate folded into the same Manager
 - **Track folder**: `conductor/tracks/beyond22_canvas_filters/` (metadata.json, spec.md, plan.md)
-- **Target**: BEYOND-22 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04 (to be created at Phase 2 start).
+- **Target**: BEYOND-22 delivered to integration-ready state in its own worktree; per-AC unit map; Manager monitors token budgets (poll every 3 turns); YELLOW/RED interrupt + handoff MD; local commits only.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond22` off `master_nov04`.
 
 ### beyond23_undo_stack — M-23: undo stack depth/history (Manager; BEYOND-23)
 
