@@ -199,10 +199,22 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // seam (`js/boot.js`). ONE binding (`window.Boot = { boot }`), exactly like `window.AiBorder`
     // and `window.BorderRefine`: the module's only top-level assignment, and its product reader is
     // `js/main.js`, which calls `await window.Boot.boot()`. Live, with a real product caller.
-    assert.strictEqual(SUMMARY.directExports, 172, "direct `window.*` assignments");
+    // +1 (172 -> 173): BEYOND-27 (track beyond27_panel_real_estate) adds `window.bootPanelResize`
+    // — the seam that mounts the two docked panels' width separators and restores the widths a user
+    // chose (js/panel_resize.js). It is a bare FUNCTION, not a module export, and the name is a
+    // contract rather than taste: `bootStep("<path>")` in js/boot.js resolves `window[path]` and
+    // calls it, so a namespace (`window.PanelResize.boot`) would have to be special-cased in the
+    // boot list — measured the hard way this session, when exporting only the namespace left the
+    // real page with 0 seams while the namespace WAS present: the step silently no-oped. Its
+    // product reader is in the same commit (`js/boot.js`, immediately after `createControls`, the
+    // step that creates BOTH panels), so the re-rot guard below has a real caller to find.
+    assert.strictEqual(SUMMARY.directExports, 173, "direct `window.*` assignments");
     // 168 -> 169 with the same +1: `window.BorderRefine` is a module export (the module assigns
     // `window.BorderRefine = BorderRefine`, exactly like `window.AiBorder`), not a bare global.
-    assert.strictEqual(SUMMARY.moduleExports, 171, "of which module exports");
+    // 171 -> 172 by the same rule for `window.bootPanelResize`: the module assigns the identifier
+    // `prBoot` (its own closure function) to the global, which is a module export on this audit's
+    // surface, not a bare global.
+    assert.strictEqual(SUMMARY.moduleExports, 172, "of which module exports");
     assert.strictEqual(SUMMARY.hostProperties, 1, "of which host-object properties");
     assert.ok(
       SUMMARY.namespaceMembers > 50,

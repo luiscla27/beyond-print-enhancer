@@ -56,8 +56,7 @@
     "test:e2e:portrait": "mocha test/browser_e2e/portrait_layout.spec.js --timeout 900000",
     "test:e2e:svg": "mocha test/browser_e2e/svg_removal_styling.spec.js --timeout 900000",
     "test:e2e:abspos": "mocha test/browser_e2e/absolute_positioning.spec.js --timeout 900000",
-    "test:e2e:verify": "mocha test/browser_e2e --recursive --grep \"Manual verification\" --timeout 900000",
-    "test:e2e:panel": "mocha test/browser_e2e/panel_real_estate.spec.js --timeout 900000"
+    "test:e2e:verify": "mocha test/browser_e2e --recursive --grep \"Manual verification\" --timeout 900000"
   },
   "author": "Adam Pritchard",
   "license": "Blue Oak 1.0.0",
