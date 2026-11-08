@@ -124,9 +124,10 @@ before this session and were likewise left untouched.
   (`master_nov04`); node `v24.12.0`, npm `11.6.2`.
 - Remotes present but **never written**: `origin https://github.com/luiscla27/beyond-print-enhancer.git`
   (fetch + push URLs recorded for reference only; no push, no force, no remote-writing verb was run).
-- Commits (local only): `d90fb61` — deliberation sealed + budget/handoff instrument; the close-out commit
-  carrying this report, `verification.md`, `tools/append_progress.js`, the `metadata.json` fix and the
-  `plan.md` flips is the next local commit on the same detached HEAD.
+- Commits (local only): `d90fb61` — deliberation sealed + budget/handoff instrument; `7d7eebd` —
+  `verification.md`, `final_report.md`, `tools/append_progress.js`, the `metadata.json` acceptance
+  status, the `plan.md` flips and the registry status line. Both on the same detached HEAD; the third
+  commit carries this hash into `metadata.json`. **No push.**
 - Per-unit log: `temp/fleet/fleet_progress.jsonl` — **7 lines, one per AC unit** (AC-5 recorded as
   `partial`, which is why the instrument reads `acs_done=6/7`).
 
