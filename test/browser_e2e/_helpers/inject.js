@@ -114,6 +114,11 @@ const CONTENT_PROBE_NAMES = [
   "writeAiSettingsProbe",
   // BEYOND-19 AC-5 — the save-to-browser in-flight marker (content-script world).
   "saveBrowserProbe",
+  // BEYOND-25 (beyond25_upload_lifecycle) — the upload lifecycle snapshot. A PROBE and not a
+  // page.evaluate read for the same reason as the library probes above: `window.ShapePicker`
+  // lives in the content-script world. It is also the ONLY way this suite can read `placed`,
+  // because that state is reached in the same click that removes the modal overlay.
+  "uploadLifecycleProbe",
 ];
 /**
  * Run a named probe INSIDE the extension's isolated world — the world the
@@ -2383,6 +2388,42 @@ async function contentCall(ctx, name, args = []) {
             markersDuringWrite: seen.duringWrite,
             markersAfter: markers(),
             toast,
+          };
+        },
+        /**
+         * BEYOND-25: read the upload lifecycle machine (and the panel's own
+         * projection of it) from the world that owns it. `state: null` with a
+         * `why` means the seam is missing — a probe that returns a plausible
+         * default for an absent seam is how a suite passes on nothing.
+         */
+        uploadLifecycleProbe: async () => {
+          const sp = window.ShapePicker;
+          if (!sp || typeof sp.uploadLifecycle !== "function") {
+            return { ok: false, why: "no window.ShapePicker.uploadLifecycle in this world" };
+          }
+          const snap = sp.uploadLifecycle();
+          const panel = document.querySelector(".be-upload-status");
+          const cancel = document.querySelector('[data-upload-action="cancel-upload"]');
+          return {
+            ok: true,
+            state: snap.state,
+            reason: snap.reason,
+            sequence: snap.sequence,
+            rejected: snap.rejected,
+            staged: snap.staged,
+            lastUpload: snap.lastUpload,
+            history: (snap.history || []).map((h) => h.state),
+            dom: panel
+              ? {
+                  state: panel.getAttribute("data-upload-state"),
+                  text: panel.textContent.trim(),
+                  role: panel.getAttribute("role"),
+                  live: panel.getAttribute("aria-live"),
+                }
+              : null,
+            cancelAffordance: cancel ? !cancel.disabled : null,
+            cells: document.querySelectorAll(".be-modal-overlay .be-border-option").length,
+            sheetShapes: document.querySelectorAll(".be-shape-wrapper").length,
           };
         },
       };
