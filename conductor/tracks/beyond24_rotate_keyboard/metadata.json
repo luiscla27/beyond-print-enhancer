@@ -7,8 +7,8 @@
   "type": "manager",
   "deliberation": "inherited_per_ac (single-issue Manager; per-AC Builder verdict from orchestrator deliberation B)",
   "created": "2026-11-07",
-  "completed": null,
-  "status": "ACTIVE",
+  "completed": "2026-11-08",
+  "status": "COMPLETE",
   "goal": "Deliver BEYOND-24 (rotate + keyboard-nudge) to integration-ready state in its own worktree off master_nov04. Spawn Builders per per-AC unit, monitor Builder token budgets, generate handoff MDs on YELLOW/RED, report progress to the Orchestrator via fleet_progress.jsonl.",
   "issues": [],
   "acceptance_criteria": {
@@ -34,8 +34,14 @@
     "This Manager does NOT push to any remote"
   ],
   "delivery": {
-    "commits": [],
-    "pushed": false
+    "commits": [
+      "1575301",
+      "85ea9ed"
+    ],
+    "pushed": false,
+    "final_report": "conductor/tracks/beyond24_rotate_keyboard/final_report.md",
+    "verification": "conductor/tracks/beyond24_rotate_keyboard/verification.md",
+    "note": "Unit leg is RED on this branch for 30 cases that pre-date the card and reproduce with js/main.js stashed to its base version (measured); see final_report.md §5."
   },
   "environment": {
     "os": "windows/amd64",
