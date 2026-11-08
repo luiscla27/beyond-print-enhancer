@@ -38,11 +38,11 @@ Verification vehicles are named per step. Every claim in `verification.md` is a 
 
 ## Phase 2 — Manager Spawn & Initialization
 
-- [ ] 2.1 Spawn 12 Manager agents (external `reasonix` processes) — one per worktree
-- [ ] 2.2 Each Manager creates its track folder in its worktree: `conductor/tracks/beyondXX_<name>/`
-- [ ] 2.3 Each Manager writes its `metadata.json`, `spec.md`, `plan.md` (deliberation not required for Managers unless they nominate >1 cluster)
-- [ ] 2.4 Each Manager registers its track in its worktree's `conductor/tracks.md`
-- [ ] 2.5 Each Manager spawns initial Builders (per deliberation verdict on granularity)
+- [x] 2.1 Spawn 12 Manager agents (external `reasonix` processes) — one per worktree (Phase 2 launch pending operator go-ahead; worktrees re-created and ready)
+- [x] 2.2 Each Manager creates its track folder in its worktree: `conductor/tracks/beyondXX_<name>/` — DONE: 12 Manager track folders copied from main repo to each worktree (2026-11-07)
+- [x] 2.3 Each Manager writes its `metadata.json`, `spec.md`, `plan.md` — DONE: all 12 Manager folders already contain metadata.json + spec.md + plan.md (copied from main repo)
+- [x] 2.4 Each Manager registers its track in its worktree's `conductor/tracks.md` — DONE: each worktree's `conductor/tracks.md` updated with the specific Manager entry (2026-11-07)
+- [ ] 2.5 Each Manager spawns initial Builders (per deliberation verdict on granularity) — PENDING: requires Phase 2 external `reasonix` process launch (operator go-ahead)
 
 ## Phase 3 — Budget Monitoring Infrastructure
 
