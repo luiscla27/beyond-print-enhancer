@@ -1403,6 +1403,28 @@ div[style*="z-index: 20000"] label {
   border-left: 3px solid ${TOKENS.ember};
   padding-left: 8px;
 }
+/* BEYOND-20 (track beyond20_success_confirmation): the AI-settings dialog's own
+ * confirmation line, which is a live region INSIDE the dialog and therefore cannot be a
+ * toast — the toast lane sits at z-index 800 (js/ui_theme.js's .be-feedback) while
+ * .be-modal-overlay sits at 100000 (js/print_styles.js:1596), so a toast raised from an
+ * open modal is painted behind a 70%-black blurred overlay. The certified finding is that
+ * the dialog's confirmation was typographically identical to its static help text
+ * (.be-modal-hint = taupe 13px), so the state has to be carried by INK and WEIGHT, not by
+ * words: these two rules are the success mirror of the error recipe above, using the
+ * theme's own success ink (goldHi, the token the success toast tick already uses) and its
+ * error ink. The state hook is the data-be-save-state attribute set by js/ai_settings.js. */
+.be-ai-status-success {
+  color: ${TOKENS.goldHi} !important;
+  font-weight: 600;
+  border-left: 3px solid ${TOKENS.goldHi};
+  padding-left: 8px;
+}
+.be-ai-status-error {
+  color: ${TOKENS.ember} !important;
+  font-weight: 600;
+  border-left: 3px solid ${TOKENS.ember};
+  padding-left: 8px;
+}
 /* An invalid field is marked both for assistive tech (aria-invalid) and to the
  * eye — the same signal, not two. */
 .be-modal input[aria-invalid="true"],
@@ -2485,9 +2507,17 @@ body.hc-mode .be-context-menu-item[data-danger="true"]:hover,
 body.hc-mode .be-section-actions button[data-danger="true"]:hover,
 body.hc-mode .be-more-options-button[data-danger="true"]:hover,
 body.hc-mode .be-modal-message-error,
+body.hc-mode .be-ai-status-error,
 body.hc-mode .be-feedback-error .be-feedback-dismiss:hover,
 body.hc-mode .be-feedback-error .be-feedback-dismiss:focus-visible {
   color: var(--be-hc-ember) !important;
+}
+/* BEYOND-20: the success confirmation's HC reading. HC is a second reading of the SAME
+ * role families, never a subset (see the token block's own note), so a new success ink in
+ * the base theme owes an HC twin — hcGold is the family's lifted "light/highlight" value. */
+body.hc-mode .be-ai-status-success {
+  color: var(--be-hc-gold) !important;
+  border-left-color: var(--be-hc-gold);
 }
 body.hc-mode .be-layer-controls button[data-state="off"],
 body.hc-mode .be-layer-controls button[data-state="hidden"],
