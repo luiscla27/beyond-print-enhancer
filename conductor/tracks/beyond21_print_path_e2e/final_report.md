@@ -149,3 +149,11 @@ restores its `window.print` stub at the start of case 3 rather than in an `after
    in `beforeEach`/`afterEach`, otherwise a passing run hangs for two minutes.
 6. Marker counts must be asserted as **deltas**: boot's own layout load raises the same shared
    `.be-progress` lane, so an absolute `=== 1` passes or fails on someone else's timing.
+7. A red/green check that swaps the product file must restore the **working-tree copy**, never
+   `git checkout HEAD -- <file>`: that wipes uncommitted work silently, and in this session it did
+   (the review-pass edits to `js/controls.js` vanished mid-verification and were re-applied from the
+   diff). The scripts that survive in `temp/fleet/` copy the WIP aside and put it back.
+8. Fixture-creating instruments move later counts: after `npm run test:browser-gate:sharded` ran,
+   flag-gated unit cases stopped skipping (`byok_border_corpus` skips only while its generator run
+   directory is absent) and `npm test` went from 2241/7/30 to 2243/5/31 on unchanged product code.
+   Compare like for like, and say which run the numbers came from.
