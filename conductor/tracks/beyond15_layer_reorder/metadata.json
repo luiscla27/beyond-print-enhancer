@@ -51,10 +51,11 @@
   ],
   "delivery": {
     "commits": [
-      "d90fb61"
+      "d90fb61",
+      "7d7eebd"
     ],
     "pushed": false,
-    "note": "local commits only on the worktree's detached HEAD; the close-out commit hash is recorded in final_report.md §7"
+    "note": "local commits only on the worktree's detached HEAD; no push, force, or remote-writing verb was run"
   },
   "environment": {
     "os": "windows/amd64",
