@@ -1060,7 +1060,11 @@ async function applySettingsBundle(bundle, opts = {}) {
       window.UiPreferences &&
       typeof window.UiPreferences.write === "function"
     ) {
-      window.UiPreferences.write(bundle.uiPreferences.highContrast);
+      // AWAITED although the toggle fires and forgets: an import is a single
+      // operation, so the store write must land BEFORE the paint (otherwise the
+      // paint can report a state the store has not committed yet, and a caller
+      // that reads `be.ui` right after the import would still see the old value).
+      await Promise.resolve(window.UiPreferences.write(bundle.uiPreferences.highContrast));
       if (typeof window.UiPreferences.apply === "function") {
         window.UiPreferences.apply(bundle.uiPreferences.highContrast);
       }
