@@ -19,7 +19,7 @@ command + count in `verification.md`. Nothing was pushed.
 | AC-4 budget monitoring + YELLOW/RED interrupt & handoff | MET | `self-test` **6/6**; YELLOW exit **10**, RED exit **20**; SIGTERM exit **0**, escalation exit **4** |
 | AC-5 guard suite green (lint + unit + e2e) | **PARTIAL** | lint **exit 0**; e2e **5 passing**; unit **2236 passing / 30 failing / 7 pending** |
 | AC-6 all BEYOND ACs measured | MET | card **4/4** criteria measured |
-| AC-7 local commits only | MET | **0** remote branches contain HEAD; **2** (later 3) local commits |
+| AC-7 local commits only | MET | **0** remote branches contain HEAD — every commit on `beyond14_extension_reload` is local |
 
 | BEYOND-14 card criterion | Verdict | Vehicle |
 |---|---|---|

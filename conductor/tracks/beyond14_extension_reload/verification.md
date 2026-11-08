@@ -15,7 +15,7 @@
 | AC-4 | Builder token budgets monitored (poll every 3 turns); YELLOW/RED interrupt + handoff tested | **MET** | `node conductor/tracks/beyond14_extension_reload/tools/fleet_budget.js self-test` | **6/6 cases** pass (GREEN 0, YELLOW 10, YELLOW 10 at deep-yellow, RED 20, malformed rejected, no-agent rejected) |
 | AC-5 | Guard suite green in worktree: `npm run lint` + unit + e2e | **PARTIAL — 2 of 3 green, exact counts below** | `npm run lint` · `npx mocha --recursive test/unit test/e2e test/manifest.test.js` · `npx mocha test/browser_e2e/byok_settings_persistence_types.spec.js --timeout 900000` | lint **exit 0** (37 border-SVG checks, scripts hygiene OK) · unit **2236 passing / 30 failing / 7 pending** · BEYOND-14 e2e **5 passing (3m)** |
 | AC-6 | All BEYOND ACs measured (command + count), worktree integration-ready | **MET** | see §Card criteria | 4/4 card criteria measured |
-| AC-7 | Local commits only; no pushes | **MET** | `git branch -r --contains HEAD \| wc -l` · `git log --oneline a47f87a..HEAD \| wc -l` | **0** remote branches contain HEAD; **2** M-14 commits (`e0e095c`, `a59a9f0`) exist only locally; no `git push` was run in this session |
+| AC-7 | Local commits only; no pushes | **MET** | `git branch -r --contains HEAD \| wc -l` | **0** — no remote branch contains HEAD, so every M-14 commit on `beyond14_extension_reload` is local; no `git push` was run in this session |
 
 ## Card criteria (YouTrack BEYOND-14)
 
