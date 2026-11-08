@@ -9,7 +9,7 @@ per work unit, monitors their token budgets, and reports progress to the Orchest
 
 ## 2. Worktree
 
-- Worktree: `../dndbeyond-printenhance-23`
+- Worktree: `../dndbeyond-printenhance-beyond23`
 - Base ref: `master_nov04`
 - Local commits ONLY — never push to any remote
 
