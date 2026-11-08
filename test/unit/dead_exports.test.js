@@ -199,10 +199,18 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // seam (`js/boot.js`). ONE binding (`window.Boot = { boot }`), exactly like `window.AiBorder`
     // and `window.BorderRefine`: the module's only top-level assignment, and its product reader is
     // `js/main.js`, which calls `await window.Boot.boot()`. Live, with a real product caller.
-    assert.strictEqual(SUMMARY.directExports, 172, "direct `window.*` assignments");
+    // +2 (171 -> 173): BEYOND-23 (track beyond23_undo_stack) adds the undo depth/history surface.
+    // `window.undoHistory` is the label/timestamp PROJECTION the panel reads (the depth badge's
+    // tooltip and the dialog's list both come from it, so the two cannot disagree), and
+    // `window.showUndoHistory` is the panel's new "Undo History" row action. Both are `live` with
+    // product readers in js/controls.js — no annotation excuse applies to either, which is why the
+    // row was wired in the same commit. They are TWO seams and not one namespace deliberately: the
+    // read is data and the open is a surface, and the read has a second caller (the tooltip) that
+    // must not have to reach through a UI namespace.
+    assert.strictEqual(SUMMARY.directExports, 174, "direct `window.*` assignments");
     // 168 -> 169 with the same +1: `window.BorderRefine` is a module export (the module assigns
     // `window.BorderRefine = BorderRefine`, exactly like `window.AiBorder`), not a bare global.
-    assert.strictEqual(SUMMARY.moduleExports, 171, "of which module exports");
+    assert.strictEqual(SUMMARY.moduleExports, 173, "of which module exports");
     assert.strictEqual(SUMMARY.hostProperties, 1, "of which host-object properties");
     assert.ok(
       SUMMARY.namespaceMembers > 50,
