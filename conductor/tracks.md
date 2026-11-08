@@ -37,12 +37,12 @@
 ### beyond13_ai_network_error — M-13: AI network error handling (Manager; BEYOND-13)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md) registered in root `conductor/tracks.md`; parent fleet: fleet_delegation_beyond12_28. Worktree was created at Phase 1 but removed (2026-11-07) when Phase 2 (Manager agent spawn) did not start. Phases 2-6 pending. Worktree will be re-created at Phase 2 start.
+- **Status**: [ ] active — Phase 2 IN PROGRESS to integration-ready in this worktree. Manager track folder `conductor/tracks/beyond13_ai_network_error/` carries metadata.json, spec.md, plan.md, a 12-candidate deliberation (`deliberation/`, 6/6 ADOPTED), two Builder briefs/reports, the fleet budget + handoff tools (`tools/`), and `verification.md`. The card's product fix already shipped in `ac3c72f`; the gap was PROOF, so the two Builder units (B13-U1, B13-U2) added browser specs and fixed two real relay defects they exposed (429 was non-retryable; `Retry-After` never survived a real `Headers` instance).
 - **Owner**: agent session (Manager M-13, 2026-11-07)
 - **Issues**: BEYOND-13 (AI network error handling) — single issue
-- **Track folder**: `conductor/tracks/beyond13_ai_network_error/` (metadata.json, spec.md, plan.md)
+- **Track folder**: `conductor/tracks/beyond13_ai_network_error/` (metadata.json, spec.md, plan.md, verification.md, final_report.md)
 - **Target**: BEYOND-13 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04 (to be created at Phase 2 start).
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond13` (detached HEAD off `master_nov04`).
 
 ### beyond14_extension_reload — M-14: extension reload persistence (Manager; BEYOND-14)
 
