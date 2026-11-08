@@ -46,6 +46,284 @@ const shapePickerNotifyError = (msg) => {
 // one is processing) must be a no-op.
 let _uploadInFlight = false;
 
+/* ------------------------------------------------------------------------
+ * BEYOND-25 (track `beyond25_upload_lifecycle`) — the upload LIFECYCLE STATES.
+ *
+ * The card's finding is "upload lifecycle states not demonstrated (file-
+ * selection, placed, cancel-after-upload)". The automation existed; what did
+ * NOT exist was the exhibition: the button only went `disabled = true` while
+ * working, and nothing at all said which of the three states the flow was in.
+ * A state a user cannot see and a test cannot read is not a state.
+ *
+ * So the machine below is the deliverable (deliberation A2/B2/F1):
+ *   idle ─▶ selecting ─▶ processing ─▶ uploaded ─▶ placed
+ *                                     └─────────▶ cancelled   (cancel-after-upload)
+ *   any ──▶ error / idle (reset on the next modal open)
+ * Its transition TABLE is the contract — an edge that is absent is refused and
+ * counted, so a suite can assert "a shape is placed only from `uploaded`"
+ * rather than only "the attribute changed". It is projected onto the Custom
+ * tab's upload panel as `data-upload-state` inside a `role="status"`
+ * `aria-live="polite"` region, which is the house pattern for announced status
+ * (js/modals.js:83-84, js/activation_overlay.js:85-86).
+ *
+ * Module-scoped beside `_uploadInFlight` on purpose: the panel, the button and
+ * the grid refresh that own this flow all live in this file, so no new module,
+ * no `js/background.js` injected-file edit (the one file nearly every sibling
+ * BEYOND track touches) and no cross-track integration collision.
+ * ---------------------------------------------------------------------- */
+const UPLOAD_LIFECYCLE_STATES = Object.freeze([
+  "idle",
+  "selecting",
+  "processing",
+  "uploaded",
+  "placed",
+  "cancelled",
+  "error",
+]);
+
+/**
+ * The LEGAL edges, and only those. `idle → processing` is legal because
+ * `uploadFromFile` is a public, DOM-free entry point: a caller may drive the
+ * pipeline without opening the dialog. `cancelled → placed` and `idle → placed`
+ * are absent, and their absence is what the suite asserts.
+ */
+const UPLOAD_LIFECYCLE_EDGES = Object.freeze({
+  idle: ["selecting", "processing"],
+  selecting: ["processing", "cancelled", "idle"],
+  processing: ["uploaded", "cancelled", "error"],
+  uploaded: ["placed", "cancelled", "error", "selecting", "processing", "idle"],
+  placed: ["idle", "selecting"],
+  cancelled: ["idle", "selecting"],
+  error: ["idle", "selecting"],
+});
+
+/** Transition history is a bounded ring — enough for one user session. */
+const UPLOAD_LIFECYCLE_HISTORY_MAX = 32;
+
+const uploadLifecycle = {
+  state: "idle",
+  reason: "init",
+  sequence: 0,
+  rejected: 0,
+  lastRejected: null,
+  verb: "OK", // the picker's mode OK verb ("Add Shape" / "Switch Asset" / …)
+  staged: null, // {id,name,data} while `uploaded`: the shape awaiting placement
+  lastUpload: null, // {id,name} most recent upload this session (survives `placed`)
+  selectionAnchor: "", // selection to restore when the staged shape is discarded
+  error: null,
+  history: [], // [{sequence,from,state,reason}] newest last, capped
+};
+
+/** The user-facing copy for one state — the same string the suite reads. */
+function uploadLifecycleStatusText() {
+  const state = uploadLifecycle.state;
+  const name = uploadLifecycle.lastUpload ? uploadLifecycle.lastUpload.name : "";
+  if (state === "selecting") return "Choosing a file…";
+  if (state === "processing") return "Uploading…";
+  if (state === "uploaded") {
+    return `Uploaded “${name}” — staged. Press ${uploadLifecycle.verb} to place it, or Cancel upload to discard it.`;
+  }
+  if (state === "placed") return `Placed “${name}” on the sheet.`;
+  if (state === "cancelled") {
+    return uploadLifecycle.reason === "discard"
+      ? "Upload cancelled — the staged shape was removed from your custom shapes."
+      : "Upload cancelled — nothing was added.";
+  }
+  if (state === "error") return "Upload failed — try a different image.";
+  return "No file selected yet.";
+}
+
+/**
+ * Project the machine onto every open upload panel. Called on each transition
+ * AND after each grid re-render (the panel is rebuilt, the state is not).
+ */
+function syncUploadLifecycleDom() {
+  if (typeof document === "undefined" || !document.querySelectorAll) return;
+  const text = uploadLifecycleStatusText();
+  document.querySelectorAll(".be-upload-status").forEach((node) => {
+    node.setAttribute("data-upload-state", uploadLifecycle.state);
+    node.setAttribute("data-upload-reason", uploadLifecycle.reason || "");
+    node.textContent = text;
+  });
+  document.querySelectorAll('[data-upload-action="cancel-upload"]').forEach((btn) => {
+    const armed = uploadLifecycle.state === "uploaded";
+    btn.style.display = armed ? "inline-block" : "none";
+    btn.disabled = !armed;
+  });
+}
+
+/**
+ * The ONE transition function. Returns the state the machine is in afterwards —
+ * which is the requested one only when the edge is legal.
+ */
+function setUploadLifecycleState(next, reason) {
+  const from = uploadLifecycle.state;
+  if (!UPLOAD_LIFECYCLE_STATES.includes(next)) {
+    uploadLifecycle.rejected += 1;
+    uploadLifecycle.lastRejected = { from, to: String(next), why: "unknown-state" };
+    return from;
+  }
+  if (next === from) {
+    // Idempotent: re-entering the same state is not a transition (a second
+    // Upload click, or a re-render, must not inflate the history).
+    uploadLifecycle.reason = reason || uploadLifecycle.reason;
+    syncUploadLifecycleDom();
+    return from;
+  }
+  const legal = UPLOAD_LIFECYCLE_EDGES[from] || [];
+  if (!legal.includes(next)) {
+    uploadLifecycle.rejected += 1;
+    uploadLifecycle.lastRejected = { from, to: next, why: "illegal-edge" };
+    return from;
+  }
+  uploadLifecycle.state = next;
+  uploadLifecycle.reason = reason || "";
+  uploadLifecycle.sequence += 1;
+  uploadLifecycle.history.push({
+    sequence: uploadLifecycle.sequence,
+    from,
+    state: next,
+    reason: uploadLifecycle.reason,
+  });
+  if (uploadLifecycle.history.length > UPLOAD_LIFECYCLE_HISTORY_MAX) {
+    uploadLifecycle.history.splice(
+      0,
+      uploadLifecycle.history.length - UPLOAD_LIFECYCLE_HISTORY_MAX,
+    );
+  }
+  syncUploadLifecycleDom();
+  return next;
+}
+
+/**
+ * A fresh picker session starts at `idle`. An upload already in flight owns the
+ * machine: a second modal opening mid-flight must NOT rewind it (the pipeline's
+ * `uploaded` edge would then be refused) — the new panel projects what it finds.
+ */
+function resetUploadLifecycleForOpen(verb) {
+  uploadLifecycle.verb = verb || uploadLifecycle.verb;
+  if (uploadLifecycle.state === "processing") return;
+  uploadLifecycle.staged = null;
+  uploadLifecycle.selectionAnchor = "";
+  uploadLifecycle.error = null;
+  setUploadLifecycleState("idle", "modal-open");
+}
+
+/** The active character id, resolved the same way `uploadFromFile` writes it. */
+function _uploadCharacterId() {
+  const getCharacterId =
+    window.getCharacterId || (() => window.location.pathname.split("/").pop());
+  return getCharacterId() || "GLOBAL";
+}
+
+/**
+ * Cancel-after-upload (deliberation C1): discard the STAGED shape.
+ *
+ * It is a real, deterministic edge — not a race with the reader — because the
+ * shape is in the library by the time this is reachable. Both records the
+ * upload wrote are unwound and BOTH removals are counted, so the claim is a
+ * length-before/length-after measurement rather than an assertion:
+ *   - the library row, through the new `Storage.deleteCustomShape`;
+ *   - the layout mirror (`layout.customShapes`), which `uploadFromFile` pushes.
+ * The picker's own **Cancel** is untouched: it stays library-only (the shipped
+ * `custom_upload_templates_ux_20260909` C-1 contract). Cancel ≠ destructive.
+ *
+ * @returns {Promise<null|{id:string,name:string,removedLibrary:number,removedMirror:number}>}
+ */
+async function discardStagedUpload() {
+  const staged = uploadLifecycle.staged;
+  if (!staged || !staged.id) return null;
+  const Storage = window.__DDBStorage || {};
+  try {
+    let removedLibrary = 0;
+    if (typeof Storage.deleteCustomShape === "function") {
+      await Storage.deleteCustomShape(staged.id);
+      removedLibrary = 1;
+    } else if (typeof window.safeLog === "function") {
+      window.safeLog(
+        "warn",
+        "[DDB Print Enhance] storage has no deleteCustomShape — the library row was kept",
+      );
+    }
+    let removedMirror = 0;
+    if (
+      typeof Storage.loadLayout === "function" &&
+      typeof Storage.saveLayout === "function"
+    ) {
+      const characterId = _uploadCharacterId();
+      const layout = await Storage.loadLayout(characterId);
+      if (layout && Array.isArray(layout.customShapes)) {
+        const before = layout.customShapes.length;
+        const kept = layout.customShapes.filter((s) => !s || s.id !== staged.id);
+        if (kept.length !== before) {
+          layout.customShapes = kept;
+          await Storage.saveLayout(characterId, layout);
+          removedMirror = before - kept.length;
+        }
+      }
+    }
+    const lm = window.PeDom ? window.PeDom().getLayerManager() : null;
+    if (lm) lm.refreshUI();
+    uploadLifecycle.staged = null;
+    uploadLifecycle.lastUpload = { id: staged.id, name: staged.name };
+    setUploadLifecycleState("cancelled", "discard");
+    return {
+      id: staged.id,
+      name: staged.name,
+      removedLibrary,
+      removedMirror,
+    };
+  } catch (err) {
+    uploadLifecycle.error = err && err.message ? err.message : String(err);
+    setUploadLifecycleState("error", "discard-failed");
+    if (typeof window.safeLog === "function") {
+      window.safeLog("error", "[DDB Print Enhance] Cancel upload failed:", err);
+    }
+    return null;
+  }
+}
+
+/** Frozen read-only snapshot of the machine (deliberation F1). */
+function uploadLifecycleSnapshot() {
+  return Object.freeze({
+    state: uploadLifecycle.state,
+    reason: uploadLifecycle.reason,
+    sequence: uploadLifecycle.sequence,
+    rejected: uploadLifecycle.rejected,
+    lastRejected: uploadLifecycle.lastRejected
+      ? Object.freeze({ ...uploadLifecycle.lastRejected })
+      : null,
+    verb: uploadLifecycle.verb,
+    staged: uploadLifecycle.staged
+      ? Object.freeze({
+          id: uploadLifecycle.staged.id,
+          name: uploadLifecycle.staged.name,
+        })
+      : null,
+    lastUpload: uploadLifecycle.lastUpload
+      ? Object.freeze({ ...uploadLifecycle.lastUpload })
+      : null,
+    error: uploadLifecycle.error,
+    history: Object.freeze(
+      uploadLifecycle.history.map((row) => Object.freeze({ ...row })),
+    ),
+  });
+}
+
+/**
+ * The published read path. It is CALLABLE (`ShapePicker.uploadLifecycle()`)
+ * because the `placed` state happens exactly as the modal closes, so the DOM is
+ * gone by the time anything can look; `.transition` is the machine's OWN
+ * transition function (not a test-only copy of it), so the enforcement the
+ * suite exercises is the enforcement the product runs.
+ */
+const uploadLifecycleSeam = () => uploadLifecycleSnapshot();
+uploadLifecycleSeam.snapshot = uploadLifecycleSnapshot;
+uploadLifecycleSeam.transition = setUploadLifecycleState;
+uploadLifecycleSeam.STATES = UPLOAD_LIFECYCLE_STATES;
+uploadLifecycleSeam.EDGES = UPLOAD_LIFECYCLE_EDGES;
+
+
 /** Resolve the active layer manager + active layer id (add/switch guard). */
 function _layerManager() {
   return window.PeDom
@@ -114,6 +392,10 @@ function showAssetPickerModal(opts = {}) {
 
   return new Promise((resolve) => {
     const categories = parseAssets(ASSET_LIST);
+    // BEYOND-25: a fresh picker session starts the visible upload lifecycle at
+    // `idle` and adopts THIS mode's OK verb — the status line names the action
+    // the user must press to place a staged shape.
+    resetUploadLifecycleForOpen(MODE_OK_VERBS[mode]);
     const overlay = document.createElement("div");
     overlay.className = "be-modal-overlay";
 
@@ -638,6 +920,52 @@ function showAssetPickerModal(opts = {}) {
           uploadBtn.className = "be-modal-button";
           uploadBtn.style.cssText =
             "background: #0056b3; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;";
+          // BEYOND-25: the visible lifecycle STATUS region — the surface the
+          // card says was never demonstrated. `role="status"` +
+          // `aria-live="polite"` is the house pattern for announced status
+          // (js/modals.js:83-84), and `data-upload-state` carries the machine's
+          // own vocabulary so a suite reads the STATE rather than parsing copy.
+          // The machine re-projects onto this node on every transition AND the
+          // node is re-created (re-projected from the machine) on every grid
+          // re-render, so a state cannot be lost by a refresh.
+          const uploadStatus = document.createElement("div");
+          uploadStatus.className = "be-upload-status";
+          uploadStatus.setAttribute("role", "status");
+          uploadStatus.setAttribute("aria-live", "polite");
+          uploadStatus.setAttribute("data-upload-state", uploadLifecycle.state);
+          uploadStatus.setAttribute(
+            "data-upload-reason",
+            uploadLifecycle.reason || "",
+          );
+          uploadStatus.textContent = uploadLifecycleStatusText();
+          uploadStatus.style.cssText =
+            "font-size: 12px; color: #ccc; margin-top: 8px; text-align: center; max-width: 340px;";
+
+          // BEYOND-25 / cancel-after-upload (deliberation C1): a DISTINCT,
+          // discard-shaped affordance, armed ONLY in the `uploaded` state. The
+          // picker's own Cancel button stays library-only — this one is the
+          // deliberate, named act of unwinding both records the upload wrote.
+          const cancelUploadBtn = document.createElement("button");
+          cancelUploadBtn.type = "button";
+          cancelUploadBtn.className = "be-modal-button be-upload-cancel";
+          cancelUploadBtn.dataset.uploadAction = "cancel-upload";
+          cancelUploadBtn.textContent = "Cancel upload";
+          cancelUploadBtn.title = "Discard the shape you just uploaded";
+          cancelUploadBtn.style.cssText =
+            "background: transparent; color: #d98a8a; padding: 6px 14px; border: 1px solid #6a3a3a; border-radius: 4px; cursor: pointer; margin-top: 8px;";
+          cancelUploadBtn.onclick = async () => {
+            if (uploadLifecycle.state !== "uploaded") return; // only the armed edge
+            const discarded = await discardStagedUpload();
+            if (!discarded) return; // discard failed → machine is in `error`
+            selectedAsset = uploadLifecycle.selectionAnchor || "";
+            await renderAssets("custom");
+            collapseToSingleSelection();
+            updateOkState();
+            window.showFeedback(
+              `Upload cancelled — “${discarded.name}” was removed from your custom shapes.`,
+            );
+          };
+
           // C-1 / AC-1 (custom_upload_templates_ux_20260909): upload keeps
           // the modal OPEN — save to the library, refresh ONLY the Custom
           // grid, preselect the uploaded shape (OK enables per the
@@ -648,9 +976,24 @@ function showAssetPickerModal(opts = {}) {
           if (uploadBusy) return; // second click while busy: no-op
           uploadBusy = true;
           uploadBtn.disabled = true;
+          // BEYOND-25: `selecting` is the state the card names that had NO
+          // representation at all — it lasts from this click until a file is
+          // chosen, the dialog is dismissed, or the compression prompt is
+          // declined. The pre-upload selection is captured as an anchor so a
+          // discard puts the grid back exactly where it was.
+          uploadLifecycle.selectionAnchor = selectedAsset || "";
+          setUploadLifecycleState("selecting", "upload-clicked");
           try {
             const shape = await uploadShapeFromDisk();
-            if (!shape) return; // user cancelled compression / dismissed — unchanged
+            if (!shape) {
+              // null = the dialog was dismissed (the pipeline never started, so
+              // the machine is still `selecting`) OR the user declined
+              // compression (the pipeline itself already recorded `cancelled`).
+              if (uploadLifecycle.state === "selecting") {
+                setUploadLifecycleState("idle", "dialog-dismissed");
+              }
+              return;
+            }
             // Preselect by DATA identity (name/id collisions never drive it);
             // most-recent instance wins if the same data already existed.
             selectedAsset = shape.data;
@@ -671,6 +1014,14 @@ function showAssetPickerModal(opts = {}) {
           }
         };
           uploadContainer.appendChild(uploadBtn);
+          uploadContainer.appendChild(cancelUploadBtn);
+          uploadContainer.appendChild(uploadStatus);
+          // The panel is rebuilt on every render, so re-arm the affordance from
+          // the machine (a state is never inferred from a stale node).
+          if (uploadLifecycle.state !== "uploaded") {
+            cancelUploadBtn.style.display = "none";
+            cancelUploadBtn.disabled = true;
+          }
 
           const helpText = document.createElement("div");
           helpText.textContent =
@@ -917,6 +1268,21 @@ function showAssetPickerModal(opts = {}) {
 
     okBtn.onclick = () => {
       if (okBtn.disabled) return; // Enter/click while disabled is a no-op
+      // BEYOND-25: `placed` is the third state on the card. It is recorded
+      // BEFORE the modal resolves, because the overlay is removed in the same
+      // click — the snapshot getter is what makes it observable afterwards.
+      // The edge exists only from `uploaded`; a `cancelled` or `idle` machine
+      // cannot reach it (the table refuses it), and a discard has already put
+      // the selection back to the pre-upload anchor so OK is disabled anyway.
+      if (
+        !styleMode &&
+        uploadLifecycle.state === "uploaded" &&
+        uploadLifecycle.staged &&
+        selectedAsset === uploadLifecycle.staged.data
+      ) {
+        uploadLifecycle.staged = null; // consumed by the placement
+        setUploadLifecycleState("placed", "ok-placed");
+      }
       closeModal(
         styleMode ? { style: selectedStyle } : { assetPath: selectedAsset },
       );
@@ -1034,8 +1400,9 @@ async function uploadFromFile(file) {
   _uploadInFlight = true;
   const ImageProcessor = window.ImageProcessor || {};
   const Storage = window.__DDBStorage || {};
-  const getCharacterId =
-    window.getCharacterId || (() => window.location.pathname.split("/").pop());
+  // BEYOND-25: `processing` is entered HERE rather than in the click handler so
+  // the DOM-free entry point cannot skip a state a caller/test relies on.
+  setUploadLifecycleState("processing", "file-chosen");
   try {
     const base64 = await ImageProcessor.processImage(file);
     const shapeId = `custom-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
@@ -1044,7 +1411,7 @@ async function uploadFromFile(file) {
 
     await Storage.saveCustomShape(customShape);
 
-    const characterId = getCharacterId() || "GLOBAL";
+    const characterId = _uploadCharacterId();
     const layout = await Storage.loadLayout(characterId);
     if (layout) {
       if (!layout.customShapes) layout.customShapes = [];
@@ -1055,11 +1422,22 @@ async function uploadFromFile(file) {
     const lm = window.PeDom ? window.PeDom().getLayerManager() : null;
     if (lm) lm.refreshUI();
 
+    // BEYOND-25: the shape is now staged in BOTH records the discard unwinds,
+    // so `uploaded` is the state in which "cancel-after-upload" is reachable
+    // deterministically instead of racing the reader.
+    uploadLifecycle.staged = customShape;
+    uploadLifecycle.lastUpload = { id: customShape.id, name: customShape.name };
+    uploadLifecycle.error = null;
+    setUploadLifecycleState("uploaded", "library-saved");
+
     return customShape;
   } catch (err) {
     if (err && err.message === "User cancelled compression") {
+      setUploadLifecycleState("cancelled", "compression-cancelled");
       return null; // abort before persist/refresh
     }
+    uploadLifecycle.error = err && err.message ? err.message : String(err);
+    setUploadLifecycleState("error", "pipeline-failed");
     throw err;
   } finally {
     _uploadInFlight = false;
@@ -1124,6 +1502,15 @@ const ShapePicker = {
   showAssetPickerModal,
   uploadShapeFromDisk,
   uploadFromFile,
+  // Test seam (BEYOND-25, track `beyond25_upload_lifecycle`, deliberation F1):
+  // `ShapePicker.uploadLifecycle()` returns a frozen snapshot of the upload
+  // lifecycle machine, and it is callable because `placed` happens exactly as
+  // the modal closes — the DOM is gone by the time anything can look. Attached:
+  // `.transition` (the machine's OWN transition function, so a suite exercises
+  // the shipped enforcement instead of a copy), `.STATES`, `.EDGES`.
+  // Readers: test/unit/upload_lifecycle.test.js and
+  // test/browser_e2e/upload_lifecycle_states.spec.js.
+  uploadLifecycle: uploadLifecycleSeam,
 };
 if (typeof module !== "undefined" && module.exports) {
   module.exports = ShapePicker;
