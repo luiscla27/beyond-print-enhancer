@@ -8,7 +8,7 @@
   "deliberation": "inherited_per_ac (single-issue Manager; per-AC Builder verdict from orchestrator deliberation B)",
   "created": "2026-11-07",
   "completed": null,
-  "status": "ACTIVE",
+  "status": "ACTIVE — Phase 2 executed; delivered integration-ready with AC-5 OPEN (handoff, see final_report.md)",
   "goal": "Deliver BEYOND-15 (layer reorder drag-and-drop) to integration-ready state in its own worktree off master_nov04. Spawn Builders per per-AC unit, monitor Builder token budgets, generate handoff MDs on YELLOW/RED, report progress to the Orchestrator via fleet_progress.jsonl.",
   "issues": [],
   "acceptance_criteria": {
@@ -23,10 +23,26 @@
       "AC-7": "Local commits only; no pushes"
     }
   },
+  "acceptance_status": {
+    "AC-1": "MET — 10 tracked track files incl. the 3 required",
+    "AC-2": "MET — 1 registry entry, status amended (beyond12 cross-track edit reverted)",
+    "AC-3": "MET for the JSONL half (7 units logged, schema-validated); Builder half DISPOSITIONED — no external Builder spawned (candidate C not selected), reasons in deliberation/ac_dispositions.md",
+    "AC-4": "MET — GREEN/YELLOW/RED proven on fixtures (exit 0/2/3, 5/5-section handoffs, RED marked RED-INTERRUPT); real-log run state=GREEN 76.7% of soft, acs_done=6/7",
+    "AC-5": "OPEN — npm run lint exit 0; npm test 2236 passing/7 pending/30 failing (all pre-existing, attributed); owning e2e spec 7/7; layer-family e2e 38 passing/1 failing (pre-existing); full 88-spec sweep not completable here (>=3.3h)",
+    "AC-6": "MET — 7/7 card cases through the row keydown path; 0 product/test files changed vs a47f87a",
+    "AC-7": "MET — local commits on the worktree's detached HEAD; no push verb run"
+  },
   "evidence": {
     "registry": "conductor/tracks.md entry beyond15_layer_reorder",
-    "worktree": "../dndbeyond-printenhance-15",
-    "progress_log": "fleet_progress.jsonl"
+    "worktree": "../dndbeyond-printenhance-beyond15",
+    "progress_log": "temp/fleet/fleet_progress.jsonl",
+    "deliberation": "conductor/tracks/beyond15_layer_reorder/deliberation/ (6 files)",
+    "verification": "conductor/tracks/beyond15_layer_reorder/verification.md",
+    "final_report": "conductor/tracks/beyond15_layer_reorder/final_report.md",
+    "instruments": [
+      "conductor/tracks/beyond15_layer_reorder/tools/fleet_budget_handoff.js",
+      "conductor/tracks/beyond15_layer_reorder/tools/append_progress.js"
+    ]
   },
   "non_goals": [
     "This Manager does NOT implement product code directly — Builders do, in the worktree only",
@@ -34,8 +50,11 @@
     "This Manager does NOT push to any remote"
   ],
   "delivery": {
-    "commits": [],
-    "pushed": false
+    "commits": [
+      "d90fb61"
+    ],
+    "pushed": false,
+    "note": "local commits only on the worktree's detached HEAD; the close-out commit hash is recorded in final_report.md §7"
   },
   "environment": {
     "os": "windows/amd64",
