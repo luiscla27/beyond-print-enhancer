@@ -3,14 +3,14 @@
   "provenance": {
     "produced_by": "node scripts/gen_spec_inventory.js",
     "collects_with": "mocha test/browser_e2e --recursive --dry-run --reporter json",
-    "measured_at": "2026-11-07",
+    "measured_at": "2026-11-08",
     "tracked_by": "vendor/conductor/tracks/gate_coverage_20260912 (Phase 0 deliverable; asserted by AC-3)",
     "pending_is_runtime": "A dry run CANNOT see the pending set: the flag-gated capture/probe specs skip at RUNTIME (this.skip() inside the test body), so `stats.pending` is 0 here — MEASURED. The pending expectation lives beside this file in spec_pending.json, read from a REAL run."
   },
   "expected": {
-    "loaded_js_files": 94,
-    "spec_files": 88,
-    "tests_collected": 453
+    "loaded_js_files": 95,
+    "spec_files": 89,
+    "tests_collected": 458
   },
   "spec_files": [
     {
@@ -32,6 +32,10 @@
     {
       "file": "beyond18_activation_overlay_repro.spec.js",
       "tests": 3
+    },
+    {
+      "file": "beyond21_print_path_e2e.spec.js",
+      "tests": 5
     },
     {
       "file": "border_picker_base.spec.js",
