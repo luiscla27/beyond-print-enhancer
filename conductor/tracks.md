@@ -77,12 +77,12 @@
 ### beyond21_print_path_e2e — M-21: print path e2e (Manager; BEYOND-21)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md) registered in root `conductor/tracks.md`; parent fleet: fleet_delegation_beyond12_28. Worktree was created at Phase 1 but removed (2026-11-07) when Phase 2 (Manager agent spawn) did not start. Phases 2-6 pending. Worktree will be re-created at Phase 2 start.
+- **Status**: [x] integration-ready (2026-11-08) — BEYOND-21 delivered in worktree `dndbeyond-printenhance-beyond21`: deliberation recorded (5 closure candidates, 3 completion-copy options), product gap closed (print session now reports completion/error), always-on e2e spec presses the shipped PRINT control and measures the paper through pdf.js. Evidence: `verification.md` (command + count per AC), `final_report.md`, `deliberation/`. Parent fleet: fleet_delegation_beyond12_28.
 - **Owner**: agent session (Manager M-21, 2026-11-07)
 - **Issues**: BEYOND-21 (print path e2e) — single issue
-- **Track folder**: `conductor/tracks/beyond21_print_path_e2e/` (metadata.json, spec.md, plan.md)
+- **Track folder**: `conductor/tracks/beyond21_print_path_e2e/` (metadata.json, spec.md, plan.md, verification.md, final_report.md, deliberation/)
 - **Target**: BEYOND-21 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04 (to be created at Phase 2 start).
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond21`.
 
 ### beyond22_canvas_filters — M-22: Canvas Filters surface (Manager; BEYOND-22)
 
