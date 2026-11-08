@@ -1,0 +1,80 @@
+{
+  "track": "beyond14_extension_reload",
+  "manager": "M-14",
+  "issue": "BEYOND-14",
+  "deliberation": "OSD",
+  "run_at": "2026-11-08",
+  "base_commit": "a47f87a",
+  "branch": "beyond14_extension_reload",
+  "decision": {
+    "question": "How does M-14 discharge metadata AC-1..AC-7 and the BEYOND-14 card's 4 criteria as measured facts, given the product code and its reload-persistence spec already exist on the base commit?",
+    "adopted": ["candidate_a_measure_only", "candidate_c_gate_naming"],
+    "rejected": ["candidate_b_literal_merge", "candidate_d_full_matrix"],
+    "ledger": "deliberation/counterfactual_ledger.md"
+  },
+  "card_criteria": {
+    "source": "temp/scratch/yt_beyond14.json (description field, YouTrack BEYOND-14)",
+    "items": [
+      "E2E test byok_settings_persistence.spec.js extended to cover: custom shapes, border selections, layer visibility states, template selections",
+      "All customization types persist across chrome.runtime.reload()",
+      "Undo stack survives reload (or is correctly cleared with notification)",
+      "Gate G-PERSIST passes for all customization types"
+    ]
+  },
+  "measured_facts": [
+    {
+      "id": "F1",
+      "fact": "The sibling spec covers all four customization types named by the card, plus the undo criterion (5 cases).",
+      "evidence": "test/browser_e2e/byok_settings_persistence_types.spec.js:76 (custom shape), :119 (border selection), :154 (layer state / Screen-only), :201 (template), :241 (undo stack 0-deep + boot-restore toast)"
+    },
+    {
+      "id": "F2",
+      "fact": "The card names byok_settings_persistence.spec.js; that file holds 6 credential-only cases.",
+      "evidence": "test/browser_e2e/byok_settings_persistence.spec.js:82-192"
+    },
+    {
+      "id": "F3",
+      "fact": "The credential spec is a shared-page, ordered, stateful suite (one page booted in before).",
+      "evidence": "test/browser_e2e/byok_settings_persistence.spec.js:41-49"
+    },
+    {
+      "id": "F4",
+      "fact": "The types spec is page-per-case: each case boots and closes its own page.",
+      "evidence": "test/browser_e2e/byok_settings_persistence_types.spec.js:76-113, :119-149, :154-196, :201-236, :241-315"
+    },
+    {
+      "id": "F5",
+      "fact": "A stale-toast race was already measured in a full-file run and fixed by arming the observer before the content script boots.",
+      "evidence": "test/browser_e2e/byok_settings_persistence_types.spec.js:262-289 (the 'MEASURED 2026-10-26 both ways' note)"
+    },
+    {
+      "id": "F6",
+      "fact": "The per-file npm-alias roster guard counts aliases (pinned at 44), not test cases, so a title rename is invisible to it.",
+      "evidence": "test/unit/e2e_plumbing_guard.test.js:196"
+    },
+    {
+      "id": "F7",
+      "fact": "spec_inventory.json records per-file counts only and is regenerable, so a title rename is invisible to it.",
+      "evidence": "test/browser_e2e/spec_inventory.json:65-67; scripts/gen_spec_inventory.js"
+    },
+    {
+      "id": "F8",
+      "fact": "The full browser matrix is 88 spec files, each booting a real Chromium against the live demo sheet.",
+      "evidence": "test/browser_e2e/*.spec.js (88 files); test/browser_e2e/_helpers/dom.js DEMO_URL"
+    },
+    {
+      "id": "F9",
+      "fact": "G-PERSIST is an existing, established gate vocabulary carried in e2e case titles elsewhere in the suite.",
+      "evidence": "test/browser_e2e/layer_print_visibility.spec.js:335, :695; test/browser_e2e/settings_export_import.spec.js:463"
+    },
+    {
+      "id": "F10",
+      "fact": "An archived track already cites the types spec (not the credential spec) as the BEYOND-14 reload-persistence regression vehicle, at 5 passing / 0 failing.",
+      "evidence": "conductor/archive/beyond09_layer_three_state/verification.md:27"
+    }
+  ],
+  "inherited_from_orchestrator": {
+    "deliberation": "candidate_b_builder_granularity.md (per-AC Builder units)",
+    "applies_to": "AC-3/AC-4 dispatch shape; this track adds the sub-verdict that measurement-only units are admissible because the card's implementation pre-exists on the base commit (ledger C4)"
+  }
+}

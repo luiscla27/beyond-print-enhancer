@@ -73,7 +73,7 @@ describe("AC-5 (BEYOND-14) reload persistence for every customization type (ux_q
   // ---------------------------------------------------------------------------
   // 1. CUSTOM SHAPES (js/shape_picker.js uploadFromFile -> Storage.saveCustomShape)
   // ---------------------------------------------------------------------------
-  it("a custom shape survives a reload — IndexedDB store + the layout record both read it back", async function () {
+  it("a custom shape survives a reload — IndexedDB store + the layout record both read it back (G-PERSIST)", async function () {
     const page = await bootPage(ctx);
     try {
       // The product's own save seam, with the exact payload uploadFromFile writes.
@@ -116,7 +116,7 @@ describe("AC-5 (BEYOND-14) reload persistence for every customization type (ux_q
   // ---------------------------------------------------------------------------
   // 2. BORDER SELECTIONS (js/ai_border.js -> Storage.saveCustomBorder)
   // ---------------------------------------------------------------------------
-  it("a custom border selection survives a reload — the reuse library reads it back", async function () {
+  it("a custom border selection survives a reload — the reuse library reads it back (G-PERSIST)", async function () {
     const page = await bootPage(ctx);
     try {
       const put = await contentCall(ctx, "saveBorderLibraryEntry", [
@@ -151,7 +151,7 @@ describe("AC-5 (BEYOND-14) reload persistence for every customization type (ux_q
   // ---------------------------------------------------------------------------
   // 3. LAYER STATES (the layout record: section order + the two AC-1 flags)
   // ---------------------------------------------------------------------------
-  it("layer state — a Screen-only mode on a shape layer — survives a reload", async function () {
+  it("layer state — a Screen-only mode on a shape layer — survives a reload (G-PERSIST)", async function () {
     const page = await bootPage(ctx);
     let layerId = null;
     try {
@@ -198,7 +198,7 @@ describe("AC-5 (BEYOND-14) reload persistence for every customization type (ux_q
   // ---------------------------------------------------------------------------
   // 4. TEMPLATE SELECTION (CatalogService.applyTemplate -> the layout record)
   // ---------------------------------------------------------------------------
-  it("a template application persists — its shapes/sections/borders are in the saved layout record after a reload", async function () {
+  it("a template application persists — its shapes/sections/borders are in the saved layout record after a reload (G-PERSIST)", async function () {
     const page = await bootPage(ctx);
     try {
       // applyTemplate("archer", true) is the product's own default-layout path
