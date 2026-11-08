@@ -5,10 +5,18 @@
   "parent": "fleet_delegation_beyond12_28",
   "tracked_issue": "BEYOND-13",
   "type": "manager",
-  "deliberation": "inherited_per_ac (single-issue Manager; per-AC Builder verdict from orchestrator deliberation B)",
+  "deliberation": "run (6 candidates, 6/6 ADOPTED) — see deliberation/candidates.md; inherited_per_ac settles unit GRANULARITY only (orchestrator deliberation B), this track's own six decisions are G..L",
+  "deliberation_verdicts": {
+    "G": "card-level ACs reconstructed from the card text + the shipped ac3c72f record + a measured coverage audit -> 4 B-ACs",
+    "H": "new browser-e2e spec driving the PRODUCT path (panel row -> prompt -> refusal -> Retry -> second dial) with a negative case and a dial count",
+    "I": "external reasonix.exe Builder session outside the repo, worktree via --add-dir; Builder writes files, Manager commits",
+    "J": "--metrics JSON per Builder run read every poll; YELLOW >= 120000 (80% of soft 150000), RED >= 240000; kill + Manager-written handoff; path exercised on a simulated Builder plus a real kill",
+    "K": "guard scope = npm run lint + full unit suite (pinned pre-existing red baseline) + the BEYOND-13 owning e2e specs, one spec per mocha process",
+    "L": "evidence = command + exit + count + tree oid per AC row in verification.md"
+  },
   "created": "2026-11-07",
-  "completed": null,
-  "status": "ACTIVE",
+  "completed": "2026-11-08",
+  "status": "INTEGRATION_READY",
   "goal": "Deliver BEYOND-13 (AI network error handling) to integration-ready state in its own worktree off master_nov04. Spawn Builders per per-AC unit, monitor Builder token budgets, generate handoff MDs on YELLOW/RED, report progress to the Orchestrator via fleet_progress.jsonl.",
   "issues": [],
   "acceptance_criteria": {
@@ -25,9 +33,19 @@
   },
   "evidence": {
     "registry": "conductor/tracks.md entry beyond13_ai_network_error",
-    "worktree": "../dndbeyond-printenhance-13",
-    "progress_log": "fleet_progress.jsonl"
+    "worktree": "C:/luiscla27/projects/dndbeyond-printenhance-beyond13",
+    "progress_log": "temp/fleet/fleet_progress.jsonl",
+    "verification": "conductor/tracks/beyond13_ai_network_error/verification.md (command + exit + count per AC row)",
+    "builder_reports": "conductor/tracks/beyond13_ai_network_error/builder_reports/B13-U1.md, B13-U2.md",
+    "handoffs": "conductor/tracks/beyond13_ai_network_error/prompts/handoff_B13-U1_20261108T174641Z.md, handoff_B13-U2_20261108T174641Z.md, handoff_interrupt_probe_20261108T174641Z.md",
+    "tools": "conductor/tracks/beyond13_ai_network_error/tools/fleet_budget_probe.js (YELLOW exit 1 / RED exit 2), tools/fleet_handoff.js (handoff MD from the JSONL log)",
+    "browser_specs": "test/browser_e2e/ai_network_retry.spec.js (4 cases), test/browser_e2e/ai_network_retry_after.spec.js (3 cases)",
+    "final_report": "conductor/tracks/beyond13_ai_network_error/final_report.md"
   },
+  "defects_found_by_this_track": [
+    "js/ai_layout.js parseResponse: a 429 was returned with retryable=false while the consumer documents rate_limit as retryable -> a real 429 offered the user NO Retry control (fixed, pinned in test/unit/ai_layout_schema.test.js)",
+    "js/ai_layout.js readRetryAfter: scanned Object.keys(headers) while the worker passes a real Headers instance -> the Retry-After hint never survived, so the `Retry in <n>s` label was unreachable from a real provider response (fixed, same pins)"
+  ],
   "non_goals": [
     "This Manager does NOT implement product code directly — Builders do, in the worktree only",
     "This Manager does NOT modify the Orchestrator's track folder",

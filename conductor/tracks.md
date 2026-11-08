@@ -38,11 +38,13 @@
 
 - **Created**: 2026-11-07
 - **Status**: [ ] active — Manager `M-13` **RUN 2** alive (PID 16936) in worktree `../dndbeyond-printenhance-beyond13` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
+- **Status**: [ ] active — Phase 2 IN PROGRESS to integration-ready in this worktree. Manager track folder `conductor/tracks/beyond13_ai_network_error/` carries metadata.json, spec.md, plan.md, a 12-candidate deliberation (`deliberation/`, 6/6 ADOPTED), two Builder briefs/reports, the fleet budget + handoff tools (`tools/`), and `verification.md`. The card's product fix already shipped in `ac3c72f`; the gap was PROOF, so the two Builder units (B13-U1, B13-U2) added browser specs and fixed two real relay defects they exposed (429 was non-retryable; `Retry-After` never survived a real `Headers` instance).
 - **Owner**: agent session (Manager M-13, 2026-11-07)
 - **Issues**: BEYOND-13 (AI network error handling) — single issue
-- **Track folder**: `conductor/tracks/beyond13_ai_network_error/` (metadata.json, spec.md, plan.md)
+- **Track folder**: `conductor/tracks/beyond13_ai_network_error/` (metadata.json, spec.md, plan.md, verification.md, final_report.md)
 - **Target**: BEYOND-13 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond13` (detached HEAD off `master_nov04`).
 
 ### beyond14_extension_reload — M-14: extension reload persistence (Manager; BEYOND-14)
 

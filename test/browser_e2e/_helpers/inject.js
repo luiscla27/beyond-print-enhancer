@@ -822,6 +822,18 @@ async function contentCall(ctx, name, args = []) {
             dialogs: document.querySelectorAll(".be-modal-overlay").length,
             previewOpen: Boolean(document.querySelector(".be-ai-preview-accept")),
             refusalText: (document.querySelector(".be-ai-refusal") || {}).textContent || "",
+            // BEYOND-13 / B-AC-4 (builder B13-U1). The refusal dialog's own controls, COUNTED:
+            // "exactly one Retry" and "no Retry at all" are two different claims and a
+            // `Boolean(querySelector(...))` cannot tell them apart, which is the shape a spec
+            // written against a dialog it never counted would take.
+            refusalCount: document.querySelectorAll(".be-ai-refusal").length,
+            retryCount: document.querySelectorAll(".be-ai-refusal-retry").length,
+            retryLabel: (document.querySelector(".be-ai-refusal-retry") || {}).textContent || "",
+            okCount: document.querySelectorAll(".be-ai-refusal-ok").length,
+            // The flow's OWN copy table, so a case can compare the rendered sentence against the
+            // module's string instead of re-typing it (the rot `AI_ARRANGE_REJECT_COPY` documents:
+            // a re-typed sentence and a drifted table are indistinguishable in a passing test).
+            errorCopy: (api && api.AI_ARRANGE_ERROR_COPY) || null,
             toast: Array.from(document.querySelectorAll(".be-feedback"))
               .map((n) => n.textContent)
               .join(" / "),
@@ -942,6 +954,84 @@ async function contentCall(ctx, name, args = []) {
           if (o.action === "settings") {
             await S.saveSettings({ provider: "openai", model: o.model || "gpt-4o-mini" });
             return { ok: true, settings: await S.loadSettings() };
+          }
+
+          // ---------------------------------------------------------------------------------
+          // BEYOND-13 / B-AC-4 (builder B13-U1, beyond13_ai_network_error): drive the PROMPT that
+          // the panel row opens, and read the refusal dialog's own controls.
+          //
+          // WHY THESE ARE ACTIONS ON THIS PROBE rather than a new probe: everything they need is
+          // already here — the two counters `count()` reports (`applies`/`saves`), the refusal
+          // reads, the flow's copy table — and a second probe would have to re-install the same
+          // spies to report the same numbers. The ROUTE they drive is the product's: `ask` types
+          // into the dialog `js/controls.js`'s row opened and presses its own Ask control. It never
+          // calls `arrangeWithAi` directly, which is what keeps the browser proof a proof of the
+          // shipped route rather than of the function underneath it.
+          // ---------------------------------------------------------------------------------
+          if (o.action === "ask") {
+            const input = document.getElementById("be-ai-instruction");
+            const askBtn = document.querySelector(".be-ai-ask");
+            if (!input || !askBtn) {
+              return Object.assign({ ok: false, why: "the prompt surface is not open" }, count());
+            }
+            // AC-5's target gate refuses BEFORE the network when Border design is on and no
+            // section is targeted (`js/ai_arrange.js:757`), so a case that wants the TRANSPORT's
+            // refusal has to switch it off — through the dialog's own control, exactly as
+            // `test/unit/ai_arrange.test.js:1463` does, never by calling past the dialog. Without
+            // this the dialog a case observes can be `border_target_required`, which is precisely
+            // the "a dialog from another cause" the vacancy guard exists to rule out.
+            let border = null;
+            if (o.border === false) {
+              const sw = document.getElementById("be-ai-cap-border");
+              if (!sw) return Object.assign({ ok: false, why: "no #be-ai-cap-border" }, count());
+              sw.checked = false;
+              sw.dispatchEvent(new Event("change", { bubbles: true }));
+              border = false;
+            }
+            input.value = String(o.instruction || "");
+            // The counters are per-ASK, not per-world: `window.__AI_E2E` outlives a case, so a
+            // stale count would make "a refusal applies nothing" unfalsifiable.
+            st.applies = 0;
+            st.saves = 0;
+            st.out = undefined;
+            askBtn.click();
+            return Object.assign(
+              { ok: true, instruction: input.value, border, clicked: true },
+              count(),
+            );
+          }
+
+          // Poll for the refusal dialog INSIDE the world. `o.expect` makes the poll wait for a
+          // SPECIFIC sentence, which is what lets a case that has just pressed Retry wait for the
+          // SECOND dialog rather than match the one still on screen from the first dial.
+          if (o.action === "refusal") {
+            const want = typeof o.expect === "string" ? o.expect : null;
+            const matches = () => {
+              const node = document.querySelector(".be-ai-refusal");
+              if (!node) return false;
+              return want === null ? true : node.textContent === want;
+            };
+            const seen = await new Promise((resolve) => {
+              const t0 = Date.now();
+              const tick = () => {
+                if (matches()) return resolve(true);
+                if (Date.now() - t0 > (o.timeoutMs || 30000)) return resolve(false);
+                setTimeout(tick, 50);
+              };
+              tick();
+            });
+            return Object.assign({ ok: seen, seen, out: st.out }, count());
+          }
+
+          // Press the RETRY control — the user's click, on the real button, nothing simulated.
+          if (o.action === "retry") {
+            const btn = document.querySelector(".be-ai-refusal-retry");
+            if (!btn) {
+              return Object.assign({ ok: false, why: "no .be-ai-refusal-retry to click" }, count());
+            }
+            const label = btn.textContent;
+            btn.click();
+            return Object.assign({ ok: true, label }, count());
           }
 
           // Phase 4 (measured defect, 2026-09-29). The gallery's first Muse round returned NOT MET

@@ -193,7 +193,25 @@ describe("AC-6 — the capture plumbing is shared and the roster stopped growing
     //
     // A `--grep` over the recursive run was considered and rejected for both on that ground; the
     // retired `verify0`..`verify4` aliases are unrelated and remain retired (asserted above).
-    const ROSTER_AFTER = 44;
+    // 44 -> 45, beyond13_ai_network_error / BEYOND-13 (builder B13-U1, 2026-11-08):
+    // `test:e2e:ainetwork` runs `ai_network_retry.spec.js`, the BROWSER PROOF of B-AC-4, and the
+    // roster's existing shape applies unchanged — a curated run per topic, not a duplicate of the
+    // glob. The reason it is a NAME and not a `--grep` is the same one the `byok*` aliases above
+    // give, with a sharper edge: every case in it patches `self.fetch` INSIDE the MV3 service
+    // worker (`serviceWorker.evaluate`) and plants a test key in the store, so its cases must not
+    // interleave with another file's store or relay assertions in the same context — the file also
+    // captures the provider request BODIES the worker sends, which a shared context would corrupt.
+    // A ONE-SPEC-PER-PROCESS rule is measured in this repo, which is exactly what a per-file alias
+    // guarantees and a grep over 89 files does not.
+    // 45 -> 46, beyond13_ai_network_error / BEYOND-13 (builder B13-U2, 2026-11-08):
+    // `test:e2e:ainetretryafter` runs `ai_network_retry_after.spec.js`, the BROWSER PROOF of
+    // B-AC-2's countdown leg (`Retry in <n>s`), and the roster's existing shape applies unchanged —
+    // a curated run per topic, not a duplicate of the glob. It is a NAME and not a `--grep` for the
+    // same reason as `ainetwork` directly above, plus one of its own: this file's PREMISE is a
+    // single header (`Retry-After`) carrying ONE number through the relay into the button's label,
+    // so it patches `self.fetch` inside the MV3 service worker and asserts the count of provider
+    // dials; a shared context or an interleaved case would corrupt both the count and the label.
+    const ROSTER_AFTER = 46;
     assert.strictEqual(
       perSpec.length,
       ROSTER_AFTER,
