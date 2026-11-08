@@ -47,12 +47,12 @@
 ### beyond14_extension_reload — M-14: extension reload persistence (Manager; BEYOND-14)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md) registered in root `conductor/tracks.md`; parent fleet: fleet_delegation_beyond12_28. Worktree was created at Phase 1 but removed (2026-11-07) when Phase 2 (Manager agent spawn) did not start. Phases 2-6 pending. Worktree will be re-created at Phase 2 start.
-- **Owner**: agent session (Manager M-14, 2026-11-07)
+- **Status**: [ ] active — Phase 2 IN PROGRESS in worktree `../dndbeyond-printenhance-beyond14`, local branch `beyond14_extension_reload` off base `a47f87a` (no remote; local commits only). Manager track folder `conductor/tracks/beyond14_extension_reload/` holds metadata.json, spec.md, plan.md, deliberation/, evidence; Builders are spawned per per-AC unit and each completed unit appends one line to `temp/fleet/fleet_progress.jsonl`.
+- **Owner**: agent session (Manager M-14, 2026-11-07 / 2026-11-08)
 - **Issues**: BEYOND-14 (extension reload persistence) — single issue
 - **Track folder**: `conductor/tracks/beyond14_extension_reload/` (metadata.json, spec.md, plan.md)
 - **Target**: BEYOND-14 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04 (to be created at Phase 2 start).
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond14`.
 
 ### beyond15_layer_reorder — M-15: layer reorder drag-and-drop (Manager; BEYOND-15)
 
