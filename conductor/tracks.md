@@ -17,9 +17,9 @@
 ### fleet_delegation_beyond12_28 — Fleet delegation orchestration: deliver BEYOND-12..28 via external agent fleets
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Phase 0 deliberation DONE (6 candidates ADOPTED, sealed: `deliberation/` holds candidates.md + 6 candidate files + evaluation_matrix.md + counterfactual_ledger.md); architecture documents written (metadata.json, spec.md, plan.md, prompts/orchestrator_prompt.md, reports/msf_youtrack_issue.md template for Phase 6 filing). **Phase 1 DONE (2026-11-07)**: 12 Manager tracks created + registered in root `conductor/tracks.md`; 12 worktrees off `master_nov04` verified at `4f42ce3` with measured proof. **Phase 2 INFRASTRUCTURE DONE (2026-11-07)**: 12 worktrees re-created at `a47f87a` off `master_nov04` with full `vendor/` (lanes.yaml, model_catalog/, relay/), `node_modules` junction, `reasonix.toml` (budget 150k/240k, bot disabled), `fleet_progress.jsonl` initialized; `verify_lanes.py` **PASSES in all 12 worktrees** (5 lane IDs resolve each). **Phase 2.5 DONE (2026-11-07)**: 12 external `reasonix` Manager processes launched (one per worktree, PIDs 11308/8668/2988/11824/11960/7440/11756/5988/12732/10088/3364/4200); each Manager reads its adapted prompt, runs OSD deliberation per-AC, then spawns Builders; progress logged to `fleet_progress.jsonl`. Phases 3-6 pending.
+- **Status**: [ ] active — Phase 0 deliberation DONE (6 candidates ADOPTED, sealed: `deliberation/` holds candidates.md + 6 candidate files + evaluation_matrix.md + counterfactual_ledger.md); architecture documents written (metadata.json, spec.md, plan.md, prompts/orchestrator_prompt.md, reports/msf_youtrack_issue.md template for Phase 6 filing). **Phase 1 DONE (2026-11-07)**: 12 Manager tracks created + registered; 12 worktrees off `master_nov04` verified. **Phase 2 INFRASTRUCTURE DONE (2026-11-07)**: 12 worktrees re-created at `a47f87a` with full `vendor/`, `node_modules`, `reasonix.toml` (budget 150k/240k), `fleet_progress.jsonl`; `verify_lanes.py` PASSES in all 12. **Phase 2.5 DONE (2026-11-07)**: 12 external `reasonix` Manager processes launched. **RUN 1 FAILED — measured 2026-11-08**: all 12 Managers exited 1 with an identical `.err` tail, `error: paused after 40 tool-call rounds (--max-steps)`, and `fleet_progress.jsonl` stayed 0 bytes in every worktree. The 40-round cap cannot fit the six-step brief (read brief + contract + run a sealed OSD deliberation + work + log + report); what survived was reconnaissance only (M-12/M-13/M-15 recon, M-14 recon, **M-27 a complete sealed deliberation**). A second wave was also truncated mid-HTTP-request at 10:44:28 / 10:47:12 because the launcher was not process-detached, so the fleet died with its launching shell. **RUN 2 LAUNCHED (2026-11-08 11:10)**: `temp/fleet/supervise_managers.py` patched to default `--max-steps 0` (no cap) and to spawn each Manager with `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`; 12 Managers relaunched (PIDs 17688/16936/15524/12480/5288/18084/11376/2952/16624/17532/17256/13348), all 12 confirmed alive with `steps=0` on the live command lines and detached from the launcher. A second external Manager (`builder_B13-U1`, pid 10980, `--max-steps 150`) confirms Managers are spawning their own Builders. Monitoring via `temp/fleet/monitor_fleet.py` → `monitor_ticks.jsonl` + `monitor_report.txt` (30s ticks, commits / progress bytes / out / err-growth per worktree). Phases 3-6 pending.
 - **Owner**: agent session (orchestrator, 2026-11-07)
-- **Issues**: BEYOND-12/13/14/15/20/21/22/23/24/25/26/27 — 12 distinct (BEYOND-28 is a duplicate of BEYOND-12, folded into M-12; no separate worktree)
+- **Issues**: BEYOND-12/13/14/15/20/21/22/23/24/25/26/27 — 12 distinct (BEYOND-28 is a duplicate of BEYOND-12, folded into M-12; no separate worktree). **Filed upstream 2026-11-08**: `MSF-473` (`MSF-FLEET-DELEGATION-STEP-CAP-AND-PROCESS-DETACH`) on the MSF tracker — the fleet-delegation skill's Manager contract caps itself out of its own task (no round-ceiling floor / no resumable-vs-failed exit code distinction) and does not require process detachment; both were produced by following the playbook, not by deviating from it. Three acceptance criteria are stated on the card.
 - **Track folder**: `conductor/tracks/fleet_delegation_beyond12_28/` (metadata.json, spec.md, plan.md, deliberation/ 7 files, prompts/, reports/)
 - **Target**: 12 BEYOND issues delivered to integration-ready state (ORCH-1..8 in metadata.json); budget protocol YELLOW ≥80% soft / RED ≥100% hard with interrupter-side handoff MDs; MSF YouTrack issue filed for fleet delegation as msf vendor-consumer default
 - **Execution protocol**: three-level external-agent hierarchy (Orchestrator → Managers → Builders), per-Manager git worktree off `master_nov04`, structured `fleet_progress.jsonl` log contract, collision-ordered sequential integration, local commits only (no pushes)
@@ -27,7 +27,7 @@
 ### beyond12_settings_export — M-12: settings export/import (Manager; BEYOND-12)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager process RUNNING (PID 11308) in worktree at `a47f87a` off `master_nov04`. Manager track folder in `conductor/tracks/beyond12_settings_export/` with metadata.json, spec.md, plan.md. Parent fleet: fleet_delegation_beyond12_28. Manager is running OSD deliberation per-AC, then will spawn Builders; progress logged to fleet_progress.jsonl.
+- **Status**: [ ] active — Manager `M-12` **RUN 2** alive (PID 17688) in worktree `../dndbeyond-printenhance-beyond12` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-12, 2026-11-07)
 - **Issues**: BEYOND-12 (settings export/import) — single issue; BEYOND-28 is a duplicate folded into the same Manager
 - **Track folder**: `conductor/tracks/beyond12_settings_export/` (metadata.json, spec.md, plan.md)
@@ -37,7 +37,7 @@
 ### beyond13_ai_network_error — M-13: AI network error handling (Manager; BEYOND-13)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager process RUNNING (PID 8668) in worktree at `a47f87a` off `master_nov04`. Manager track folder in `conductor/tracks/beyond13_ai_network_error/` with metadata.json, spec.md, plan.md. Parent fleet: fleet_delegation_beyond12_28. Manager is running OSD deliberation per-AC, then will spawn Builders; progress logged to fleet_progress.jsonl.
+- **Status**: [ ] active — Manager `M-13` **RUN 2** alive (PID 16936) in worktree `../dndbeyond-printenhance-beyond13` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-13, 2026-11-07)
 - **Issues**: BEYOND-13 (AI network error handling) — single issue
 - **Track folder**: `conductor/tracks/beyond13_ai_network_error/` (metadata.json, spec.md, plan.md)
@@ -47,7 +47,7 @@
 ### beyond14_extension_reload — M-14: extension reload persistence (Manager; BEYOND-14)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager process RUNNING (PID 2988) in worktree at `a47f87a` off `master_nov04`. Manager track folder in `conductor/tracks/beyond14_extension_reload/` with metadata.json, spec.md, plan.md. Parent fleet: fleet_delegation_beyond12_28. Manager is running OSD deliberation per-AC, then will spawn Builders; progress logged to fleet_progress.jsonl.
+- **Status**: [ ] active — Manager `M-14` **RUN 2** alive (PID 15524) in worktree `../dndbeyond-printenhance-beyond14` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-14, 2026-11-07)
 - **Issues**: BEYOND-14 (extension reload persistence) — single issue
 - **Track folder**: `conductor/tracks/beyond14_extension_reload/` (metadata.json, spec.md, plan.md)
@@ -57,7 +57,7 @@
 ### beyond15_layer_reorder — M-15: layer reorder drag-and-drop (Manager; BEYOND-15)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager process RUNNING (PID 11824) in worktree at `a47f87a` off `master_nov04`. Manager track folder in `conductor/tracks/beyond15_layer_reorder/` with metadata.json, spec.md, plan.md. Parent fleet: fleet_delegation_beyond12_28. Manager is running OSD deliberation per-AC, then will spawn Builders; progress logged to fleet_progress.jsonl.
+- **Status**: [ ] active — Manager `M-15` **RUN 2** alive (PID 12480) in worktree `../dndbeyond-printenhance-beyond15` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-15, 2026-11-07)
 - **Issues**: BEYOND-15 (layer reorder drag-and-drop) — single issue
 - **Track folder**: `conductor/tracks/beyond15_layer_reorder/` (metadata.json, spec.md, plan.md)
@@ -67,7 +67,7 @@
 ### beyond20_success_confirmation — M-20: success confirmation after Save (Manager; BEYOND-20)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager process RUNNING (PID 11960) in worktree at `a47f87a` off `master_nov04`. Manager track folder in `conductor/tracks/beyond20_success_confirmation/` with metadata.json, spec.md, plan.md. Parent fleet: fleet_delegation_beyond12_28. Manager is running OSD deliberation per-AC, then will spawn Builders; progress logged to fleet_progress.jsonl.
+- **Status**: [ ] active — Manager `M-20` **RUN 2** alive (PID 5288) in worktree `../dndbeyond-printenhance-beyond20` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-20, 2026-11-07)
 - **Issues**: BEYOND-20 (success confirmation after Save) — single issue
 - **Track folder**: `conductor/tracks/beyond20_success_confirmation/` (metadata.json, spec.md, plan.md)
@@ -77,7 +77,7 @@
 ### beyond21_print_path_e2e — M-21: print path e2e (Manager; BEYOND-21)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager process RUNNING (PID 7440) in worktree at `a47f87a` off `master_nov04`. Manager track folder in `conductor/tracks/beyond21_print_path_e2e/` with metadata.json, spec.md, plan.md. Parent fleet: fleet_delegation_beyond12_28. Manager is running OSD deliberation per-AC, then will spawn Builders; progress logged to fleet_progress.jsonl.
+- **Status**: [ ] active — Manager `M-21` **RUN 2** alive (PID 18084) in worktree `../dndbeyond-printenhance-beyond21` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-21, 2026-11-07)
 - **Issues**: BEYOND-21 (print path e2e) — single issue
 - **Track folder**: `conductor/tracks/beyond21_print_path_e2e/` (metadata.json, spec.md, plan.md)
@@ -87,7 +87,7 @@
 ### beyond22_canvas_filters — M-22: Canvas Filters surface (Manager; BEYOND-22)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager process RUNNING (PID 11756) in worktree at `a47f87a` off `master_nov04`. Manager track folder in `conductor/tracks/beyond22_canvas_filters/` with metadata.json, spec.md, plan.md. Parent fleet: fleet_delegation_beyond12_28. Manager is running OSD deliberation per-AC, then will spawn Builders; progress logged to fleet_progress.jsonl.
+- **Status**: [ ] active — Manager `M-22` **RUN 2** alive (PID 11376) in worktree `../dndbeyond-printenhance-beyond22` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-22, 2026-11-07)
 - **Issues**: BEYOND-22 (Canvas Filters surface) — single issue
 - **Track folder**: `conductor/tracks/beyond22_canvas_filters/` (metadata.json, spec.md, plan.md)
@@ -97,7 +97,7 @@
 ### beyond23_undo_stack — M-23: undo stack depth/history (Manager; BEYOND-23)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager process RUNNING (PID 5988) in worktree at `a47f87a` off `master_nov04`. Manager track folder in `conductor/tracks/beyond23_undo_stack/` with metadata.json, spec.md, plan.md. Parent fleet: fleet_delegation_beyond12_28. Manager is running OSD deliberation per-AC, then will spawn Builders; progress logged to fleet_progress.jsonl.
+- **Status**: [ ] active — Manager `M-23` **RUN 2** alive (PID 2952) in worktree `../dndbeyond-printenhance-beyond23` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-23, 2026-11-07)
 - **Issues**: BEYOND-23 (undo stack depth/history) — single issue
 - **Track folder**: `conductor/tracks/beyond23_undo_stack/` (metadata.json, spec.md, plan.md)
@@ -107,7 +107,7 @@
 ### beyond24_rotate_keyboard — M-24: rotate + keyboard-nudge (Manager; BEYOND-24)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager process RUNNING (PID 12732) in worktree at `a47f87a` off `master_nov04`. Manager track folder in `conductor/tracks/beyond24_rotate_keyboard/` with metadata.json, spec.md, plan.md. Parent fleet: fleet_delegation_beyond12_28. Manager is running OSD deliberation per-AC, then will spawn Builders; progress logged to fleet_progress.jsonl.
+- **Status**: [ ] active — Manager `M-24` **RUN 2** alive (PID 16624) in worktree `../dndbeyond-printenhance-beyond24` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-24, 2026-11-07)
 - **Issues**: BEYOND-24 (rotate + keyboard-nudge) — single issue
 - **Track folder**: `conductor/tracks/beyond24_rotate_keyboard/` (metadata.json, spec.md, plan.md)
@@ -117,7 +117,7 @@
 ### beyond25_upload_lifecycle — M-25: upload lifecycle states (Manager; BEYOND-25)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager process RUNNING (PID 10088) in worktree at `a47f87a` off `master_nov04`. Manager track folder in `conductor/tracks/beyond25_upload_lifecycle/` with metadata.json, spec.md, plan.md. Parent fleet: fleet_delegation_beyond12_28. Manager is running OSD deliberation per-AC, then will spawn Builders; progress logged to fleet_progress.jsonl.
+- **Status**: [ ] active — Manager `M-25` **RUN 2** alive (PID 17532) in worktree `../dndbeyond-printenhance-beyond25` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-25, 2026-11-07)
 - **Issues**: BEYOND-25 (upload lifecycle states) — single issue
 - **Track folder**: `conductor/tracks/beyond25_upload_lifecycle/` (metadata.json, spec.md, plan.md)
@@ -127,7 +127,7 @@
 ### beyond26_spells_ui — M-26: Spells UI Details (Manager; BEYOND-26)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager process RUNNING (PID 3364) in worktree at `a47f87a` off `master_nov04`. Manager track folder in `conductor/tracks/beyond26_spells_ui/` with metadata.json, spec.md, plan.md. Parent fleet: fleet_delegation_beyond12_28. Manager is running OSD deliberation per-AC, then will spawn Builders; progress logged to fleet_progress.jsonl.
+- **Status**: [ ] active — Manager `M-26` **RUN 2** alive (PID 17256) in worktree `../dndbeyond-printenhance-beyond26` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-26, 2026-11-07)
 - **Issues**: BEYOND-26 (Spells UI Details) — single issue
 - **Track folder**: `conductor/tracks/beyond26_spells_ui/` (metadata.json, spec.md, plan.md)
@@ -137,7 +137,7 @@
 ### beyond27_panel_real_estate — M-27: panel real-estate (Manager; BEYOND-27)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager process RUNNING (PID 4200) in worktree at `a47f87a` off `master_nov04`. Manager track folder in `conductor/tracks/beyond27_panel_real_estate/` with metadata.json, spec.md, plan.md. Parent fleet: fleet_delegation_beyond12_28. Manager is running OSD deliberation per-AC, then will spawn Builders; progress logged to fleet_progress.jsonl.
+- **Status**: [ ] active — Manager `M-27` **RUN 2** alive (PID 13348) in worktree `../dndbeyond-printenhance-beyond27` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-27, 2026-11-07)
 - **Issues**: BEYOND-27 (panel real-estate) — single issue
 - **Track folder**: `conductor/tracks/beyond27_panel_real_estate/` (metadata.json, spec.md, plan.md)
