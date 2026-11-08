@@ -34,6 +34,8 @@ Verification vehicles are named per step. Every claim in `verification.md` is a 
 
 **Phase 1 completion note (2026-11-07):** 12 Manager track folders created under `conductor/tracks/` (beyond12_settings_export … beyond27_panel_real_estate), each with metadata.json + spec.md + plan.md. 12 Manager rows registered in `conductor/tracks.md` Active section. 12 git worktrees already exist (created by prior session) at `4f42ce3 (detached HEAD)` = `master_nov04` HEAD — verified by `bash conductor/tracks/fleet_delegation_beyond12_28/temp/verify_worktrees.sh`. Orchestrator prompt exists at `prompts/orchestrator_prompt.md`. **Defect found and corrected:** plan.md / metadata.json / tracks.md 모두 "11"로 기재되어 있던 ORCH-1/ORCH-2 Manager 및 worktree 수를 실제 값인 12로 정정함. BEYOND-12..27은 12개 distinct 이슈이며, BEYOND-28은 BEYOND-12의 dup이라 별도 worktree가 없음 (M-12가 둘 다 담당).
 
+**Worktree cleanup note (2026-11-07):** Phase 2 (Manager agent spawn) never started — no external `reasonix` processes launched, no Manager track folders created in worktrees, no `fleet_progress.jsonl` generated. The 12 Phase 1 worktrees (beyond12..beyond27) were idle and cleaned up via `git worktree remove --force`. Worktrees will be re-created at Phase 2 start.
+
 ## Phase 2 — Manager Spawn & Initialization
 
 - [ ] 2.1 Spawn 12 Manager agents (external `reasonix` processes) — one per worktree
@@ -89,7 +91,7 @@ None yet.
 1. **BEYOND-12 = BEYOND-28** — tracked as a single issue; 12 Managers for BEYOND-12..27 (M-12 carries both BEYOND-12 and BEYOND-28; no 13th worktree)
 2. **Manager clustering** — deliberation will decide if BEYOND-22/24/25 cluster ("canvas/surface"), BEYOND-15/24 cluster ("drag/nudge"), etc.
 3. **Builder granularity** — deliberation will decide per-file vs per-AC vs per-layer
-4. **Worktree cleanup** — only on full track completion; partial completion preserves worktrees for resume
+4. **Worktree cleanup** — Phase 1 worktrees were created and verified but removed (2026-11-07) when Phase 2 did not start; worktrees will be re-created at Phase 2 start. On full track completion, `git worktree remove` for all 12; partial completion preserves worktrees for resume.
 5. **MSF YouTrack** — filing is in-scope; resolution is out-of-scope (MSF team owns it)
 6. **Token budget tooling** — uses existing `scripts/input_budget_report.py` (5-term floor, 8 findings); lane config from `vendor/lanes.yaml`
 7. **Interrupt mechanism** — `SIGUSR1` + handoff MD is the contract; agents must handle gracefully

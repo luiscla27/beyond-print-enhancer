@@ -3,13 +3,13 @@
   "id": "fleet_delegation_beyond12_28",
   "msf_key": "BEYOND-FLEET-20261107",
   "parent": null,
-  "tracked_issue": "BEYOND-12..28 (11 distinct: 12,13,14,15,20,21,22,23,24,25,26,27 \u00e2\u20ac\u201d BEYOND-28 is a dup of BEYOND-12)",
+  "tracked_issue": "BEYOND-12..28 (12 distinct: 12,13,14,15,20,21,22,23,24,25,26,27 \u00e2\u20ac\u201d BEYOND-28 is a dup of BEYOND-12)",
   "type": "orchestration",
   "deliberation": "required",
   "created": "2026-11-07",
   "completed": null,
   "status": "ACTIVE",
-  "goal": "Deliver BEYOND-12..28 (11 distinct issues) via a three-level external-agent fleet: this orchestrator steers 11 external Reasonix Manager agents (one per issue, each in its own git worktree off master_nov04), each Manager spams Builders per work unit; every agent with subordinates watches subordinate token budgets and on YELLOW (>=80% soft) interrupts the subordinate, generates a handoff MD, and hands a fresh session the resume; RED (>=100% hard) interrupts immediately. Filing an MSF YouTrack issue making this fleet delegation the default behavior of msf vendor consumers is in scope; its resolution is not.",
+  "goal": "Deliver BEYOND-12..28 (12 distinct issues) via a three-level external-agent fleet: this orchestrator steers 12 external Reasonix Manager agents (one per issue, each in its own git worktree off master_nov04), each Manager spams Builders per work unit; every agent with subordinates watches subordinate token budgets and on YELLOW (>=80% soft) interrupts the subordinate, generates a handoff MD, and hands a fresh session the resume; RED (>=100% hard) interrupts immediately. Filing an MSF YouTrack issue making this fleet delegation the default behavior of msf vendor consumers is in scope; its resolution is not. Phase 1 worktrees created and verified at 4f42ce3 (87 checks, 0 failures); removed 2026-11-07 when Phase 2 (Manager spawn) did not start. Worktrees will be re-created at Phase 2 start.",
   "issues": [
     {
       "id": "BEYOND-12",
