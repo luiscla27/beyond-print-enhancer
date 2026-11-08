@@ -5,7 +5,7 @@
   "parent": "fleet_delegation_beyond12_28",
   "tracked_issue": "BEYOND-27",
   "type": "manager",
-  "deliberation": "inherited_per_ac (single-issue Manager; per-AC Builder verdict from orchestrator deliberation B)",
+  "deliberation": "run_2026-11-08: Manager-level OSD deliberation, 6 decision points / 6 ADOPTED (deliberation/candidates.md, candidate_d1..d6, evaluation_matrix.md, counterfactual_ledger.md); D1-D5 own the product criteria and the Builder split, D6 owns this track's own evidence vehicle; inherits orchestrator deliberation B for per-AC Builder granularity",
   "created": "2026-11-07",
   "completed": null,
   "status": "ACTIVE",
@@ -20,13 +20,16 @@
       "AC-4": "Builder token budgets monitored (poll every 3 turns); YELLOW/RED interrupt + handoff tested",
       "AC-5": "Guard suite green in worktree: npm run lint + unit + e2e",
       "AC-6": "All BEYOND ACs measured (command + count), worktree integration-ready",
-      "AC-7": "Local commits only; no pushes"
+      "AC-7": "Local commits only; no pushes",
+      "_product_criteria_anchor": "see product_criteria below"
     }
   },
   "evidence": {
     "registry": "conductor/tracks.md entry beyond27_panel_real_estate",
-    "worktree": "../dndbeyond-printenhance-27",
-    "progress_log": "fleet_progress.jsonl"
+    "worktree": "../dndbeyond-printenhance-beyond27",
+    "progress_log": "fleet_progress.jsonl",
+    "builder_runs": "temp/fleet/builder_runs/*_metrics.json (each external run's own --metrics output)",
+    "baseline": "temp/fleet/baselines/ (lint + smoke + mocha counts measured on a pristine worktree at a47f87a)"
   },
   "non_goals": [
     "This Manager does NOT implement product code directly — Builders do, in the worktree only",
