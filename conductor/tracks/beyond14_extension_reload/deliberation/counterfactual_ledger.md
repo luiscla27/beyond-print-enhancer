@@ -63,3 +63,36 @@ external Builder is still a unit with an accountable owner and a JSONL line.
 **Recall condition — if a later reviewer requires implementation-shaped Builder units regardless:** re-cut
 the units at the phase-5 boundary (e.g. give the same Builder the failing case to fix, not just to run),
 and record the re-cut in `plan.md`.
+
+## C5 — Builder units re-cut from "write" to "measure" by a MEASURED host constraint (ACCEPTED, environment-forced)
+
+**What was tried first.** Unit `AC-4b` was dispatched as a write unit — an external `reasonix run`
+Builder whose whole task was a bounded four-title edit in
+`test/browser_e2e/byok_settings_persistence_types.spec.js` (max-steps 8, preset light,
+`--permission-mode acceptEdits`).
+
+**What happened (measured, twice).** The Builder booted, spent 12,730 tokens, read the file (7,619 tok
+prompt, then 12,730), issued the `edit_file` call — and the host refused it:
+*"Another session is writing to this workspace; this session will continue automatically when it is
+safe."* The worktree is under a **workspace lease** held by this Manager's own session, so an external
+Builder cannot write to the same worktree while the Manager is alive. First attempt was killed at the
+2-minute foreground limit with the file **unchanged** (`git status --porcelain test/browser_e2e/` → empty);
+second attempt reproduced the refusal and was killed by the Manager. No partial edit landed either time.
+
+**The re-cut.** Builder units became **read-only measurement units** — the Builder runs the vehicle and
+reports the count, which is exactly what Candidate A's baseline wants anyway. Measured both ways:
+`B-AC12` (three `ls`/`grep`/`wc` vehicles) **succeeded** — 14,545 tok, GREEN, counts `3 / 3 / 6` matching
+the Manager's own. `B-AC5` (the guard suite) was **refused differently**: `npm`/`npx` are not in the
+`reasonix run --permission-mode dontAsk` allow-list, so the Builder could not execute the verifier and
+said so instead of fabricating a count (17,025 tok, GREEN). The Manager therefore runs the guard suite
+itself and cites its own command output.
+
+**The AC-4b edit.** Blocked from delegation by the lease, so the Manager made the four-title edit directly
+— a recorded, bounded override of the "Managers never implement product code" non-goal: it is four test
+title strings, no assertion, and it is verified (`grep -c "(G-PERSIST)"` → 4; `git diff --stat` → 4
+insertions / 4 deletions; whole-file e2e 5 passing).
+
+**Recall condition — re-delegate the write units only if:** a future run gives Builders their own worktree
+(checkout) or starts the Manager with the lease released, **and** the guard-suite verifier binaries
+(`npm`, `npx`) are in the Builder's permission allow-list. Neither holds in this session.
+
