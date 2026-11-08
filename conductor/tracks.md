@@ -137,12 +137,12 @@
 ### beyond27_panel_real_estate — M-27: panel real-estate (Manager; BEYOND-27)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md) registered in root `conductor/tracks.md`; parent fleet: fleet_delegation_beyond12_28. Worktree was created at Phase 1 but removed (2026-11-07) when Phase 2 (Manager agent spawn) did not start. Phases 2-6 pending. Worktree will be re-created at Phase 2 start.
-- **Owner**: agent session (Manager M-27, 2026-11-07)
+- **Status**: [x] active — Phase 2 IN PROGRESS in worktree `C:/luiscla27/projects/dndbeyond-printenhance-beyond27` (off `master_nov04`, base `a47f87a`). Deliberation sealed 6/6 ADOPTED; BEYOND-27/AC-1..AC-4 landed with an always-on e2e spec (`test/browser_e2e/panel_real_estate.spec.js`, 6 passing). Evidence: `verification.md`; per-unit ledger: `temp/fleet/fleet_progress.jsonl`. Local commits only.
+- **Owner**: agent session (Manager M-27, 2026-11-07 → 2026-11-08)
 - **Issues**: BEYOND-27 (panel real-estate) — single issue
-- **Track folder**: `conductor/tracks/beyond27_panel_real_estate/` (metadata.json, spec.md, plan.md)
+- **Track folder**: `conductor/tracks/beyond27_panel_real_estate/` (metadata.json, spec.md, plan.md, deliberation/, verification.md, final_report.md)
 - **Target**: BEYOND-27 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04 (to be created at Phase 2 start).
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond27`.
 
 ### orchestrator_backlog_sweep_20261101 — ...
 
