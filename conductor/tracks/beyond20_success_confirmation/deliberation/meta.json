@@ -1,0 +1,31 @@
+{
+  "deliberation": "required",
+  "track": "beyond20_success_confirmation",
+  "issue": "BEYOND-20",
+  "date": "2026-11-07",
+  "decision": "Close BEYOND-20 with a state-tokened in-dialog confirmation on the AI-settings dialog's existing .be-ai-status live region (data-be-save-state + be-ai-status-success/-error classes + theme rules with hc-mode parity + role/aria-live flip + copy naming provider/model/key state), and with the Save-to-PC confirmation naming its artifact (filename + size). No new module, no new surface concept, no change to the pinned Save-to-Browser outcome toast.",
+  "adjudicator": "sealed judge record conductor/archive/e2e_goalgrounded_recert_20261101/execution/minimax_control/feature_07_persistence.json (v3 CONTROL, unprimed arm) + the product's own stacking bands and pinned e2e assertions",
+  "basis_tests": {
+    "T1": "STATE — a confirmation is distinguishable from static prose by state attribute/class plus ink weight and colour, not by wording alone",
+    "T2": "OUTCOME — the confirmation names what was saved (provider/model + key state; filename + size for a download)",
+    "T3": "NO STALE STATE — a later failure never leaves a success confirmation on screen; state, class, role and aria-live flip together",
+    "T4": "DURABILITY — the confirmation survives the handler's own post-save re-render and leaves only on the next user action or dialog close, never on a timer"
+  },
+  "adopted": ["candidate_a_state_tokened_confirmation"],
+  "rejected": ["candidate_b_toast_lane_under_overlay", "candidate_c_panel_last_saved_stamp", "D1_toast_kind_flip", "D2_recolour_only", "D3_auto_dismiss"],
+  "key_measurements": {
+    "toast_lane_z_index": "800 (js/ui_theme.js:2006)",
+    "modal_overlay_z_index": "100000 (js/print_styles.js:1586-1597)",
+    "pre_fix_status_node": "class be-modal-hint be-ai-status, role=status, copy 'Saved.' — typographically identical to the dialog's static hints (.be-modal-hint = taupe 13px, js/ui_theme.js:1718-1721)",
+    "judge_text_settings_save": "No visible success feedback follows a Save action in the settings dialog.",
+    "judge_text_download": "No visible download progress or download-success confirmation appears.",
+    "judge_text_browser_save_credited": "Browser save provides immediate, readable confirmation through \"Saved to browser.\""
+  },
+  "scope_boundaries": [
+    "The Save-to-Browser outcome toast is NOT re-litigated: the sealed record credits it and two live e2e assertions pin its info kind and text.",
+    "Download PROGRESS (in-flight) is BEYOND-19's class and is not claimed here; only the success confirmation naming the artifact is.",
+    "Panel real-estate is BEYOND-27's class: no permanent panel row is added."
+  ],
+  "builder_granularity": "per-AC Builder units: U1 = B-20-A (AC-1..AC-4, one code path), U2 = B-20-B (AC-5), U3 = Manager (AC-6/AC-7 only, no product code). See delegation_disposition.md.",
+  "notes": "Sealed BEFORE implementation. Every AC is verified by a command + a count (verification.md); boxes in plan.md are [x] only where the command was RUN."
+}

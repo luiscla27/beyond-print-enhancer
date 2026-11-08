@@ -1,35 +1,45 @@
-# plan — M-20: success confirmation after Save
+# plan — M-20: success confirmation after Save (BEYOND-20)
 
 Verification vehicles are named per step. Every claim in `verification.md` is a command + a count,
 never an inference from reading code. Boxes are `[x]` only where the command was RUN, not where the
 code was written.
 
-## Phase 0 — Deliberation
+Certified class + sealed AC set: `spec.md` §6, `deliberation/meta.json`.
+Product ACs are `P-AC-1..7`; the Manager's own contract ACs are `AC-1..7`.
 
-- [ ] 0.1 Deliberation required if this Manager nominates more than 1 cluster (single-issue Managers
-      inherit the orchestrator's per-AC Builder verdict; record `not_carried` if genuinely single-answer)
+## Phase 0 — Deliberation (`deliberation/`)
+
+- [x] 0.1 Re-derive the certified class from the sealed judge record (not from the issue title) — `deliberation/candidates.md` §"The class, re-derived"
+- [x] 0.2 Write the adopted candidate (`candidate_a_state_tokened_confirmation.md`) and the rejected ones (`candidate_b_c_inadmissible.md`)
+- [x] 0.3 Write `evaluation_matrix.md` — four admissibility tests (T1 STATE / T2 OUTCOME / T3 NO STALE STATE / T4 DURABILITY) + verdict per candidate
+- [x] 0.4 Write `counterfactual_ledger.md` — every rejection with its recall condition (C1–C6)
+- [x] 0.5 Write `delegation_disposition.md` — Builder-per-AC unit split + the measured route probe
+- [x] 0.6 Seal the verdict in `deliberation/meta.json`
 
 ## Phase 1 — Manager Setup
 
-- [ ] 1.1 Create this Manager's track folder in its worktree: `conductor/tracks/beyond20_success_confirmation/`
-- [ ] 1.2 Write `metadata.json`, `spec.md`, `plan.md`
-- [ ] 1.3 Register this track in the worktree's `conductor/tracks.md`
-- [ ] 1.4 Spawn initial Builders per the per-AC Builder verdict (orchestrator deliberation B)
+- [ ] 1.1 Track folder in this worktree: `conductor/tracks/beyond20_success_confirmation/`
+- [ ] 1.2 `metadata.json`, `spec.md`, `plan.md` written
+- [ ] 1.3 Registered in this worktree's `conductor/tracks.md` (beyond20 row present)
+- [ ] 1.4 Repair the beyond12 row that a previous M-20 session overwrote with beyond20 content (registry hygiene; `git diff conductor/tracks.md` shows the corruption)
+- [ ] 1.5 Spawn Builders per the per-AC unit split (`deliberation/delegation_disposition.md` §1)
 
-## Phase 2 — Execution
+## Phase 2 — Execution (Builder units)
 
-- [ ] 2.1 Builders implement each AC in the worktree
-- [ ] 2.2 Each Builder appends one JSONL line to `fleet_progress.jsonl`
-- [ ] 2.3 Manager monitors Builder token budgets (polls every 3 turns)
-- [ ] 2.4 On YELLOW: interrupt + handoff MD; on RED: immediate interrupt + RED-INTERRUPT handoff
+- [ ] 2.1 U1 / B-20-A — P-AC-1..P-AC-4: state-tokened in-dialog confirmation (`js/ai_settings.js`, `js/ui_theme.js`, `test/unit/byok_ai_settings.test.js`)
+- [ ] 2.2 U2 / B-20-B — P-AC-5: the download confirmation names its artifact (`js/persistence.js`, `test/unit/persistence.test.js`)
+- [ ] 2.3 Each completed unit appends one JSONL line to `temp/fleet/fleet_progress.jsonl`
+- [ ] 2.4 Manager polls each Builder's metrics file + `git status` (cadence: every 3 turns)
+- [ ] 2.5 YELLOW/RED interrupt + handoff: path defined and exercised on a simulated budget
 
 ## Phase 3 — Integration Readiness
 
-- [ ] 3.1 Guard suite green in the worktree: `npm run lint` + unit + e2e
-- [ ] 3.2 All ACs measured (command + count), not claimed
-- [ ] 3.3 Local commits only; worktree ready for collision-ordered integration
+- [ ] 3.1 `npm run lint`
+- [ ] 3.2 Unit suite (`test/unit/byok_ai_settings.test.js`, `test/unit/persistence.test.js`, then the full unit corpus)
+- [ ] 3.3 Focused browser e2e (`test:e2e:byoksettings`, `test:e2e:savepanel`, plus the save-feedback specs the change could touch)
+- [ ] 3.4 Every AC measured (command + count) in `verification.md`
+- [ ] 3.5 Local commits only; worktree integration-ready (`git log`, `git status`)
 
 ## Phases 4-6
 
-- [ ] handled by the Orchestrator (fleet monitoring, integration, YouTrack filing)
-
+- [ ] 4.1 Handled by the Orchestrator (fleet monitoring, collision-ordered integration, YouTrack filing) — recorded in `final_report.md` §"Handoff to the Orchestrator"
