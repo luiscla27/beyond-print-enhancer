@@ -5,10 +5,11 @@
   "parent": "fleet_delegation_beyond12_28",
   "tracked_issue": "BEYOND-14",
   "type": "manager",
-  "deliberation": "inherited_per_ac (single-issue Manager; per-AC Builder verdict from orchestrator deliberation B)",
+  "deliberation": "conductor/tracks/beyond14_extension_reload/deliberation/ — OSD run 2026-11-08 (evaluation_matrix, candidate_a..d, counterfactual_ledger C1..C5, evidence.json). Inherits the orchestrator's per-AC Builder verdict (deliberation B) and adds: measurement-only units admissible (C4); workspace-lease re-cut of write units (C5). Adopted: A + C. Rejected with recall conditions: B, D.",
   "created": "2026-11-07",
   "completed": null,
-  "status": "ACTIVE",
+  "status": "INTEGRATION_READY",
+  "status_note": "All 7 track ACs measured (AC-5 PARTIAL: lint + e2e green, unit suite 2236/30/7 with all 30 checkout-conditioned failures) and all 4 card criteria measured. Local commits only; nothing pushed. See verification.md and final_report.md.",
   "goal": "Deliver BEYOND-14 (extension reload persistence) to integration-ready state in its own worktree off master_nov04. Spawn Builders per per-AC unit, monitor Builder token budgets, generate handoff MDs on YELLOW/RED, report progress to the Orchestrator via fleet_progress.jsonl.",
   "issues": [],
   "acceptance_criteria": {
@@ -25,8 +26,20 @@
   },
   "evidence": {
     "registry": "conductor/tracks.md entry beyond14_extension_reload",
-    "worktree": "../dndbeyond-printenhance-14",
-    "progress_log": "fleet_progress.jsonl"
+    "worktree": "../dndbeyond-printenhance-beyond14",
+    "progress_log": "temp/fleet/fleet_progress.jsonl",
+    "deliberation": "conductor/tracks/beyond14_extension_reload/deliberation/ (evaluation_matrix.md, candidate_a..d, counterfactual_ledger.md, evidence.json)",
+    "verification": "conductor/tracks/beyond14_extension_reload/verification.md",
+    "tools": "conductor/tracks/beyond14_extension_reload/tools/fleet_budget.js (status | handoff | self-test)",
+    "vehicles": {
+      "AC-1": "ls conductor/tracks/beyond14_extension_reload/metadata.json conductor/tracks/beyond14_extension_reload/spec.md conductor/tracks/beyond14_extension_reload/plan.md | wc -l  (want 3)",
+      "AC-2": "grep -c \"beyond14_extension_reload\" conductor/tracks.md  (want >= 1)",
+      "AC-3": "wc -l < temp/fleet/fleet_progress.jsonl  (want >= 1 line per builder unit)",
+      "AC-4": "node conductor/tracks/beyond14_extension_reload/tools/fleet_budget.js self-test && node conductor/tracks/beyond14_extension_reload/tools/fleet_budget.js status",
+      "AC-5": "npm run lint && npx mocha --recursive test/unit test/e2e test/manifest.test.js && npx mocha test/browser_e2e/byok_settings_persistence_types.spec.js --timeout 900000",
+      "AC-6": "npx mocha test/browser_e2e/byok_settings_persistence_types.spec.js --grep \"G-PERSIST\" --timeout 900000  (want 4 passing)",
+      "AC-7": "git log --oneline --branches --not --remotes | wc -l && git status --porcelain"
+    }
   },
   "non_goals": [
     "This Manager does NOT implement product code directly — Builders do, in the worktree only",
@@ -34,8 +47,15 @@
     "This Manager does NOT push to any remote"
   ],
   "delivery": {
-    "commits": [],
-    "pushed": false
+    "commits": [
+      "e0e095c M-14 / BEYOND-14: registry points at the live beyond14 worktree + Phase 2 status (AC-2)",
+      "a59a9f0 M-14 / BEYOND-14: OSD deliberation — measure-only baseline + G-PERSIST gate naming adopted, literal merge and full-matrix run rejected with recall conditions",
+      "f094013 M-14 / BEYOND-14: evidence close-out — budget instrument, YELLOW/RED interrupt+handoff tests, G-PERSIST gate naming, verification/final report (AC-3..AC-7)"
+    ],
+    "branch": "beyond14_extension_reload",
+    "base": "a47f87a",
+    "pushed": false,
+    "push_note": "Local commits only (global git policy). git branch -r --contains HEAD → 0 remote branches."
   },
   "environment": {
     "os": "windows/amd64",
