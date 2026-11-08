@@ -24,7 +24,7 @@ the lifecycle**.
 
 | Unit | Change | Vehicle |
 |---|---|---|
-| U-2 | `js/controls.js`: the print action now reports the END of the session — a neutral completion notice on the browser's own `afterprint`, an error notice when `window.print()` throws, and a 120 s backstop that clears the marker but is **forbidden** from reporting completion (`ev.type === "afterprint"` gate) | `test/unit/print_path_lifecycle.test.js` (5 cases) |
+| U-2 | `js/controls.js`: the print action now reports the END of the session — a neutral completion notice on the browser's own `afterprint` (listener registered unconditionally, not as a by-product of the progress marker), an error notice when `window.print()` throws, and a 120 s backstop that is **disarmed** on completion and **forbidden** from reporting completion (`ev.type === "afterprint"` gate) | `test/unit/print_path_lifecycle.test.js` (6 cases) |
 | U-3 | `test/browser_e2e/beyond21_print_path_e2e.spec.js`: **ungated**, presses the shipped `#be-btn-print`, counts `window.print()` calls from the extension's own isolated world, proves the marker is mounted *at call time*, opens the print settings surface, enters Chromium's real print pipeline, delivers `afterprint` from the button's world and asserts the completion notice, then takes the PDF and reads it back through pdf.js | the spec itself |
 | U-4 | `test/browser_e2e/spec_inventory.json` regenerated (88 → 89 spec files, 453 → 458 tests) because this track adds a spec — the gate fails on an inventory mismatch by design | `node scripts/gen_spec_inventory.js` |
 | U-5 | `verification.md`, this report, `fleet_progress.jsonl` (7 lines) | commands below |
@@ -39,7 +39,7 @@ that copy would claim a job the page cannot observe; **E2** neutral copy adopted
 **RED — the same cases on the base tree** (`git checkout a47f87a -- js/controls.js`):
 
 ```
-npx mocha test/unit/print_path_lifecycle.test.js          -> 1 passing, 4 failing
+npx mocha test/unit/print_path_lifecycle.test.js          -> 1 passing, 5 failing
 npx mocha test/browser_e2e/beyond21_print_path_e2e.spec.js -> 3 passing, 2 failing
 ```
 
@@ -54,10 +54,16 @@ npm run lint                                              -> 37 checks / 0 viola
 npm test                                                  -> 2241 passing / 7 pending / 30 failing
 npm test on base js/controls.js                           -> 2237 passing / 7 pending / 34 failing
 comm -13 base_fail.txt after_fail.txt                     -> empty  (0 new failures)
-npx mocha test/unit/print_path_lifecycle.test.js           -> 5 passing
-npx mocha test/browser_e2e/beyond21_print_path_e2e.spec.js -> 5 passing (37 s)
+npx mocha test/unit/print_path_lifecycle.test.js           -> 6 passing
+npx mocha test/unit/state_feedback_contract.test.js        -> 10 passing
+npx mocha test/browser_e2e/beyond21_print_path_e2e.spec.js -> 5 passing (40 s)
 npm run test:browser-gate:sharded                          -> 287 passing / 167 pending / 4 failing, collection ok, 2143 s
 ```
+
+`verification.md` §AC-5 also records the **environment drift** seen by later runs in this session
+(2242/5/32, 2243/5/31, base 1843/5/27): the browser gate creates `temp/` fixtures that flip
+flag-gated cases from pending to running, so counts move for suites this change does not touch. The
+print/controls cases never appear in an "after-only" failing set in any of the four runs.
 
 What the e2e measured on the paper (console output of the passing run):
 
@@ -86,8 +92,31 @@ print media: panel display=none, sheet display=block, .be-progress display=none
 f069648  BEYOND-21 / print path: completion + error feedback on the print path
 6a9751d  BEYOND-21 / print path: an always-on spec that presses PRINT and measures the paper
 f318327  BEYOND-21 / print path: regenerate the e2e inventory for the new always-on spec
-<this>   BEYOND-21 / print path: verification, close-out record, plan checkboxes, registry status
+8105809  BEYOND-21 / print path: verification, close-out record, plan checkboxes, registry status
+9587de0  BEYOND-21 / print path: disarm the backstop on completion, register the listener unconditionally (review pass)
+<this>   BEYOND-21 / print path: report the review pass in the record
 ```
+
+## 5b. The review pass, and what it changed
+
+A review of the first four commits found two real defects in `js/controls.js`, both fixed in
+`9587de0` and both now pinned by a case:
+
+1. **The backstop handle was never stored**, so a finished session left a `setTimeout` armed that
+   would call `done()` again 120 s later. It was invisible only because `clearProgress` is
+   idempotent — the loud symptom was this track's own unit suite needing a `setTimeout` monkey-patch
+   to let Node exit. The handle is now kept and cleared in `done()`, and the new case asserts the
+   control's **own** timer (by id) is disarmed, not that "the window has no long timers" — in the full
+   corpus other modules arm long timers, and the looser assertion would fail while the product was
+   right.
+2. **The `afterprint` listener lived inside `if (marker)`**, so a page whose progress API failed to
+   load also lost the completion notice — marker lifetime and completion reporting had been fused.
+   The listener is now registered unconditionally.
+
+The review's other points were accepted as nits and recorded here rather than coded around: two fast
+presses produce two notices (each press is its own dialog and its own session); `catch {}` logs nothing
+(`window.print()` has no error channel, and the toast is the user-visible channel); and the spec
+restores its `window.print` stub at the start of case 3 rather than in an `afterEach`.
 
 ## 6. Findings handed to the Orchestrator (not fixed here)
 
