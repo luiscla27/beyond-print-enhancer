@@ -27,12 +27,12 @@
 ### beyond12_settings_export — M-12: settings export/import (Manager; BEYOND-12)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Phase 1 stubs in place (metadata.json, spec.md, plan.md) registered in root `conductor/tracks.md`; parent fleet: fleet_delegation_beyond12_28. Worktree was created at Phase 1 but removed (2026-11-07) when Phase 2 (Manager agent spawn) did not start. Phases 2-6 pending (Builder spawn, execution, integration readiness, handoff test). Worktree will be re-created at Phase 2 start.
+- **Status**: [x] ACTIVE → integration-ready — Phases 0-3 done in this worktree (deliberation B adopted; the `be.ui` appearance record added as an optional bundle member at version `1.0`; 6/6 browser cases green; lint 0 violations; full-suite delta vs base = **0 new failures**). Evidence: `conductor/tracks/beyond12_settings_export/verification.md` (command + count per AC) and `final_report.md` (incl. the deviations: no external Builder fleet was spawned, 30 base failures carried). Phases 4-6 are the Orchestrator's.
 - **Owner**: agent session (Manager M-12, 2026-11-07)
 - **Issues**: BEYOND-12 (settings export/import) — single issue; BEYOND-28 is a duplicate folded into the same Manager
 - **Track folder**: `conductor/tracks/beyond12_settings_export/` (metadata.json, spec.md, plan.md)
 - **Target**: BEYOND-12 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets (poll every 3 turns); YELLOW/RED interrupt + handoff MD; local commits only.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B (per-AC granularity); worktree isolated off master_nov04 (to be created at Phase 2 start).
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B (per-AC granularity); worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond12`.
 
 ### beyond13_ai_network_error — M-13: AI network error handling (Manager; BEYOND-13)
 
