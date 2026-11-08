@@ -22,6 +22,8 @@
     "test:e2e:byoksettings": "mocha test/browser_e2e/byok_settings_storage.spec.js --timeout 900000",
     "test:e2e:byokpersist": "mocha test/browser_e2e/byok_settings_persistence.spec.js --timeout 900000",
     "test:e2e:byokrelay": "mocha test/browser_e2e/byok_relay.spec.js --timeout 900000",
+    "test:e2e:ainetwork": "mocha test/browser_e2e/ai_network_retry.spec.js --timeout 900000",
+    "test:e2e:ainetretryafter": "mocha test/browser_e2e/ai_network_retry_after.spec.js --timeout 900000",
     "test:e2e:byokarrange": "mocha test/browser_e2e/byok_arrange_roundtrip.spec.js --timeout 900000",
     "test:e2e:byokborder": "mocha test/browser_e2e/byok_border_roundtrip.spec.js --timeout 900000",
     "test:e2e:byokgallery": "mocha test/browser_e2e/byok_border_gallery.spec.js --timeout 900000",
