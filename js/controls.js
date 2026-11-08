@@ -529,6 +529,26 @@ function createControls() {
   };
 
   /**
+   * "0 IS A VALUE, ABSENT IS NOT" — the rule the Tint picker's snapshots need (BEYOND-22).
+   *
+   * WHY THIS EXISTS. `currentFilters.greyscale || 100` reads a legitimate 0 as "unset", and 0 is a
+   * value a user reaches on purpose: at greyscale 0 the sheet keeps its colour and `js/filters.js`
+   * emits the identity chain (`none`) so the printed page keeps its text layer. MEASURED (this
+   * track's witness spec, before the fix): with the sheet at greyscale 0 — store 0, chain `none` —
+   * opening the Tint picker showed its own slider at 100 while its label said 0%, and DISMISSING it
+   * (the product's own revert path, `revertPickerChanges`) left the panel at "🌑 Greyscale: 100%",
+   * the slider at 100 and `grayscale(100%)` on the root, while the store still said 0. The sheet
+   * turned grey, the UI disagreed with what was saved, and the same `|| 100` on `saturate` would have
+   * PERSISTED 100 over a deliberate `saturate(0%)` had Continue been pressed.
+   *
+   * The emit path already states this rule (`js/filters.js:filterNumber`: "`Number("")` is 0 and
+   * `Number(null)` is 0 too, which is exactly how 'an empty setting reads as a neutral one' would slip
+   * through"); this is the panel's spelling of it. Only a real, finite number counts as a value.
+   */
+  const filterValue = (value, fallback) =>
+    typeof value === "number" && Number.isFinite(value) ? value : fallback;
+
+  /**
    * Helper to create a filter slider.
    */
   const createFilterSlider = (
@@ -691,9 +711,9 @@ function createControls() {
   gridContainer.style.border = "1px solid #333";
   huePicker.appendChild(gridContainer);
 
-  let tempInitialHue = currentFilters.hue || 0;
-  let tempInitialSaturate = currentFilters.saturate || 100;
-  let tempInitialGreyscale = currentFilters.greyscale || 100;
+  let tempInitialHue = filterValue(currentFilters.hue, 0);
+  let tempInitialSaturate = filterValue(currentFilters.saturate, 100);
+  let tempInitialGreyscale = filterValue(currentFilters.greyscale, 100);
 
   const revertPickerChanges = () => {
     currentFilters.hue = tempInitialHue;
@@ -724,9 +744,20 @@ function createControls() {
       huePicker.style.getPropertyValue("display") === "none";
     if (isHidden) {
       // Capture initial state before previewing
-      tempInitialHue = currentFilters.hue || 0;
-      tempInitialSaturate = currentFilters.saturate || 100;
-      tempInitialGreyscale = currentFilters.greyscale || 100;
+      tempInitialHue = filterValue(currentFilters.hue, 0);
+      tempInitialSaturate = filterValue(currentFilters.saturate, 100);
+      tempInitialGreyscale = filterValue(currentFilters.greyscale, 100);
+      // …and make the picker's OWN controls agree with the sheet it is about to preview. Until
+      // BEYOND-22 these were written once at CONSTRUCTION (the `selected*` seeds and the picker's
+      // greyscale slider/label), so a picker opened after a slider move showed and — on Continue —
+      // would have COMMITTED the values the panel had when it was built. The snapshot the dismiss
+      // path restores and the values Continue commits are the same three numbers; they are captured
+      // here, together, at the one moment the surface opens.
+      selectedHue = tempInitialHue;
+      selectedSaturate = tempInitialSaturate;
+      selectedGreyscale = tempInitialGreyscale;
+      pickerGreyscaleSlider.value = String(tempInitialGreyscale);
+      pickerGreyscaleLabel.textContent = `Greyscale: ${tempInitialGreyscale}%`;
       huePicker.style.setProperty("display", "flex", "important");
     } else {
       revertPickerChanges();
@@ -749,9 +780,9 @@ function createControls() {
     }
   });
 
-  let selectedHue = currentFilters.hue || 0;
-  let selectedSaturate = currentFilters.saturate || 100;
-  let selectedGreyscale = currentFilters.greyscale || 100;
+  let selectedHue = filterValue(currentFilters.hue, 0);
+  let selectedSaturate = filterValue(currentFilters.saturate, 100);
+  let selectedGreyscale = filterValue(currentFilters.greyscale, 100);
 
   // Grayscale Slider inside picker
   const pickerGreyscaleContainer = document.createElement("div");
@@ -763,14 +794,14 @@ function createControls() {
   const pickerGreyscaleLabel = document.createElement("label");
   pickerGreyscaleLabel.style.fontSize = "9px";
   pickerGreyscaleLabel.style.color = "#ccc";
-  pickerGreyscaleLabel.textContent = `Greyscale: ${currentFilters.greyscale}%`;
+  pickerGreyscaleLabel.textContent = `Greyscale: ${filterValue(currentFilters.greyscale, 100)}%`;
   pickerGreyscaleContainer.appendChild(pickerGreyscaleLabel);
 
   const pickerGreyscaleSlider = document.createElement("input");
   pickerGreyscaleSlider.type = "range";
   pickerGreyscaleSlider.min = "0";
   pickerGreyscaleSlider.max = "100";
-  pickerGreyscaleSlider.value = (currentFilters.greyscale || 100).toString();
+  pickerGreyscaleSlider.value = filterValue(currentFilters.greyscale, 100).toString();
   pickerGreyscaleSlider.style.width = "100%";
   pickerGreyscaleSlider.style.height = "12px";
 
