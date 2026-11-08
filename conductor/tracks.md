@@ -98,11 +98,14 @@
 
 - **Created**: 2026-11-07
 - **Status**: [ ] active — Manager `M-22` **RUN 2** alive (PID 11376) in worktree `../dndbeyond-printenhance-beyond22` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
+- **Status**: [ ] active — Phase 2 IN PROGRESS in worktree `C:/luiscla27/projects/dndbeyond-printenhance-beyond22` (branch detached at a47f87a, base ref `master_nov04`). Track folder `conductor/tracks/beyond22_canvas_filters/` carries metadata.json, spec.md, plan.md, the sealed deliberation and `verification.md`. Witness spec `test/browser_e2e/canvas_filters_surface.spec.js` is RED-before / GREEN-after against the measured product defect (falsy-zero in the Tint picker). Local commits only.
 - **Owner**: agent session (Manager M-22, 2026-11-07)
-- **Issues**: BEYOND-22 (Canvas Filters surface) — single issue
+- **Issues**: BEYOND-22 (Canvas Filters surface) — single issue; BEYOND-28 is a duplicate folded into the same Manager
 - **Track folder**: `conductor/tracks/beyond22_canvas_filters/` (metadata.json, spec.md, plan.md)
 - **Target**: BEYOND-22 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+- **Target**: BEYOND-22 delivered to integration-ready state in its own worktree; per-AC unit map; Manager monitors token budgets (poll every 3 turns); YELLOW/RED interrupt + handoff MD; local commits only.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond22` off `master_nov04`.
 
 ### beyond23_undo_stack — M-23: undo stack depth/history (Manager; BEYOND-23)
 
