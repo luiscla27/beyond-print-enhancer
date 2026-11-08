@@ -240,21 +240,25 @@ function createControls() {
         const marker = typeof window.showProgress === "function"
           ? window.showProgress("Preparing your sheet for print…")
           : null;
+        let backstop = null;
         const done = (ev) => {
+          // The backstop is disarmed the instant the browser reports the surface closed: an armed timer
+          // is a second `done()` waiting to fire into a finished session.
+          if (backstop !== null) clearTimeout(backstop);
+          backstop = null;
           if (marker && typeof window.clearProgress === "function") window.clearProgress(marker);
           window.removeEventListener("afterprint", done);
           if (ev && ev.type === "afterprint" && typeof window.showFeedback === "function") {
             window.showFeedback("Print session finished");
           }
         };
-        if (marker) {
-          window.addEventListener("afterprint", done);
-          // A belt-and-braces clear: some browsers never fire `afterprint` when the dialog is
-          // dismissed by the OS (measured: a headless Chromium run left the marker mounted). The
-          // timeout is longer than any human print dialog and shorter than "the marker became
-          // permanent furniture".
-          setTimeout(done, 120000);
-        }
+        // Registered whether or not a marker exists: reporting the END of a print is not a by-product
+        // of having a progress surface to clear.
+        window.addEventListener("afterprint", done);
+        // A belt-and-braces clear: some browsers never fire `afterprint` when the dialog is dismissed
+        // by the OS (measured: a headless Chromium run left the marker mounted). The timeout is longer
+        // than any human print dialog and shorter than "the marker became permanent furniture".
+        backstop = setTimeout(done, 120000);
         try {
           window.print();
         } catch {

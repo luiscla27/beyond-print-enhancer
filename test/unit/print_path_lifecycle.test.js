@@ -30,11 +30,23 @@ const { boot, waitFor } = require("./encapsulation_debt/debt_harness.js");
 
 const CONTROLS_SRC = fs.readFileSync(path.resolve(__dirname, "../../js/controls.js"), "utf8");
 
-/** The Print control's own action source, sliced at the same bound the contract suite uses. */
+/**
+ * The Print control's own action source: from its declaration to the NEXT control's declaration.
+ * The bound is the next control and not a character count, because a fixed window would go on
+ * "passing" after silently truncating the action — and every assertion below reads this slice, so a
+ * truncated slice would weaken the whole suite without failing anything.
+ */
 function printAction() {
   const start = CONTROLS_SRC.indexOf('id: "be-btn-print"');
   assert.ok(start > 0, "precondition: the Print control is still declared");
-  return CONTROLS_SRC.slice(start, start + 2400);
+  const end = CONTROLS_SRC.indexOf('id: "be-btn-print-settings"', start);
+  assert.ok(end > start, "precondition: the Print settings control still follows it");
+  const slice = CONTROLS_SRC.slice(start, end);
+  assert.ok(
+    slice.includes("window.print();"),
+    "the slice reaches the print call (otherwise the assertions below are reading a fragment)",
+  );
+  return slice;
 }
 
 /** The visible text of every toast in the feedback lane. */
@@ -45,6 +57,7 @@ function toasts(document) {
 describe("BEYOND-21 — the print path reports started AND finished", function () {
   let b, window, document, cleanup;
   let longTimers = [];
+  let armedLongTimers = new Set();
 
   beforeEach(function () {
     b = boot();
@@ -54,22 +67,32 @@ describe("BEYOND-21 — the print path reports started AND finished", function (
     window.createControls();
 
     // HARNESS TRAP, and it is not cosmetic: every print click arms the control's 120 s BACKSTOP
-    // timer, and `boot()`'s cleanup does not close the jsdom window, so those timers keep the Node
-    // event loop alive — a plain `npx mocha test/unit/print_path_lifecycle.test.js` passes its 5
-    // cases in <1 s and then hangs for two minutes with no output (measured). The handles are
-    // captured here and cleared after the case, which is also what a real page does when it goes
-    // away. Only the LONG timers are tracked, so nothing this suite does not own is disturbed.
+    // timer, and `boot()`'s cleanup does not close the jsdom window, so an armed timer keeps the Node
+    // event loop alive — a plain `npx mocha test/unit/print_path_lifecycle.test.js` passed its cases
+    // in <1 s and then hung for two minutes with no output (measured). The product now disarms its own
+    // timer on the completion path (asserted below); this capture is the belt to that braces, so a
+    // future regression shows up as a FAILED assertion instead of a two-minute hang.
     const realSetTimeout = window.setTimeout.bind(window);
+    const realClearTimeout = window.clearTimeout.bind(window);
     longTimers = [];
+    armedLongTimers = new Set();
     window.setTimeout = (fn, ms, ...rest) => {
       const id = realSetTimeout(fn, ms, ...rest);
-      if (typeof ms === "number" && ms >= 60000) longTimers.push(id);
+      if (typeof ms === "number" && ms >= 60000) {
+        longTimers.push(id);
+        armedLongTimers.add(id);
+      }
       return id;
+    };
+    window.clearTimeout = (id) => {
+      armedLongTimers.delete(id);
+      return realClearTimeout(id);
     };
   });
   afterEach(function () {
     for (const id of longTimers) window.clearTimeout(id);
     longTimers = [];
+    armedLongTimers = new Set();
     if (cleanup) cleanup();
   });
 
@@ -168,6 +191,29 @@ describe("BEYOND-21 — the print path reports started AND finished", function (
     );
     assert.ok(error && error.classList.contains("be-feedback-error"), "it is the error kind");
     assert.strictEqual(error.getAttribute("role"), "alert", "a failure interrupts the screen reader");
+  });
+
+  it("the completion path DISARMS the 120 s backstop instead of leaving it armed", async function () {
+    window.print = () => {};
+    document.getElementById("be-btn-print").click();
+
+    // The control's own timer, identified by identity and not by "the only long timer in the window":
+    // in the full unit corpus other modules arm long timers of their own, and a suite that asserted
+    // "the lane is empty" would fail there while the product was correct.
+    const backstopId = longTimers[longTimers.length - 1];
+    assert.ok(
+      armedLongTimers.has(backstopId),
+      "precondition: the click armed the control's backstop timer",
+    );
+
+    window.dispatchEvent(new window.Event("afterprint"));
+    await waitFor(() => !armedLongTimers.has(backstopId));
+    assert.strictEqual(
+      armedLongTimers.has(backstopId),
+      false,
+      "the browser's own afterprint disarms it — a timer left armed is a second `done()` waiting " +
+        "to fire into a session that already ended",
+    );
   });
 
   it("the 120s backstop clears the marker but may NOT report completion (source fact)", function () {
