@@ -35,6 +35,7 @@
     "test:e2e:archer": "mocha test/browser_e2e/premade_templates.spec.js --timeout 900000",
     "test:e2e:webp": "mocha test/browser_e2e/webp_assets.spec.js --timeout 900000",
     "test:e2e:colorpicker": "mocha test/browser_e2e/color_picker.spec.js --timeout 900000",
+    "test:e2e:filters": "mocha test/browser_e2e/canvas_filters_surface.spec.js --timeout 900000",
     "test:e2e:release140": "mocha test/browser_e2e/release_1_4_0.spec.js --timeout 900000",
     "test:e2e:quickswitch": "mocha test/browser_e2e/quick_switch_print.spec.js --timeout 900000",
     "test:e2e:corners": "mocha test/browser_e2e/rotation_picker.spec.js --timeout 900000",
