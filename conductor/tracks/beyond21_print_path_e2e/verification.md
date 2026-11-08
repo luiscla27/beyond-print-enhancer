@@ -121,6 +121,18 @@ The 30 pre-existing failures are this worktree's own missing inputs, not product
 from this partial checkout, and one jsdom extraction case times out. The full failing list is
 `temp/fleet/after_fail.txt` (reproducible by re-running `npm test`).
 
+**Environment drift, disclosed because it moved the numbers.** The runs above were taken in a stable
+environment and compared like for like. Later `npm test` runs in the same session reported
+**2242 / 5 / 32**, **2243 / 5 / 31** and (base tree) **1843 / 5 / 27** — the *counts moved for suites
+this change does not touch*, because the intervening browser-gate run created fixtures under `temp/`
+that flip flag-gated cases from `pending` to running (measured example: `byok_border_corpus` skips when
+`freeze.DEFAULT_FROM` is absent and runs — and fails — once a run directory exists). Across all four
+runs the set of failures that appear in an "after" run and **not** in the corresponding base run never
+contained a print or controls case: the only such titles are the vendored-overlay/sidebar/ornament/
+extraction family, which alternate between runs on both trees. The controlled comparison to cite is
+the run-1 pair above; the drift is recorded here rather than hidden, because a later reader who
+re-runs `npm test` will see a different pair of numbers and deserves to know why.
+
 ## AC-6 — the BEYOND ACs, measured (red first, then green)
 
 The card's two ACs are (1) *the defect class is reproduced/confirmed by the project's own e2e
@@ -131,7 +143,7 @@ green run alone cannot tell a fixed gap from an untested one.
 
 | Suite | Command | Result |
 |---|---|---|
-| Unit contract | `npx mocha test/unit/print_path_lifecycle.test.js` | **1 passing, 4 failing** — the failure messages are `the END of the print session is announced… lane: []` and `the failure is named — lane: []` |
+| Unit contract | `npx mocha test/unit/print_path_lifecycle.test.js` | **1 passing, 5 failing** — the failure messages are `the END of the print session is announced… lane: []`, `the failure is named — lane: []` and `the browser's own afterprint disarms it — …true !== false` |
 | Print-path e2e | `npx mocha test/browser_e2e/beyond21_print_path_e2e.spec.js` | **3 passing, 2 failing** — exactly the completion cases (`the END of the print session is announced, not just the start — lane: []`); the three cases covering behaviour that already shipped (control press, settings surface, paper measurement) pass on both trees |
 
 That is the finding confirmed by the project's own instrument, not by a probe: the print path was
@@ -141,8 +153,9 @@ exercised in the gate **zero times**, and the lifecycle had a start but no end.
 
 | Suite | Command | Result |
 |---|---|---|
-| Unit contract | `npx mocha test/unit/print_path_lifecycle.test.js` | **5 passing** |
-| Print-path e2e | `npx mocha test/browser_e2e/beyond21_print_path_e2e.spec.js --timeout 900000` | **5 passing (37 s)** |
+| Unit contract | `npx mocha test/unit/print_path_lifecycle.test.js` | **6 passing** |
+| Inherited print-path contract | `npx mocha test/unit/state_feedback_contract.test.js` | **10 passing** (the 2400-character slice window it enforces still has 167 characters of headroom) |
+| Print-path e2e | `npx mocha test/browser_e2e/beyond21_print_path_e2e.spec.js --timeout 900000` | **5 passing (40 s)** |
 
 What the e2e actually measures (console output of the passing run, quoted):
 
