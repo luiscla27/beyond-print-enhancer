@@ -907,6 +907,76 @@ describe("ai_layout.parseResponse — typed errors, each distinct", function () 
     assert.strictEqual(verdict.retryAfterSeconds, 17);
   });
 
+  /**
+   * B-AC-2 PINs (track `beyond13_ai_network_error`, builder B13-U2, 2026-11-08).
+   *
+   * THE CONTRADICTION THIS PINS, stated once so a future edit cannot silently re-break the label:
+   * this suite used to prove the countdown ONLY by handing the DIALOG a hand-built
+   * `{ok:false, errorClass:"rate_limit", retryable:true, retryAfterSeconds:17}`
+   * (`test/unit/ai_arrange.test.js:1578`) — a shape the REAL relay never produced for a 429:
+   *   * `parseResponse` passed `retryable: false` for a 429, while the CONSUMER's own comment
+   *     (`js/ai_arrange.js:1173`) calls `rate_limit` a case "where a second dial can succeed …
+   *     the rate window passed". `showAiRefusal` renders Retry only `if (retryable && onRetry)`,
+   *     so a real 429 offered the user NO retry at all.
+   *   * `readRetryAfter` scanned `Object.keys(headers)` while the worker passes a REAL `Headers`
+   *     instance (`js/background.js:565`), whose entries live on the prototype — `Object.keys` is
+   *     EMPTY for it, so `retryAfterSeconds` was `undefined` for every real response and the label
+   *     could only ever be the bare `Retry`.
+   * Both were measured in a real Chromium page (`test/browser_e2e/ai_network_retry_after.spec.js`:
+   * RED 0 retry controls → RED bare label → GREEN `Retry in 17s`). These two cases fail if either
+   * half regresses, and they assert the SHAPES the wire actually carries — not the dialog's input.
+   */
+  it("B-AC-2 PIN: a 429 is RETRYABLE — the class that carries `Retry-After` is the one a second dial can fix", function () {
+    const verdict = aiLayout.parseResponse("openai", {
+      status: 429,
+      headers: { "retry-after": "17" },
+      body: { error: { message: "slow down" } },
+    });
+    assert.strictEqual(verdict.errorClass, "rate_limit");
+    assert.strictEqual(
+      verdict.retryable,
+      true,
+      "a 429 must stay retryable: `js/ai_arrange.js` renders the Retry control only for a " +
+        "retryable class, so flipping this back to false makes `Retry in <n>s` unreachable from a " +
+        "real provider response (the B-AC-2 defect, measured 2026-11-08)",
+    );
+    // The contrast that makes the flag mean something: a class a second dial cannot fix.
+    assert.strictEqual(
+      aiLayout.parseResponse("openai", { status: 401, body: { error: { message: "bad key" } } }).retryable,
+      false,
+      "a rejected key is not fixed by retrying, so `auth` must stay non-retryable",
+    );
+  });
+
+  it("B-AC-2 PIN: the retry hint survives a REAL `Headers` instance (what the worker passes)", async function () {
+    // A real `Response` is the only honest source of one: a hand-built plain object would keep
+    // passing while the wire shape stayed unreadable — the exact hole this unit closed.
+    const response = new Response(JSON.stringify({ error: { message: "slow down" } }), {
+      status: 429,
+      headers: { "content-type": "application/json", "retry-after": "17" },
+    });
+    const verdict = aiLayout.parseResponse("openai", {
+      status: response.status,
+      body: await response.text(),
+      headers: response.headers,
+    });
+    assert.strictEqual(Object.keys(response.headers).length, 0, "precondition: a `Headers` has no own enumerable keys");
+    assert.strictEqual(verdict.errorClass, "rate_limit");
+    assert.strictEqual(
+      verdict.retryAfterSeconds,
+      17,
+      "the hint was dropped for a real `Headers` — the label can then only say the bare `Retry`",
+    );
+    // …and a response that sends no hint still reports none (the countdown is derived, not assumed).
+    const silent = new Response("", { status: 429, headers: { "content-type": "application/json" } });
+    assert.strictEqual(
+      aiLayout.parseResponse("openai", { status: silent.status, body: "", headers: silent.headers })
+        .retryAfterSeconds,
+      undefined,
+      "a 429 with no `Retry-After` must not invent one",
+    );
+  });
+
   it("maps a 5xx to a distinct class from a 4xx (the user's fix differs)", function () {
     const verdict = aiLayout.parseResponse("anthropic", { status: 529, body: "overloaded" });
     assert.strictEqual(verdict.ok, false);

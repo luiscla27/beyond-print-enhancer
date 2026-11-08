@@ -10,7 +10,7 @@
   "expected": {
     "loaded_js_files": 96,
     "spec_files": 90,
-    "tests_collected": 459
+    "tests_collected": 460
   },
   "spec_files": [
     {
@@ -24,6 +24,14 @@
     {
       "file": "affordance_drag_hover_shadows.spec.js",
       "tests": 13
+    },
+    {
+      "file": "ai_network_retry.spec.js",
+      "tests": 4
+    },
+    {
+      "file": "ai_network_retry_after.spec.js",
+      "tests": 3
     },
     {
       "file": "beyond18_activation_overlay_capture.spec.js",

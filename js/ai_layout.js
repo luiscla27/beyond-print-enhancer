@@ -1254,7 +1254,18 @@ function parseResponse(provider, response) {
         "rate_limit",
         detail || ERROR_CLASSES.rate_limit,
         status,
-        false,
+        // BEYOND-13 / B-AC-2 CONTRADICTION, measured in a real browser 2026-11-08 (builder
+        // B13-U2) and fixed here: this was `false`, while the CONSUMER's own comment
+        // (`js/ai_arrange.js:1173`) calls `rate_limit` "exactly the case where a second dial can
+        // succeed … the rate window passed". The consequence was not cosmetic: `showAiRefusal`
+        // renders its Retry control only `if (retryable && onRetry)`
+        // (`js/ai_arrange.js:1230`), so a real 429 offered the user NO Retry at all — and a 429 is
+        // the ONE class that tells them WHEN to come back (it carries `Retry-After`), which made
+        // the `Retry in <n>s` label unreachable from a real provider response (the card's
+        // "retry inferred not tested" defect). The pinned unit case is
+        // `test/unit/ai_layout_schema.test.js`'s "B-AC-2 PIN"; the browser proof is
+        // `test/browser_e2e/ai_network_retry_after.spec.js`.
+        true,
         retryAfter === null ? undefined : retryAfter,
       );
     }
@@ -1308,12 +1319,36 @@ function describeProviderError(body) {
   return redactCredentials(typeof raw === "string" ? raw : JSON.stringify(raw));
 }
 
+/**
+ * `Retry-After` (seconds) out of whatever the caller was handed: a plain header map (what a jsdom
+ * test hands `parseResponse`) OR a REAL `Headers` instance (what the worker actually passes — see
+ * `js/background.js:565`, `{headers: response.headers}`).
+ *
+ * THE `Headers` BRANCH IS NOT DEFENSIVE PADDING, it is the measured defect this unit was dispatched
+ * for (BEYOND-13 / B-AC-2, builder B13-U2, 2026-11-08): a `Headers` instance keeps its entries in
+ * internal slots, so `Object.keys(headers)` is EMPTY and the key scan below silently returned null
+ * for EVERY real response. A 429 carrying `Retry-After: 17` therefore reached the dialog with
+ * `retryAfterSeconds: undefined` and could only say the bare `Retry` — the countdown form was
+ * unreachable from a real provider response while the jsdom suite (which hands a plain object)
+ * stayed green. Both shapes are read here so the two ends of the wire agree.
+ */
 function readRetryAfter(headers) {
   if (!isPlainObject(headers)) return null;
+  const seconds = (raw) => {
+    if (raw === null || raw === undefined || String(raw).trim() === "") return null;
+    const n = Number(raw);
+    if (Number.isFinite(n) && n >= 0) return Math.floor(n);
+    return null;
+  };
+  if (typeof headers.get === "function") {
+    // `Headers.get` is case-insensitive, which is what the spec's header names require.
+    const direct = seconds(headers.get("retry-after"));
+    if (direct !== null) return direct;
+  }
   for (const key of Object.keys(headers)) {
     if (key.toLowerCase() !== "retry-after") continue;
-    const n = Number(headers[key]);
-    if (Number.isFinite(n) && n >= 0) return Math.floor(n);
+    const n = seconds(headers[key]);
+    if (n !== null) return n;
   }
   return null;
 }
