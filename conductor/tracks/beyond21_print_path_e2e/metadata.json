@@ -56,7 +56,11 @@
     "commits": [
       "f069648 BEYOND-21 / print path: completion + error feedback on the print path (track beyond21_print_path_e2e)",
       "6a9751d BEYOND-21 / print path: an always-on spec that presses PRINT and measures the paper (track beyond21_print_path_e2e)",
-      "f318327 BEYOND-21 / print path: regenerate the e2e inventory for the new always-on spec"
+      "f318327 BEYOND-21 / print path: regenerate the e2e inventory for the new always-on spec",
+      "8105809 BEYOND-21 / print path: verification, close-out record, plan checkboxes, registry status",
+      "9587de0 BEYOND-21 / print path: disarm the backstop on completion, register the listener unconditionally (review pass)",
+      "a00986e BEYOND-21 / print path: report the review pass in the record",
+      "82fee5a BEYOND-21 / print path: two more harness traps in the record (WIP restore, fixture-driven counts)"
     ],
     "pushed": false
   },
