@@ -189,5 +189,37 @@ module.exports = [
       "no-console": "off",
     },
   },
+  {
+    // Track-local tooling (`conductor/tracks/**/tools/*.js`): the same CLASS of file as
+    // `scripts/**/*.js` above — a Node CLI whose output IS its measurement — but it belongs to ONE
+    // track's verification instead of the project's shared tooling, so it lands next to the track's
+    // evidence rather than in `scripts/` (whose every entry must also carry a row in
+    // TECH_DEBT_SCRIPTS.md, a registry shared by concurrent work).
+    //
+    // MEASURED, not assumed: without this block `npx eslint conductor/tracks/beyond12_settings_export/
+    // tools/fleet_budget_watch.js` reported 16 config-class errors (`require`/`module`/`process`
+    // undefined ×8, `no-console` ×8) and hid the one real finding in the file (an unused parameter,
+    // since fixed and now used). That is exactly failure mode 3 in this config's header — a rule
+    // reporting the tree's shape instead of a defect. The block declares the tree, not a relaxation.
+    //
+    // `no-console` is deliberately NOT disabled here, and that is the point: `test/unit/
+    // ac5_consolidation_guard.test.js` resolves this config and asserts that the ONLY trees with
+    // `no-console: "off"` are `test/**` and `scripts/**`. Widening that exemption to `conductor/**` to
+    // make one file convenient is the trade O-7 exists to prevent, so the tool writes its output
+    // through `process.stdout`/`process.stderr` instead (see its `out()`/`err()` helpers) and stays
+    // at `error` like the product tree. Track-local CLIs that DO want `console.*` belong in
+    // `scripts/`, where the exemption is already ratified and documented.
+    //
+    // Deliberately NOT added to `npm run lint`'s glob list: that list lives in the shared
+    // `package.json` while eleven other tracks are in flight against their own worktrees, and a
+    // track-local tool entering the shared gate is the orchestrator's call, not a Manager's.
+    files: ["conductor/**/*.js"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
   pluginJs.configs.recommended,
 ];

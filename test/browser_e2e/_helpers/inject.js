@@ -112,6 +112,11 @@ const CONTENT_PROBE_NAMES = [
   "writeGlobalFiltersProbe",
   "readAiSettingsProbe",
   "writeAiSettingsProbe",
+  // beyond12_settings_export (BEYOND-12) — the `be.ui` appearance record: the SIXTH
+  // customization type the settings bundle must carry. Driven through the product's
+  // own seam (window.UiPreferences, js/controls.js), which lives in the isolated world.
+  "readUiPreferenceProbe",
+  "writeUiPreferenceProbe",
   // BEYOND-19 AC-5 — the save-to-browser in-flight marker (content-script world).
   "saveBrowserProbe",
 ];
@@ -2331,6 +2336,72 @@ async function contentCall(ctx, name, args = []) {
             return { ok: false, why: String(err && err.message ? err.message : err) };
           }
         },
+        /**
+         * BEYOND-12 (track beyond12_settings_export) — read the `be.ui` appearance
+         * record through the product's own seam.
+         *
+         * Returns `{ok, stored, highContrast, painted}` where `stored` is the RAW
+         * record (`null` = no choice ever recorded — the distinction the bundle has
+         * to preserve), `highContrast` is the resolved runtime state and `painted`
+         * is the body class the theme and the print path key off. Three readings of
+         * one preference on purpose: a bundle built from a RESOLVED value would turn
+         * "never chose" into a durable choice on import.
+         */
+        readUiPreferenceProbe: async () => {
+          if (!window.UiPreferences || typeof window.UiPreferences.raw !== "function") {
+            return { ok: false, why: "no window.UiPreferences.raw in this world" };
+          }
+          try {
+            const stored = await window.UiPreferences.raw();
+            return {
+              ok: true,
+              stored: stored || null,
+              highContrast: !!(stored && stored.highContrast === true),
+              painted: !!(document.body && document.body.classList.contains("hc-mode")),
+            };
+          } catch (err) {
+            return { ok: false, why: String(err && err.message ? err.message : err) };
+          }
+        },
+
+        /**
+         * BEYOND-12 — record an appearance choice through the toggle's OWN writer and
+         * painter (window.UiPreferences.write/apply), then WAIT until the store answers
+         * with that value.
+         *
+         * The wait is not politeness: `hcPrefWrite` is fire-and-forget by design (a click
+         * must not block on a store write), so a probe that returned immediately could
+         * hand the next step a store that had not landed yet and turn a real pass into a
+         * flake — or, worse, a real failure into a pass.
+         *
+         * args = { on: boolean }
+         */
+        writeUiPreferenceProbe: async (opts) => {
+          const o = opts || {};
+          if (!window.UiPreferences || typeof window.UiPreferences.write !== "function") {
+            return { ok: false, why: "no window.UiPreferences.write in this world" };
+          }
+          const want = o.on === true;
+          try {
+            window.UiPreferences.write(want);
+            if (typeof window.UiPreferences.apply === "function") window.UiPreferences.apply(want);
+            for (let i = 0; i < 40; i += 1) {
+              const raw = await window.UiPreferences.raw();
+              if (raw && raw.highContrast === want) break;
+              await new Promise((r) => setTimeout(r, 50));
+            }
+            const raw = await window.UiPreferences.raw();
+            return {
+              ok: true,
+              stored: raw || null,
+              highContrast: !!(raw && raw.highContrast === true),
+              painted: !!(document.body && document.body.classList.contains("hc-mode")),
+            };
+          } catch (err) {
+            return { ok: false, why: String(err && err.message ? err.message : err) };
+          }
+        },
+
         /**
          * BEYOND-19 AC-5 — the save-to-browser in-flight marker, driven from the world that
          * OWNS `window.handleSaveBrowser`.

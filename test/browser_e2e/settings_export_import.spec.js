@@ -30,6 +30,11 @@
  *   6. G-PERSIST: export → mutate → import → the original values are back, i.e.
  *      the round trip restores state. This is the gate the plan's 6.5 names.
  *
+ * BEYOND-12 (track beyond12_settings_export) extends cases 3, 4 and 6 with the SIXTH
+ * customization type: the `be.ui` appearance record (the High Contrast row, BEYOND-11).
+ * It landed after this bundle was written, so "all user customizations" was measurably
+ * false for it; the cases below now measure it instead of assuming it.
+ *
  * WHY THE IMPORT CASES DRIVE `applySettingsBundle` AND NOT THE FILE PICKER
  * ----------------------------------------------------------------------
  * `handleImportSettings` builds an `<input type=file>` and calls `input.click()`.
@@ -205,6 +210,13 @@ describe("AC-3 (BEYOND-12) settings export/import round trip (ux_quick_wins_2026
       ]);
       assert.strictEqual(aiWrite.ok, true, `AI settings: ${aiWrite.why || aiWrite.error || "written"}`);
 
+      // (h) THE APPEARANCE RECORD — seeded through the product's own writer (the same
+      // call the High Contrast row makes), so "the bundle has it" is a statement about
+      // `be.ui` and not about a fixture this spec invented.
+      const uiWrite = await contentCall(ctx, "writeUiPreferenceProbe", [{ on: true }]);
+      assert.strictEqual(uiWrite.ok, true, `appearance choice: ${uiWrite.why || "written"}`);
+      assert.strictEqual(uiWrite.highContrast, true, "the appearance choice really landed in be.ui");
+
       const got = await contentCall(ctx, "collectSettingsBundleRead", []);
       assert.strictEqual(got.ok, true, `collectSettingsBundle: ${got.why || "returned"}`);
       const bundle = got.bundle;
@@ -267,6 +279,14 @@ describe("AC-3 (BEYOND-12) settings export/import round trip (ux_quick_wins_2026
         false,
         "the safe record carries no key field",
       );
+
+      // (h) THE APPEARANCE RECORD — criterion 3's sixth customization type. It is
+      // asserted on the VALUE the store holds, because "the key exists" would pass for
+      // a bundle carrying `{}` or a resolved default the user never chose.
+      assert.ok(bundle.uiPreferences && typeof bundle.uiPreferences === "object",
+        "the be.ui appearance record is in the bundle: " + JSON.stringify(bundle.uiPreferences));
+      assert.strictEqual(bundle.uiPreferences.highContrast, true,
+        "the seeded appearance choice travelled (not a resolved default)");
     } finally {
       await contentCall(ctx, "deleteShapeLibraryEntry", ["ac3-export-shape-1"]).catch(() => {});
       await contentCall(ctx, "deleteBorderLibraryEntry", ["ac3-export-border-1"]).catch(() => {});
@@ -320,6 +340,30 @@ describe("AC-3 (BEYOND-12) settings export/import round trip (ux_quick_wins_2026
           bundle: { ...real.bundle, aiSettings: { provider: "openai", apiKey: "sk-smuggled" } },
           expect: "credential_in_bundle",
         },
+        {
+          // BACKWARD COMPATIBILITY, asserted rather than assumed: a bundle exported
+          // before the appearance record existed has no `uiPreferences` member and
+          // must still import. A version bump would have failed exactly this case.
+          name: "a pre-BEYOND-12 bundle with no appearance record",
+          bundle: (() => {
+            const b = { ...real.bundle };
+            delete b.uiPreferences;
+            return b;
+          })(),
+          expect: null,
+        },
+        {
+          // …and the new member, when present, is strict: a wrong-typed record is
+          // refused by name instead of importing a half-typed preference.
+          name: "the appearance record as a string",
+          bundle: { ...real.bundle, uiPreferences: "on" },
+          expect: "ui_preferences_invalid",
+        },
+        {
+          name: "the appearance record with a non-boolean highContrast",
+          bundle: { ...real.bundle, uiPreferences: { highContrast: "true" } },
+          expect: "ui_preferences_invalid",
+        },
       ];
 
       const verdicts = [];
@@ -342,8 +386,17 @@ describe("AC-3 (BEYOND-12) settings export/import round trip (ux_quick_wins_2026
       // bundle in the same run, so "everything is refused" cannot pass this case.
       assert.strictEqual(verdicts[0].verdict.ok, true,
         "the control case: the product's own bundle validates");
-      assert.strictEqual(verdicts.filter((v) => v.verdict.ok === false).length, cases.length - 1,
-        "every malformed bundle was refused (" + verdicts.length + " inspected)");
+      // The refusal count is DERIVED from the table rather than hard-coded, so adding an accepted
+      // case (BEYOND-12 added the backward-compatible "no appearance record" bundle) cannot leave a
+      // stale off-by-one behind: it counts every case whose expectation was a refusal, and asserts
+      // the two accepted cases were really accepted.
+      const expectRefused = cases.filter((c) => c.expect !== null).length;
+      const expectAccepted = cases.length - expectRefused;
+      assert.strictEqual(verdicts.filter((v) => v.verdict.ok === false).length, expectRefused,
+        "every malformed bundle was refused (" + verdicts.length + " inspected, " +
+          expectRefused + " expected refusals)");
+      assert.strictEqual(verdicts.filter((v) => v.verdict.ok === true).length, expectAccepted,
+        "…and exactly the accepted cases were accepted (" + expectAccepted + " expected)");
     } finally {
       await page.close();
     }
@@ -474,11 +527,19 @@ describe("AC-3 (BEYOND-12) settings export/import round trip (ux_quick_wins_2026
       ]);
       assert.strictEqual(seededAi.ok, true, `seeding AI: ${seededAi.why || seededAi.error || "written"}`);
 
+      // The appearance half of the round trip: ON before the export, so "restored"
+      // is a value that has to travel rather than a default that happens to match.
+      const seededUi = await contentCall(ctx, "writeUiPreferenceProbe", [{ on: true }]);
+      assert.strictEqual(seededUi.ok, true, `seeding appearance: ${seededUi.why || "written"}`);
+      assert.strictEqual(seededUi.painted, true, "precondition: the mode is painted on");
+
       const exported = await contentCall(ctx, "collectSettingsBundleRead", []);
       assert.strictEqual(exported.ok, true, `export: ${exported.why || "collected"}`);
       const saved = JSON.parse(JSON.stringify(exported.bundle));
       assert.strictEqual(saved.globalFilters.contrast, EXPORT_FILTERS.contrast,
         "precondition: the exported bundle carries the seeded contrast");
+      assert.strictEqual(saved.uiPreferences && saved.uiPreferences.highContrast, true,
+        "precondition: the exported bundle carries the seeded appearance choice");
 
       // STEP 2 — MUTATE the live store away from the exported values. Without
       // this the round trip would "pass" against a store that never moved.
@@ -491,6 +552,12 @@ describe("AC-3 (BEYOND-12) settings export/import round trip (ux_quick_wins_2026
         { provider: "custom", model: "something-else", baseUrl: "" },
       ]);
       assert.strictEqual(mutatedAi.ok, true, `mutating AI: ${mutatedAi.why || mutatedAi.error || "written"}`);
+
+      // …including the appearance choice, so the round trip has to move it back.
+      const mutatedUi = await contentCall(ctx, "writeUiPreferenceProbe", [{ on: false }]);
+      assert.strictEqual(mutatedUi.ok, true, `mutating appearance: ${mutatedUi.why || "written"}`);
+      assert.strictEqual(mutatedUi.highContrast, false, "the live appearance really moved off the exported value");
+      assert.strictEqual(mutatedUi.painted, false, "…and the painted state moved with it");
 
       // STEP 3 — IMPORT the saved bundle. This is the round trip's closing half.
       const applied = await contentCall(ctx, "applySettingsBundleProbe", [
@@ -518,6 +585,15 @@ describe("AC-3 (BEYOND-12) settings export/import round trip (ux_quick_wins_2026
       assert.strictEqual(restoredAi.model, "gpt-4o-mini", "G-PERSIST: the AI model round-tripped");
       assert.strictEqual(restoredAi.baseUrl, "",
         "G-PERSIST: the AI base URL round-tripped (empty stays empty)");
+
+      // G-PERSIST's sixth type: the appearance choice came back, in the STORE and in the
+      // PAINT — an import that stored the value without painting it would leave the panel
+      // and the print path disagreeing with the record.
+      const restoredUi = await contentCall(ctx, "readUiPreferenceProbe", []);
+      assert.strictEqual(restoredUi.ok, true, `reading appearance: ${restoredUi.why || "read"}`);
+      assert.strictEqual(restoredUi.stored && restoredUi.stored.highContrast, true,
+        "G-PERSIST: the appearance choice round-tripped to be.ui");
+      assert.strictEqual(restoredUi.painted, true, "G-PERSIST: …and the mode is painted again");
 
       // The round trip is only meaningful if the bundle it restored FROM is the
       // one the product produced — re-collect and compare the two blocks, so
