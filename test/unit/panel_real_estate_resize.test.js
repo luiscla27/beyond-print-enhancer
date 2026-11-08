@@ -70,8 +70,16 @@ const widthVar = (window, name) => window.document.documentElement.style.getProp
 describe("BEYOND-27/AC-1 — each docked panel has a clamped, keyboard-reachable width seam", function () {
   it("mounts one visible separator per panel, wired to its panel and to the declared range", async function () {
     const window = boot(null);
-    await window.PanelResize.boot();
-    const declared = window.PanelResize.panels();
+    await window.bootPanelResize();
+    // The declared range is read from the RENDERED contract (each seam's own aria-valuemin/max),
+    // not from a source constant: the module publishes one seam (`window.bootPanelResize`, the
+    // name `bootStep("bootPanelResize")` resolves) and nothing else, so the assertion has to go
+    // through the DOM the product actually produces.
+    const declared = Array.from(window.document.querySelectorAll(".be-panel-seam")).map((seam) => ({
+      key: seam.getAttribute("data-panel"),
+      min: Number(seam.getAttribute("aria-valuemin")),
+      max: Number(seam.getAttribute("aria-valuemax")),
+    }));
     assert.strictEqual(declared.length, 2, "both docked panels are covered (tray + rail)");
     declared.forEach((spec) => {
       const seam = seamOf(window.document, spec.key);
@@ -95,14 +103,14 @@ describe("BEYOND-27/AC-1 — each docked panel has a clamped, keyboard-reachable
 
   it("boots at the shipped defaults when no choice was ever recorded", async function () {
     const window = boot(null);
-    await window.PanelResize.boot();
+    await window.bootPanelResize();
     assert.strictEqual(widthVar(window, "--be-w-control"), "248px", "the tray keeps its 248px default");
     assert.strictEqual(widthVar(window, "--be-w-layer"), "250px", "the rail keeps its 250px default");
   });
 
   it("moves the width by the keyboard step and clamps at BOTH declared ends", async function () {
     const window = boot(null);
-    await window.PanelResize.boot();
+    await window.bootPanelResize();
     const seam = seamOf(window.document, "control");
     const press = (key, opts) => {
       const e = new window.KeyboardEvent("keydown", Object.assign({ key, bubbles: true, cancelable: true }, opts));
@@ -130,7 +138,7 @@ describe("BEYOND-27/AC-1 — each docked panel has a clamped, keyboard-reachable
   it("records the width in be.ui without dropping another field of that record", async function () {
     const store = makeStore({ "be.ui": { highContrast: true } });
     const window = boot(store);
-    await window.PanelResize.boot();
+    await window.bootPanelResize();
     const seam = seamOf(window.document, "layer");
     // The rail grows to the LEFT (it is docked right), so ArrowLeft is the growing direction here.
     seam.dispatchEvent(
@@ -153,7 +161,7 @@ describe("BEYOND-27/AC-1 — each docked panel has a clamped, keyboard-reachable
   it("restores a stored width, and clamps a stored value that is out of range", async function () {
     const store = makeStore({ "be.ui": { panelWidths: { control: 9999, layer: 120 } } });
     const window = boot(store);
-    await window.PanelResize.boot();
+    await window.bootPanelResize();
     assert.strictEqual(
       widthVar(window, "--be-w-control"),
       "420px",
@@ -170,7 +178,7 @@ describe("BEYOND-27/AC-1 — each docked panel has a clamped, keyboard-reachable
   it("double-click puts the panel back on its shipped default", async function () {
     const store = makeStore({ "be.ui": { panelWidths: { control: 380 } } });
     const window = boot(store);
-    await window.PanelResize.boot();
+    await window.bootPanelResize();
     const seam = seamOf(window.document, "control");
     assert.strictEqual(widthVar(window, "--be-w-control"), "380px", "the stored width is applied");
     seam.dispatchEvent(new window.MouseEvent("dblclick", { bubbles: true, cancelable: true }));
@@ -196,7 +204,7 @@ describe("BEYOND-27/AC-1 — each docked panel has a clamped, keyboard-reachable
 
   it("hides the seam where the narrow-viewport guard owns the width", async function () {
     const window = boot(null);
-    await window.PanelResize.boot();
+    await window.bootPanelResize();
     const seam = seamOf(window.document, "control");
     // jsdom reports innerWidth 1024 by default; the guard starts at 900 (js/ui_theme.js media queries).
     Object.defineProperty(window, "innerWidth", { value: 800, configurable: true });

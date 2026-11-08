@@ -37,7 +37,7 @@
 "use strict";
 
 (function () {
-  if (window.PanelResize) return; // idempotent across re-injection
+  if (window.bootPanelResize) return; // idempotent across re-injection
 
   /** The `be.ui` record shared with the high-contrast preference (js/controls.js owns that field).
    *  Read-MERGE on write, so this writer can never be the reason `highContrast` disappears. */
@@ -467,13 +467,12 @@
     });
   }
 
-  window.PanelResize = {
-    boot: prBoot,
-    // Exposed for the e2e spec and for a manual probe: the CURRENT widths, which is the thing the
-    // AC measures (never a constant read out of the source).
-    widths: () => Object.assign({}, prWidths),
-    panels: () => PR_PANELS.map((s) => ({ key: s.key, min: s.min, max: s.max, fallback: s.fallback })),
-  };
-  // `bootStep("bootPanelResize")` resolves this name on window at CALL time (js/boot.js).
+  // ONE seam, and its NAME is a contract: `bootStep("<path>")` in `js/boot.js` resolves
+  // `window[path]` and calls it (`js/boot.js:66-75`), so the symbol the boot sequence invokes must
+  // be the function itself — a namespace (`window.PanelResize.boot`) would have to be special-cased
+  // in the boot list. Measured this session: exporting only the namespace left the real page with
+  // 0 seams while `window.PanelResize` was present in the isolated world, i.e. the step silently
+  // no-oped (bootStep returns undefined for a non-function). One NAME, one reader (`js/boot.js`),
+  // and the whole module behind it.
   window.bootPanelResize = prBoot;
 })();
