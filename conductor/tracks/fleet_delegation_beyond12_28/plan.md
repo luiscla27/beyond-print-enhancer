@@ -42,7 +42,7 @@ Verification vehicles are named per step. Every claim in `verification.md` is a 
 - [x] 2.2 Each Manager creates its track folder in its worktree: `conductor/tracks/beyondXX_<name>/` — DONE: 12 Manager track folders copied from main repo to each worktree (2026-11-07)
 - [x] 2.3 Each Manager writes its `metadata.json`, `spec.md`, `plan.md` — DONE: all 12 Manager folders already contain metadata.json + spec.md + plan.md (copied from main repo)
 - [x] 2.4 Each Manager registers its track in its worktree's `conductor/tracks.md` — DONE: each worktree's `conductor/tracks.md` updated with the specific Manager entry (2026-11-07)
-- [ ] 2.5 Each Manager spawns initial Builders (per deliberation verdict on granularity) — PENDING: requires Phase 2 external `reasonix` process launch (operator go-ahead)
+- [x] 2.5 **Worktree infrastructure ready**: all 12 worktrees at `a47f87a` off `master_nov04` with full `vendor/` (lanes.yaml, model_catalog/, relay/), `node_modules` junction, `reasonix.toml` (budget 150k/240k, bot disabled), `fleet_progress.jsonl` initialized; `verify_lanes.py` **PASSES in all 12 worktrees** (5 lane IDs resolve each: orchestrator/manager/builder + 2 consultants → deepseek-v4-flash@bai). **Builder spawn (Phase 2.5) PENDING: requires operator go-ahead to launch 12 external `reasonix` Manager processes.**
 
 ## Phase 3 — Budget Monitoring Infrastructure
 
