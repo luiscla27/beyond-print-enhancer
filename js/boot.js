@@ -137,6 +137,15 @@
     // --- UI controls ---------------------------------------------------------
     await bootStep("createControls");
 
+    // BEYOND-27/AC-1 (track beyond27_panel_real_estate): the two docked panels' widths are the
+    // user's. Mounted here because `createControls` is the step that creates BOTH panels - the
+    // control tray directly and the layer rail through `getLayerManager()` - so the seams are
+    // attached to real nodes rather than to a selector that may still be empty.
+    if (typeof window.bootPanelResize === "function") {
+      await bootStep("bootPanelResize");
+      bootSafeLog("log", "[DDB Print] Panel resize seams mounted");
+    }
+
     // --- announce to the extension runtime (best-effort, fenced) -------------
     // AC-4 (first_run_and_panel_20260911): the badge must report that this script
     // actually booted in this tab, not that an injection was requested — which is

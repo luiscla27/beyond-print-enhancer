@@ -539,7 +539,11 @@ class LayerManager {
     renderLayerGroup(layer, parent) {
         const layerGroup = document.createElement('div');
         layerGroup.className = 'be-layer-group';
-        layerGroup.style.marginBottom = '8px';
+        // AC-2 (BEYOND-27, track beyond27_panel_real_estate): the inter-group gap is the single
+        // cheapest vertical pixel in the panel — it separates two rows that already carry their
+        // own borders, so 2px reads the same as 8px while giving 6px back per group. It lives in
+        // an inline style (it always has), which is why the CSS block alone could not move it.
+        layerGroup.style.marginBottom = '2px';
 
         const row = document.createElement('div');
         row.className = 'be-layer-row';
@@ -555,7 +559,22 @@ class LayerManager {
         row.dataset.layerId = layer.id;
 
         const label = document.createElement('span');
+        label.className = 'be-layer-label';
         label.textContent = layer.label;
+        // AC-3 (BEYOND-27, track beyond27_panel_real_estate): the row label is CSS-CLIPPED
+        // (`js/ui_theme.js` — `.be-layer-row > span:first-child` clips with an ellipsis and the row
+        // is a fixed 40px line), so a long layer name loses its tail with nothing to recover it:
+        // measured before this fix, the label carried no `title` and no `aria-label` at all, which
+        // meant a hover, a screen reader and a keyboard user all got the same truncated string.
+        // The full text is now reachable without mutating anything (renaming is the ONLY other way
+        // to see it, and it is a mutation path, not a read). Unconditional rather than
+        // conditional-on-overflow: a native tooltip on a label that happens to fit costs nothing,
+        // and the criterion is "ZERO clipped rows without a title" — a condition evaluated at
+        // render time would have to re-run on every resize to keep that promise.
+        // Rename keeps these in sync for free: `showRenameModal` sets `layer.label` and calls
+        // `rebuildPanel()`, so every row is re-created through this one writer.
+        label.title = layer.label;
+        label.setAttribute('aria-label', layer.label);
         label.style.cursor = 'pointer';
         label.style.flex = '1';
         label.onclick = () => {
@@ -683,11 +702,16 @@ class LayerManager {
             display: 'flex',
             flexWrap: 'wrap',
             gap: '4px',
-            padding: '4px',
+            // AC-2 (BEYOND-27): the chip well's own box is the second-cheapest pixel in the group
+            // after the inter-group gap. On a real page (`test/browser_e2e/panel_real_estate.spec.js`)
+            // the bands tightened here plus the 8px→2px inter-group gap and the 3px→2px row gap
+            // give back 11px per group; nothing is removed — the well, the strip and every row
+            // button stay in the DOM and reachable (the spec counts them).
+            padding: '2px',
             backgroundColor: 'var(--be-ground-well)',
             borderRadius: '4px',
-            minHeight: '20px',
-            marginTop: '2px'
+            minHeight: '18px',
+            marginTop: '0'
         });
 
         // Drag and drop list listeners

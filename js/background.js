@@ -175,6 +175,7 @@ chrome.action.onClicked.addListener(function(tab) {
       'js/shape_picker.js',
       'js/properties_panel.js',
       'js/controls.js',
+      'js/panel_resize.js',
       'js/layout_scan.js',
       'js/layout_apply.js',
       // Split out of js/persistence.js (track refactor_surface_20260911, AC-4): the undo
