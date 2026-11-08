@@ -47,8 +47,15 @@
     "This Manager does NOT push to any remote"
   ],
   "delivery": {
-    "commits": [],
-    "pushed": false
+    "commits": [
+      "e0e095c M-14 / BEYOND-14: registry points at the live beyond14 worktree + Phase 2 status (AC-2)",
+      "a59a9f0 M-14 / BEYOND-14: OSD deliberation — measure-only baseline + G-PERSIST gate naming adopted, literal merge and full-matrix run rejected with recall conditions",
+      "f094013 M-14 / BEYOND-14: evidence close-out — budget instrument, YELLOW/RED interrupt+handoff tests, G-PERSIST gate naming, verification/final report (AC-3..AC-7)"
+    ],
+    "branch": "beyond14_extension_reload",
+    "base": "a47f87a",
+    "pushed": false,
+    "push_note": "Local commits only (global git policy). git branch -r --contains HEAD → 0 remote branches."
   },
   "environment": {
     "os": "windows/amd64",
