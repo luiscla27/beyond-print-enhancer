@@ -751,6 +751,24 @@ const THEME_CSS = `
 .be-ctl-btn.be-ctl-on .be-ctl-ico {
   color: ${TOKENS.goldHi};
 }
+/* --- a COUNT badge on a tray row (BEYOND-23, track beyond23_undo_stack) ---
+ * The output tray's Undo row carries how many reversible steps this session holds, so the
+ * undo DEPTH is visible without opening anything (deliberation A's surviving half). It is
+ * appended to the row's innerHTML as a sibling of .be-ctl-label, so the row's own label
+ * truncation budget (UNDO_LABEL_MAX, measured at 205px) is unchanged. Hidden by the
+ * renderer at depth 0, so a fresh panel is byte-identical to before. */
+.be-ctl-count {
+  flex: 0 0 auto;
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid ${TOKENS.hairGold};
+  border-radius: 999px;
+  background: ${TOKENS.groundWell};
+  color: ${TOKENS.taupe};
+  font-size: 11px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
 /* AC-5: a long label can never change a tiered control's height. The label
  * lives in its own span (a flex item needs min-width:0 before it can shrink),
  * clips with an ellipsis, and the button carries the full text in its title. */
@@ -2043,6 +2061,18 @@ div[style*="z-index: 20000"] label {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* BEYOND-23 (track beyond23_undo_stack, deliberation D): the ×N counter a coalesced
+ * toast shows. Hidden until a second message of the same ACTION CLASS arrives, so a
+ * single toast is byte-identical to what it was before the collapse. taupe is the
+ * panel's own value ink, not a new colour. */
+.be-feedback-count {
+  flex: 0 0 auto;
+  color: ${TOKENS.taupe};
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  border-left: 1px solid ${TOKENS.seamDeep};
+  padding-left: 8px;
+}
 .be-feedback-drain {
   position: absolute;
   left: 0;
@@ -2475,6 +2505,14 @@ body.hc-mode .be-layer-panel-header button,
 body.hc-mode .be-layer-controls button[data-state="locked"],
 body.hc-mode .be-feedback-dismiss {
   color: var(--be-hc-taupe-faint) !important;
+}
+/* BEYOND-23: the two new value inks (the coalesced toast's ×N counter and the panel's
+ * undo-depth badge) take the same rung as the other secondary ink — hcTaupe, 13.4:1 on the
+ * HC ground, where base taupe would be the 3.96:1 AA failure this mode exists to fix. */
+body.hc-mode .be-feedback-count,
+body.hc-mode .be-ctl-count {
+  color: var(--be-hc-taupe) !important;
+  border-color: var(--be-hc-gold-shadow) !important;
 }
 /* hcGold (was gold / goldHi / focusRing) — light, focus and hover states */
 body.hc-mode #be-btn-add-shape .be-ctl-ico,

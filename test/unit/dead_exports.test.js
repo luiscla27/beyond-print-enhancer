@@ -199,6 +199,7 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // seam (`js/boot.js`). ONE binding (`window.Boot = { boot }`), exactly like `window.AiBorder`
     // and `window.BorderRefine`: the module's only top-level assignment, and its product reader is
     // `js/main.js`, which calls `await window.Boot.boot()`. Live, with a real product caller.
+<<<<<<< HEAD
     // +1 (171 -> 172): BEYOND-12 (track beyond12_settings_export) adds `window.UiPreferences` — the
     // `be.ui` appearance record's read/write/paint seam, exposed so the settings bundle
     // (js/persistence.js, criterion 3 "exported JSON includes ALL user customizations") carries the
@@ -208,10 +209,24 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // reached together, and its product reader is real and shipped in the same commit
     // (js/persistence.js resolves `window.UiPreferences.raw()` when collecting the bundle and
     // `.write()` / `.apply()` when applying one). AUDITED live, not a test seam.
-    assert.strictEqual(SUMMARY.directExports, 173, "direct `window.*` assignments");
+    assert.strictEqual(SUMMARY.directExports, 175, "direct  assignments");
     // 168 -> 169 with the same +1: `window.BorderRefine` is a module export (the module assigns
     // `window.BorderRefine = BorderRefine`, exactly like `window.AiBorder`), not a bare global.
-    assert.strictEqual(SUMMARY.moduleExports, 172, "of which module exports");
+    assert.strictEqual(SUMMARY.moduleExports, 174, "of which module exports");
+=======
+    // +2 (171 -> 173): BEYOND-23 (track beyond23_undo_stack) adds the undo depth/history surface.
+    // `window.undoHistory` is the label/timestamp PROJECTION the panel reads (the depth badge's
+    // tooltip and the dialog's list both come from it, so the two cannot disagree), and
+    // `window.showUndoHistory` is the panel's new "Undo History" row action. Both are `live` with
+    // product readers in js/controls.js — no annotation excuse applies to either, which is why the
+    // row was wired in the same commit. They are TWO seams and not one namespace deliberately: the
+    // read is data and the open is a surface, and the read has a second caller (the tooltip) that
+    // must not have to reach through a UI namespace.
+    assert.strictEqual(SUMMARY.directExports, 175, "direct  assignments");
+    // 168 -> 169 with the same +1: `window.BorderRefine` is a module export (the module assigns
+    // `window.BorderRefine = BorderRefine`, exactly like `window.AiBorder`), not a bare global.
+    assert.strictEqual(SUMMARY.moduleExports, 174, "of which module exports");
+>>>>>>> fleet/M-23
     assert.strictEqual(SUMMARY.hostProperties, 1, "of which host-object properties");
     assert.ok(
       SUMMARY.namespaceMembers > 50,
