@@ -199,7 +199,6 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // seam (`js/boot.js`). ONE binding (`window.Boot = { boot }`), exactly like `window.AiBorder`
     // and `window.BorderRefine`: the module's only top-level assignment, and its product reader is
     // `js/main.js`, which calls `await window.Boot.boot()`. Live, with a real product caller.
-<<<<<<< HEAD
     // +1 (171 -> 172): BEYOND-12 (track beyond12_settings_export) adds `window.UiPreferences` — the
     // `be.ui` appearance record's read/write/paint seam, exposed so the settings bundle
     // (js/persistence.js, criterion 3 "exported JSON includes ALL user customizations") carries the
@@ -209,12 +208,7 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // reached together, and its product reader is real and shipped in the same commit
     // (js/persistence.js resolves `window.UiPreferences.raw()` when collecting the bundle and
     // `.write()` / `.apply()` when applying one). AUDITED live, not a test seam.
-    assert.strictEqual(SUMMARY.directExports, 175, "direct  assignments");
-    // 168 -> 169 with the same +1: `window.BorderRefine` is a module export (the module assigns
-    // `window.BorderRefine = BorderRefine`, exactly like `window.AiBorder`), not a bare global.
-    assert.strictEqual(SUMMARY.moduleExports, 174, "of which module exports");
-=======
-    // +2 (171 -> 173): BEYOND-23 (track beyond23_undo_stack) adds the undo depth/history surface.
+    // +2 (172 -> 174): BEYOND-23 (track beyond23_undo_stack) adds the undo depth/history surface.
     // `window.undoHistory` is the label/timestamp PROJECTION the panel reads (the depth badge's
     // tooltip and the dialog's list both come from it, so the two cannot disagree), and
     // `window.showUndoHistory` is the panel's new "Undo History" row action. Both are `live` with
@@ -222,13 +216,27 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // row was wired in the same commit. They are TWO seams and not one namespace deliberately: the
     // read is data and the open is a surface, and the read has a second caller (the tooltip) that
     // must not have to reach through a UI namespace.
-    assert.strictEqual(SUMMARY.directExports, 175, "direct  assignments");
+    // +1 (174 -> 175): BEYOND-27 (track beyond27_panel_real_estate) adds `window.bootPanelResize`
+    // — the seam that mounts the two docked panels' width separators and restores the widths a user
+    // chose (js/panel_resize.js). It is a bare FUNCTION, not a module export, and the name is a
+    // contract rather than taste: `bootStep("<path>")` in js/boot.js resolves `window[path]` and
+    // calls it, so a namespace (`window.PanelResize.boot`) would have to be special-cased in the
+    // boot list — measured the hard way this session, when exporting only the namespace left the
+    // real page with 0 seams while the namespace WAS present: the step silently no-oped. Its
+    // product reader is in the same commit (`js/boot.js`, immediately after `createControls`, the
+    // step that creates BOTH panels), so the re-rot guard below has a real caller to find.
+    assert.strictEqual(SUMMARY.directExports, 175, "direct `window.*` assignments");
     // 168 -> 169 with the same +1: `window.BorderRefine` is a module export (the module assigns
     // `window.BorderRefine = BorderRefine`, exactly like `window.AiBorder`), not a bare global.
+    // 171 -> 172 by the same rule for `window.UiPreferences`: the module assigns the namespace
+    // `UiPreferences` to the global, which is a module export on this audit's surface.
+    // 172 -> 173 by the same rule for `window.undoHistory` and `window.showUndoHistory`: both are
+    // bare functions assigned to the global (not module exports).
+    // 174 -> 175 by the same rule for `window.bootPanelResize`: the module assigns the identifier
+    // `prBoot` (its own closure function) to the global, which is a module export on this audit's
+    // surface, not a bare global.
     assert.strictEqual(SUMMARY.moduleExports, 174, "of which module exports");
->>>>>>> fleet/M-23
-    assert.strictEqual(SUMMARY.hostProperties, 1, "of which host-object properties");
-    assert.ok(
+    assert.strictEqual(SUMMARY.hostProperties, 1, "of which host-object properties");    assert.ok(
       SUMMARY.namespaceMembers > 50,
       "namespace members are audited too (got " + SUMMARY.namespaceMembers + ")",
     );

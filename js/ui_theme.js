@@ -423,7 +423,13 @@ const THEME_CSS = `
 #print-enhance-controls {
   padding: 10px !important;
   gap: 6px !important;
-  width: 248px;
+  /* BEYOND-27/AC-1 (track beyond27_panel_real_estate): the tray's width is a PREFERENCE, not a
+   * constant. The custom property is written by js/panel_resize.js from the seam gesture, and the
+   * fallback keeps the shipped 248px for every reader that never sets it (unit jsdom, a probe, a
+   * user whose storage is blocked). The narrow-viewport media queries below keep their !important
+   * widths on purpose: below 900px the guard owns the panel, which is exactly the precedence a
+   * normal custom property cannot beat — and should not. */
+  width: var(--be-w-control, 248px);
   /* The panel's content is taller than a laptop viewport (measured 1156px in a
    * 900px window) and the panel is position:fixed, so the page cannot scroll to
    * what falls below the fold. Cap it and scroll the body instead. */
@@ -1089,7 +1095,7 @@ div[style*="z-index: 20000"] label {
   height: ${TIERS.row}px !important;
   padding: 0 6px 0 9px !important;
   gap: 4px;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 /* AC-6 (BEYOND-15): smooth reorder. A layer restack — one drag drop OR one arrow-key
  * press — moves a row's slot, and the panel rebuild that follows (reorderShapeLayers to
@@ -1206,7 +1212,10 @@ div[style*="z-index: 20000"] label {
   display: flex !important;
   align-items: center;
   gap: 2px;
-  margin: 0 0 3px 0;
+  /* AC-2 (BEYOND-27): 1px, not 3px. The strip and the chip well are two adjacent, separately
+   * bounded boxes (the strip is bordered segments, the well its own ground), so the gap between
+   * them carries no meaning — it is air, and it is what the panel's founder complained about. */
+  margin: 0 0 1px 0;
   padding: 0 0 0 1px;
 }
 .be-layer-mode-seg {
