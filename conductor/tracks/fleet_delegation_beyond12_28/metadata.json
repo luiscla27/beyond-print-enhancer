@@ -3,13 +3,13 @@
   "id": "fleet_delegation_beyond12_28",
   "msf_key": "BEYOND-FLEET-20261107",
   "parent": null,
-  "tracked_issue": "BEYOND-12..28 (12 distinct: 12,13,14,15,20,21,22,23,24,25,26,27 \u00e2\u20ac\u201d BEYOND-28 is a dup of BEYOND-12)",
+  "tracked_issue": "BEYOND-12..28 (12 distinct: 12,13,14,15,20,21,22,23,24,25,26,27 â€” BEYOND-28 is a dup of BEYOND-12)",
   "type": "orchestration",
   "deliberation": "required",
   "created": "2026-11-07",
   "completed": null,
-  "status": "ACTIVE",
-  "goal": "Deliver BEYOND-12..28 (12 distinct issues) via a three-level external-agent fleet: this orchestrator steers 12 external Reasonix Manager agents (one per issue, each in its own git worktree off master_nov04), each Manager spawns Builders per work unit; every agent with subordinates watches subordinate token budgets and on YELLOW (>=80% soft) interrupts the subordinate, generates a handoff MD, and hands a fresh session the resume; RED (>=100% hard) interrupts immediately. Filing an MSF YouTrack issue making this fleet delegation the default behavior of msf vendor consumers is in scope; its resolution is not. Phase 1 worktrees created and verified at 4f42ce3 (87 checks, 0 failures); removed 2026-11-07 when Phase 2 (Manager spawn) did not start. **Worktrees re-created 2026-11-07 at a47f87a off master_nov04; all 12 Manager track folders copied to worktrees with full vendor/ and lane config; verify_lanes.py passes in all 12 worktrees. Phase 2 launch pending operator go-ahead; lane budget config resolved via vendor/lanes.yaml with fleet-orchestrator/fleet-manager/fleet-builder lanes at soft 150000/hard 240000.**",
+  "status": "PHASE-5-INTEGRATED",
+  "goal": "Deliver BEYOND-12..28 (12 distinct issues) via a three-level external-agent fleet: this orchestrator steers 12 external Reasonix Manager agents (one per issue, each in its own git worktree off master_nov04), each Manager spawns Builders per work unit; every agent with subordinates watches subordinate token budgets and on YELLOW (>=80% soft) interrupts the subordinate, generates a handoff MD, and hands a fresh session the resume; RED (>=100% hard) interrupts immediately. Filing an MSF YouTrack issue making this fleet delegation the default behavior of msf vendor consumers is in scope; its resolution is not. Phase 1 worktrees created and verified at 4f42ce3 (87 checks, 0 failures); removed 2026-11-07 when Phase 2 (Manager spawn) did not start. **Worktrees re-created 2026-11-07 at a47f87a off master_nov04; all 12 Manager track folders copied to worktrees with full vendor/ and lane config; verify_lanes.py passes in all 12 worktrees. Phase 2 launch pending operator go-ahead; lane budget config resolved via vendor/lanes.yaml with fleet-orchestrator/fleet-manager/fleet-builder lanes at soft 150000/hard 240000.** **Phase 5 integration DONE 2026-11-08 (local commits only, nothing pushed): all 12 Manager heads merged into master_nov04 in a measured landing order (2b5cc48 M-20, 5826a8f M-14, 9d4c59d M-15, 39002c9 M-26, f5e00b3 M-13, 3b623c8 M-22, ef87eba M-25, a743894 M-24, a3e1765 M-12, a8abb10 M-21, f19c43a M-23, 125d0b6 M-27), 228 files / +20454 / -321, rollback anchor backup/pre-fleet-integration-20261108 = 3270021. Four files needed hand resolution (spec_inventory.json, dead_exports.test.js, e2e_plumbing_guard.test.js, tracks.md); the spec inventory was regenerated from the merged tree after two hand unions were measured to be incomplete (95/473 vs the real 100/491). Post-integration suite: 2348 passing / 29 failing, and the failing set is IDENTICAL by (suite,test) name to the 3270021 baseline — zero regressions. Open: 5.4 (re-measure each BEYOND track's ACs on the integrated tree), 5.5 (worktree removal), 5.6 (archive).**",
   "issues": [
     {
       "id": "BEYOND-12",
@@ -101,7 +101,7 @@
   "evidence": {
     "registry": "conductor/tracks.md entry fleet_delegation_beyond12_28",
     "youtrack_template": "conductor/tracks/fleet_delegation_beyond12_28/reports/msf_youtrack_issue.md",
-    "deliberation": "conductor/tracks/fleet_delegation_beyond12_28/deliberation/ (candidates.md index, 6 candidate_*.md, evaluation_matrix.md, counterfactual_ledger.md \u00e2\u20ac\u201d verdicts 6/6 ADOPTED)",
+    "deliberation": "conductor/tracks/fleet_delegation_beyond12_28/deliberation/ (candidates.md index, 6 candidate_*.md, evaluation_matrix.md, counterfactual_ledger.md â€” verdicts 6/6 ADOPTED)",
     "phase1_verification": "conductor/tracks/fleet_delegation_beyond12_28/verification.md + temp/verify_phase1.sh (87 checks, 0 failures, 2026-11-07)"
   },
   "non_goals": [
@@ -120,5 +120,53 @@
     "npm": "npm",
     "node": "node"
   },
-  "metadata_version": "1.0"
+  "metadata_version": "1.0",
+  "integration": {
+    "date": "2026-11-08",
+    "branch": "master_nov04",
+    "pushed": false,
+    "rollback_anchor": "backup/pre-fleet-integration-20261108 (3270021)",
+    "merge_commits": {
+      "M-20": "2b5cc48",
+      "M-14": "5826a8f",
+      "M-15": "9d4c59d",
+      "M-26": "39002c9",
+      "M-13": "f5e00b3",
+      "M-22": "3b623c8",
+      "M-25": "ef87eba",
+      "M-24": "a743894",
+      "M-12": "a3e1765",
+      "M-21": "a8abb10",
+      "M-23": "f19c43a",
+      "M-27": "125d0b6"
+    },
+    "resolution_commits": [
+      "2f6be59",
+      "b134949",
+      "7e7a3e0",
+      "b13c4ed"
+    ],
+    "files_changed": 228,
+    "insertions": 20454,
+    "deletions": 321,
+    "conflicting_files": [
+      "test/browser_e2e/spec_inventory.json",
+      "test/unit/dead_exports.test.js",
+      "test/unit/e2e_plumbing_guard.test.js",
+      "conductor/tracks.md"
+    ],
+    "suite": {
+      "baseline": {
+        "commit": "3270021",
+        "passing": 2288,
+        "failing": 29
+      },
+      "post_integration": {
+        "passing": 2348,
+        "failing": 29
+      },
+      "regressions": 0,
+      "fixed_accidentally": 0
+    }
+  }
 }
