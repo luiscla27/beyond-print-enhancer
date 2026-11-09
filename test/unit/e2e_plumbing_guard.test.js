@@ -211,7 +211,14 @@ describe("AC-6 — the capture plumbing is shared and the roster stopped growing
     // single header (`Retry-After`) carrying ONE number through the relay into the button's label,
     // so it patches `self.fetch` inside the MV3 service worker and asserts the count of provider
     // dials; a shared context or an interleaved case would corrupt both the count and the label.
-    const ROSTER_AFTER = 46;
+    // 46 -> 47, beyond22_canvas_filters / BEYOND-22 (M-22 integration, 2026-11-08):
+    // `test:e2e:filters` runs `canvas_filters_surface.spec.js`, the BROWSER PROOF of the canvas
+    // filter surface's revert paths, and the roster's existing shape applies unchanged — a curated
+    // run per topic, not a duplicate of the glob. It is a NAME and not a `--grep` for the same
+    // one-spec-per-process reason the `byok*` and `ainetwork*` aliases above give: the spec drives
+    // the real controls panel's filter rows and asserts the resulting store + canvas pixels, so
+    // interleaving it with another file's store assertions in one context would corrupt both sides.
+    const ROSTER_AFTER = 47;
     assert.strictEqual(
       perSpec.length,
       ROSTER_AFTER,
