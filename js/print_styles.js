@@ -640,7 +640,11 @@ function enforceFullHeight() {
           position: fixed;
           top: 10px;
           right: 10px;
-          width: 250px;
+          /* BEYOND-27/AC-1: same contract as the control tray — the width comes from the user's
+             seam gesture (js/panel_resize.js writes the custom property), and 250px is only the
+             fallback. .be-layer-panel.minimized below stays a fixed 180px: the minimized rail is a
+             header, not a content column. */
+          width: var(--be-w-layer, 250px);
           background: #222;
           color: white;
           border: 1px solid #444;
