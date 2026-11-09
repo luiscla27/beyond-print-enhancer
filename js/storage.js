@@ -380,6 +380,32 @@ const storageNotifyError = (msg) => {
     },
 
     /**
+     * Remove one globally saved custom shape by id (BEYOND-25, track
+     * `beyond25_upload_lifecycle`): the "cancel-after-upload" discard path.
+     *
+     * Mirrors `deleteCustomBorder` — the row is deleted through the same store
+     * `saveCustomShape` wrote it to, so the library length before/after is a
+     * countable measurement instead of a claim. The upload's layout mirror
+     * (`layout.customShapes`, written by `js/shape_picker.js` `uploadFromFile`)
+     * is a SEPARATE record and is stripped by that caller, not here.
+     * @param {string} id
+     * @returns {Promise<boolean>} true when the delete request succeeded.
+     */
+    deleteCustomShape: async (id) => {
+      const database = await Storage.init();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(
+          [CUSTOM_SHAPES_STORE],
+          "readwrite",
+        );
+        const store = transaction.objectStore(CUSTOM_SHAPES_STORE);
+        const request = store.delete(id);
+        request.onsuccess = () => resolve(true);
+        request.onerror = (event) => reject(event.target.error);
+      });
+    },
+
+    /**
      * Save a custom border into the reuse library (AC-7, track
      * `byok_svg_borders_20260927`). Id-keyed, so this is an upsert.
      * @param {object} border {id, prompt?, svg, createdAt?}

@@ -132,10 +132,13 @@
 - **Created**: 2026-11-07
 - **Status**: [ ] active — Manager `M-25` **RUN 2** alive (PID 17532) in worktree `../dndbeyond-printenhance-beyond25` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-25, 2026-11-07)
+- **Status**: [x] active — Phase 2 executed IN THIS worktree (2026-11-08, Manager M-25). Manager track folder `conductor/tracks/beyond25_upload_lifecycle/` carries metadata.json, spec.md, plan.md, deliberation/ (6 candidate files + matrix + counterfactual ledger) and final_report.md. Product: the upload lifecycle state machine in `js/shape_picker.js` + `Storage.deleteCustomShape` in `js/storage.js`; demonstration in `test/unit/upload_lifecycle.test.js` and `test/browser_e2e/upload_lifecycle_states.spec.js`. Builders were NOT spawned (no spawn instrument in the tree) — the units were delivered in-session and that is recorded as `adapted`, see deliberation/counterfactual_ledger.md. local commits only.
+- **Owner**: agent session (Manager M-25, 2026-11-07; executed 2026-11-08)
 - **Issues**: BEYOND-25 (upload lifecycle states) — single issue
-- **Track folder**: `conductor/tracks/beyond25_upload_lifecycle/` (metadata.json, spec.md, plan.md)
+- **Track folder**: `conductor/tracks/beyond25_upload_lifecycle/` (metadata.json, spec.md, plan.md, deliberation/, final_report.md)
 - **Target**: BEYOND-25 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond25` (branch `beyond25`, off master_nov04).
 
 ### beyond26_spells_ui — M-26: Spells UI Details (Manager; BEYOND-26)
 
