@@ -118,10 +118,13 @@
 - **Created**: 2026-11-07
 - **Status**: [ ] active — Manager `M-23` **RUN 2** alive (PID 2952) in worktree `../dndbeyond-printenhance-beyond23` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-23, 2026-11-07)
+- **Status**: [x] delivered to integration-ready state (2026-11-08) in worktree `../dndbeyond-printenhance-beyond23` — the card's three defect classes (zero-depth-after-reload invisible, clamped undo labels, stacked undo/redo toasts) are fixed and measured: `verification.md` §1 gives a command + a count per criterion. Local commits only; nothing pushed.
+- **Owner**: agent session (Manager M-23, 2026-11-08)
 - **Issues**: BEYOND-23 (undo stack depth/history) — single issue
-- **Track folder**: `conductor/tracks/beyond23_undo_stack/` (metadata.json, spec.md, plan.md)
+- **Track folder**: `conductor/tracks/beyond23_undo_stack/` (metadata.json, spec.md, plan.md, verification.md, final_report.md, deliberation/)
 - **Target**: BEYOND-23 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04 at `C:/luiscla27/projects/dndbeyond-printenhance-beyond23` (the per-AC units were executed by the Manager session itself — recorded in `plan.md` 1.4, not ticked silently).
 
 ### beyond24_rotate_keyboard — M-24: rotate + keyboard-nudge (Manager; BEYOND-24)
 

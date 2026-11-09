@@ -1210,6 +1210,11 @@ const Persistence = {
   patchCapturedFields: window.patchCapturedFields,
   snapshotContainerGeometry: window.snapshotContainerGeometry,
   undoDepth: window.undoDepth,
+  // BEYOND-23 (track beyond23_undo_stack): the depth/history read and the surface it opens,
+  // mirrored for the same reason every other undo seam above is — one namespace a caller can
+  // read the recovery surface from, rather than two.
+  undoHistory: window.undoHistory,
+  showUndoHistory: window.showUndoHistory,
   clearUndoStack: window.clearUndoStack,
   canUndo: window.canUndo,
   captureLiveLayout: window.captureLiveLayout,
