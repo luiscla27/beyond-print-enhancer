@@ -65,9 +65,21 @@ Verification vehicles are named per step. Every claim in `verification.md` is a 
 
 ## Phase 5 — Integration & Close-out
 
-- [ ] 5.1 Orchestrator reviews each Manager's worktree commits
-- [ ] 5.2 Sequential PRs or batched integration (per deliberation verdict)
-- [ ] 5.3 Full guard suite on integrated tree: `npm run lint` + unit + e2e
+- [x] 5.1 Orchestrator reviews each Manager's worktree commits — DONE 2026-11-08: each Manager's own
+      session reviewed its branches; this Orchestrator session read the 12 merge diffs and hand-resolved
+      only the four files that actually conflicted (below). MEASURED: 228 files / +20,454 / -321 across
+      `backup/pre-fleet-integration-20261108..HEAD`.
+- [x] 5.2 Sequential PRs or batched integration (per deliberation verdict) — DONE 2026-11-08: BATCHED, in
+      a measured landing order, on `master_nov04` (local commits only, nothing pushed). Merge commits, in
+      order: `2b5cc48` M-20, `5826a8f` M-14, `9d4c59d` M-15, `39002c9` M-26, `f5e00b3` M-13, `3b623c8`
+      M-22, `ef87eba` M-25, `a743894` M-24, `a3e1765` M-12, `a8abb10` M-21, `f19c43a` M-23, `125d0b6`
+      M-27. Rollback anchor: `backup/pre-fleet-integration-20261108` (`3270021`).
+- [x] 5.3 Full guard suite on integrated tree: `npm run lint` + unit + e2e — DONE 2026-11-08. `npm run
+      lint` PASS (61 scripts judged, 0 violations; border-SVG guard 38 checks). `mocha --recursive
+      test/unit test/e2e test/manifest.test.js` → **2348 passing / 29 failing**, and the failing set is
+      IDENTICAL by (suite, test) name to the pre-integration baseline (2288 passing / 29 failing at
+      `3270021`) — zero regressions, zero accidental fixes. `python scripts/verify_lanes.py` OK (5 lanes).
+      See `verification.md` § "Phase 5 — integration".
 - [ ] 5.4 Verify all 12 BEYOND acceptance criteria met (measured, not claimed)
 - [ ] 5.5 Clean up worktrees: `git worktree remove <path>` for all 12
 - [ ] 5.6 Archive this track to `conductor/archive/fleet_delegation_beyond12_28/`

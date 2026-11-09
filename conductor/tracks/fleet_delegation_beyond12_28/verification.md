@@ -93,3 +93,76 @@ session stopped at the Phase 1 boundary and committed it (`b0c70db`) rather than
 unattended. Phase 2 also needs the lane decision above, because the Manager prompt it hands out cites
 `fleet-manager`.
 
+
+## Phase 5 — integration (12 Managers, batched) — MEASURED 2026-11-08
+
+Every number below is a command + its output, not an inference. Baseline and post-integration runs
+are the SAME command on the SAME machine, so the comparison is apples to apples:
+
+```bash
+npx mocha --recursive test/unit test/e2e test/manifest.test.js
+```
+
+| Point | Commit | passing | failing | exit |
+|---|---|---|---|---|
+| baseline (pre-integration) | `3270021` | 2288 | 29 | 29 |
+| post-integration | `125d0b6` + the 4 resolution commits | **2348** | **29** | **29** |
+
+The failing sets were diffed BY (suite, test) NAME in both directions, not by count:
+
+- NEW failures (regressions): **none**
+- Baseline failures no longer failing: **none** (nothing was accidentally "fixed" either)
+
+The 29 are all pre-existing and unrelated to the fleet (BEYOND-18 activation-overlay contract, the
+Border Asset Extension CSS set, `input-budget alignment`'s five-term floor, the inject-styles trio,
+and the `vendored overlay layout` pins). They fail identically at the baseline commit.
+
+Other gates on the integrated tree:
+
+| Gate | Command | Result |
+|---|---|---|
+| lint + guards | `npm run lint` | PASS — 61 scripts judged, 0 violations; border-SVG guard 38 checks |
+| lanes | `python scripts/verify_lanes.py` | OK — every lane id resolves (5 checked) |
+| conflict markers | `git grep -nE '^(<<<<<<<\|=======$\|>>>>>>>) '` | 0 in the whole tracked tree |
+| registry | `grep -c '(Manager;' conductor/tracks.md` | 12 Manager rows, all 12 BEYOND headings present once |
+| worktree | `git status --porcelain` | empty (clean) |
+
+### The four files that actually conflicted, and how each was resolved
+
+1. **`test/browser_e2e/spec_inventory.json`** — conflicted three times (M-13, M-21, M-24). First two
+   attempts were hand UNIONS (HEAD's set + that one manager's new rows) and they were WRONG in a way a
+   green suite does not catch: each union only added one manager's delta to the set present at that
+   moment, so five spec files contributed by OTHER already-merged managers were never added
+   (`beyond20_save_confirmation_visual`, `beyond23_undo_history`, `canvas_filters_surface`,
+   `panel_real_estate`, `upload_lifecycle_states`). The hand-resolved file said 95 specs / 473 tests.
+   Fixed by REGENERATING from the merged tree, which is what the file's own `_comment` demands:
+   `node scripts/gen_spec_inventory.js` → **100 spec files / 491 tests / 106 loaded js (6 loader-only)**.
+   Set equality checked in both directions against the 100 `*.spec.js` files on disk: 0 missing,
+   0 phantom. Commit `7e7a3e0`.
+2. **`test/unit/dead_exports.test.js`** — conflicted twice (M-23, M-27); both sides bumped the pinned
+   counts with their own explanatory blocks. Resolved as the UNION of all three tracks' additions
+   (BEYOND-12 `window.UiPreferences` +1, BEYOND-23 `window.undoHistory` + `window.showUndoHistory` +2,
+   BEYOND-27 `window.bootPanelResize` +1) → **176 direct / 175 module**, and those pins were then checked
+   against the LIVE audit (`scripts/audit_dead_exports.js` summarize: 176 / 175 / 1 host property /
+   0 dead / 0 unclassified), not against the comment arithmetic. Commits `2f6be59`, `b134949`.
+3. **`test/unit/e2e_plumbing_guard.test.js`** — `ROSTER_AFTER` 46 → 47 for BEYOND-22's new
+   `test:e2e:filters` alias, with the written one-spec-per-process reason the other per-file aliases
+   carry. Re-counted live from `package.json`: 47 per-file aliases, exactly the pinned number.
+4. **`conductor/tracks.md`** — never hand-edited; merged through `.git/info/attributes` `merge=union`.
+   All 12 BEYOND headings present exactly once (parsed, not eyeballed).
+
+Two of those resolutions also needed a test-side repair, both recorded rather than hidden:
+
+- `dead_exports`' AC-5 assertion calls `loadSources()` once per seam row; that is ~1.8 s for 10 seams
+  MEASURED, which crosses mocha's 2 s default inside the recursive run and reported a TIMEOUT rather
+  than the unannotated-export failure the case exists to raise. An explicit 30 s budget was added to
+  that ONE describe (`b13c4ed`); the other describe passes on the default, so the budget was not
+  widened file-wide.
+- `e2e_plumbing_guard`'s roster is an exact pin by design, so BEYOND-22's alias is registered WITH its
+  reason — that is the guard working, not being bypassed.
+
+### What Phase 5 does NOT claim
+
+5.3 covers the unit/e2e suite, lint and lanes. It does **not** re-verify each BEYOND track's own
+acceptance criteria — that is 5.4, and it is still open. The fleet's integration-readiness commits are
+merged; their per-AC claims remain the Managers' own, to be re-measured against the integrated tree.
