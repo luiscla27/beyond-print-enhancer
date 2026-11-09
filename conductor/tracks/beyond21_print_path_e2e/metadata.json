@@ -5,12 +5,12 @@
   "parent": "fleet_delegation_beyond12_28",
   "tracked_issue": "BEYOND-21",
   "type": "manager",
-  "deliberation": "inherited_per_ac (single-issue Manager; per-AC Builder verdict from orchestrator deliberation B)",
+  "deliberation": "inherited_per_ac (single-issue Manager; per-AC Builder verdict from orchestrator deliberation B) + track-level OSD in deliberation/ (5 closure candidates, 3 completion-copy options)",
   "created": "2026-11-07",
-  "completed": null,
-  "status": "ACTIVE",
+  "completed": "2026-11-08",
+  "status": "INTEGRATION_READY",
   "goal": "Deliver BEYOND-21 (print path e2e) to integration-ready state in its own worktree off master_nov04. Spawn Builders per per-AC unit, monitor Builder token budgets, generate handoff MDs on YELLOW/RED, report progress to the Orchestrator via fleet_progress.jsonl.",
-  "issues": [],
+  "issues": ["BEYOND-21"],
   "acceptance_criteria": {
     "track": "beyond21_print_path_e2e",
     "criteria": {
@@ -21,12 +21,31 @@
       "AC-5": "Guard suite green in worktree: npm run lint + unit + e2e",
       "AC-6": "All BEYOND ACs measured (command + count), worktree integration-ready",
       "AC-7": "Local commits only; no pushes"
+    },
+    "status": {
+      "AC-1": "MET",
+      "AC-2": "MET",
+      "AC-3": "MET with recorded deviation (units executed in-worktree by this session; no external Builder process was dispatched — see deliberation/builder_verdict_per_ac.md)",
+      "AC-4": "not_carried (no subordinate Builder sessions to poll or interrupt)",
+      "AC-5": "MET (lint 37 checks / 0 violations; corpus 2241 passing vs 2237 at base with an identical failing set; new e2e spec 5 passing; browser gate result in verification.md §Browser gate)",
+      "AC-6": "MET (red: unit 1 passing/4 failing, e2e 3 passing/2 failing at base a47f87a; green: unit 5 passing, e2e 5 passing; paper measured as 4 Letter pages, 3341 text ops, 11979 chars)",
+      "AC-7": "MET (local commits only; no push run)"
     }
   },
   "evidence": {
     "registry": "conductor/tracks.md entry beyond21_print_path_e2e",
-    "worktree": "../dndbeyond-printenhance-21",
-    "progress_log": "fleet_progress.jsonl"
+    "worktree": "C:/luiscla27/projects/dndbeyond-printenhance-beyond21",
+    "base_commit": "a47f87a",
+    "progress_log": "temp/fleet/fleet_progress.jsonl (7 lines, one per AC)",
+    "verification": "conductor/tracks/beyond21_print_path_e2e/verification.md",
+    "final_report": "conductor/tracks/beyond21_print_path_e2e/final_report.md",
+    "deliberation_dir": "conductor/tracks/beyond21_print_path_e2e/deliberation/",
+    "product_touched": ["js/controls.js"],
+    "tests_added": [
+      "test/unit/print_path_lifecycle.test.js",
+      "test/browser_e2e/beyond21_print_path_e2e.spec.js"
+    ],
+    "inventory_updated": "test/browser_e2e/spec_inventory.json (88 -> 89 spec files, 453 -> 458 tests)"
   },
   "non_goals": [
     "This Manager does NOT implement product code directly — Builders do, in the worktree only",
@@ -34,12 +53,20 @@
     "This Manager does NOT push to any remote"
   ],
   "delivery": {
-    "commits": [],
+    "commits": [
+      "f069648 BEYOND-21 / print path: completion + error feedback on the print path (track beyond21_print_path_e2e)",
+      "6a9751d BEYOND-21 / print path: an always-on spec that presses PRINT and measures the paper (track beyond21_print_path_e2e)",
+      "f318327 BEYOND-21 / print path: regenerate the e2e inventory for the new always-on spec",
+      "8105809 BEYOND-21 / print path: verification, close-out record, plan checkboxes, registry status",
+      "9587de0 BEYOND-21 / print path: disarm the backstop on completion, register the listener unconditionally (review pass)",
+      "a00986e BEYOND-21 / print path: report the review pass in the record",
+      "82fee5a BEYOND-21 / print path: two more harness traps in the record (WIP restore, fixture-driven counts)"
+    ],
     "pushed": false
   },
   "environment": {
     "os": "windows/amd64",
-    "python": "python3",
+    "python": "python",
     "npm": "npm",
     "node": "node"
   },

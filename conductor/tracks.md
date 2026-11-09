@@ -92,11 +92,13 @@
 
 - **Created**: 2026-11-07
 - **Status**: [ ] active — Manager `M-21` **RUN 2** alive (PID 18084) in worktree `../dndbeyond-printenhance-beyond21` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
+- **Status**: [x] integration-ready (2026-11-08) — BEYOND-21 delivered in worktree `dndbeyond-printenhance-beyond21`: deliberation recorded (5 closure candidates, 3 completion-copy options), product gap closed (print session now reports completion/error), always-on e2e spec presses the shipped PRINT control and measures the paper through pdf.js. Evidence: `verification.md` (command + count per AC), `final_report.md`, `deliberation/`. Parent fleet: fleet_delegation_beyond12_28.
 - **Owner**: agent session (Manager M-21, 2026-11-07)
 - **Issues**: BEYOND-21 (print path e2e) — single issue
-- **Track folder**: `conductor/tracks/beyond21_print_path_e2e/` (metadata.json, spec.md, plan.md)
+- **Track folder**: `conductor/tracks/beyond21_print_path_e2e/` (metadata.json, spec.md, plan.md, verification.md, final_report.md, deliberation/)
 - **Target**: BEYOND-21 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond21`.
 
 ### beyond22_canvas_filters — M-22: Canvas Filters surface (Manager; BEYOND-22)
 

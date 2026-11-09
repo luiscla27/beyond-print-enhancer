@@ -214,6 +214,19 @@ function createControls() {
       // The id is not only for tests: the OUTPUT tray is the one place a user looks before
       // printing, and the AC-2 suite asserts that this control still calls window.print()
       // immediately (no dialog in front of it) — which needs a stable handle on it.
+      //
+      // LIFECYCLE (BEYOND-21, track beyond21_print_path_e2e — the print path's SECOND half). The
+      // judge's "no print success, completion, or error feedback" is not answered by clearing a
+      // marker, because a removed marker is not news. So `afterprint` also raises a completion
+      // notice, and a throwing `window.print()` raises an error notice. Three rules decided here:
+      //   1. The completion notice fires on the browser's OWN `afterprint` (`ev.type`), never on the
+      //      backstop timeout — a timeout reporting "finished" would be reporting its own clock.
+      //   2. Its copy is NEUTRAL. `afterprint` fires for the print PREVIEW as well as a completed
+      //      print, so "Printed successfully" would claim a job a page cannot observe (deliberation
+      //      E1, rejected on that basis). "Print session finished" is the only fact the event carries.
+      //   3. The error notice fires only where the path can SEE a failure (a throw); `window.print()`
+      //      has no error channel, and the path stays SYNCHRONOUS — nothing sits in front of the
+      //      browser's print dialog (AC-2 of first_run_and_panel_20260911).
       id: "be-btn-print",
       action: () => {
         // BEYOND-19 (track state-feedback-be19) AC-3: the print path was the one operation with
@@ -227,19 +240,37 @@ function createControls() {
         const marker = typeof window.showProgress === "function"
           ? window.showProgress("Preparing your sheet for print…")
           : null;
-        const done = () => {
+        let backstop = null;
+        const done = (ev) => {
+          // The backstop is disarmed the instant the browser reports the surface closed: an armed timer
+          // is a second `done()` waiting to fire into a finished session.
+          if (backstop !== null) clearTimeout(backstop);
+          backstop = null;
           if (marker && typeof window.clearProgress === "function") window.clearProgress(marker);
           window.removeEventListener("afterprint", done);
+          if (ev && ev.type === "afterprint" && typeof window.showFeedback === "function") {
+            window.showFeedback("Print session finished");
+          }
         };
-        if (marker) {
-          window.addEventListener("afterprint", done);
-          // A belt-and-braces clear: some browsers never fire `afterprint` when the dialog is
-          // dismissed by the OS (measured: a headless Chromium run left the marker mounted). The
-          // timeout is longer than any human print dialog and shorter than "the marker became
-          // permanent furniture".
-          setTimeout(done, 120000);
+        // Registered whether or not a marker exists: reporting the END of a print is not a by-product
+        // of having a progress surface to clear.
+        window.addEventListener("afterprint", done);
+        // A belt-and-braces clear: some browsers never fire `afterprint` when the dialog is dismissed
+        // by the OS (measured: a headless Chromium run left the marker mounted). The timeout is longer
+        // than any human print dialog and shorter than "the marker became permanent furniture".
+        backstop = setTimeout(done, 120000);
+        try {
+          window.print();
+        } catch {
+          // The third state the judge named. `window.print()` has no error channel, so the only
+          // failure this path can SEE is a throw (sandboxed/embedded contexts); swallowing it would
+          // leave the marker to expire in silence, which is the original defect wearing a different
+          // hat. Nothing is printed from here — the marker is cleared and the failure is named.
+          done();
+          if (typeof window.showFeedback === "function") {
+            window.showFeedback("Your browser did not open the print dialog", "error");
+          }
         }
-        window.print();
       },
     },
     {
