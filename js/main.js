@@ -1715,6 +1715,20 @@ Licensed under Blue Oak Model License 1.0.0
 
           // No-op guard: a gesture that left the angle where it was pushes nothing.
           if (currentRotation === rotationBefore) return;
+
+          // BEYOND-24 (track beyond24_rotate_keyboard): the GESTURE owns its persist, and rotate
+          // was the one class that never armed it. Drag and keyboard-nudge both call the shared
+          // debounced autosave (`js/dnd.js` — the drop path and `nudgeActiveWrapper`), so their
+          // edits reach storage by themselves; this commit point did not, which meant an angle set
+          // before any other saving action was silently lost on reload. MEASURED, not inferred:
+          // `test/browser_e2e/rotate_roundtrip.spec.js` reported "90° before, 0° after; the
+          // gesture's own autosave evidence: NONE" on the pre-fix tree (the test calls no save
+          // seam), and the same case passes once this line exists.
+          //
+          // It sits BEFORE the undo guards below and outside them on purpose: whether the stack
+          // can record the gesture must not decide whether the user's angle is saved.
+          if (typeof window.scheduleAutosave === "function") window.scheduleAutosave();
+
           if (!rotateMut || typeof window.pushMutation !== "function") return;
           window.pushMutation(
             rotateMut,
