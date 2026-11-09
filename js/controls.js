@@ -1360,6 +1360,53 @@ function hcPrefRead() {
   return local();
 }
 
+/**
+ * Read the STORED choice, UNMERGED — `{ highContrast: boolean }`, or `null` when neither store has
+ * ever recorded one.
+ *
+ * WHY THIS IS NOT `hcPrefRead` (BEYOND-12, track `beyond12_settings_export`). The runtime wants the
+ * RESOLVED answer: a user who never chose inherits `prefers-contrast: more`, so `hcPrefRead` may
+ * answer `true` for a user who has no `be.ui` record at all. A settings EXPORT must not do that —
+ * writing a resolved default into an exported file would turn "this user never chose" into a durable
+ * choice the instant the file is imported on another machine, and the read-through rule this file
+ * spent a paragraph establishing ("an empty store is not proof of no choice") would be inverted into
+ * "an inheritance is proof of a choice". So `raw` reports only what a store actually holds, and
+ * `null` is the honest answer for "nothing recorded".
+ *
+ * The host-origin fallback is read for the same reason `hcPrefRead` reads it: a user whose
+ * `chrome.storage` write was refused (permission revoked, quota) still made a choice, and it is
+ * recorded in `localStorage`. Only BOTH stores answering "no key" is `null`.
+ */
+function hcPrefRawRead() {
+  const fromLocal = () => {
+    const v = hcPrefFromLocalStorage();
+    return v === null ? null : { highContrast: v };
+  };
+  /** Turn a store answer into the stored record: a boolean wins, an EMPTY record reads through. */
+  const decide = (res) => {
+    const rec = res && res[UI_PREFS_KEY];
+    if (rec && typeof rec.highContrast === "boolean") return { highContrast: rec.highContrast };
+    return fromLocal();
+  };
+  const store = hintStore();
+  if (store && typeof store.get === "function") {
+    try {
+      const maybe = store.get(UI_PREFS_KEY);
+      if (maybe && typeof maybe.then === "function") return maybe.then(decide, fromLocal);
+      return new Promise((resolve) => {
+        try {
+          store.get(UI_PREFS_KEY, (res) => resolve(decide(res)));
+        } catch {
+          resolve(fromLocal());
+        }
+      });
+    } catch {
+      /* an unreadable store falls through to the host-origin key below */
+    }
+  }
+  return Promise.resolve(fromLocal());
+}
+
 /** Record the preference in BOTH stores. The read-merge keeps any future `be.ui` field intact: this
  *  writer owns `highContrast` and must never be the reason another appearance pref disappears. */
 function hcPrefWrite(on) {
@@ -1840,6 +1887,19 @@ if (typeof window !== "undefined") {
   // AC-4 (first_run_and_panel_20260911): the turn-off surface as its own seam, so the panel control
   // and a suite open the SAME dialog.
   window.showTurnOffSurface = showTurnOffSurface;
+  // BEYOND-12 (track beyond12_settings_export): the `be.ui` record IS a user customization, so the
+  // settings bundle in js/persistence.js has to carry it (criterion 3, "exported JSON includes ALL
+  // user customizations"). These are the product's OWN read / write / paint path, exposed as one
+  // seam instead of a second reader of the same key — a copy would drift from the read-through rule
+  // `hcPrefRead` establishes, which is the defect this file already names for two-list drift. The
+  // roles are deliberately different: `raw` is the STORED choice (an export must not record an
+  // inherited default), while `write` + `apply` are the toggle's own writer and painter (an import
+  // must not be able to create a state the toggle itself would never create).
+  window.UiPreferences = {
+    raw: hcPrefRawRead,
+    write: hcPrefWrite,
+    apply: hcApplyState,
+  };
 }
 
 // BEYOND-11 AC-1 (track beyond11_high_contrast_a11y): resolve and PAINT the high-contrast

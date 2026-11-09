@@ -199,10 +199,19 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // seam (`js/boot.js`). ONE binding (`window.Boot = { boot }`), exactly like `window.AiBorder`
     // and `window.BorderRefine`: the module's only top-level assignment, and its product reader is
     // `js/main.js`, which calls `await window.Boot.boot()`. Live, with a real product caller.
-    assert.strictEqual(SUMMARY.directExports, 172, "direct `window.*` assignments");
+    // +1 (171 -> 172): BEYOND-12 (track beyond12_settings_export) adds `window.UiPreferences` — the
+    // `be.ui` appearance record's read/write/paint seam, exposed so the settings bundle
+    // (js/persistence.js, criterion 3 "exported JSON includes ALL user customizations") carries the
+    // user's High Contrast choice WITHOUT a second reader of `be.ui` that would drift from the
+    // read-through rule in js/controls.js. ONE namespace rather than three `window.*` functions for
+    // the reason `window.AiBorder` is one: `raw` / `write` / `apply` are three views of one record
+    // reached together, and its product reader is real and shipped in the same commit
+    // (js/persistence.js resolves `window.UiPreferences.raw()` when collecting the bundle and
+    // `.write()` / `.apply()` when applying one). AUDITED live, not a test seam.
+    assert.strictEqual(SUMMARY.directExports, 173, "direct `window.*` assignments");
     // 168 -> 169 with the same +1: `window.BorderRefine` is a module export (the module assigns
     // `window.BorderRefine = BorderRefine`, exactly like `window.AiBorder`), not a bare global.
-    assert.strictEqual(SUMMARY.moduleExports, 171, "of which module exports");
+    assert.strictEqual(SUMMARY.moduleExports, 172, "of which module exports");
     assert.strictEqual(SUMMARY.hostProperties, 1, "of which host-object properties");
     assert.ok(
       SUMMARY.namespaceMembers > 50,
