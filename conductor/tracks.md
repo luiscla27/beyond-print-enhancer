@@ -27,56 +27,46 @@
 ### beyond12_settings_export — M-12: settings export/import (Manager; BEYOND-12)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager `M-12` **RUN 2** alive (PID 17688) in worktree `../dndbeyond-printenhance-beyond12` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
-- **Status**: [ ] active — Phase 2 IN PROGRESS in this worktree. Manager track folder created in `conductor/tracks/beyond24_rotate_keyboard/` with metadata.json, spec.md, plan.md. Parent fleet: fleet_delegation_beyond12_28. Builders will be spawned per per-AC unit; fleet_progress.jsonl will be appended per completed unit.
 - **Status**: [x] ACTIVE → integration-ready — Phases 0-3 done in this worktree (deliberation B adopted; the `be.ui` appearance record added as an optional bundle member at version `1.0`; 6/6 browser cases green; lint 0 violations; full-suite delta vs base = **0 new failures**). Evidence: `conductor/tracks/beyond12_settings_export/verification.md` (command + count per AC) and `final_report.md` (incl. the deviations: no external Builder fleet was spawned, 30 base failures carried). Phases 4-6 are the Orchestrator's.
 - **Owner**: agent session (Manager M-12, 2026-11-07)
 - **Issues**: BEYOND-12 (settings export/import) — single issue; BEYOND-28 is a duplicate folded into the same Manager
 - **Track folder**: `conductor/tracks/beyond12_settings_export/` (metadata.json, spec.md, plan.md)
 - **Target**: BEYOND-12 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets (poll every 3 turns); YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B (per-AC granularity); worktree isolated off master_nov04.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B (per-AC granularity); worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond24`.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B (per-AC granularity); worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond12`.
+- **Integration**: merged into `master_nov04` as `a3e1765` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
 
 ### beyond13_ai_network_error — M-13: AI network error handling (Manager; BEYOND-13)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager `M-13` **RUN 2** alive (PID 16936) in worktree `../dndbeyond-printenhance-beyond13` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Status**: [ ] active — Phase 2 IN PROGRESS to integration-ready in this worktree. Manager track folder `conductor/tracks/beyond13_ai_network_error/` carries metadata.json, spec.md, plan.md, a 12-candidate deliberation (`deliberation/`, 6/6 ADOPTED), two Builder briefs/reports, the fleet budget + handoff tools (`tools/`), and `verification.md`. The card's product fix already shipped in `ac3c72f`; the gap was PROOF, so the two Builder units (B13-U1, B13-U2) added browser specs and fixed two real relay defects they exposed (429 was non-retryable; `Retry-After` never survived a real `Headers` instance).
 - **Owner**: agent session (Manager M-13, 2026-11-07)
 - **Issues**: BEYOND-13 (AI network error handling) — single issue
 - **Track folder**: `conductor/tracks/beyond13_ai_network_error/` (metadata.json, spec.md, plan.md, verification.md, final_report.md)
 - **Target**: BEYOND-13 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond13` (detached HEAD off `master_nov04`).
+- **Integration**: merged into `master_nov04` as `f5e00b3` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
 
 ### beyond14_extension_reload — M-14: extension reload persistence (Manager; BEYOND-14)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager `M-14` **RUN 2** alive (PID 15524) in worktree `../dndbeyond-printenhance-beyond14` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
-- **Owner**: agent session (Manager M-14, 2026-11-07)
-- **Issues**: BEYOND-14 (extension reload persistence) — single issue
-- **Track folder**: `conductor/tracks/beyond14_extension_reload/` (metadata.json, spec.md, plan.md)
-- **Target**: BEYOND-14 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
 - **Status**: [ ] active — Phase 2 IN PROGRESS in worktree `../dndbeyond-printenhance-beyond14`, local branch `beyond14_extension_reload` off base `a47f87a` (no remote; local commits only). Manager track folder `conductor/tracks/beyond14_extension_reload/` holds metadata.json, spec.md, plan.md, deliberation/, evidence; Builders are spawned per per-AC unit and each completed unit appends one line to `temp/fleet/fleet_progress.jsonl`.
 - **Owner**: agent session (Manager M-14, 2026-11-07 / 2026-11-08)
 - **Issues**: BEYOND-14 (extension reload persistence) — single issue
 - **Track folder**: `conductor/tracks/beyond14_extension_reload/` (metadata.json, spec.md, plan.md)
 - **Target**: BEYOND-14 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond14`.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+- **Integration**: merged into `master_nov04` as `5826a8f` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
 
 ### beyond15_layer_reorder — M-15: layer reorder drag-and-drop (Manager; BEYOND-15)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager `M-15` **RUN 2** alive (PID 12480) in worktree `../dndbeyond-printenhance-beyond15` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
-- **Owner**: agent session (Manager M-15, 2026-11-07)
 - **Status**: [ ] active — **Phase 2 executed, delivered integration-ready with AC-5 OPEN.** Deliberation sealed twice over: inherited candidate set in `deliberation/` (candidate A verify-only certification ADOPTED; B not admitted; C not selected, its JSONL + interrupter-authored-handoff contract retained) plus the per-AC verdicts in `deliberation/ac_dispositions.md`. No external Builder spawned (stated deviation, `deliberation/ac_dispositions.md` §AC-3 — no authored product unit exists to delegate). Instruments `tools/fleet_budget_handoff.js` (GREEN/YELLOW/RED proven, exit 0/2/3, 5/5-section handoffs, RED marked RED-INTERRUPT) and `tools/append_progress.js` (schema-validated append). Card certified: owning spec `layer_reorder_keyboard.spec.js` **7/7 passing** through the row's own keydown path; **0 product/test files changed** (`git diff --name-only a47f87a HEAD -- js/ test/ scripts/` → 0). **AC-5 left open, measured:** `npm run lint` exit 0; `npm test` 2236 passing / 7 pending / 30 failing (all pre-existing, attributed in `verification.md`); bounded layer-family e2e 38 passing / 1 failing (pre-existing); the full 88-spec / 398-case sweep is ≥3.3 h and was not completed. Details: `verification.md`, `final_report.md`.
 - **Owner**: agent session (Manager M-15, 2026-11-07; Phase 2 execution 2026-11-08)
 - **Issues**: BEYOND-15 (layer reorder drag-and-drop) — single issue
 - **Track folder**: `conductor/tracks/beyond15_layer_reorder/` (metadata.json, spec.md, plan.md, verification.md, final_report.md, deliberation/, tools/, prompts/)
 - **Target**: BEYOND-15 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+- **Integration**: merged into `master_nov04` as `9d4c59d` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
 
 ### beyond20_success_confirmation — M-20: success confirmation after Save (Manager; BEYOND-20)
 
@@ -87,100 +77,85 @@
 - **Track folder**: `conductor/tracks/beyond20_success_confirmation/` (metadata.json, spec.md, plan.md)
 - **Target**: BEYOND-20 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+- **Integration**: merged into `master_nov04` as `2b5cc48` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
 
 ### beyond21_print_path_e2e — M-21: print path e2e (Manager; BEYOND-21)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager `M-21` **RUN 2** alive (PID 18084) in worktree `../dndbeyond-printenhance-beyond21` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Status**: [x] integration-ready (2026-11-08) — BEYOND-21 delivered in worktree `dndbeyond-printenhance-beyond21`: deliberation recorded (5 closure candidates, 3 completion-copy options), product gap closed (print session now reports completion/error), always-on e2e spec presses the shipped PRINT control and measures the paper through pdf.js. Evidence: `verification.md` (command + count per AC), `final_report.md`, `deliberation/`. Parent fleet: fleet_delegation_beyond12_28.
 - **Owner**: agent session (Manager M-21, 2026-11-07)
 - **Issues**: BEYOND-21 (print path e2e) — single issue
 - **Track folder**: `conductor/tracks/beyond21_print_path_e2e/` (metadata.json, spec.md, plan.md, verification.md, final_report.md, deliberation/)
 - **Target**: BEYOND-21 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond21`.
+- **Integration**: merged into `master_nov04` as `a8abb10` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
 
 ### beyond22_canvas_filters — M-22: Canvas Filters surface (Manager; BEYOND-22)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager `M-22` **RUN 2** alive (PID 11376) in worktree `../dndbeyond-printenhance-beyond22` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Status**: [ ] active — Phase 2 IN PROGRESS in worktree `C:/luiscla27/projects/dndbeyond-printenhance-beyond22` (branch detached at a47f87a, base ref `master_nov04`). Track folder `conductor/tracks/beyond22_canvas_filters/` carries metadata.json, spec.md, plan.md, the sealed deliberation and `verification.md`. Witness spec `test/browser_e2e/canvas_filters_surface.spec.js` is RED-before / GREEN-after against the measured product defect (falsy-zero in the Tint picker). Local commits only.
 - **Owner**: agent session (Manager M-22, 2026-11-07)
-- **Issues**: BEYOND-22 (Canvas Filters surface) — single issue; BEYOND-28 is a duplicate folded into the same Manager
+- **Issues**: BEYOND-22 (Canvas Filters surface) — single issue (BEYOND-28 is a duplicate of BEYOND-12, folded into M-12 — not this Manager)
 - **Track folder**: `conductor/tracks/beyond22_canvas_filters/` (metadata.json, spec.md, plan.md)
 - **Target**: BEYOND-22 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Target**: BEYOND-22 delivered to integration-ready state in its own worktree; per-AC unit map; Manager monitors token budgets (poll every 3 turns); YELLOW/RED interrupt + handoff MD; local commits only.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond22` off `master_nov04`.
+- **Integration**: merged into `master_nov04` as `3b623c8` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
 
 ### beyond23_undo_stack — M-23: undo stack depth/history (Manager; BEYOND-23)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager `M-23` **RUN 2** alive (PID 2952) in worktree `../dndbeyond-printenhance-beyond23` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
-- **Owner**: agent session (Manager M-23, 2026-11-07)
 - **Status**: [x] delivered to integration-ready state (2026-11-08) in worktree `../dndbeyond-printenhance-beyond23` — the card's three defect classes (zero-depth-after-reload invisible, clamped undo labels, stacked undo/redo toasts) are fixed and measured: `verification.md` §1 gives a command + a count per criterion. Local commits only; nothing pushed.
 - **Owner**: agent session (Manager M-23, 2026-11-08)
 - **Issues**: BEYOND-23 (undo stack depth/history) — single issue
 - **Track folder**: `conductor/tracks/beyond23_undo_stack/` (metadata.json, spec.md, plan.md, verification.md, final_report.md, deliberation/)
 - **Target**: BEYOND-23 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04 at `C:/luiscla27/projects/dndbeyond-printenhance-beyond23` (the per-AC units were executed by the Manager session itself — recorded in `plan.md` 1.4, not ticked silently).
+- **Integration**: merged into `master_nov04` as `f19c43a` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
 
 ### beyond24_rotate_keyboard — M-24: rotate + keyboard-nudge (Manager; BEYOND-24)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager `M-24` **RUN 2** alive (PID 16624) in worktree `../dndbeyond-printenhance-beyond24` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
-- **Owner**: agent session (Manager M-24, 2026-11-07)
 - **Status**: [x] Phase 1–3 complete in its own worktree (`../dndbeyond-printenhance-beyond24`, branch `beyond24_rotate_keyboard`, off `master_nov04`) — supersedes the earlier row that said the worktree had been removed. Deliberation recorded (`deliberation/`, real 3-seat OSD council round 1), two autosave-only reload witnesses added (rotate GREEN only after the persist trigger was armed; nudge already GREEN), `spec_inventory.json` regenerated 88→90 specs, guard measured against a base-tree baseline. Phases 4-6 (fleet integration, YouTrack filing) belong to the Orchestrator.
 - **Owner**: agent session (Manager M-24, 2026-11-08)
 - **Issues**: BEYOND-24 (rotate + keyboard-nudge) — single issue
 - **Track folder**: `conductor/tracks/beyond24_rotate_keyboard/` (metadata.json, spec.md, plan.md, verification.md, deliberation/)
 - **Target**: BEYOND-24 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04 (`../dndbeyond-printenhance-beyond24`).
+- **Integration**: merged into `master_nov04` as `a743894` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
 - **Product change**: ONE line — `window.scheduleAutosave()` armed at the rotate commit point in `js/main.js` (the class's own persist), licensed by a measured falsifier and by nothing else.
 
 ### beyond25_upload_lifecycle — M-25: upload lifecycle states (Manager; BEYOND-25)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager `M-25` **RUN 2** alive (PID 17532) in worktree `../dndbeyond-printenhance-beyond25` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
-- **Owner**: agent session (Manager M-25, 2026-11-07)
 - **Status**: [x] active — Phase 2 executed IN THIS worktree (2026-11-08, Manager M-25). Manager track folder `conductor/tracks/beyond25_upload_lifecycle/` carries metadata.json, spec.md, plan.md, deliberation/ (6 candidate files + matrix + counterfactual ledger) and final_report.md. Product: the upload lifecycle state machine in `js/shape_picker.js` + `Storage.deleteCustomShape` in `js/storage.js`; demonstration in `test/unit/upload_lifecycle.test.js` and `test/browser_e2e/upload_lifecycle_states.spec.js`. Builders were NOT spawned (no spawn instrument in the tree) — the units were delivered in-session and that is recorded as `adapted`, see deliberation/counterfactual_ledger.md. local commits only.
 - **Owner**: agent session (Manager M-25, 2026-11-07; executed 2026-11-08)
 - **Issues**: BEYOND-25 (upload lifecycle states) — single issue
 - **Track folder**: `conductor/tracks/beyond25_upload_lifecycle/` (metadata.json, spec.md, plan.md, deliberation/, final_report.md)
 - **Target**: BEYOND-25 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond25` (branch `beyond25`, off master_nov04).
+- **Integration**: merged into `master_nov04` as `ef87eba` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
 
 ### beyond26_spells_ui — M-26: Spells UI Details (Manager; BEYOND-26)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager `M-26` **RUN 2** alive (PID 17256) in worktree `../dndbeyond-printenhance-beyond26` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
-- **Owner**: agent session (Manager M-26, 2026-11-07)
+- **Status**: [x] AC-1/2/3/4/6/7 MET (measured 2026-11-08); AC-5 green on the changed surface — `npm run lint` (eslint + border-SVG guard 37 checks + scripts hygiene OK), smoke 11/11, the two new browser specs green (5/5 flow, 1/1 camera), `spec_inventory.json` regenerated deliberately (88→90 spec files, 453→459 tests). BEYOND-26 card AC #1 met by the same-page pre/post-injection falsifier (SPELLS tab present, **0** spell rows before the product's `navToSection("Spells")` boot step → 24 rows / 24 armed Details buttons after); card AC #2 met by three committed PNG frames + `be26-measurements.json` in the track's `artifacts/`. Builder B-261 was spawned as an external `reasonix run` process and BLOCKED-INTERRUPTED on the workspace lease (measured: 9 sampling rounds, then no progress for 6 h 16 m at 111,478/150,000 tokens = GREEN); handoff `prompts/handoff_B-261_20261108T172814Z.md` generated by the interrupter and the units executed by the Manager as Builder-of-record (recorded deviation). YELLOW/RED instrument tested 6/6 at the lane boundaries (`temp/lane_gate.js --selftest`). Full 90-file browser suite NOT run (budget); the full unit+e2e+manifest suite's failures are the pre-existing vendor/lock set — see `final_report.md`.
+- **Owner**: agent session (Manager M-26, 2026-11-07 → 2026-11-08)
 - **Issues**: BEYOND-26 (Spells UI Details) — single issue
 - **Track folder**: `conductor/tracks/beyond26_spells_ui/` (metadata.json, spec.md, plan.md)
 - **Target**: BEYOND-26 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Status**: [x] AC-1/2/3/4/6/7 MET (measured 2026-11-08); AC-5 green on the changed surface — `npm run lint` (eslint + border-SVG guard 37 checks + scripts hygiene OK), smoke 11/11, the two new browser specs green (5/5 flow, 1/1 camera), `spec_inventory.json` regenerated deliberately (88→90 spec files, 453→459 tests). BEYOND-26 card AC #1 met by the same-page pre/post-injection falsifier (SPELLS tab present, **0** spell rows before the product's `navToSection("Spells")` boot step → 24 rows / 24 armed Details buttons after); card AC #2 met by three committed PNG frames + `be26-measurements.json` in the track's `artifacts/`. Builder B-261 was spawned as an external `reasonix run` process and BLOCKED-INTERRUPTED on the workspace lease (measured: 9 sampling rounds, then no progress for 6 h 16 m at 111,478/150,000 tokens = GREEN); handoff `prompts/handoff_B-261_20261108T172814Z.md` generated by the interrupter and the units executed by the Manager as Builder-of-record (recorded deviation). YELLOW/RED instrument tested 6/6 at the lane boundaries (`temp/lane_gate.js --selftest`). Full 90-file browser suite NOT run (budget); the full unit+e2e+manifest suite's failures are the pre-existing vendor/lock set — see `final_report.md`.
-- **Owner**: agent session (Manager M-26, 2026-11-07 → 2026-11-08)
-- **Issues**: BEYOND-26 (Spells UI Details) — single issue
-- **Track folder**: `conductor/tracks/beyond26_spells_ui/` (metadata.json, spec.md, plan.md, deliberation/, prompts/, artifacts/, temp/)
-- **Target**: BEYOND-26 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets (poll every 3 turns); YELLOW/RED interrupt + handoff MD; local commits only.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B (per-AC granularity); worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond26`. Builder channels were measured BLOCKED (workspace lease) — see the track's final_report §Deviations before re-dispatching.
+- **Integration**: merged into `master_nov04` as `39002c9` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
 
 ### beyond27_panel_real_estate — M-27: panel real-estate (Manager; BEYOND-27)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager `M-27` **RUN 2** alive (PID 13348) in worktree `../dndbeyond-printenhance-beyond27` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
-- **Owner**: agent session (Manager M-27, 2026-11-07)
 - **Status**: [x] active — Phase 2 IN PROGRESS in worktree `C:/luiscla27/projects/dndbeyond-printenhance-beyond27` (off `master_nov04`, base `a47f87a`). Deliberation sealed 6/6 ADOPTED; BEYOND-27/AC-1..AC-4 landed with an always-on e2e spec (`test/browser_e2e/panel_real_estate.spec.js`, 6 passing). Evidence: `verification.md`; per-unit ledger: `temp/fleet/fleet_progress.jsonl`. Local commits only.
 - **Owner**: agent session (Manager M-27, 2026-11-07 → 2026-11-08)
 - **Issues**: BEYOND-27 (panel real-estate) — single issue
 - **Track folder**: `conductor/tracks/beyond27_panel_real_estate/` (metadata.json, spec.md, plan.md, deliberation/, verification.md, final_report.md)
 - **Target**: BEYOND-27 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond27`.
+- **Integration**: merged into `master_nov04` as `125d0b6` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
 
 ### orchestrator_backlog_sweep_20261101 — ...
 
