@@ -455,6 +455,112 @@ describe("feature_07_persistence — settings bundle collect / validate / apply"
     assert.strictEqual(r3.ok, false);
     assert.strictEqual(r3.error, "backup");
   });
+
+  // ---------------------------------------------------------------------------
+  // BEYOND-12 (track beyond12_settings_export): the `be.ui` appearance record.
+  //
+  // Criterion 3 is "the exported JSON includes ALL user customizations". These
+  // three cases measure the sixth collection against the PRODUCT's own seam
+  // (`window.UiPreferences`, exposed by js/controls.js) so the assertion is about
+  // shipped behaviour, not about a fixture the test invented.
+  // ---------------------------------------------------------------------------
+
+  it("collectSettingsBundle carries the recorded appearance choice (and only a RECORDED one)", async function () {
+    const { window } = boot();
+    const P = window.Persistence;
+    window.scanLayout = async () => ({ version: window.__DDBStorage.SCHEMA_VERSION, sections: {} });
+    assert.ok(window.UiPreferences && typeof window.UiPreferences.raw === "function",
+      "the be.ui seam is exposed by js/controls.js");
+
+    // (a) NO choice ever recorded — neither store holds a key. The bundle must say
+    //     so in a way an importer can tell apart from a deliberate "off".
+    assert.strictEqual(await window.UiPreferences.raw(), null,
+      "an unrecorded preference reads as null, not as a resolved default");
+    let bundle = await P.collectSettingsBundle();
+    assert.strictEqual(bundle.uiPreferences, null,
+      "no recorded choice => the bundle carries null rather than inventing one");
+
+    // (b) A choice recorded through the product's own writer.
+    window.UiPreferences.write(true);
+    const raw = await window.UiPreferences.raw();
+    // Cross-realm comparison: the record is built inside the jsdom window, so its prototype is not
+    // Node's — compare the FIELD, not the object identity.
+    assert.ok(raw && raw.highContrast === true, "the recorded choice reads back: " + JSON.stringify(raw));
+    bundle = await P.collectSettingsBundle();
+    assert.ok(bundle.uiPreferences && bundle.uiPreferences.highContrast === true,
+      "the recorded choice travels in the settings bundle: " + JSON.stringify(bundle.uiPreferences));
+
+    // (c) Off is a CHOICE, not an absence — the distinction the import side needs.
+    window.UiPreferences.write(false);
+    bundle = await P.collectSettingsBundle();
+    assert.ok(bundle.uiPreferences && bundle.uiPreferences.highContrast === false,
+      "a deliberate OFF travels as false, not as null: " + JSON.stringify(bundle.uiPreferences));
+
+    // (d) The credential boundary is untouched by the new member.
+    assert.strictEqual(/be\.ai\.key|\bapiKey\b/.test(JSON.stringify(bundle)), false,
+      "the appearance record smuggles nothing");
+  });
+
+  it("validateSettingsBundle treats the appearance record as optional but refuses it wrong-typed BY NAME", function () {
+    const { window } = boot();
+    const P = window.Persistence;
+    const base = { version: P.SETTINGS_BUNDLE_VERSION, layout: { version: window.__DDBStorage.SCHEMA_VERSION, sections: {} } };
+
+    // Backward compatibility: a bundle exported before the member existed is still valid.
+    assert.strictEqual(P.validateSettingsBundle(base).ok, true, "no uiPreferences => valid (old bundle)");
+    assert.strictEqual(P.validateSettingsBundle({ ...base, uiPreferences: null }).ok, true,
+      "an explicit null => valid (no recorded choice)");
+    assert.strictEqual(P.validateSettingsBundle({ ...base, uiPreferences: { highContrast: true } }).ok, true);
+    assert.strictEqual(P.validateSettingsBundle({ ...base, uiPreferences: { highContrast: false } }).ok, true);
+
+    for (const bad of ["yes", 7, [], [{ highContrast: true }], { highContrast: "true" }, { highContrast: 1 }]) {
+      const v = P.validateSettingsBundle({ ...base, uiPreferences: bad });
+      assert.strictEqual(v.ok, false, "must be refused: " + JSON.stringify(bad));
+      assert.strictEqual(v.error, "ui_preferences_invalid",
+        "refused BY NAME for " + JSON.stringify(bad) + " (got " + v.error + ")");
+    }
+
+    // The version did NOT move: that is what keeps already-exported files importable.
+    assert.strictEqual(P.SETTINGS_BUNDLE_VERSION, "1.0",
+      "an ADDITIVE member must not invalidate every bundle a user already holds");
+  });
+
+  it("applySettingsBundle applies a recorded appearance choice through the toggle's own path, and leaves an unrecorded one alone", async function () {
+    const { window } = boot();
+    const P = window.Persistence;
+    window.destructiveGate = async () => ({ ok: true, record: { id: "snap" } });
+    window.createBackupSnapshot = async () => ({ ok: true, record: { id: "snap" } });
+    window.offerUndo = () => {};
+    window.showFeedback = () => {};
+    window.applyLayout = async () => {};
+    const base = { version: P.SETTINGS_BUNDLE_VERSION, layout: { version: window.__DDBStorage.SCHEMA_VERSION, sections: {} } };
+
+    // (a) A bundle that RECORDS "on" turns the mode on — the body class is the same
+    //     one the High Contrast row toggles, so the import cannot paint a state the
+    //     toggle would not.
+    let res = await P.applySettingsBundle({ ...base, uiPreferences: { highContrast: true } }, { source: "t.json" });
+    assert.strictEqual(res.ok, true, JSON.stringify(res));
+    assert.strictEqual(res.applied.uiPreferences, true, "the merge reports the appearance record");
+    assert.strictEqual(window.document.body.classList.contains("hc-mode"), true,
+      "the imported preference is PAINTED, not merely stored");
+    const afterImport = await window.UiPreferences.raw();
+    assert.ok(afterImport && afterImport.highContrast === true,
+      "…and it is stored through the toggle's own writer: " + JSON.stringify(afterImport));
+
+    // (b) Off is applied too (an import that only honoured `true` would be a one-way switch).
+    res = await P.applySettingsBundle({ ...base, uiPreferences: { highContrast: false } }, { source: "t.json" });
+    assert.strictEqual(res.applied.uiPreferences, true);
+    assert.strictEqual(window.document.body.classList.contains("hc-mode"), false, "off is applied as well");
+
+    // (c) A bundle with NO record must not silently reset the user's current choice.
+    window.UiPreferences.write(true);
+    window.UiPreferences.apply(true);
+    res = await P.applySettingsBundle(base, { source: "old.json" });
+    assert.strictEqual(res.ok, true, JSON.stringify(res));
+    assert.strictEqual(res.applied.uiPreferences, false, "nothing recorded => nothing applied");
+    assert.strictEqual(window.document.body.classList.contains("hc-mode"), true,
+      "an old bundle leaves the current appearance preference untouched");
+  });
 });
 
 describe("feature_07_persistence — handleLoadDefault gate & Persistence surface", function () {
