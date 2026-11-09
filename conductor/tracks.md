@@ -28,11 +28,13 @@
 
 - **Created**: 2026-11-07
 - **Status**: [ ] active — Manager `M-12` **RUN 2** alive (PID 17688) in worktree `../dndbeyond-printenhance-beyond12` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
+- **Status**: [ ] active — Phase 2 IN PROGRESS in this worktree. Manager track folder created in `conductor/tracks/beyond24_rotate_keyboard/` with metadata.json, spec.md, plan.md. Parent fleet: fleet_delegation_beyond12_28. Builders will be spawned per per-AC unit; fleet_progress.jsonl will be appended per completed unit.
 - **Owner**: agent session (Manager M-12, 2026-11-07)
 - **Issues**: BEYOND-12 (settings export/import) — single issue; BEYOND-28 is a duplicate folded into the same Manager
 - **Track folder**: `conductor/tracks/beyond12_settings_export/` (metadata.json, spec.md, plan.md)
 - **Target**: BEYOND-12 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets (poll every 3 turns); YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B (per-AC granularity); worktree isolated off master_nov04.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B (per-AC granularity); worktree isolated at `C:/luiscla27/projects/dndbeyond-printenhance-beyond24`.
 
 ### beyond13_ai_network_error — M-13: AI network error handling (Manager; BEYOND-13)
 
@@ -122,10 +124,14 @@
 - **Created**: 2026-11-07
 - **Status**: [ ] active — Manager `M-24` **RUN 2** alive (PID 16624) in worktree `../dndbeyond-printenhance-beyond24` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
 - **Owner**: agent session (Manager M-24, 2026-11-07)
+- **Status**: [x] Phase 1–3 complete in its own worktree (`../dndbeyond-printenhance-beyond24`, branch `beyond24_rotate_keyboard`, off `master_nov04`) — supersedes the earlier row that said the worktree had been removed. Deliberation recorded (`deliberation/`, real 3-seat OSD council round 1), two autosave-only reload witnesses added (rotate GREEN only after the persist trigger was armed; nudge already GREEN), `spec_inventory.json` regenerated 88→90 specs, guard measured against a base-tree baseline. Phases 4-6 (fleet integration, YouTrack filing) belong to the Orchestrator.
+- **Owner**: agent session (Manager M-24, 2026-11-08)
 - **Issues**: BEYOND-24 (rotate + keyboard-nudge) — single issue
-- **Track folder**: `conductor/tracks/beyond24_rotate_keyboard/` (metadata.json, spec.md, plan.md)
+- **Track folder**: `conductor/tracks/beyond24_rotate_keyboard/` (metadata.json, spec.md, plan.md, verification.md, deliberation/)
 - **Target**: BEYOND-24 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
+- **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04 (`../dndbeyond-printenhance-beyond24`).
+- **Product change**: ONE line — `window.scheduleAutosave()` armed at the rotate commit point in `js/main.js` (the class's own persist), licensed by a measured falsifier and by nothing else.
 
 ### beyond25_upload_lifecycle — M-25: upload lifecycle states (Manager; BEYOND-25)
 
