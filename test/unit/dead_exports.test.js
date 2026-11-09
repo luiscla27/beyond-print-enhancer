@@ -225,7 +225,7 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // real page with 0 seams while the namespace WAS present: the step silently no-oped. Its
     // product reader is in the same commit (`js/boot.js`, immediately after `createControls`, the
     // step that creates BOTH panels), so the re-rot guard below has a real caller to find.
-    assert.strictEqual(SUMMARY.directExports, 175, "direct `window.*` assignments");
+    assert.strictEqual(SUMMARY.directExports, 176, "direct `window.*` assignments");
     // 168 -> 169 with the same +1: `window.BorderRefine` is a module export (the module assigns
     // `window.BorderRefine = BorderRefine`, exactly like `window.AiBorder`), not a bare global.
     // 171 -> 172 by the same rule for `window.UiPreferences`: the module assigns the namespace
@@ -235,8 +235,9 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // 174 -> 175 by the same rule for `window.bootPanelResize`: the module assigns the identifier
     // `prBoot` (its own closure function) to the global, which is a module export on this audit's
     // surface, not a bare global.
-    assert.strictEqual(SUMMARY.moduleExports, 174, "of which module exports");
-    assert.strictEqual(SUMMARY.hostProperties, 1, "of which host-object properties");    assert.ok(
+    assert.strictEqual(SUMMARY.moduleExports, 175, "of which module exports");
+    assert.strictEqual(SUMMARY.hostProperties, 1, "of which host-object properties");
+    assert.ok(
       SUMMARY.namespaceMembers > 50,
       "namespace members are audited too (got " + SUMMARY.namespaceMembers + ")",
     );
