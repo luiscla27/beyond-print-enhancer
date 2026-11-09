@@ -44,9 +44,6 @@ const VERDICTS = ["dead", "test-seam", "live"];
 const HANDLED_DEAD = [];
 
 describe("AC-1/AC-2 — the audit classifies every export on both surfaces", function () {
-  // Same reason as AC-5/AC-6 below: this block is cheap on its own, but the recursive suite's
-  // module loading leaves the 2 s default too tight for a full-tree scan.
-  this.timeout(30000);
   it("audits the direct surface and the namespace surface, not just one", function () {
     // The measured baseline (2026-09-10) was 120 `window.*` assignments, of
     // which exactly one was a host property (`window.onresize = null`). The
@@ -299,10 +296,12 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
 });
 
 describe("AC-5/AC-6 — the kept seams are annotated and the surface cannot re-rot", function () {
-  // The guard walks every source file in js/ plus the whole test tree to resolve callers. That
-  // scan is MEASURED at ~2.0 s on its own (this file, 2026-11-08) and crosses mocha's 2 s default
-  // once the recursive run has loaded the rest of the suite, so the budget is raised here rather
-  // than letting the guard fail on load time instead of on an actually unannotated export.
+  // This block's assertion walks the source tree once PER seam row to read the commenting lines
+  // around it (`loadSources()` is a full-tree scan, MEASURED at ~1.8 s for 10 seams on its own).
+  // Inside the recursive run that crosses mocha's 2 s default and reports a TIMEOUT, which reads
+  // like a hang rather than like the unannotated-export failure the case exists to raise — so the
+  // budget is explicit here. The suite-wide ~70 s this file costs is the scanners' own load-time
+  // work (buildRows + check, ~34 s each), not a per-test budget.
   this.timeout(30000);
   const RESULT = checkExports();
 
