@@ -9,8 +9,8 @@
   },
   "expected": {
     "loaded_js_files": 96,
-    "spec_files": 94,
-    "tests_collected": 468
+    "spec_files": 95,
+    "tests_collected": 473
   },
   "spec_files": [
     {
@@ -40,6 +40,10 @@
     {
       "file": "beyond18_activation_overlay_repro.spec.js",
       "tests": 3
+    },
+    {
+      "file": "beyond21_print_path_e2e.spec.js",
+      "tests": 5
     },
     {
       "file": "beyond26_spells_details_capture.spec.js",
