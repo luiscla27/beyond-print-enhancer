@@ -199,7 +199,7 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // seam (`js/boot.js`). ONE binding (`window.Boot = { boot }`), exactly like `window.AiBorder`
     // and `window.BorderRefine`: the module's only top-level assignment, and its product reader is
     // `js/main.js`, which calls `await window.Boot.boot()`. Live, with a real product caller.
-    // +1 (171 -> 172): BEYOND-12 (track beyond12_settings_export) adds `window.UiPreferences` — the
+    // +1 (172 -> 173): BEYOND-12 (track beyond12_settings_export) adds `window.UiPreferences` — the
     // `be.ui` appearance record's read/write/paint seam, exposed so the settings bundle
     // (js/persistence.js, criterion 3 "exported JSON includes ALL user customizations") carries the
     // user's High Contrast choice WITHOUT a second reader of `be.ui` that would drift from the
@@ -208,7 +208,7 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // reached together, and its product reader is real and shipped in the same commit
     // (js/persistence.js resolves `window.UiPreferences.raw()` when collecting the bundle and
     // `.write()` / `.apply()` when applying one). AUDITED live, not a test seam.
-    // +2 (172 -> 174): BEYOND-23 (track beyond23_undo_stack) adds the undo depth/history surface.
+    // +2 (173 -> 175): BEYOND-23 (track beyond23_undo_stack) adds the undo depth/history surface.
     // `window.undoHistory` is the label/timestamp PROJECTION the panel reads (the depth badge's
     // tooltip and the dialog's list both come from it, so the two cannot disagree), and
     // `window.showUndoHistory` is the panel's new "Undo History" row action. Both are `live` with
@@ -216,7 +216,7 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // row was wired in the same commit. They are TWO seams and not one namespace deliberately: the
     // read is data and the open is a surface, and the read has a second caller (the tooltip) that
     // must not have to reach through a UI namespace.
-    // +1 (174 -> 175): BEYOND-27 (track beyond27_panel_real_estate) adds `window.bootPanelResize`
+    // +1 (175 -> 176): BEYOND-27 (track beyond27_panel_real_estate) adds `window.bootPanelResize`
     // — the seam that mounts the two docked panels' width separators and restores the widths a user
     // chose (js/panel_resize.js). It is a bare FUNCTION, not a module export, and the name is a
     // contract rather than taste: `bootStep("<path>")` in js/boot.js resolves `window[path]` and
@@ -230,11 +230,13 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // `window.BorderRefine = BorderRefine`, exactly like `window.AiBorder`), not a bare global.
     // 171 -> 172 by the same rule for `window.UiPreferences`: the module assigns the namespace
     // `UiPreferences` to the global, which is a module export on this audit's surface.
-    // 172 -> 173 by the same rule for `window.undoHistory` and `window.showUndoHistory`: both are
-    // bare functions assigned to the global (not module exports).
+    // 172 -> 174 by the same rule for `window.undoHistory` and `window.showUndoHistory`: each is
+    // assigned to the global from its declaring module (`js/undo.js`), so both count here too.
     // 174 -> 175 by the same rule for `window.bootPanelResize`: the module assigns the identifier
     // `prBoot` (its own closure function) to the global, which is a module export on this audit's
     // surface, not a bare global.
+    // directExports - hostProperties == moduleExports holds at 176 - 1 == 175, which is the
+    // invariant `summarize()` computes (scripts/audit_dead_exports.js).
     assert.strictEqual(SUMMARY.moduleExports, 175, "of which module exports");
     assert.strictEqual(SUMMARY.hostProperties, 1, "of which host-object properties");
     assert.ok(
@@ -296,12 +298,9 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
 });
 
 describe("AC-5/AC-6 — the kept seams are annotated and the surface cannot re-rot", function () {
-  // This block's assertion walks the source tree once PER seam row to read the commenting lines
-  // around it (`loadSources()` is a full-tree scan, MEASURED at ~1.8 s for 10 seams on its own).
-  // Inside the recursive run that crosses mocha's 2 s default and reports a TIMEOUT, which reads
-  // like a hang rather than like the unannotated-export failure the case exists to raise — so the
-  // budget is explicit here. The suite-wide ~70 s this file costs is the scanners' own load-time
-  // work (buildRows + check, ~34 s each), not a per-test budget.
+  // `checkExports()` at suite scope walks js/ plus the whole test tree to resolve callers. That is
+  // ~34 s on its own (MEASURED, scripts/check_dead_exports.js) and is load-time work for the whole
+  // block, so the budget is explicit here rather than failing as a TIMEOUT that reads like a hang.
   this.timeout(30000);
   const RESULT = checkExports();
 
@@ -330,8 +329,12 @@ describe("AC-5/AC-6 — the kept seams are annotated and the surface cannot re-r
     // rows were dropped from the audit).
     const seams = ROWS.filter((r) => r.verdict === "test-seam" && r.kind !== "host-property");
     assert.ok(seams.length > 0, "there are kept seams");
+    // ONE tree scan for the whole loop, not one per seam: loadSources() walks every source file
+    // (~1.8 s per call MEASURED at 10 seams), so calling it inside the loop made this case
+    // O(seams x tree) and drove it past mocha's default budget as the roster grew.
+    const SOURCES = loadSources();
     for (const row of seams) {
-      const lines = loadSources()[row.file].lines;
+      const lines = SOURCES[row.file].lines;
       const block = lines
         .slice(Math.max(0, row.line - 9), row.line)
         .join("\n");

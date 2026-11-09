@@ -166,3 +166,36 @@ Two of those resolutions also needed a test-side repair, both recorded rather th
 5.3 covers the unit/e2e suite, lint and lanes. It does **not** re-verify each BEYOND track's own
 acceptance criteria — that is 5.4, and it is still open. The fleet's integration-readiness commits are
 merged; their per-AC claims remain the Managers' own, to be re-measured against the integrated tree.
+
+### The `tracks.md` union merge was NOT clean, and it is recorded because it teaches a rule
+
+Claiming "merged by `.git/info/attributes` `merge=union`, so all 12 rows are present" turned out to be
+only half true, and the half that was false is the interesting half:
+
+- TRUE: all 12 BEYOND headings were present exactly once after the merges (parsed, not eyeballed).
+- FALSE: the FIELD ROWS under them were corrupted. Union makes "both sides added a line" a keep-both,
+  which is right for repeated *appends* (two tracks registering themselves) and wrong for a *row that
+  is edited over time*. MEASURED on the merged file: 34 duplicated field rows, including
+  - `conductor/tracks.md` inside the M-12 section carrying M-24's `**Status**` ("Manager track folder
+    created in `conductor/tracks/beyond24_rotate_keyboard/`") and M-24's worktree path — a reader
+    taking the first `**Status**` row got ANOTHER track's state;
+  - `beyond14_extension_reload` with the whole identity block (`Owner`/`Issues`/`Track folder`/
+    `Target`/`Execution protocol`) twice;
+  - `beyond22_canvas_filters` with two `**Target**` and two `**Execution protocol**` rows, and an
+    `**Issues**` row claiming BEYOND-28 folded into M-22 while the fleet row and M-12's own row say
+    BEYOND-28 folds into M-12 — two mutually exclusive ownership records in the registry a worktree
+    cleanup would key off.
+
+Repair (in this session, by script, reversible from error): one row per field per track; the UNION's
+foreign-track rows dropped rather than kept; `Status`/`Owner` kept the LAST (evolving state), identity
+fields kept the FIRST; the M-22 `**Issues**` row disambiguated to say BEYOND-28 belongs to M-12; and an
+`**Integration**` row added to each of the 12 recording its merge commit. Verified after the repair:
+22 headings before and after (none lost, none added), 0 duplicated fields in all 12 Manager sections,
+and the only removed lines are the 34 duplicates listed above.
+
+Rule this teaches (worth carrying into the fleet-delegation playbook): **`merge=union` is only safe for
+append-only registries.** A registry whose sections carry mutable state rows must be repaired by a
+field-aware pass after a union merge, or the union will silently mix one track's current state into
+another's section. Note also that `.git/info/attributes` is LOCAL and untracked: a clone does not
+inherit it, so the merge behaviour differs per checkout. It has deliberately NOT been promoted to a
+tracked `.gitattributes` — this session's own evidence is that its output needs a hand repair.
