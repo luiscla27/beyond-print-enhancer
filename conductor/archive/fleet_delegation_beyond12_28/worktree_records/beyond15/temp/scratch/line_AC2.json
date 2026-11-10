@@ -1,0 +1,1 @@
+{"agent":"M-15","issue":"BEYOND-15","ac":"AC-2","status":"done","commands":[{"cmd":"grep -c \"^### beyond15_layer_reorder\" conductor/tracks.md","exit":0,"counts":"1 registry entry (exactly one, amended to the measured Phase-2 status)"}],"token_state":{"used":40000,"soft":150000,"hard":240000},"touched":["conductor/tracks.md"]}

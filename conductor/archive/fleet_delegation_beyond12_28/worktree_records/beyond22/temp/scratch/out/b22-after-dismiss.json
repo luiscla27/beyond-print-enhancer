@@ -1,0 +1,23 @@
+{
+  "dismissed": {
+    "sliderValue": "100",
+    "label": "🌑 Greyscale: 100%"
+  },
+  "after": {
+    "full": "hue-rotate(0deg) contrast(100%) saturate(100%) grayscale(100%) sepia(0%)",
+    "deco": "contrast(100%) saturate(100%) grayscale(100%) sepia(0%)",
+    "hue": "none",
+    "inv": "none"
+  },
+  "store": {
+    "filters": {
+      "contrast": 100,
+      "greyscale": 0,
+      "hue": 0,
+      "saturate": 100,
+      "sepia": 0
+    },
+    "hueShift": 0,
+    "ok": true
+  }
+}

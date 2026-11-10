@@ -1,0 +1,27 @@
+test(beyond20): measure the save confirmation in the real extension (P-AC-6)
+
+The certified class is VISUAL, so the unit suite cannot close it alone: a passing jsdom case
+proves a class landed on a node, not that the node reads as a confirmation on screen.
+
+This spec drives the real extension, presses the real Save, and reads the confirmation from
+the MAIN world — the world the pixels come from. It compares the COMPUTED ink of
+`.be-ai-status` to the theme's own tokens as literals (goldHi rgb(233, 214, 164) /
+ember rgb(216, 106, 61)), plus weight, the 3px state bar, role and aria-live, and it carries
+the dialog's static hint text as the CONTROL: the pre-fix confirmation rendered in that same
+hint taupe, so the comparison fails against the pre-fix code by construction.
+
+Measured run (walkthrough, 1440x900, real extension):
+  state=success  text="Saved — openai / gpt-4o-mini. Key stored in this browser only."
+  color=rgb(233, 214, 164)  border-left=3px same ink  weight=600  role=status  aria-live=polite
+  frame: vendor/docs/beyond20_success_confirmation/13-ai-settings-saved.png (gitignored)
+
+Either terminal state is accepted — this environment may or may not grant the staged
+extension `storage` — but a confirmation indistinguishable from help text never is. The state
+reached is printed into the run log so a reviewer need not infer it from a frame name.
+
+Verification:
+  npx mocha test/browser_e2e/beyond20_save_confirmation_visual.spec.js    1 passing (34s)
+  BEYOND20_SHOTS=1 npx mocha test/browser_e2e/beyond20_save_confirmation_visual.spec.js
+                                                                          1 passing + frame
+
+Local commit only; nothing pushed.

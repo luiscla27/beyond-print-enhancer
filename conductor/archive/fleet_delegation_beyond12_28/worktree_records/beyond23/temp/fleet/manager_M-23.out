@@ -1,0 +1,33 @@
+BEYOND-23 is delivered in the worktree with two **local** commits (nothing pushed):
+
+```
+17083c9 docs(beyond23): record the deliberation, verification and delivery (BEYOND-23)
+558f737 feat(undo): make undo DEPTH and HISTORY visible, collapse undo toasts (BEYOND-23)
+```
+
+## What the card's three findings became
+
+| Finding (verbatim from `temp/issue_filings/BEYOND-23.json`) | Fix |
+|---|---|
+| "undo stack is zero-deep after reload: NOT-VISIBLE" | The Undo row now carries a **depth badge** (`.be-ctl-count`, removed — not zeroed — when the stack drains; count also in `aria-label`/`title`), plus a new **Undo History** row (`#be-btn-undo-history`) opening a surface that lists every step newest-first with a `next` marker. At depth 0 — what a reload produces — the surface *states* the session scope and points at `Restore backup` instead of showing a bare zero. |
+| "long undo labels are clipped" | The panel keeps its measured 24-char clamp; the unclamped name lives on the surface, and every row **and** toast message keeps its full text in `title` (the toast span is CSS-ellipsized and had none). |
+| "undo/redo toasts stack and overlap the sheet" | `showFeedback(msg, type, {toastClass})`: a same-class burst inside `FEEDBACK_COALESCE_MS` (2500 ms) collapses into ONE pill with a `×N` counter and a refreshed dwell. Keyed on the caller's class, never on message text; errors never merge; the ~60 un-classed call sites are untouched. |
+
+Deliberation (OSD, `deliberation/`): 6 candidates, adopted **B + A folded in + D + E**, **C (persisted stack) rejected** — session scope is the product's own contract.
+
+## Measured, not claimed
+
+- `npx mocha test/unit/be23_undo_history.test.js` → **9 passing**; `.../be23_toast_coalesce.test.js` → **8 passing**
+- `BEYOND23_SHOTS=1 npx mocha test/browser_e2e/beyond23_undo_history.spec.js` → **1 passing (61 s)**, 4 frames + probe: `badge "2" == seamDepth 2`, one undo toast with `×2`, post-reload depth 0 explained
+- `content_extraction.spec.js` (reads the same affordance) → **4 passing**
+- `npm run lint` → exit 0 (37 checks / 0 violations); smoke **11/11**
+- Full unit/integration: **2253 passing / 7 pending / 30 failing — all 30 proven baseline** by re-running the same files with `js/*` reverted to `HEAD` (62 passing / 31 failing)
+- The one regression the change *did* introduce was caught by that full run and fixed here: `module_split_guard`'s frozen seam pin (40 → 42 seams, with rationale), plus `dead_exports` counts 172/171 → 174/173
+
+`temp/fleet/fleet_progress.jsonl` has 5 lines (P-AC-1…5) with command/exit/counts, token state and touched files. Track docs: `verification.md`, `final_report.md`, `plan.md` (boxes flipped only where a command ran, with two honest annotations), `metadata.json` (DELIVERED_INTEGRATION_READY; stale worktree path `../dndbeyond-printenhance-23` corrected), `conductor/tracks.md` (only my hunk staged — the foreign uncommitted beyond12 edit is left in the working tree untouched).
+
+## Gaps I did not paper over
+1. Full `npm run test:browser-gate` was not run (targeted verification: the new probe + the adjacent spec).
+2. Long-label clamping is proven in the unit suite at 66 chars, not in the e2e frames (the real ops there fit the 24-char budget).
+3. Frames live in gitignored `vendor/docs/beyond23-undo-history/` — local evidence, no vision-judge pass this session.
+4. No separate Builder processes were reachable; the Manager session executed the per-AC units (`plan.md` 1.4).

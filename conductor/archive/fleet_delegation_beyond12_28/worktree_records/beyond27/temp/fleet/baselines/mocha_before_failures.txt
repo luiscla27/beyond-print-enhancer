@@ -1,0 +1,123 @@
+  1) BEYOND-18 — activation overlay contract
+       5. main.js mounts before Storage.init() and dismisses after restore/announceBootRestore:
+
+--
+  2) Border Asset Extension
+       should have .dwarf_border class defined in CSS:
+     AssertionError [ERR_ASSERTION]: Style tag should be created
+--
+  3) Border Asset Extension
+       should have .dwarf_hollow_border class defined in CSS:
+     AssertionError [ERR_ASSERTION]: Style tag should be created
+--
+  4) Border Asset Extension
+       should have .sticks_border class defined in CSS:
+     AssertionError [ERR_ASSERTION]: Style tag should be created
+--
+  5) Border Asset Extension
+       should have .ornament_border class defined in CSS:
+     AssertionError [ERR_ASSERTION]: Style tag should be created
+--
+  6) Border Asset Extension
+       should have .ornament2_border class defined in CSS:
+     AssertionError [ERR_ASSERTION]: Style tag should be created
+--
+  7) Border Asset Extension
+       should have .ornament_bold_border class defined in CSS:
+     AssertionError [ERR_ASSERTION]: Style tag should be created
+--
+  8) Border Asset Extension
+       should have .ornament_bold2_border class defined in CSS:
+     AssertionError [ERR_ASSERTION]: Style tag should be created
+--
+  9) Border Asset Extension
+       should have .ornament_simple_border class defined in CSS:
+     AssertionError [ERR_ASSERTION]: Style tag should be created
+--
+  10) Border Asset Extension
+       should have .spike_hollow_border class defined in CSS:
+     AssertionError [ERR_ASSERTION]: Style tag should be created
+--
+  11) Border Asset Extension
+       should have .spiky_border class defined in CSS:
+     AssertionError [ERR_ASSERTION]: Style tag should be created
+--
+  12) Border Asset Extension
+       should have .spiky_bold_border class defined in CSS:
+     AssertionError [ERR_ASSERTION]: Style tag should be created
+--
+  13) Border Asset Extension
+       should have .vine_border class defined in CSS:
+     AssertionError [ERR_ASSERTION]: Style tag should be created
+--
+  14) Border Styles Injection
+       should have .default-border class defined:
+     AssertionError [ERR_ASSERTION]: Style tag should be created
+--
+  15) Border Styles Injection
+       should have .ability_border class defined:
+     TypeError: Cannot read properties of null (reading 'textContent')
+--
+  16) Border Styles Injection
+       should have .spikes_border class defined:
+     TypeError: Cannot read properties of null (reading 'textContent')
+--
+  17) Border Styles Injection
+       should have modal border picker styles defined:
+     TypeError: Cannot read properties of null (reading 'textContent')
+--
+  18) D4 formulation gate — the criteria metrics fixture (operator ruling 2026-10-02)
+       the instrument is DETERMINISTIC: the same pixels yield byte-identical readings:
+     Error: ENOENT: no such file or directory, open 'C:\luiscla27\projects\b27_baseline_tmp\temp\visual_logs\byok_svg_borders_20260927\gallery-round27\judged-meta.json'
+--
+  19) D4 formulation gate — the criteria metrics fixture (operator ruling 2026-10-02)
+       D3 reference verdicts on the REAL cells: 04 MET and 11 MET (round 27), and the RETIRED 05 reads VOID on the round-27 cell instead of a verdict:
+     Error: ENOENT: no such file or directory, open 'C:\luiscla27\projects\b27_baseline_tmp\temp\visual_logs\byok_svg_borders_20260927\gallery-round27\judged-meta.json'
+--
+  20) AC-5/AC-6 — the kept seams are annotated and the surface cannot re-rot
+       AC-5: every kept export with no product caller carries a reason at its declaring site:
+     Error: Timeout of 2000ms exceeded. For async tests and hooks, ensure "done()" is called; if returning a Promise, ensure it resolves. (C:\luiscla27\projects\b27_baseline_tmp\test\unit\dead_exports.test.js)
+--
+  21) AC-2 — a successful boot restore says so (U-15)
+       fires exactly once per boot (one call site, one announcement):
+
+--
+  22) Sidebar Styles Injection
+       should inject correct styles for .ct-sidebar__portal:
+     AssertionError [ERR_ASSERTION]: Style tag should be created
+--
+  23) Sidebar Styles Injection
+       should inject correct styles for .ct-spell-manager:
+     TypeError: Cannot read properties of null (reading 'textContent')
+--
+  24) Sidebar Styles Injection
+       should inject correct styles for .ct-sidebar and .ct-sidebar__inner:
+     TypeError: Cannot read properties of null (reading 'textContent')
+--
+  25) AC-3 — ornament hierarchy
+       ornaments ONLY the full set (AC-3D/AC-3E negative predicates):
+
+--
+  26) vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915)
+       puts the whole framework overlay under vendor/, with no root copies:
+
+--
+  27) vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915)
+       keeps the hook's marker constants in step with the block it greps for:
+     Error: ENOENT: no such file or directory, open 'C:\luiscla27\projects\b27_baseline_tmp\vendor\hooks\pre-commit'
+--
+  28) vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915)
+       declares where the skills went, and the path resolves:
+     Error: ENOENT: no such file or directory, stat 'C:\luiscla27\projects\b27_baseline_tmp\vendor\.reasonix\skills'
+--
+  29) vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915)
+       declares governance at the root and received the whole catalog surface:
+
+--
+  30) vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915)
+       says PUBLIC in the lock — and the lock says what the block says:
+     Error: ENOENT: no such file or directory, open 'C:\luiscla27\projects\b27_baseline_tmp\modelstack.lock'
+--
+  31) DOM Extraction Logic (Integration)
+       should automatically extract and inject sections around the Live Spells node:
+     Error: Timeout of 10000ms exceeded. For async tests and hooks, ensure "done()" is called; if returning a Promise, ensure it resolves. (C:\luiscla27\projects\b27_baseline_tmp\test\e2e\extraction.test.js)

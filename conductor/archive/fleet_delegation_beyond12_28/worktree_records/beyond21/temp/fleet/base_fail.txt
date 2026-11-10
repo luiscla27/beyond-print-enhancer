@@ -1,0 +1,68 @@
+5. main.js mounts before Storage.init() and dismisses after restore/announceBootRestore
+AC-2 — a successful boot restore says so (U-15)
+AC-3 — ornament hierarchy
+BEYOND-18 — activation overlay contract
+BEYOND-21 — the print path reports started AND finished
+BEYOND-21 — the print path reports started AND finished
+BEYOND-21 — the print path reports started AND finished
+BEYOND-21 — the print path reports started AND finished
+Border Asset Extension
+Border Asset Extension
+Border Asset Extension
+Border Asset Extension
+Border Asset Extension
+Border Asset Extension
+Border Asset Extension
+Border Asset Extension
+Border Asset Extension
+Border Asset Extension
+Border Asset Extension
+Border Asset Extension
+Border Styles Injection
+Border Styles Injection
+Border Styles Injection
+Border Styles Injection
+D3 reference verdicts on the REAL cells: 04 MET and 11 MET (round 27), and the RETIRED 05 reads VOID on the round-27 cell instead of a verdict
+D4 formulation gate — the criteria metrics fixture (operator ruling 2026-10-02)
+D4 formulation gate — the criteria metrics fixture (operator ruling 2026-10-02)
+DOM Extraction Logic (Integration)
+Sidebar Styles Injection
+Sidebar Styles Injection
+Sidebar Styles Injection
+announces the completion ONCE per print, not once per late afterprint
+declares governance at the root and received the whole catalog surface
+declares where the skills went, and the path resolves
+fires exactly once per boot (one call site, one announcement)
+keeps the hook's marker constants in step with the block it greps for
+ornaments ONLY the full set (AC-3D/AC-3E negative predicates)
+puts the whole framework overlay under vendor/, with no root copies
+reports COMPLETION on afterprint, with copy that claims nothing the page cannot see
+reports an ERROR when the browser never opens the dialog, instead of expiring in silence
+says PUBLIC in the lock — and the lock says what the block says
+should automatically extract and inject sections around the Live Spells node
+should have .ability_border class defined
+should have .default-border class defined
+should have .dwarf_border class defined in CSS
+should have .dwarf_hollow_border class defined in CSS
+should have .ornament2_border class defined in CSS
+should have .ornament_bold2_border class defined in CSS
+should have .ornament_bold_border class defined in CSS
+should have .ornament_border class defined in CSS
+should have .ornament_simple_border class defined in CSS
+should have .spike_hollow_border class defined in CSS
+should have .spikes_border class defined
+should have .spiky_bold_border class defined in CSS
+should have .spiky_border class defined in CSS
+should have .sticks_border class defined in CSS
+should have .vine_border class defined in CSS
+should have modal border picker styles defined
+should inject correct styles for .ct-sidebar and .ct-sidebar__inner
+should inject correct styles for .ct-sidebar__portal
+should inject correct styles for .ct-spell-manager
+the 120s backstop clears the marker but may NOT report completion (source fact)
+the instrument is DETERMINISTIC: the same pixels yield byte-identical readings
+vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915)
+vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915)
+vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915)
+vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915)
+vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915)

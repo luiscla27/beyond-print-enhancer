@@ -1,0 +1,27 @@
+warning: skill "ux-scoring-matrix" at C:\luiscla27\projects\dndbeyond-printenhance-beyond14\vendor\.reasonix\skills\ux-scoring-matrix\SKILL.md has no description: — it will load but won't appear in the skills index
+warning: skill "ux-scoring-matrix" at C:\luiscla27\projects\dndbeyond-printenhance-beyond14\vendor\.reasonix\skills\ux-scoring-matrix\SKILL.md has no description: — it will load but won't appear in the skills index
+warning: skill "ux-scoring-matrix" at C:\luiscla27\projects\dndbeyond-printenhance-beyond14\vendor\.reasonix\skills\ux-scoring-matrix\SKILL.md has no description: — it will load but won't appear in the skills index
+warning: skill "ux-scoring-matrix" at C:\luiscla27\projects\dndbeyond-printenhance-beyond14\vendor\.reasonix\skills\ux-scoring-matrix\SKILL.md has no description: — it will load but won't appear in the skills index
+warning: skill "ux-scoring-matrix" at C:\luiscla27\projects\dndbeyond-printenhance-beyond14\vendor\.reasonix\skills\ux-scoring-matrix\SKILL.md has no description: — it will load but won't appear in the skills index
+warning: skill "ux-scoring-matrix" at C:\luiscla27\projects\dndbeyond-printenhance-beyond14\vendor\.reasonix\skills\ux-scoring-matrix\SKILL.md has no description: — it will load but won't appear in the skills index
+warning: skill "ux-scoring-matrix" at C:\luiscla27\projects\dndbeyond-printenhance-beyond14\vendor\.reasonix\skills\ux-scoring-matrix\SKILL.md has no description: — it will load but won't appear in the skills index
+2026/11/08 11:16:54 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=28733 attempt=1
+2026/11/08 11:16:54 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=576
+2026/11/08 11:16:55 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=29763 attempt=1
+2026/11/08 11:16:56 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=453
+2026/11/08 11:16:56 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=30316 attempt=1
+2026/11/08 11:16:57 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=509
+2026/11/08 11:16:58 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=30718 attempt=1
+2026/11/08 11:16:58 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=452
+2026/11/08 11:16:59 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=31968 attempt=1
+2026/11/08 11:17:00 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=472
+2026/11/08 11:17:01 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=32714 attempt=1
+2026/11/08 11:17:02 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=421
+2026/11/08 11:17:03 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=34014 attempt=1
+2026/11/08 11:17:04 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=446
+2026/11/08 11:17:04 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=34776 attempt=1
+2026/11/08 11:17:05 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=520
+2026/11/08 11:17:06 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=62972 attempt=1
+2026/11/08 11:17:06 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=540
+
+error: paused after 8 tool-call rounds (--max-steps) — the work so far is saved; send another message to continue, or set --max-steps higher or to 0 for no limit

@@ -1,0 +1,20 @@
+BEYOND-27 (panel real-estate) is delivered to integration-ready state in the worktree, with local commits only — nothing pushed.
+
+## Product criteria — measured, not claimed
+
+| AC | Result |
+|---|---|
+| **AC-1** two large side panels | `js/panel_resize.js` mounts one `role="separator"` per panel (keyboard reachable, `aria-valuemin/max`). Real page: `248px → 328px` on an 80px drag (**delta 80**, threshold 48); clamps exact at `200`/`420`; `232px` restored after `page.reload()` from the `be.ui` record. Widths ride CSS custom properties (`--be-w-control`, `--be-w-layer`) so seam, keyboard and stylesheet can't disagree. |
+| **AC-2** crowded layer panel | Per-group pitch `360px → 349px` = **11px saved** (threshold 8) with **zero control loss**: `print=2 view=2 lock=2 delete=1`, `6` segments, `2` badges, min `3` buttons/row. Only control-free bands were tightened (inter-group gap `8→2`, row gap `3→2`, strip gap `3→1`, well padding `4→2`, reserve `20→18`). |
+| **AC-3** title truncation | `1` of `2` labels clipped at shipped width (non-vacuous set), **0** clipped rows without a title, `title === label`, accessible name contains the label, re-derived on rename. |
+| **AC-4** evidence | `test/browser_e2e/panel_real_estate.spec.js` — **6 passing / 0 failing, always-on** (no `PANEL_MEASURE` gate); 14 unit cases; `npm run lint` exit `0`; `npm test` **2250 / 7 / 30** vs measured baseline **2235 / 7 / 31** (subset → no new failure). |
+
+## Manager track
+Deliberation sealed **6/6 ADOPTED** (D6 added: command+count ledger as this track's own evidence vehicle); track registered in `conductor/tracks.md` (the previous session had edited the *beyond12* row — reverted and re-applied); `temp/fleet/fleet_progress.jsonl` has **4 lines**, one per unit; `verification.md` carries every command+count; `final_report.md` written; `metadata.json` → `INTEGRATION_READY`, `pushed: false`; 4 local commits (`8bb2e26`, `1c26939`, `73f5c63`, `43ab5af`).
+
+## Deviations recorded rather than hidden (verification.md §Deviations)
+1. **The external Builders never completed a unit** — the mechanism works (probe run 7063 tokens, `outcome: success`), but B1 stalled twice at step 3 (`17138` / `16901` tokens, both GREEN, both `.partial`) and wrote nothing, so the Manager landed AC-1..AC-4 in-context. That breaks the track's "Managers never implement product code" rule and is stated as such.
+2. **YELLOW/RED handoff rehearsed, not crossed** — no run reached 80% of the 150k soft limit; band arithmetic exercised on B1's real metrics with forced thresholds (`YELLOW` exit 3, `RED` exit 4). The interrupt half was real (B1 killed, handoff MD written).
+3. **Browser coverage is the panel spec**, not the ~90-spec e2e folder (over an hour), so a cross-spec browser regression outside the layer panel and the boot step would not have been caught.
+
+One fix worth flagging: exporting the seam as a namespace (`window.PanelResize.boot`) silently no-oped on the real page — `bootStep("<path>")` resolves `window[path]`, so the seam must be the bare `window.bootPanelResize`. Caught by measuring (`0` seams), fixed in `73f5c63`.

@@ -1,0 +1,29 @@
+BEYOND-13 is delivered to **INTEGRATION_READY** in this worktree (detached HEAD off `master_nov04` = `a47f87a`), with three local commits and nothing pushed.
+
+## Commits
+
+| Commit | Content |
+|---|---|
+| `e9b5410` | The two Builder units: browser proofs + the two relay defects they exposed, with fixes and pins |
+| `71402a6` | Manager trail: deliberation (6 candidates, 6/6 ADOPTED), briefs, builder reports, handoffs, budget/handoff tools, `verification.md` |
+| `d5e17eb` | `final_report.md` |
+
+## The card's gap, and what it turned out to be
+
+The card is one line ("retry inferred not tested") and the product fix already shipped in `ac3c72f` — so the deliverable was proof. Writing that proof at the real product surface exposed **two genuine defects** the jsdom suite was green over:
+
+1. **A real 429 offered no Retry at all** — `js/ai_layout.js` passed `retryable: false` for `rate_limit`, contradicting the consumer's own comment (`js/ai_arrange.js:1173`) and silencing `showAiRefusal`'s `if (retryable && onRetry)`. RED-first: **1 passing / 2 failing**.
+2. **`Retry-After` never survived the wire** — `readRetryAfter` scanned `Object.keys(headers)` while the worker passes a real `Headers` instance, so the countdown label was unreachable for every real response. RED-first: **2 passing / 1 failing** (bare `Retry`). Both fixed → **3 passing / 0 failing**, pinned by two `B-AC-2 PIN` cases.
+
+## Measured (command + count, in `verification.md`)
+
+- lint exit 0 — **37 checks, 0 violations**; unit **2233 passing / 29 failing** where the 29 are the pinned pre-existing baseline (same names before and after)
+- e2e one-spec-per-process: `ai_network_retry` **4 passing**, `ai_network_retry_after` **3 passing**, `byok_relay` **14 passing**, `byok_arrange_roundtrip` **7 passing**
+- gate collection check reproduced directly: **90/90 files, 460/460 tests, 0 missing / 0 unexpected** → PASS
+- budget: probe read both real Builder runs (**163,852** and **122,832**, both YELLOW), RED exit 2 exercised, interrupt proven by killing a live session mid-run (froze at 7/40 writes), three handoffs generated — one of which was actually used to dispatch the second Builder
+
+## Declared, not hidden
+
+Full 90-spec gate run not executed (hours; collection phase verified instead); `spec_pending.json` not regenerated; no live YELLOW crossing was caught mid-flight (both runs finished YELLOW — the mechanism was proven separately); the 29 pre-existing reds are pinned, not fixed. Builders were dispatched only for the two legs with a real gap — B-AC-1/B-AC-3 were already covered and are cited by their Manager-run counts.
+
+Flagged for the Orchestrator: `orchestrator_prompt.md` lists M-13 twice, and the deliberation index folds BEYOND-28 into BEYOND-12 while the brief folds it into BEYOND-13. Also repaired a pre-existing mis-edit where `conductor/tracks.md`'s **beyond12** Status/Execution lines had been overwritten with BEYOND-13 text.

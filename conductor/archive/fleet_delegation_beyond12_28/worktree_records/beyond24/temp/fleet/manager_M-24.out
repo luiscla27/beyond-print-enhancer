@@ -1,0 +1,25 @@
+BEYOND-24 is delivered to integration-ready state in the `beyond24_rotate_keyboard` worktree. Summary of what actually happened:
+
+## The defect, measured (not inferred)
+
+| commit point | `grep -c scheduleAutosave` |
+|---|---|
+| nudge (`js/dnd.js:600-665`, `nudgeActiveWrapper`) | **1** |
+| rotate (`js/main.js:1655-1760`, handle mouseup) | **0** |
+
+Of the **6** browser specs that call `page.reload()`, **0** mention `rotation` and **0** press an arrow key — both round trips were unwitnessed, and the rotate one was also simply broken (an angle set before any other saving action was dropped on reload).
+
+## What shipped
+
+- `test/browser_e2e/rotate_roundtrip.spec.js` and `test/browser_e2e/keyboard_nudge_roundtrip.spec.js` — real pointer/keyboard input through the product's own controls, the **gesture's own** debounced autosave, then a real `page.reload()`. **No save seam** (`persistLayoutNow`/`saveBrowserProbe`/`handleSaveBrowser`/`scanLayout` appear 0 times in call form), because an explicit flush would have produced the false GREEN the council's consultant seat rejected.
+- `js/main.js` — one line, `window.scheduleAutosave()` at the rotate commit point, after the no-op guard and **outside** the undo guards. Licensed only by the measured RED.
+- `spec_inventory.json` regenerated deliberately: 88 → **90** specs, 453 → **455** tests, 96 loaded js. No per-file npm alias (roster still 44).
+
+## Evidence
+
+- Pre-fix: `0 passing, 1 failing` — *"90° before, 0° after; the gesture's own autosave evidence: NONE"*. Nudge GREEN in the same tree (so the RED is the product's, not the harness's).
+- Post-fix: `1 passing (50s)`; touched area (`rotation_picker` + `undo_stack_class_verification` + nudge) **17 passing / 0 failing**.
+- Unit leg: **2235/7/31** with the change vs **2236/7/30** with `js/main.js` stashed to base — the 30 pre-date the card in 9 unrelated suites; the 31st is a 2000 ms mocha timeout that passes alone (9 passing). **No failing case names rotation, nudge, or autosave.** This is reported as a pre-existing RED, not massaged into "green".
+- Three local commits (`1575301`, `85ea9ed`, `d997ecd`), **no push**. `fleet_progress.jsonl`: 7 validated lines (AC-1…AC-7), with AC-4 marked NOT-TRIGGERED (no interrupt was ever due) and AC-5 PARTIAL rather than DONE.
+
+OSD deliberation is in `conductor/tracks/beyond24_rotate_keyboard/deliberation/` — 4 candidates with full declarations, matrix, counterfactual ledger, and the real three-seat council round (`unanimous=False`, per-seat dispositions; the consultant's rejection is what removed every save seam).

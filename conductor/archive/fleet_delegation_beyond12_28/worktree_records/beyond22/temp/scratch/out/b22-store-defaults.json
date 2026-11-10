@@ -1,0 +1,11 @@
+{
+  "filters": {
+    "contrast": 100,
+    "greyscale": 100,
+    "hue": 0,
+    "saturate": 100,
+    "sepia": 0
+  },
+  "hueShift": 0,
+  "ok": true
+}

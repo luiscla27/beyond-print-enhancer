@@ -1,0 +1,18 @@
+All six steps are done. Summary of what landed:
+
+## Product fix (2 units, RED-first)
+**U1 — settings dialog Save confirmation** (`js/ai_settings.js`, `js/ui_theme.js`): the dialog already wrote the right *words* into a `role=status` region — which is exactly why the visual judge still failed it, since that node is `.be-modal-hint be-ai-status` (taupe 13px, identical to the dialog's static promises). `setStatus()` is now the single writer: it stamps `data-be-save-state=success|error|idle` + `be-ai-status-{success,error}` and flips `role`/`aria-live` the way `js/modals.js:619-620` does (success → status/polite, failure → alert/assertive). Two theme rules mirror the `.be-modal-message-error` recipe with `goldHi` ink, plus an `--be-hc-gold` HC twin. Copy names the outcome; every failure path drops to *Not saved* so no stale *Saved* survives. The toast lane was rejected on geometry: `.be-feedback` is `z-index: 800` under a `100000` modal overlay.
+
+**U2 — download names its artifact** (`js/persistence.js`): the confirmation carries the same filename assigned to `a.download` plus payload size.
+
+## Measured evidence
+- `test/unit/beyond20_save_confirmation.test.js` → **8 passing**; pre-fix code → **0 passing / 8 failing**
+- `test/unit/persistence.test.js` → **32 passing**; pre-fix → **31 / 1 failing**
+- Real extension, MAIN-world read after a real Save → `state=success`, text `Saved — openai / gpt-4o-mini. Key stored in this browser only.`, ink `rgb(233,214,164)`, bar 3px, weight 600, `role=status`, `aria-live=polite`; frame captured
+- `npm run lint` PASS · `byok_settings_storage` 11 passing · `persistence_panel` 6 passing
+- `npm test` → 2245 passing / 30 failing, and the **control run proves those 30 are pre-existing** (identical with this track stashed, all inside the same 11 files)
+
+## Recorded honestly, not rounded up
+AC-3 is marked **deviated**: both external Builders were spawned and both were stopped by the workspace write lease (verbatim notice + stalled trajectory counts, zero product edits), so the units were executed in-session by M-20 against the same sealed briefs. AC-5 is marked **not green, not regressed**. Budget crossed soft → first live YELLOW handoff written.
+
+Commits, all local, **nothing pushed**: `4375773` → `f270361` → `729c99f` → `ee64b3b`.

@@ -1,0 +1,79 @@
+warning: skill "ux-scoring-matrix" at C:\luiscla27\projects\dndbeyond-printenhance-beyond12\vendor\.reasonix\skills\ux-scoring-matrix\SKILL.md has no description: — it will load but won't appear in the skills index
+warning: skill "ux-scoring-matrix" at C:\luiscla27\projects\dndbeyond-printenhance-beyond12\vendor\.reasonix\skills\ux-scoring-matrix\SKILL.md has no description: — it will load but won't appear in the skills index
+warning: skill "ux-scoring-matrix" at C:\luiscla27\projects\dndbeyond-printenhance-beyond12\vendor\.reasonix\skills\ux-scoring-matrix\SKILL.md has no description: — it will load but won't appear in the skills index
+warning: skill "ux-scoring-matrix" at C:\luiscla27\projects\dndbeyond-printenhance-beyond12\vendor\.reasonix\skills\ux-scoring-matrix\SKILL.md has no description: — it will load but won't appear in the skills index
+warning: skill "ux-scoring-matrix" at C:\luiscla27\projects\dndbeyond-printenhance-beyond12\vendor\.reasonix\skills\ux-scoring-matrix\SKILL.md has no description: — it will load but won't appear in the skills index
+warning: skill "ux-scoring-matrix" at C:\luiscla27\projects\dndbeyond-printenhance-beyond12\vendor\.reasonix\skills\ux-scoring-matrix\SKILL.md has no description: — it will load but won't appear in the skills index
+warning: skill "ux-scoring-matrix" at C:\luiscla27\projects\dndbeyond-printenhance-beyond12\vendor\.reasonix\skills\ux-scoring-matrix\SKILL.md has no description: — it will load but won't appear in the skills index
+2026/11/08 02:46:21 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=2676 attempt=1
+2026/11/08 02:46:22 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=469
+2026/11/08 02:46:23 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=29890 attempt=1
+2026/11/08 02:46:24 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=491
+2026/11/08 02:46:24 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=38472 attempt=1
+2026/11/08 02:46:25 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=458
+2026/11/08 02:46:26 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=42432 attempt=1
+2026/11/08 02:46:27 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=793
+2026/11/08 02:46:28 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=46191 attempt=1
+2026/11/08 02:46:29 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=542
+2026/11/08 02:46:31 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=48588 attempt=1
+2026/11/08 02:46:32 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=523
+2026/11/08 02:46:33 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=49654 attempt=1
+2026/11/08 02:46:34 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=690
+2026/11/08 02:46:34 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=49654 attempt=1
+2026/11/08 02:46:35 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=637
+2026/11/08 02:46:35 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=56512 attempt=1
+2026/11/08 02:46:36 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=565
+2026/11/08 02:46:38 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=62680 attempt=1
+2026/11/08 02:46:39 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=690
+2026/11/08 02:46:40 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=64831 attempt=1
+2026/11/08 02:46:41 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=532
+2026/11/08 02:46:43 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=73285 attempt=1
+2026/11/08 02:46:43 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=674
+2026/11/08 02:46:46 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=83655 attempt=1
+2026/11/08 02:46:46 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=666
+2026/11/08 02:46:48 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=117686 attempt=1
+2026/11/08 02:46:48 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=626
+2026/11/08 02:46:52 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=125640 attempt=1
+2026/11/08 02:46:53 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=664
+2026/11/08 02:46:58 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=139306 attempt=1
+2026/11/08 02:46:58 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=709
+2026/11/08 02:47:00 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=148728 attempt=1
+2026/11/08 02:47:00 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=654
+2026/11/08 02:47:02 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=150407 attempt=1
+2026/11/08 02:47:03 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=936
+2026/11/08 02:47:07 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=159015 attempt=1
+2026/11/08 02:47:08 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=946
+2026/11/08 02:47:11 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=163468 attempt=1
+2026/11/08 02:47:12 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=664
+2026/11/08 02:47:14 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=164899 attempt=1
+2026/11/08 02:47:14 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=640
+2026/11/08 02:47:16 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=164899 attempt=1
+2026/11/08 02:47:17 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=639
+2026/11/08 02:47:18 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=167166 attempt=1
+2026/11/08 02:47:18 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=601
+2026/11/08 02:47:21 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=176089 attempt=1
+2026/11/08 02:47:21 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=656
+2026/11/08 02:47:23 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=192219 attempt=1
+2026/11/08 02:47:24 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=953
+2026/11/08 02:47:27 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=194502 attempt=1
+2026/11/08 02:47:27 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=637
+2026/11/08 02:47:29 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=195243 attempt=1
+2026/11/08 02:47:30 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=638
+2026/11/08 02:47:32 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=201649 attempt=1
+2026/11/08 02:47:32 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=658
+2026/11/08 02:47:34 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=211081 attempt=1
+2026/11/08 02:47:35 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=666
+2026/11/08 02:47:38 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=213445 attempt=1
+2026/11/08 02:47:39 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=673
+2026/11/08 02:47:44 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=215972 attempt=1
+2026/11/08 02:47:45 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=650
+2026/11/08 02:47:46 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=217651 attempt=1
+2026/11/08 02:47:47 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=707
+2026/11/08 02:47:49 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=224319 attempt=1
+2026/11/08 02:47:49 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=733
+2026/11/08 02:47:52 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=246584 attempt=1
+2026/11/08 02:47:53 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=707
+2026/11/08 02:47:57 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=250158 attempt=1
+2026/11/08 02:47:58 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=776
+2026/11/08 02:47:59 INFO sampling request written provider=deepseek-flash dest=api.deepseek.com body_bytes=250158 attempt=1
+2026/11/08 02:48:00 INFO sampling response headers provider=deepseek-flash dest=api.deepseek.com attempt=1 status=200 ms_since_written=733

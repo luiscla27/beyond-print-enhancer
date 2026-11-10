@@ -1,0 +1,77 @@
+{
+  "0": {
+    "applied": {
+      "ok": false
+    },
+    "full": {
+      "pixels": 921600,
+      "meanSpread": 26.66,
+      "meanSat": 13.33
+    },
+    "right": {
+      "pixels": 630000,
+      "meanSpread": 28.59,
+      "meanSat": 14.295
+    },
+    "band": {
+      "pixels": 336000,
+      "meanSpread": 30.875,
+      "meanSat": 15.438
+    },
+    "sheetMid": {
+      "pixels": 291200,
+      "meanSpread": 33.087,
+      "meanSat": 16.543
+    }
+  },
+  "120": {
+    "applied": {
+      "ok": false
+    },
+    "full": {
+      "pixels": 921600,
+      "meanSpread": 26.66,
+      "meanSat": 13.33
+    },
+    "right": {
+      "pixels": 630000,
+      "meanSpread": 28.59,
+      "meanSat": 14.295
+    },
+    "band": {
+      "pixels": 336000,
+      "meanSpread": 30.875,
+      "meanSat": 15.438
+    },
+    "sheetMid": {
+      "pixels": 291200,
+      "meanSpread": 33.087,
+      "meanSat": 16.543
+    }
+  },
+  "240": {
+    "applied": {
+      "ok": false
+    },
+    "full": {
+      "pixels": 921600,
+      "meanSpread": 26.66,
+      "meanSat": 13.33
+    },
+    "right": {
+      "pixels": 630000,
+      "meanSpread": 28.59,
+      "meanSat": 14.295
+    },
+    "band": {
+      "pixels": 336000,
+      "meanSpread": 30.875,
+      "meanSat": 15.438
+    },
+    "sheetMid": {
+      "pixels": 291200,
+      "meanSpread": 33.087,
+      "meanSat": 16.543
+    }
+  }
+}

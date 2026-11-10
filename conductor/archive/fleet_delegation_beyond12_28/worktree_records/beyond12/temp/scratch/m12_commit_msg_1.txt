@@ -1,0 +1,48 @@
+BEYOND-12: carry the `be.ui` appearance record in the settings bundle
+
+The settings bundle claimed "exported JSON includes all user customizations" and
+carried five: layout, custom shapes, custom borders, global filters + hue, and the
+safe BYOK record. It did not carry the `be.ui` appearance record (BEYOND-11's High
+Contrast choice), so exporting on one machine and importing on another silently
+reset it — criterion 3 was measurably false for a shipped feature.
+
+Product change (js/persistence.js, js/controls.js):
+- collectSettingsBundle gains a sixth member, `uiPreferences`, read through the
+  product's OWN reader (`window.UiPreferences.raw`) rather than a second reader of
+  `be.ui` — a copy would drift from the read-through rule that decides when "empty
+  store" means "no choice".
+- `hcPrefRawRead` is deliberately NOT `hcPrefRead`: the runtime wants the RESOLVED
+  answer (a user who never chose inherits `prefers-contrast: more`), while an EXPORT
+  must record only what a store holds, or "never chose" becomes a durable choice the
+  moment the file is imported elsewhere. It answers `{highContrast}` or null.
+- validateSettingsBundle treats `uiPreferences` as OPTIONAL (a pre-change file still
+  validates — asserted, not assumed) and refuses a present-but-wrong-typed record by
+  name (`ui_preferences_invalid`).
+- applySettingsBundle applies it ONLY when the bundle records a choice, writing and
+  painting through the toggle's own path (`write` + `apply`), so an import cannot
+  create a state the toggle itself would never create.
+- SETTINGS_BUNDLE_VERSION stays "1.0": the validator refuses any version != current,
+  so a bump would not "add a field", it would turn every previously exported file
+  into version_mismatch and destroy the artifact meant to survive a reinstall. The
+  rule for when a bump IS mandatory is written at the validator.
+
+Tests:
+- +3 unit cases (collect / validate-optional-but-typed / apply-through-the-toggle-path)
+- case 3 now asserts the sixth customization type; case 4 asserts backward
+  compatibility against a pre-BEYOND-12 bundle and the mis-typed refusal; case 6
+  asserts the record survives export -> mutate -> import (store AND paint).
+- case 4's refusal count is DERIVED from its table instead of `cases.length - 1`, so
+  adding an accepted case cannot leave a stale off-by-one behind.
+- dead_exports count 171 -> 172 module exports, annotated in that file's own style;
+  the audit classifies `UiPreferences` live with real js/ readers.
+- eslint.config.js: one block declaring `conductor/**/*.js` (track-local Node CLIs),
+  node globals only. `no-console` is NOT disabled there — ac5_consolidation_guard
+  ratifies the exemption list as exactly test/** + scripts/**, so the track-local
+  tool writes through process.stdout/stderr instead.
+
+Measured: browser spec 6/6 passing (3m); persistence unit 34/34; dead_exports 9/9;
+lint 0 violations; full suite 2239 passing / 7 pending / 30 failing vs base
+2235 / 7 / 31 — the failing set is the base set minus one flaky 2000ms timeout,
+i.e. zero new failures. The 30 are pre-existing and out of this track's scope.
+
+Evidence: conductor/tracks/beyond12_settings_export/verification.md

@@ -1,0 +1,25 @@
+BEYOND-26 (M-26, `beyond26_spells_ui`) is **complete and committed locally** — no push was run at any point.
+
+## What was delivered
+
+The card's ask — *"Add e2e coverage that opens the SPELLS tab, shows spell rows, and exercises Details"* — is met as **test-layer coverage + committed closure evidence**, with **no product change** (`git status --short js/` → empty; the defect is a certification/coverage gap, not a missing feature).
+
+**Card AC #1 — reproduced by the project's own in-product e2e.** The pre-existing `spell_detail_sections.spec.js` is indeed green (`4 passing (2m)`) while proving nothing: it never opens the SPELLS tab and it clicks with `element.click()`, which succeeds on `display:none` buttons. The new spec measures **one page instance twice** so absence and presence are the same pixels:
+
+| | before injection | after boot |
+|---|---|---|
+| SPELLS tab buttons | 1 | 1 |
+| spell rows | **0** | **24** (24 visible, 24 inside the layout wrapper) |
+| Details buttons | **0** | **24** armed, **0** visible at rest, **1** on hover |
+
+A hit-tested click then opens one `.be-spell-detail` in `#print-enhance-sections-layer`, titled with the clicked row (`Concealed Shot`, 544 chars carrying `Level` + `Range`); a second click does not duplicate it. `npx mocha test/browser_e2e/spells_tab_details_flow.spec.js` → **5 passing (2m)** (re-verified on the committed tree).
+
+**Card AC #2 — closure evidence attached.** `SPELL_SHOTS=1 … beyond26_spells_details_capture.spec.js` → **1 passing (21s)**, producing three frames (30,690 / 28,637 / 22,041 B) + `be26-measurements.json` (901 B), committed in the track's own `artifacts/` — deliberately **not** `vendor/docs/`, since `git ls-files vendor` is 0 rows and evidence there would live only on disk.
+
+## Track ACs, and the honest gaps
+- **AC-4 instrumented:** `temp/lane_gate.js` reads the lane budgets from `vendor/lanes.yaml`; `--selftest` → **6/6** boundary cases (119999 GREEN, 120000 YELLOW, 239999 YELLOW, 240000 RED); live YELLOW path wrote a handoff.
+- **AC-5:** `npm run lint` clean (37 border-SVG checks / 0 violations, scripts hygiene OK), smoke **11/11**, unit+e2e+manifest **2235 passing / 7 pending / 31 failing** — of those, **1 was mine and is fixed** (my `test:e2e:spellstab` alias tripped `e2e_plumbing_guard`'s roster 45 !== 44; reverted, `--grep` serves) and **30 are pre-existing**, proved independent of this diff by a stash experiment (identical failure set without my `spec_inventory.json`; cause: `vendor/` + `modelstack.lock` untracked and absent in this worktree). Full 90-file browser suite **not** run — stated as a deviation with its cost.
+- **AC-3 deviation, recorded:** Builder **B-261** ran as a real external `reasonix run` process (9 rounds, 111,478 tokens) and lease-BLOCKED; handoff written by the interrupter, then the Manager executed the units **as Builder-of-record** — said out loud in the log and report rather than crediting a Builder that never delivered.
+- `conductor/tracks.md` was found **corrupted** (M-12's block overwritten with M-26 text); reverted byte-identical to HEAD before updating only the beyond26 entry.
+
+Commits: `77a24a5` (19 files, +1683) and `f960dfd`. Records: `verification.md` (every line a command + count), `final_report.md` (deviations + handover), `temp/fleet/fleet_progress.jsonl` (7 validated JSONL lines).

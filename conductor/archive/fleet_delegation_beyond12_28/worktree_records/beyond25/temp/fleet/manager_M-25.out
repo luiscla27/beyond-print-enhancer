@@ -1,0 +1,37 @@
+BEYOND-25 is delivered in the `beyond25` worktree, all local commits, no push.
+
+## What the card said → what is now true
+
+> "upload lifecycle states not demonstrated (file-selection, placed, cancel-after-upload)"
+
+The pipeline worked but exhibited **no state** (button went `disabled = true`, nothing named the step). Now there is a transition machine whose table is the contract, projected into the shipped UI:
+
+```
+idle ─▶ selecting ─▶ processing ─▶ uploaded ─▶ placed
+                            │            └───▶ cancelled  (cancel-after-upload)
+                            └──▶ error / cancelled (compression declined)
+```
+
+| Card's state | How it is exhibited |
+| --- | --- |
+| **file-selection** | panel status line "Choosing a file…" (`role="status"`, `aria-live="polite"`, `data-upload-state`) — read **while the native dialog is open** |
+| **placed** | recorded before `closeModal`, read back after the overlay is gone via the frozen `ShapePicker.uploadLifecycle()` snapshot — no DOM witness can exist (deliberation F1 vs F2) |
+| **cancel-after-upload** | distinct "Cancel upload" affordance, armed only in `uploaded`; unwinds **both** records (library row via new `Storage.deleteCustomShape`, and `layout.customShapes`). The picker's own Cancel stays library-only (no contract reversal, C1 vs C2) |
+
+Refused edges are counted (`rejected` / `lastRejected`), so a suite asserts "placed only from uploaded" against the **product's own** transition function.
+
+## Verification (command + count)
+
+- `npm run lint` → exit 0
+- `npx mocha test/unit/upload_lifecycle.test.js` → **8/8**
+- `npx mocha test/browser_e2e/upload_lifecycle_states.spec.js` → **3/3** (real Chromium + unpacked MV3 extension + demo sheet)
+- sibling regression `custom_shapes_upload.spec.js` → **5/5**
+- full roster `mocha --recursive test/unit test/e2e test/manifest.test.js` → 2244 passing / 7 pending / **30 failing**; a HEAD baseline worktree run through the same command and diffed by suite+test title → **0 regressions** (all 30 pre-existing, other tracks' surfaces)
+
+## Honest exceptions
+
+- **AC-3 / AC-4 recorded `adapted`, never claimed**: no Builder-spawn instrument exists in this tree, so "interrupt tested" would be fiction; the JSONL contract they depend on *is* populated (7 lines in `temp/fleet/fleet_progress.jsonl`, one per AC).
+- Full recursive `npm run test:e2e` (70+ files, hours) not executed — only the covering files plus the sibling control.
+- Fixed a pre-existing mis-targeted edit in `conductor/tracks.md` that had written beyond25's status into the **M-12** block.
+
+Commits: `fffb5e9` (product) → `0aef802` (unit + e2e + `uploadLifecycleProbe`) → `06780e6` (deliberation, verification.md, plan, metadata, registry, `final_report.md`).
