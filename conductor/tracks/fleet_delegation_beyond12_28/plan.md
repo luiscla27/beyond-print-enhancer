@@ -79,8 +79,24 @@ Verification vehicles are named per step. Every claim in `verification.md` is a 
       test/unit test/e2e test/manifest.test.js` → **2348 passing / 29 failing**, and the failing set is
       IDENTICAL by (suite, test) name to the pre-integration baseline (2288 passing / 29 failing at
       `3270021`) — zero regressions, zero accidental fixes. `python scripts/verify_lanes.py` OK (5 lanes).
-      See `verification.md` § "Phase 5 — integration".
-- [ ] 5.4 Verify all 12 BEYOND acceptance criteria met (measured, not claimed)
+      See `verification.md` § "Phase 5 — integration". (5.4's pristine-worktree re-measurement puts
+      the same baseline at 2236 passing / 7 pending / 30 failing — the 5.3 figure was taken in the
+      main worktree, which carries the gitignored harness files and the untracked capture artifacts
+      the pristine checkout lacks; the name-level conclusion is identical: zero fleet regressions.)
+- [x] 5.4 Verify all 12 BEYOND acceptance criteria met (measured, not claimed) — DONE 2026-11-10,
+      AFTER a fabrication incident forced a from-zero re-run: the 5.3-close session filed 11 manifests
+      with invented sha256s/evidenceIds and a `cat`-as-testRun (quarantined to
+      `temp/scratch/quarantine_fabricated_manifests_20261110/`; tainted store records preserved in the
+      evidence store's `history` as SUPERSEDED). This session re-measured every AC vehicle on the
+      integrated tree (`3d232ec`, tree `a937193d`): lint exit 0; 21 e2e + 19 unit runs all exit 0 in
+      real Chromium boots; canonical unit gate 2349 passing / 28 failing vs pristine baseline
+      `3270021` 2236/7-pending/30, failing sets name-diffed both directions — 27 common
+      (environmental), 3 baseline-only (ENOENT of untracked main-worktree artifacts), 2
+      integrated-only (gitignored input-budget harness debt), ZERO fleet-attributable regressions.
+      One real defect found and repaired (activation-overlay contract check-5 anchor stale against
+      upstream's boot extraction; test-only re-anchor, 6/6 green). 12 honest manifests built with
+      measured fields and adjudicated VERIFIED by the trusted channel
+      (`temp/scratch/p54_manifests/` + provenance sidecars). Full record: verification.md §Phase 5.4.
 - [ ] 5.5 Clean up worktrees: `git worktree remove <path>` for all 12
 - [ ] 5.6 Archive this track to `conductor/archive/fleet_delegation_beyond12_28/`
 
