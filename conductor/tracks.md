@@ -33,7 +33,7 @@
 - **Track folder**: `conductor/archive/beyond12_settings_export/`
 - **Target**: BEYOND-12 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets (poll every 3 turns); YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B (per-AC granularity); worktree isolated off master_nov04.
-- **Integration**: merged into `master_nov04` as `a3e1765` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
+- **Integration**: merged into `master_nov04` as `a3e1765` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 closed 2026-11-10: ACs re-measured on the integrated tree `3d232ec`, the worktree removed after a lossless harvest, and this track archived.
 
 ### beyond13_ai_network_error — M-13: AI network error handling (Manager; BEYOND-13)
 
@@ -44,7 +44,7 @@
 - **Track folder**: `conductor/archive/beyond13_ai_network_error/`
 - **Target**: BEYOND-13 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Integration**: merged into `master_nov04` as `f5e00b3` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
+- **Integration**: merged into `master_nov04` as `f5e00b3` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 closed 2026-11-10: ACs re-measured on the integrated tree `3d232ec`, the worktree removed after a lossless harvest, and this track archived.
 
 ### beyond14_extension_reload — M-14: extension reload persistence (Manager; BEYOND-14)
 
@@ -55,7 +55,7 @@
 - **Track folder**: `conductor/archive/beyond14_extension_reload/`
 - **Target**: BEYOND-14 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Integration**: merged into `master_nov04` as `5826a8f` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
+- **Integration**: merged into `master_nov04` as `5826a8f` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 closed 2026-11-10: ACs re-measured on the integrated tree `3d232ec`, the worktree removed after a lossless harvest, and this track archived.
 
 ### beyond15_layer_reorder — M-15: layer reorder drag-and-drop (Manager; BEYOND-15)
 
@@ -66,7 +66,7 @@
 - **Track folder**: `conductor/archive/beyond15_layer_reorder/`
 - **Target**: BEYOND-15 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Integration**: merged into `master_nov04` as `9d4c59d` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
+- **Integration**: merged into `master_nov04` as `9d4c59d` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 closed 2026-11-10: ACs re-measured on the integrated tree `3d232ec`, the worktree removed after a lossless harvest, and this track archived.
 
 ### beyond20_success_confirmation — M-20: success confirmation after Save (Manager; BEYOND-20)
 
@@ -77,7 +77,7 @@
 - **Track folder**: `conductor/archive/beyond20_success_confirmation/` (metadata.json, spec.md, plan.md)
 - **Target**: BEYOND-20 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Integration**: merged into `master_nov04` as `2b5cc48` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
+- **Integration**: merged into `master_nov04` as `2b5cc48` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 closed 2026-11-10: ACs re-measured on the integrated tree `3d232ec`, the worktree removed after a lossless harvest, and this track archived.
 
 ### beyond21_print_path_e2e — M-21: print path e2e (Manager; BEYOND-21)
 
@@ -88,7 +88,7 @@
 - **Track folder**: `conductor/archive/beyond21_print_path_e2e/`
 - **Target**: BEYOND-21 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Integration**: merged into `master_nov04` as `a8abb10` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
+- **Integration**: merged into `master_nov04` as `a8abb10` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 closed 2026-11-10: ACs re-measured on the integrated tree `3d232ec`, the worktree removed after a lossless harvest, and this track archived.
 
 ### beyond22_canvas_filters — M-22: Canvas Filters surface (Manager; BEYOND-22)
 
@@ -99,7 +99,7 @@
 - **Track folder**: `conductor/archive/beyond22_canvas_filters/`
 - **Target**: BEYOND-22 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Integration**: merged into `master_nov04` as `3b623c8` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
+- **Integration**: merged into `master_nov04` as `3b623c8` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 closed 2026-11-10: ACs re-measured on the integrated tree `3d232ec`, the worktree removed after a lossless harvest, and this track archived.
 
 ### beyond23_undo_stack — M-23: undo stack depth/history (Manager; BEYOND-23)
 
@@ -110,7 +110,7 @@
 - **Track folder**: `conductor/archive/beyond23_undo_stack/`
 - **Target**: BEYOND-23 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Integration**: merged into `master_nov04` as `f19c43a` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
+- **Integration**: merged into `master_nov04` as `f19c43a` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 closed 2026-11-10: ACs re-measured on the integrated tree `3d232ec`, the worktree removed after a lossless harvest, and this track archived.
 
 ### beyond24_rotate_keyboard — M-24: rotate + keyboard-nudge (Manager; BEYOND-24)
 
@@ -121,19 +121,19 @@
 - **Track folder**: `conductor/archive/beyond24_rotate_keyboard/` (metadata.json, spec.md, plan.md, verification.md, deliberation/)
 - **Target**: BEYOND-24 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Integration**: merged into `master_nov04` as `a743894` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
+- **Integration**: merged into `master_nov04` as `a743894` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 closed 2026-11-10: ACs re-measured on the integrated tree `3d232ec`, the worktree removed after a lossless harvest, and this track archived.
 - **Product change**: ONE line — `window.scheduleAutosave()` armed at the rotate commit point in `js/main.js` (the class's own persist), licensed by a measured falsifier and by nothing else.
 
 ### beyond25_upload_lifecycle — M-25: upload lifecycle states (Manager; BEYOND-25)
 
 - **Created**: 2026-11-07
-- **Status**: [x] active — Phase 2 executed IN THIS worktree (2026-11-08, Manager M-25). Manager track folder `conductor/tracks/beyond25_upload_lifecycle/` carries metadata.json, spec.md, plan.md, deliberation/ (6 candidate files + matrix + counterfactual ledger) and final_report.md. Product: the upload lifecycle state machine in `js/shape_picker.js` + `Storage.deleteCustomShape` in `js/storage.js`; demonstration in `test/unit/upload_lifecycle.test.js` and `test/browser_e2e/upload_lifecycle_states.spec.js`. Builders were NOT spawned (no spawn instrument in the tree) — the units were delivered in-session and that is recorded as `adapted`, see deliberation/counterfactual_ledger.md. local commits only.
+- **Status**: [x] active — Phase 2 executed IN THIS worktree (2026-11-08, Manager M-25). Manager track folder `conductor/archive/beyond25_upload_lifecycle/` carries metadata.json, spec.md, plan.md, deliberation/ (6 candidate files + matrix + counterfactual ledger) and final_report.md. Product: the upload lifecycle state machine in `js/shape_picker.js` + `Storage.deleteCustomShape` in `js/storage.js`; demonstration in `test/unit/upload_lifecycle.test.js` and `test/browser_e2e/upload_lifecycle_states.spec.js`. Builders were NOT spawned (no spawn instrument in the tree) — the units were delivered in-session and that is recorded as `adapted`, see deliberation/counterfactual_ledger.md. local commits only.
 - **Owner**: agent session (Manager M-25, 2026-11-07; executed 2026-11-08)
 - **Issues**: BEYOND-25 (upload lifecycle states) — single issue
 - **Track folder**: `conductor/archive/beyond25_upload_lifecycle/` (metadata.json, spec.md, plan.md, deliberation/, final_report.md)
 - **Target**: BEYOND-25 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Integration**: merged into `master_nov04` as `ef87eba` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
+- **Integration**: merged into `master_nov04` as `ef87eba` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 closed 2026-11-10: ACs re-measured on the integrated tree `3d232ec`, the worktree removed after a lossless harvest, and this track archived.
 
 ### beyond26_spells_ui — M-26: Spells UI Details (Manager; BEYOND-26)
 
@@ -144,7 +144,7 @@
 - **Track folder**: `conductor/archive/beyond26_spells_ui/` (metadata.json, spec.md, plan.md)
 - **Target**: BEYOND-26 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Integration**: merged into `master_nov04` as `39002c9` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
+- **Integration**: merged into `master_nov04` as `39002c9` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 closed 2026-11-10: ACs re-measured on the integrated tree `3d232ec`, the worktree removed after a lossless harvest, and this track archived.
 
 ### beyond27_panel_real_estate — M-27: panel real-estate (Manager; BEYOND-27)
 
@@ -155,7 +155,7 @@
 - **Track folder**: `conductor/archive/beyond27_panel_real_estate/`
 - **Target**: BEYOND-27 delivered to integration-ready state in its own worktree; per-AC Builder units; Manager monitors Builder token budgets; YELLOW/RED interrupt + handoff MD; local commits only.
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
-- **Integration**: merged into `master_nov04` as `125d0b6` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 (re-measure the ACs on the integrated tree, remove the worktree, archive) are the Orchestrator's and are still open.
+- **Integration**: merged into `master_nov04` as `125d0b6` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 closed 2026-11-10: ACs re-measured on the integrated tree `3d232ec`, the worktree removed after a lossless harvest, and this track archived.
 
 ### orchestrator_backlog_sweep_20261101 — ...
 
