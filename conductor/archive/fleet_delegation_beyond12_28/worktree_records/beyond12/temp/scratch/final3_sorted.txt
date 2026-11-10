@@ -1,0 +1,9 @@
+      1 AC-2 — a successful boot restore says so (U-15)
+      1 AC-3 — ornament hierarchy
+      1 BEYOND-18 — activation overlay contract
+     12 Border Asset Extension
+      4 Border Styles Injection
+      2 D4 formulation gate — the criteria metrics fixture (operator ruling 2026-10-02)
+      1 DOM Extraction Logic (Integration)
+      3 Sidebar Styles Injection
+      5 vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915)

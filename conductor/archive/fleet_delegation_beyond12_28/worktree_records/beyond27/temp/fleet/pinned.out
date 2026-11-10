@@ -1,0 +1,65 @@
+
+
+  AC-1/AC-2 — the audit classifies every export on both surfaces
+    1) audits the direct surface and the namespace surface, not just one
+    ✔ gives every row exactly one of the three verdicts (never guesses, never omits)
+    ✔ names the test that reaches a test-seam row (a seam without a reason is not a seam)
+    ✔ reports a dead export only if it is explicitly handled (AC-3/AC-6)
+
+  AC-5/AC-6 — the kept seams are annotated and the surface cannot re-rot
+    ✔ inspects the export surface rather than passing on nothing (not vacuous)
+    ✔ AC-5: every kept export with no product caller carries a reason at its declaring site (1833ms)
+    ✔ AC-6: the guard reports zero violations on the current surface
+
+  AC-7 — retiring window.UiTheme did not disturb the theme (no behaviour change)
+    ✔ still self-injects its stylesheet at module scope (injectTheme() runs on load) (127ms)
+    ✔ leaves the retired export retired (window.UiTheme stays gone)
+
+  AC-6 — the capture plumbing is shared and the roster stopped growing
+    ✔ every capture spec builds its harness from the ONE helper
+    ✔ the shared helper owns the skip, the frame and the probe
+    ✔ no per-file npm script covers a spec the e2e glob already collects
+    ✔ _helpers.js is a SHIM: the two halves hold the bodies and the old names still resolve (132ms)
+    ✔ the stringified in-page half is the part that grew, and it is the part that was separated
+
+  BEYOND-27/AC-1 — each docked panel has a clamped, keyboard-reachable width seam
+    ✔ mounts one visible separator per panel, wired to its panel and to the declared range
+    ✔ boots at the shipped defaults when no choice was ever recorded
+    ✔ moves the width by the keyboard step and clamps at BOTH declared ends
+    ✔ records the width in be.ui without dropping another field of that record
+    ✔ restores a stored width, and clamps a stored value that is out of range
+    ✔ double-click puts the panel back on its shipped default
+    ✔ the panels' stylesheets consume the properties (a var in the source, not a second constant)
+    ✔ hides the seam where the narrow-viewport guard owns the width
+
+  BEYOND-27/AC-2 — a layer group is ≥8px cheaper and keeps every control
+    ✔ loses no control: 4 row buttons + 3 visibility segments + the count badge
+    ✔ tightens only the bands that carry no control
+    ✔ the tightened composition is ≥8px cheaper per group than the shipped one
+
+  BEYOND-27/AC-3 — a layer row's full label text is always reachable
+    ✔ builds the row label with title AND an accessible name equal to the label
+    ✔ re-derives the title for every row after a rename (0 stale titles)
+    ✔ leaves the ellipsis in place — the fix is reachability, not a wider row
+
+
+  27 passing (2s)
+  1 failing
+
+  1) AC-1/AC-2 — the audit classifies every export on both surfaces
+       audits the direct surface and the namespace surface, not just one:
+
+      AssertionError [ERR_ASSERTION]: direct `window.*` assignments
+
+173 !== 172
+
+      + expected - actual
+
+      -173
+      +172
+      
+      at Context.<anonymous> (test\unit\dead_exports.test.js:202:12)
+      at process.processImmediate (node:internal/timers:504:21)
+
+
+

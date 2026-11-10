@@ -1,0 +1,34 @@
+BEYOND-21 is delivered to integration-ready state in the `beyond21` worktree, with 8 local commits and no push.
+
+## What was measured before the change
+
+- `grep -l "be-btn-print" test/browser_e2e/*.spec.js` → the 3 pre-existing specs that touch the print control are **all env-gated** (`PRINT_AUDIT`, `PRINT_SHOTS`, `REDUCIBLE_SHOTS`) → the print path produced **no printed page in any gate**.
+- `node temp/fleet/probe_repro_gap.js` → `afterClick {completionNotice:false, marker:1}` → `afterAfterprint {completionNotice:false, marker:0}`; `grep -c "Print session finished" js/controls.js` → **0**. The lifecycle had a start and no end.
+
+## What was built
+
+| Unit | Change |
+|---|---|
+| product | `js/controls.js` print action: neutral completion notice on the browser's own `afterprint` (listener registered unconditionally), error notice when `window.print()` throws, 120 s backstop **disarmed** on completion and forbidden from reporting completion (`ev.type === "afterprint"`) |
+| unit contract | `test/unit/print_path_lifecycle.test.js` — 6 cases (marker-before-print, completion copy claim rule, once-per-session, error path, timer disarm, backstop source fact) |
+| e2e | `test/browser_e2e/beyond21_print_path_e2e.spec.js` — **ungated**: presses the real `#be-btn-print`, counts `window.print()` from the extension's isolated world, proves the marker mounted *at call time*, opens the settings surface, enters Chromium's pipeline, delivers `afterprint`, then reads the PDF back via pdf.js |
+| inventory | `spec_inventory.json` 88→89 spec files, 453→458 tests (regenerated deliberately) |
+
+## Evidence (red → green)
+
+```
+base a47f87a: unit 1 passing / 5 failing;  e2e 3 passing / 2 failing   (failure = "the END … announced, lane: []")
+head:         unit 6 passing;             e2e 5 passing (40 s)
+pdf:          4 pages, 612x792pt, textOps=3341, chars=11979, chrome absent from every page
+lint 37 checks / 0 violations | npm test 2241 passing / 7 pending / 30 failing (base 2237/7/34, after-only set empty)
+browser gate 287 passing / 167 pending / 4 failing, collection ok — all 4 failing files reproduce at base
+```
+
+## Honest gaps, not redefined
+
+- **AC-4 `not_carried`** — no subordinate Builders existed to poll or interrupt; `token_state.used` is `null` with a note rather than a fabricated number.
+- **AC-5 is not claimed "green"** — this worktree's baseline is red (missing `vendor/` inputs): 30 unit + 4 browser failures, every one measured on the base tree. The claim is "no new failures, 6 fewer"; `plan.md` 3.1 is deliberately left unchecked.
+- **Builder/verifier independence was not achieved** — the units ran in-worktree as the Builder (lease-contention rule); the paydown is the red/green pair, recorded in `deliberation/builder_verdict_per_ac.md`.
+- Findings handed up: stale `spec_pending.json` (167 vs 161), the 4 pre-existing gate failures, and the parent fleet's wrong worktree path (`-21` vs `-beyond21`).
+
+A review pass found two real defects in my first commit (an armed 120 s timer outliving its session; the completion listener fused to the progress marker) — both fixed in `9587de0` and pinned by a case. Docs: `conductor/tracks/beyond21_print_path_e2e/{verification.md, final_report.md, plan.md, metadata.json}`; progress log: `temp/fleet/fleet_progress.jsonl` (7 lines).

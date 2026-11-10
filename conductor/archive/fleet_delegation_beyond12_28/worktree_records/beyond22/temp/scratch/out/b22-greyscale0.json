@@ -1,0 +1,29 @@
+{
+  "before": {
+    "full": "hue-rotate(0deg) contrast(100%) saturate(100%) grayscale(100%) sepia(0%)",
+    "deco": "contrast(100%) saturate(100%) grayscale(100%) sepia(0%)",
+    "hue": "none",
+    "inv": "none"
+  },
+  "driven": {
+    "greyValue": "0",
+    "labelAfter0": "🌑 Greyscale: 0%"
+  },
+  "at0": {
+    "full": "none",
+    "deco": "none",
+    "hue": "none",
+    "inv": "none"
+  },
+  "store0": {
+    "filters": {
+      "contrast": 100,
+      "greyscale": 0,
+      "hue": 0,
+      "saturate": 100,
+      "sepia": 0
+    },
+    "hueShift": 0,
+    "ok": true
+  }
+}

@@ -1,0 +1,9 @@
+BEYOND-12: mirror the fleet log at the worktree root
+
+The Manager brief named `temp/fleet/fleet_progress.jsonl` while the fleet contract
+names `<worktree>/fleet_progress.jsonl`, and root `temp/` is gitignored — so the
+instructed path is uncommittable and the contract's path did not exist. Both are now
+satisfied: the instructed path stays the file that is APPENDED to (7 lines, one per
+product AC), and this root copy is the committable mirror a cross-agent reader can
+find. Identical bytes; if they ever diverge, `temp/fleet/` is authoritative because
+it is the one the protocol writes.

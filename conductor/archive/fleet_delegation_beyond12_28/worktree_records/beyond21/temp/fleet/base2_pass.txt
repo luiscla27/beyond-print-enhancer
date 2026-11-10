@@ -1,0 +1,1843 @@
+✔ #be-btn-templates TEMPLATES chip exists with correct classes
+✔ #be-ctl-band-filters exists inside the scroll body with a collapsible head CANVAS FILTERS
+✔ #be-ctl-collapse minimises the panel by toggling .be-ctl-collapsed
+✔ #be-ctl-help (?) exists and opens help surface on click
+✔ #be-ctl-off exists and opens turn-off surface on click
+✔ #be-onboarding-hint and the panel surfaces stay hidden too (measured safe — keep them so)
+✔ #be-reset-all-filters resets contrast/saturate/greyscale/sepia to defaults and persists (46ms)
+✔ #print-enhance-properties-panel exists and lives inside #be-ctl-band-properties
+✔ --require-spec extends the surface, so a new feature can be gated before its nightly
+✔ 1. the overlay module is part of the production injection list
+✔ 2. the module mounts an overlay node at boot with the contract id + state
+✔ 3. the overlay is dismissible and the dismiss handle is exported
+✔ 4. the overlay is styled by the extension's own theme vocabulary (not D&D Beyond's spinner)
+✔ 6. boot safety: module is fail-open (no document/head => no throw, no mount)
+✔ A unknown section id: refused with its own code, and five probes a verdict cannot fake (120ms)
+✔ AC-1a: every gesture the card teaches EXISTS in the reference list, matched as whole phrases
+✔ AC-1a: the card's rendered text is EXACTLY what HELP_GESTURES derives — not merely compatible with it
+✔ AC-1b: the card SURVIVES opening the reference — teaching it does not delete it
+✔ AC-1b: the card carries a keyboard-reachable control that opens the SHARED help surface
+✔ AC-1c: the card's accessible name no longer claims to cover the sheet's gestures as a set
+✔ AC-2 (anti-drift): the README and the shipped checklist agree — neither is re-typed here
+✔ AC-2: printing is not delayed, blocked or replaced by the guidance
+✔ AC-2a: the dialog names EVERY setting the README requires — read from the shipped list on both sides
+✔ AC-2a: the panel offers a settings control, and it opens the SHARED dialog shell
+✔ AC-4: a retry-after hint reaches the dialog's Retry label
+✔ AC-4: a retryable refusal offers Retry, and the retry's OWN run is what the surface reports (94ms)
+✔ AC-5 (the priority-order clause): NOTHING was removed or reordered by this phase
+✔ AC-5: every kept export with no product caller carries a reason at its declaring site (839ms)
+✔ AC-5: folding moves focus OUT of the collapsed subtree — a keyboard user is never stranded
+✔ AC-5: the fold is NOT persisted — the panel opens the way it always did on a fresh boot
+✔ AC-6: the guard reports zero violations on the current surface
+✔ AC-S2 pure tick: bottom band scrolls down by one step, clamped at max
+✔ AC-S2 pure tick: middle of the viewport never scrolls
+✔ AC-S2 pure tick: top band scrolls up by one step, floored at 0
+✔ AC-S3: dragging in the middle of the viewport never auto-scrolls (73ms)
+✔ AC-S3: holding a committed drag in the bottom band auto-scrolls the host, then stops on release (155ms)
+✔ AC-S4: drop on a pre-scrolled host stores CONTENT-space coords while the ghost stays at the pointer
+✔ AC-S4: with scrollTop = 0 placement is unchanged (no regression at the origin)
+✔ AC-S5: pointercancel stops the ticker (abort path) (135ms)
+✔ AI Arrange button has an aria-label reflecting key state (42ms)
+✔ AI Settings button is always enabled but its tooltip reflects key state (117ms)
+✔ AI arrange button enables when a key is stored (be-ctl-ai-off removed) (63ms)
+✔ AI arrange button is disabled and carries be-ctl-ai-off when no key is stored (76ms)
+✔ ASSET_GROUP_ORDER is the frozen family order without duplicates
+✔ Add Shape button honours id from config (debt #2 fix) and lives in LAYOUT tray
+✔ B a non-writable field: refused with its own code, and five probes a verdict cannot fake (92ms)
+✔ BYOK dial race: deadline returns aborted refusal if fetch hangs
+✔ BYOK onMessage ignores non-BYOK_CHAT and non-object requests
+✔ BYOK onMessage listener threads sender through _sender, redacts and settles with ok-filtered shape, returns true (102ms)
+✔ C1 a stacking order that is not a number: refused with its own code, and five probes a verdict cannot fake (108ms)
+✔ C2 a fractional stacking order: refused with its own code, and five probes a verdict cannot fake (93ms)
+✔ CLIP MARKER: a scale AT the floor that still fits is not marked
+✔ COALESCES concurrent identical calls: one transport execution, two terminal records, one hit (94ms)
+✔ CONTROL: a synthetic cell carrying two rules per edge and four corner marks measures MET (so the terms are satisfiable at all)
+✔ Cancel after upload resolves null with zero sheet mutation (library-only) (104ms)
+✔ Cancel closes through the shell, which removes the overlay
+✔ Cancel resolves null distinguishable from empty string
+✔ Continue button persists hue/saturate/greyscale via Storage.saveFilter and hides picker (39ms)
+✔ D a negative position: refused with its own code, and five probes a verdict cannot fake (97ms)
+✔ D-B: the re-frozen closed-rule designs are CLOSED and their old bytes survive as variants
+✔ D3 (2026-10-05): the retired design is DECLARED — its blobs survive and the retirement carries its ruling, condition and measured verdict
+✔ D5 publication status: the count of BINDING (metricized) vs VOID criteria is stated, not discovered
+✔ DomManager caches and reuses its LayerManager instance
+✔ DomManager.getInstance is a singleton
+✔ E a width below the sheet's own resize clamp: refused with its own code, and five probes a verdict cannot fake (122ms)
+✔ EVERY gesture the product lists is reachable from the product's own UI (AC-2c)
+✔ ElementWrapper hide/show toggle inline display
+✔ ElementWrapper methods are chainable
+✔ ElementWrapper.isVisible reflects hidden state
+✔ Enter in the search field does not commit the modal (45ms)
+✔ Enter on a focused Cancel cancels (never commits) — the legacy trap is gone
+✔ Enter submits, and an empty Enter still validates
+✔ Enter submits, empty Enter keeps open and validates
+✔ Enter while OK is disabled is a no-op (modal stays open, no commit) (44ms)
+✔ Esc cancels from anywhere (keyboard escape hatch)
+✔ Esc in the search field clears the query without cancelling the modal
+✔ Escape closes and returns focus to the invoking control
+✔ Escape dismisses the toast that has focus (keyboard parity with the ✕)
+✔ Escape on toast dismisses it and announces
+✔ Escape still cancels and cleans up
+✔ F an envelope key outside the schema: refused with its own code, and five probes a verdict cannot fake (109ms)
+✔ FAILS CLOSED on an empty store and on a missing one
+✔ FAILS on a .py that does not parse, and goes green when it is repaired (304ms)
+✔ FAILS on a missing purpose header, and on a wrong shebang (116ms)
+✔ FAILS on a risk column outside low/medium/high, and on a short row (112ms)
+✔ FAILS on a stale row, and goes green again once the file is restored (196ms)
+✔ FAILS on a tracked script with no inventory row (126ms)
+✔ FAILS when the declared shape disagrees with the tracked set, and goes green when repaired (227ms)
+✔ FAILS when the inventory states no shape at all, so deleting the sentence cannot disarm the arm (112ms)
+✔ FALSIFICATION: the same rule flags a bare fetch in a function with no catch
+✔ FALSIFIER: deleting ONE of the two rules makes the same metric fail (it can fail)
+✔ FALSIFIER: removing the corner marks drops the corner delta below the threshold
+✔ FETCH_CHARACTER_DATA ignores other message types and does not reply
+✔ FETCH_CHARACTER_DATA relay fetches request.url -> json and replies, keeps channel open (125ms)
+✔ FLOOR + TOGGLE: extreme overflow is clamped and can be disabled per section
+✔ G the accepted control (a valid patch IS applied): applied — the vacuity guard for every reject case above (125ms)
+✔ G1: an executable low row with no smoke case is RED, and adding the case repairs it GREEN
+✔ G2: a rogue case (untracked or non-low) is RED, and removing it repairs it GREEN
+✔ H a re-injected derived width: refused with its own code, and five probes a verdict cannot fake (124ms)
+✔ HELP_GESTURES array is exposed and covers the gesture contract
+✔ I prose instead of JSON: refused with its own code, and five probes a verdict cannot fake (125ms)
+✔ Infinity and NaN never collapse
+✔ J a section both moved and hidden: refused with its own code, and five probes a verdict cannot fake (123ms)
+✔ K a non-boolean collapse flag: refused with its own code, and five probes a verdict cannot fake (124ms)
+✔ L a valid patch whose envelope is empty: refused with its own code, and five probes a verdict cannot fake (124ms)
+✔ LAYOUT and OUTPUT trays exist with stable IDs
+✔ NO bare tag literal remains at any class-bearing call site (187ms)
+✔ NO body field reaches the worker as the request's URL or credential — gate at the seam
+✔ NO caller-supplied flag unlocks the validator (O-1's accepted consequence)
+✔ PASSES a fresh green artifact that covers the required surface
+✔ PRINT_SETTINGS arrays are exposed and non-empty with expected keys
+✔ Persistence surface fully exported
+✔ Print hero: #be-btn-print is inside .be-ctl-hero-wrap with .be-ctl-hero class
+✔ PropertiesPanel surface lists every window-observed handle and positions the ring (true audit)
+✔ R0 — an unreadable inventory fails closed: without the witness, R7 proves nothing
+✔ R1 FAILS when the choke point exports no renderBorderSvg
+✔ R1 FAILS when the choke point is missing (no vacuous pass)
+✔ R1 exit-code contract: non-zero exit turns the case RED, exit 0 repairs it GREEN (244ms)
+✔ R1 — no artifact at all fails closed (an absence is never a pass)
+✔ R10 — uncommitted js/ changes fail: no artifact can have run them (176ms)
+✔ R2 FAILS when the choke point injects markup (innerHTML is a second render surface)
+✔ R2 FAILS when the choke point never calls the AC-1 trust root
+✔ R2 FAILS when the choke point never paints --border-img at all
+✔ R2 FAILS when the choke point paints from a caller-supplied string
+✔ R2 empty-stdout contract: exit 0 with no output turns the case RED (the E-6 degenerate case) (240ms)
+✔ R2 — an unparseable artifact is named, not treated as absent
+✔ R3 FAILS on a second file doing innerHTML with an SVG source
+✔ R3 FAILS on insertAdjacentHTML and on document.write too
+✔ R3 kill-switch contract: a hang is killed at the per-case timeout and reported RED (624ms)
+✔ R3 — the nightly's own NOT-green verdict fails the release (the 09-19/09-20 shape)
+✔ R4 FAILS on a data:/url( payload fed to a CSS image sink outside the choke point
+✔ R4 FAILS on a second writer of --border-img from an SVG source
+✔ R4 no-mutation contract: a case that writes an untracked file turns RED, cleanup restores GREEN (280ms)
+✔ R4 self-containment: the production runner leaves the REAL repo untouched after a full run (41ms)
+✔ R4 — a stale green cannot certify code changed since
+✔ R5 FAILS on ANY file mentioning the retired overlay literal
+✔ R5 — collection mismatch (a spec file dropped out) fails even if execution says pass
+✔ R6 — the required suite contributing ZERO cases fails: green over a run that skipped it
+✔ R7 — fewer cases than the committed inventory pins for a required spec fails
+✔ R8 — a required case that pending-ed or failed inside a nominally green run fails
+✔ R9 — an artifact older than the last product commit predates the release's own edits (187ms)
+✔ RAISES the backup depth past the old 3, and keeps it bounded (O-3)
+✔ RECORD SAFETY: scaling writes nothing the layout record reads as a USER width
+✔ REFUSES a missing required field
+✔ REFUSES a started call with no terminal event (the omission arm)
+✔ REFUSES a status outside the schema
+✔ REFUSES a terminal event with no duration_ms
+✔ REFUSES a width outright when the caller passes no record to check it against
+✔ REFUSES an unknown model with no stated cause
+✔ REFUSES two terminal events for one call
+✔ REPORTS the file when a stylesheet comment breaks the literal (falsification)
+✔ Remove key is disabled with no credential and enabled with one (63ms)
+✔ SCHEMA_VERSION is 1.6.0 and DB_VERSION advanced past 4
+✔ SECTION_BORDER_STYLES is the single ordered 20-entry fixture (no drift)
+✔ SOLID_FILL special-case: lock uses fill currentColor solid, others use fill none
+✔ STABILITY: a repeat delivery for an unchanged box does not re-write the styles
+✔ Save persists provider + model + a typed key, and blanks the field afterwards
+✔ Save refuses a base URL outside the published list, with distinct copy (46ms)
+✔ Save with an unpersistable key does NOT write a settings record claiming a key
+✔ TEARS THE TRANSPORT DOWN at the deadline, not just the caller (cycle 2, E-5) (201ms)
+✔ TOGGLE SCOPE: the switch is read on the section, not only on the mutated node (62ms)
+✔ Test and Save are disabled until a provider is chosen (O-1's provider is not optional)
+✔ Undo button starts disabled with 'Nothing to undo' tooltip when the stack is empty
+✔ WALKS the focus trap with real Tab keys against the live activeElement, both ways
+✔ WIRING: a container created AFTER boot is observed too
+✔ WIRING: content added INSIDE an observed section forces a re-measure
+✔ WIRING: initResponsiveScaling() observes every existing .print-section-container
+✔ Z declaration covers the required keys
+✔ _helpers.js is a SHIM: the two halves hold the bodies and the old names still resolve
+✔ `executor ... ok` is a state report and contributes to NO value key (80ms)
+✔ `hasBorderSvg` reports the STATE, so a caller need not inspect the custom properties
+✔ `parsePx` is total: px strings, bare numbers, junk, null
+✔ `storage` — the BYOK credential's home — is disclosed with what it holds and where it stays
+✔ a 1.5.0 record round-trips through save/load uncorrupted
+✔ a CLEAN borderSvg in a template paints through the choke point (positive control)
+✔ a Cancel on a VALID patch is AC-2's other half: zero writes, and the ghosts are gone (125ms)
+✔ a Cancel on the refusal's place: closing the prompt asks nothing and re-asks nobody (200ms)
+✔ a HOSTILE borderSvg in a template paints NOTHING (fail-closed, not fail-open)
+✔ a SHEET consumer (nudge, in js/dnd.js) picks the seam up at call time too
+✔ a VOID entry (metric: null) carries its voidReason — no silent VOIDs
+✔ a backdrop click cancels (target === overlay only)
+✔ a border request WITH a target still works end to end (the gate is a gate, not a wall) (110ms)
+✔ a border with no prior paint returns reason no_border (not a crash)
+✔ a design with an EXISTING dash pattern is NOT clobbered by dashed/dotted (only `none`/absent is cycled)
+✔ a drag that starts inside the dialog and ends on the backdrop does NOT close it
+✔ a failed backup aborts Reset before anything is erased (Edge 5)
+✔ a failed store read leaves the row DISABLED, which is the safe direction (154ms)
+✔ a fill-only border DISABLES every control and says why, instead of shipping a no-op
+✔ a fill-only border returns reason not_adjustable — the gate's refusal, not a render
+✔ a full off->on->off cycle restores the default classes
+✔ a hidden id that is not on the sheet is not merged (a patch cannot invent a row)
+✔ a hide-only patch is reversible, and the flag round-trips through a save (215ms)
+✔ a hostile base in a record is REFUSED and nothing is painted
+✔ a keypress after a mouse close does nothing (no detached-button click)
+✔ a keypress after a mouse close does nothing and leaves no leak
+✔ a later boot starts from an EMPTY store, whatever an earlier boot wrote
+✔ a malformed SUCCESS (no text field) is a refusal, not an empty apply (126ms)
+✔ a metric entry carries minFeaturePx + at least one numeric term with op/value
+✔ a missing or non-string credential reads as "" rather than undefined-shaped truthiness
+✔ a missing seam is SKIPPED, not fatal — and a throwing seam cannot abort the boot
+✔ a mode change carries the undo record it always carried (the persist ask did not replace it)
+✔ a mode change does not throw when the persist seam is absent (bare unit boot)
+✔ a negative or non-finite weight leaves stroke-width untouched (never zeros/negates a stroke)
+✔ a no-op adjustment re-renders bytes with no weight/dash change (idempotent)
+✔ a no-op call (weight 1, styleIndex 0) leaves a dasharray-free SVG unchanged
+✔ a provider switch does NOT overwrite a model the user already typed
+✔ a record's adjustment rehydrates: the refined bytes AND the parameters come back
+✔ a refusal reopens with ITS OWN sentence inside the dialog, and a cancel does not (73ms)
+✔ a restack-and-collapse patch is reversible field by field (220ms)
+✔ a restore that FAILED surfaces the recovery card and still announces
+✔ a round file that holds accepted designs is REFUSED a rewrite unless --overwrite-round
+✔ a saved key is never re-typed into the field by the reveal toggle
+✔ a scan that throws is refused with a message, not a half-run
+✔ a section record with NO borderSvg clears any paint (no stale residue)
+✔ a shape target stays the shape wrapper (no card normalization)
+✔ a sheet with no sections refuses at the scan, not with a wall of unknown ids (110ms)
+✔ a store that refuses the credential write gets NO flag write — never keyPresent pointing at nothing
+✔ a successful snapshot does NOT block, and reports the record
+✔ a tag that is not in the declaration is REJECTED, not silently defaulted
+✔ a template WITHOUT the borderSvg key does not touch an existing border (partial-patch contract)
+✔ a title falls back to the heading span when the wrapper carries no data-title
+✔ a user's own settings are emitted verbatim (unchanged by this fix)
+✔ a value that is not a finite number is never silently dropped
+✔ a weight that cannot be honoured is refused rather than approximating
+✔ a worker that never answers is refused by the local deadline, not left spinning (1527ms)
+✔ aborts at the BUDGET, not at the server's pace, and terminalises the timeout (204ms)
+✔ aborts before confirm when backup fails and toasts quota
+✔ accepts a Python module docstring or comment, rejects an import
+✔ accepts a border-only patch, and does NOT call it an empty envelope
+✔ accepts a directive prologue followed by a comment, rejects code first
+✔ accepts a move with NO hide and a hide with no moves (one section is legal)
+✔ accepts a patch that only hides, and one that only moves
+✔ accepts a stacking order spelled with units, as the record spells it
+✔ accepts a well-formed patch over live ids
+✔ accepts a well-formed single-root SVG with a viewBox
+✔ accepts a well-formed store
+✔ accepts a width written as a string, as the record itself spells it
+✔ accepts the JSON object itself and validates it against the live enum
+✔ accepts the user's own current width and an unrelated one
+✔ accepts the whole real band the sheet itself uses, including both sentinels
+✔ activates the focused item with Enter, and closes
+✔ activating the dismiss control removes THAT toast, leaves the others, and announces it
+✔ activation adds be-shapes-mode-active and removes the lock class
+✔ activation adds the mode class and unlocks the default shape layer
+✔ activation records the mode class exactly once
+✔ active and lock classes never co-occur after toggles
+✔ add mode (layer active) renders Borders/Shapes/Custom and resolves { assetPath }
+✔ add mode never mutates the sheet and shows the magnified in-modal strip instead
+✔ add mode shows title "Select Decorative Shape" + verb "Add Shape"
+✔ add mode: no fabricated preselection — OK disabled at open, enables on first choice
+✔ addShapeLayer activates the new layer without locking the others
+✔ addShapeLayer assigns unique ids and increments the layer list
+✔ addShapeLayer honors a restore initialState (id + layerId)
+✔ adding a key enables the row on the event — no reload, no polling (107ms)
+✔ adds the be-focus-highlight class to the section wrapper
+✔ adjusts a painted border in place and the section record carries the ADJUSTED bytes
+✔ adopts .ct-subsections as the layout root when the wrapper id is missing
+✔ agrees with the durable corpus premise test on all 11 designs (the gate and the test read the SAME fixture)
+✔ aiDefaultPing asks the worker instead of dialing itself
+✔ aiDefaultPing refuses when there is no runtime to answer (suspended worker, no ext context)
+✔ all-neutral identity: all four chains are none
+✔ an ARRANGE-ONLY request with no section still goes through (Border OFF is unaffected) (125ms)
+✔ an EMPTY layout applies the default and raises no failure card
+✔ an absent patch is total (null, {}, no moves, no hide)
+✔ an armed debounce is cancelled by pause and re-armed (not lost) on resume (2428ms)
+✔ an empty baseUrl is legal — the field is optional (O-1)
+✔ an empty boot is trivially tolerated = 0, fatal = 0
+✔ an empty instruction is refused before anything else runs (199ms)
+✔ an empty key is refused without touching storage
+✔ an empty record yields no rows rather than a table of undefined
+✔ an over-long instruction is refused before a scan or a request (91ms)
+✔ an undo snapshot carries the parameters, so undo restores artwork AND position
+✔ an unforced toggle from the default state activates the mode
+✔ an unforced toggle pair returns to the default state
+✔ an unrefined section stores NO adjustment (the field is absent, not a no-op object)
+✔ an upsert of the same id replaces rather than duplicates
+✔ and the adversarial suite is present, so the GESTURE-level version of this is gated too
+✔ announceBootRestore: restored / default / silent
+✔ anthropic 401 maps to auth
+✔ anthropic 429 maps to rate_limit
+✔ anti-vacuity: four variables are set on :root and consumed in the sheet
+✔ appears on a fresh state and states the three manipulation verbs
+✔ appends the wrapped clone into the sections layer
+✔ applies a configured border style to the matching section only
+✔ applies the default token budget when none is given
+✔ applies the snapshot border style class to the clone container
+✔ applies the wrapper font size and scale variable via the panel slider
+✔ apply then ONE undo restores the pre-AI layout, all five assertions in R2's order (213ms)
+✔ applyBorderStyle (js/main.js's picker path) takes the AI border off and paints the raster
+✔ applyBorderStyle(section, "no-border") clears too — "None" is a pick, and one picker has one winner
+✔ applyDefaultLayout fails soft when the catalog is unavailable
+✔ applyLayout rehydrates borderSvg through the choke point (path B)
+✔ applyLayout replays the saved spell cache into storage
+✔ applyLayout tolerates an empty layout
+✔ applyLayout with spell_details restores via createSpellDetailSection and respects borderStyle (152ms)
+✔ applySettingsBundle merges: layout replace, shape/border upsert, filters, safe AI merge; rejects validation/cancel/backup
+✔ applyShapeAsset is a silent no-op for a missing container
+✔ applyShapeAsset recovers when handed a result object
+✔ applyTemplate rejects an unknown template id
+✔ aria-selected mirrors the selection state on option cells
+✔ asks for confirmation and compresses when file is large (confirm true)
+✔ asks for the instruction, names the route from the STORED record, and refuses an empty ask (137ms)
+✔ asserts the exec bit now that modes ARE tracked (scripts_debt_sweep_20261017, T-2) (151ms)
+✔ assigns descending print z to sections by list order (top = highest)
+✔ at threshold commits: ghost appears with grid-snapped left/top multiples of 16
+✔ attributes each superseded variant to the round it was SUPERSEDED BY, not to itself
+✔ audits the direct surface and the namespace surface, not just one
+✔ auto-scale toggle: checked by default, flips data-no-auto-scale, calls initResponsiveScaling + updateLayoutBounds
+✔ autoArrangeSections runs without error when there are no sections
+✔ autosave pause is REF-COUNTED: two overlapping modals stay paused until both close (Edge 2)
+✔ backdrop and Esc both dismiss as false
+✔ badge helpers swallow exceptions (closed tab race)
+✔ band collapses and expands via its header
+✔ be-ai-key-changed flips the AI arrange enabled state (async race guard) (158ms)
+✔ be-selection-changed event + LayerManager.syncSelectionRow are fired on every store write
+✔ be-undo-stack-changed with a label enables and re-labels the undo button (with truncation, Ctrl+Z and scope)
+✔ below-threshold move does not commit: no ghost, no class, no position change
+✔ binding pass requires EVERY stated term to pass; a failing two-rule term makes it false
+✔ binds window.gateDestructive in a full boot (the seam the early modules need)
+✔ boot flag prevents a second init pass
+✔ bootPage applies the cap as a failing assertion, not a silent trim
+✔ bootPage reaches the readiness gates BEFORE the tolerance is applied
+✔ boots and exposes SectionCloning + SectionUtils + Z on window
+✔ boots main.js and exposes handles
+✔ boots without shapes mode active (superseded default is OFF)
+✔ border ON, arrange OFF, no section: refused with its own code, zero network (102ms)
+✔ border button: cancelling the picker leaves the section unchanged
+✔ border button: opens AssetCatalog style picker in style mode; Apply updates class + preview + bounds
+✔ border preview falls back to the default-border class
+✔ border preview reflects the section's current border class (or default-border)
+✔ border-image entries carry slice + width + outset + className
+✔ borderSvg: null in a template CLEARS an existing border (explicit no-border)
+✔ both surfaces delegate to the shell's responsive rule
+✔ bounds the total DOM even when every toast is an error (errors yield to nothing)
+✔ builds a .be-shape-wrapper containing a .be-shape-container
+✔ builds be-section-wrapper > print-section-container > print-section-content
+✔ builds correct shell: overlay, role, aria-modal, name, close X, live message
+✔ builds font-size, compact and border controls in the panel
+✔ builds system + user messages, both strings
+✔ builds the shell in exactly one place
+✔ builds url + Authorization header + body
+✔ buttons carry the expected tray assignment
+✔ byokChatReply full success path dials PROVIDERS origin, records handled+origin, decodes via parseResponse
+✔ byokChatReply refuses request_shape when body is not an object
+✔ byokChatReply refuses request_smuggling, names only fields, never values
+✔ byokChatReply refuses sender_identity and increments counter
+✔ byokChatReply refuses sender_origin and increments counter
+✔ byokChatReply uses storage for apiKey+settings, never request.apiKey, and returns api_key_required when missing
+✔ byokRefusal produces stable ok:false shape
+✔ byokRelaySnapshot is a copy, and direct byokRelayStats mutation is not exposed
+✔ byokSenderProblem gates extension id and dndbeyond page origin
+✔ byokSmuggledKeys normalizes case/underscores, catches aliases, and flags unknown keys
+✔ byokTargetProblem origin-locks the built request url against PROVIDERS / compat list
+✔ cache hit returns immediately, clears failure code, does not hit network
+✔ cache miss + no-character sets no-character failure
+✔ cache miss + not-in-list when spells load but name absent
+✔ cached spells survive a layout save/load cycle
+✔ caches a spell and retrieves it by name
+✔ calls the mutations in the declared order and finishes with shapes mode OFF
+✔ calls window.updateLayoutBounds when it exists
+✔ cancelling confirm leaves layout untouched
+✔ cancelling the confirm leaves the layout untouched and lifts the pause
+✔ cancels without hanging and signals it in the terminal record (63ms)
+✔ cannot express a blank-the-sheet patch at all now (GATE-3 D1's replacement)
+✔ canonical buttons exist by stable ID
+✔ cap evicts oldest NON-error toasts only; errors are never evicted
+✔ caps the instruction length (the token budget is O-3's whole point)
+✔ caps the tolerance at a couple of errors
+✔ captureSectionSnapshot returns null for an unknown id
+✔ captureSectionSnapshot works on a queried section
+✔ captures a snapshot of a real section container
+✔ captures borderStyle and styles even when unset
+✔ captures html and the originalId from a live container
+✔ captures merges with data-be-group-merge / data-be-spell-merge and skips ghost wrappers
+✔ cardHintText derives from HELP_GESTURES (DRY — AC-1a)
+✔ carries 27 DISTINCT accepted blobs — no variant is a duplicate of a canonical design
+✔ carries NO second placement: the geometry subsystem stays deleted
+✔ carries an entry for EVERY canonical design, and no entry for an id that is not canonical (no silent omission, no orphan metric)
+✔ carries an inline SVG icon on the Add Shape control (redesign: paintbrush → shape glyph)
+✔ carries the retry hint a 429 sends
+✔ carries the whole corpus: 11 canonical designs plus every superseded variant
+✔ case table holds exactly the 11 executable low rows and the runner's own row is named
+✔ categorizes wrappers by section slug when content is recognizable
+✔ category-aware preview geometry: frames vs background/corner art panes
+✔ cements box-sizing so the declared size IS the rendered size
+✔ chrome.action.onClicked injects worker catalog plus BYOK core files and then main.js
+✔ chrome.runtime.onInstalled registers the declarativeContent rule for dndbeyond
+✔ clamps a drop above/left of the sheet origin to 0 (never negative)
+✔ clamps nudge at the sheet origin (never negative)
+✔ clamps the menu inside the viewport at EVERY edge and corner
+✔ className values are unique (no two assets share one border class)
+✔ classifies a 200 that carries no text as malformed rather than throwing
+✔ classifies a broken character fetch as 'fetch-error', not a missing spell
+✔ classifies a spell the character does NOT have as 'not-in-list' (real fetch path)
+✔ clearApiKey REMOVES the credential and the record together (both halves, via remove())
+✔ clearBorderStyles (properties_panel.js + catalog_service.js paths) clears on its own
+✔ clearBorderStyles removes every border class from an element
+✔ clearing removes all markers
+✔ clearing the undo stack disables the button again
+✔ clears border style then re-adds from record + choke-point borderSvg
+✔ clears on an explicit empty value (the 'no border' state is silent, not a reject)
+✔ clears previous active classes when setActiveSection(null) is called
+✔ clears the reason on a successful load (no stale classification)
+✔ click stops propagation and forwards trimmed spellName + coords to createSpellDetailSection
+✔ clicking Add Shape opens the shape picker when a layer is active (107ms)
+✔ clicking Color Picker shows the picker (flex); clicking again hides and reverts
+✔ clicking Undo invokes once, closes offer, and prevents second invoke
+✔ clicking a swatch previews hue/saturate and syncs sliders; applyGlobalFilters is called
+✔ clicking inside menu does not trigger close; outside does
+✔ clicking outside the picker hides it and reverts live filters
+✔ clicking the header toggles parent .be-ctl-folded and flips aria-expanded
+✔ clicks a secondary (menu) button close the menu again
+✔ clipboard rejection falls back to manual select + message
+✔ clone content carries the original header text
+✔ clone rendering after double injection stays error free
+✔ clones without mutating original
+✔ cloning does not touch the original document element
+✔ close(reason) is idempotent, fires onExpire exactly once
+✔ closes via Esc, backdrop, and close X, each resolving null
+✔ closes via close X, backdrop, and Esc
+✔ closing and reopening the surface shows the adjustment still in force (session)
+✔ collapse button still has its aria-label
+✔ collapsing a group that contains focus moves focus to its header (keyboard a11y)
+✔ collectSettingsBundle gathers layout + libraries + filters + safe AI
+✔ collects EVERY error rather than stopping at the first
+✔ comments quoting the banned patterns do not trip the guard
+✔ committed drag drop sets wrapper left/top to snapped slot and cleans up
+✔ compact toggle: reflects be-compact-mode and flips it on change, syncs sheet button
+✔ compare reports the design against the refined bytes, and whether they differ
+✔ compiles python through the interpreter it is given, and reports which one answered (71ms)
+✔ composes the full filter with all five components
+✔ confirm resolves true, cancel and any dismiss resolve false (safe direction)
+✔ confirmDestructive owns a ref-counted pause and lifts it on every close path
+✔ console.* is banned outright: this file has zero call sites
+✔ container has opacity/transform transition
+✔ container is position:fixed with expected chrome
+✔ contains EVERY id of the scan and NO id that is not in it
+✔ contains an entry for every ASSET_LIST path that is a border
+✔ contains no real credential material and logs through safeLog only
+✔ contains spacing rules for compact headers/rows
+✔ contextMenus.onClicked opens correct URL per menu id and ignores unknown ids
+✔ continues past a throwing spell and reports ONE aggregated message
+✔ controls state sync stays safe after navigation-era setup
+✔ controls use be- prefixed surface classes
+✔ core print styles regenerate idempotently
+✔ counts exactly the pixels below the luma threshold
+✔ counts the tracked set by extension, and names every difference
+✔ covers a representative set of the 30+ icon catalogue
+✔ createActionMenu creates five action-context entries when invoked
+✔ createBackupSnapshot writes record; listBackups newest-first
+✔ createContextMenu returns a hidden div with class be-context-menu
+✔ createControls adds an 'Add Shape' button into the control panel
+✔ createControls builds #print-enhance-controls in the document
+✔ createControls builds the control panel and properties panel
+✔ createMenuTrigger produces a button with trigger class and vertical ellipsis
+✔ createShape with a corner asset produces a positioned shape container
+✔ creates #be-global-filters-style once and reuses it (idempotent)
+✔ creates Default Shapes Layer only for legacy flat shapes
+✔ creates a floating shell at coords relative to layout root with correct classes and Z.PANEL
+✔ creates an overlay with Borders/Shapes/Custom tabs once a layer is active (80ms)
+✔ creates no style element when there is nothing print-specific
+✔ creates one clone per ability stat (STR/INT/WIS/CHA/DEX)
+✔ creates one handle per wrapper, as the rail's FIRST CELL, and lets it arm a drag (ISSUE_drag_and_drop.md)
+✔ creates positioned toast with role/live, tick+drain, correct kind classes
+✔ creates the sections layer inside the layout root
+✔ creates the shapes container inside the layout root
+✔ curated names are human editorial (no filename-derived artifacts like 'Goth1', 'Hollow2' bare)
+✔ curatedAssetInfo() returns curated entries and degrades gracefully for unknown paths
+✔ curates every ASSET_LIST path (name + group) with no gaps
+✔ curates every catalog path (name + group) and renders no filename-derived labels
+✔ currentExtractionIds is synchronous and agrees with scanLayout extractions
+✔ custom borders upsert and delete
+✔ custom shapes upsert via saveCustomShape / getCustomShapes
+✔ data rows, docs rows and medium/high rows owe no case
+✔ deactivation removes the mode class and falls back to be-lock-shapes
+✔ deactivation removes the mode class and requests a lock
+✔ debounced autosave persists once through the save seam and toasts (1405ms)
+✔ declares no chrome.* and no DOM access anywhere (the pure-core boundary)
+✔ declares the border schema as ONE frozen vocabulary, beside the arrange one
+✔ deduplicates identical guide coords
+✔ defaultValue seeds input; message param seeds description
+✔ defaults BOTH capabilities ON, so an un-migrated caller keeps working
+✔ defaults new shapes to left 50px with a 200x200 container
+✔ defaults new shapes to top 160px
+✔ defaults title when omitted, persists past toast dwell (132ms)
+✔ defaults to the Shapes tab when filtered to assets/shapes/ (171ms)
+✔ defines createActionMenu with five ids in documented order and guards by onInstalled
+✔ defines reduction variables for compact containers
+✔ delete button removes its container; retry removes old FIRST then re-creates (no dupe-guard delete) (176ms)
+✔ deletes through the set(undefined) fallback when the store has no remove()
+✔ demonstrates the abort assertion can FAIL: bypass the gate and the layer dies
+✔ detectLegacyLayout allowlist: null for current, flags legacy
+✔ detects interior gaps on the TOP band (span = width, depth = height)
+✔ dialog chrome exposes role=dialog + aria-modal + labelled title
+✔ dialog-opening controls carry the ellipsis; confirm primaries do not
+✔ discovers merge targets across extractable and extracted sections
+✔ dismiss removes THAT toast only and announces via polite live region
+✔ dnd style content targets drag states
+✔ does NOT gate the top-level `note` on a capability it never belonged to
+✔ does NOT re-show a pre-grant dismissal once storage is granted (the read-through) (62ms)
+✔ does NOT reappear after a simulated reload (same store, new window) (63ms)
+✔ does NOT reject a patch that leaves plenty of surface alone
+✔ does NOT reject an id that lives in the scan but only as an extractions/merges row
+✔ does NOT report a DIRECTORY under scripts/ as an undocumented entry (173ms)
+✔ does NOT report a name the config declares on purpose (a product seam) (295ms)
+✔ does NOT supersede the previous mutation — both stay walkable (AC-4, U-1 regression) (41ms)
+✔ does NOT tolerate a code defect — the 'green by ignoring everything' shape
+✔ does not accumulate listeners across repeated opens
+✔ does not duplicate itself when the panel is rebuilt between the write and the sync
+✔ does not duplicate merges if already migrated
+✔ does not hide the sidebar portal container (holds modals/extension UI)
+✔ does not invent borderSvg (AC-7 NO-OP)
+✔ does not leak listeners across EACH close path (Esc, ✕, backdrop, restore) (317ms)
+✔ does not leak listeners across a boom-and-bust cycle (repeated open/close) (42ms)
+✔ does not mutate the patch it was handed
+✔ does not observe layout to place the grip
+✔ does not scale when width <= TARGET_WIDTH
+✔ does not scale when width exactly equals TARGET_WIDTH
+✔ does not throw when updateLayoutBounds is absent
+✔ does not throw, and does not strand focus, when the invoker was removed
+✔ does not unwrap when sections already present
+✔ does not use deprecated document.execCommand('copy') in code (comments excluded)
+✔ does not use the deprecated synchronous clipboard command
+✔ does nothing without an active wrapper or on a locked wrapper
+✔ dom helpers return ElementWrapper instances
+✔ drag starting inside dialog and ending on backdrop does NOT close
+✔ drawPageSeparators is callable after layout ops
+✔ drawPageSeparators runs without error on this sheet
+✔ drawPageSeparators runs without error on this sheet
+✔ driven through the LIVE seam: a capture that settled after the mutation is repaired before it is pushed (77ms)
+✔ drives the real urllib transport against a local server: success, timeout, cancel, error, session, ticks, coalesce (1783ms)
+✔ drop no longer mutates the wrapper margin
+✔ drops the arrange schema and forbids those keys when arrange is OFF
+✔ drops the border schema and forbids the key when border design is OFF
+✔ duplicate guard: second call without restoreData toasts already-open and does not duplicate
+✔ duplicate var/function declarations are exactly the frozen, reasoned set
+✔ each chain is decided ON ITS OWN, not by the sliders as a group
+✔ each class's sentence is DIFFERENT from every other class's (824ms)
+✔ each filter row has a per-row reset button that restores its default
+✔ each of the three modes asks for one persist, and writes the flags that mode means
+✔ each one LEADS with the outcome — the user's first question is 'did my delete happen?'
+✔ each per-layer control asks ONE question, and the labels do not overlap
+✔ each section receives a single actions container across injections
+✔ each tray contains a collapsible head button .be-ctl-fold with aria-expanded and aria-controls
+✔ emits a guide when a dragged edge aligns with a sibling edge within tolerance
+✔ emits a z-index rule per [data-print-z] layer id
+✔ emits no guide when nothing is within tolerance
+✔ emits no guides when far
+✔ emits progress ticks for a call that crosses the (compressed) progress threshold (151ms)
+✔ emits rules only inside a single @media print block
+✔ emits v guide when left edges align within tolerance (midpoint)
+✔ emits vertical and horizontal guides from center matching
+✔ emits vertical guide for exact left-left align even with tight tolerance
+✔ empty accumulates nothing over 5 open/close cycles
+✔ empty leaks nothing when closed via Cancel
+✔ empty leaks nothing when closed via Esc
+✔ empty leaks nothing when closed via backdrop
+✔ empty leaks nothing when closed via close X
+✔ empty string, whitespace, null hue must not read as 0
+✔ empty submit stays open, shows error, marks aria-invalid
+✔ empty-state .be-prop-panel-empty until a section is selected
+✔ empty/non-string input is handled without throwing
+✔ enforceFullHeight handles wrapped sections
+✔ enforceFullHeight is idempotent after recovery
+✔ enforceFullHeight is safe to call twice (idempotent)
+✔ enforceFullHeight preserves section presence
+✔ enforceFullHeight runs and is idempotent
+✔ enforceFullHeight runs without error on an empty layout
+✔ enforces layer ordering: sections layer 1000, shape layers 2000
+✔ ensureDragHandle creates handle as first child of .be-section-actions
+✔ ensureDragHandle idempotent: second call does not duplicate
+✔ ensureDragHandle migrates sibling handle into rail
+✔ ensureDragHandle returns null for null wrapper
+✔ ensures shapeLayers exists on legacy layouts without shapes
+✔ error card taxonomy: no-character, not-in-list (only then manage-spells), fetch-error
+✔ error kind uses alert+assertive and warning glyph
+✔ evaluate() reports VOID as null, never as a silent false
+✔ event_handler → a PRIOR good paint is CLEARED, not kept
+✔ event_handler → never paints a PARTIALLY cleaned string
+✔ event_handler → refused with the named AC-1 error, no custom property set
+✔ every `host_permissions` origin is named, and the provider origins the BYOK relay can dial are among them
+✔ every `permissions` entry the manifest declares is named in the policy
+✔ every action button carries be-ctl-btn and a title tooltip
+✔ every capture spec builds its harness from the ONE helper
+✔ every capture/push entry point in product source is one of the three shared entries
+✔ every className is backed by ASSET_METADATA (or is the sentinel no-border)
+✔ every confirm/cancel label is in the ratified vocabulary
+✔ every control is a theme class from the locked recipe or a be-ai-* probe
+✔ every declared class is asserted per class by a unit case (the vocabulary the suite knows)
+✔ every declared class is pushed by at least one real product site (189ms)
+✔ every declared metric is deterministic and IMPLEMENTED by scripts/border_metric.js
+✔ every declared site is either WIRED in the tracked area or explicitly marked not_wired
+✔ every dialog in the module is produced by the primitive
+✔ every file compiles
+✔ every frozen blob carries a viewBox and its recorded sha256 matches its bytes
+✔ every frozen blob is ACCEPTED by the product's own trust root (162ms)
+✔ every function at its identity: all four chains are `none`, never an identity chain
+✔ every group carries a disclosure control that is a real BUTTON with its state announced
+✔ every importScripts specifier resolves to a real file, computed like Chrome computes it
+✔ every in-sheet action button's aria-label mirrors its title
+✔ every listed file exists on disk and is a JS file
+✔ every name a consuming module reads is assigned by exactly ONE of the three modules
+✔ every one of the 35 seams is DEFINED on window after the harness boots
+✔ every panel action button has an explicit aria-label
+✔ every public dialog delegates to createModal exactly once
+✔ every refine write asks the product's own debounced save seam
+✔ every refusal message is SHORT ENOUGH to read in the window it has, under the slow rate
+✔ every selection-related selector named in the stylesheets still exists in the product
+✔ every sheet emitter the project names is present and clean
+✔ every tag the inventory sees is one of the 14 recorded in Phase 0 (24 sites, 8 files) (196ms)
+✔ every toast has keyboard-reachable dismiss control with labeled aria-label
+✔ every var(--be-…) it now uses resolves to a token the theme emits
+✔ every z-index site names the ONE map, and no bare literal remains there
+✔ exactly one definition of beginMutation and pushMutation exists in product source
+✔ exits NON-ZERO on a COLLECTION mismatch, and its artifact agrees (finding 2) (237ms)
+✔ expanding does not steal focus
+✔ expires after ms and fires onExpire with 'expired' then removes element (97ms)
+✔ expires honestly: the control is REMOVED (not left inert), the slot closes, and Tab cannot reach it (67ms)
+✔ explicit false wins after any earlier state
+✔ explicit off-toggle is idempotent and side-effect free
+✔ exports createContextMenu / toggleContextMenu / createMenuTrigger on window and module surface
+✔ exports initDragAndDrop and injectDnDStyles
+✔ exposes ALIGN_TOLERANCE as 4
+✔ exposes BYOK constants, allowed/smuggled vocabularies and origin helpers
+✔ exposes CatalogService and showPremadeCatalogModal on window
+✔ exposes DB constants and SCHEMA_VERSION
+✔ exposes DRAG_THRESHOLD as 4
+✔ exposes GRID_STEP as 16
+✔ exposes ImageProcessor on window with expected thresholds
+✔ exposes a visible delete button on shapes that removes the wrapper
+✔ exposes one unified implementation behind every entry point
+✔ exposes the Upload-from-disk flow on the Custom tab (265ms)
+✔ exposes the calibrated luma and line thresholds and is frozen
+✔ exposes the documented window handles for testing
+✔ exposes the extraction entry points
+✔ exposes the extraction pipeline handles
+✔ exposes the positioning engine handles
+✔ exposes the spell view handles
+✔ exposes the spell-sheet API handles
+✔ external_reference → a PRIOR good paint is CLEARED, not kept
+✔ external_reference → never paints a PARTIALLY cleaned string
+✔ external_reference → refused with the named AC-1 error, no custom property set
+✔ extractAndWrapSections is callable after recovery
+✔ extractAndWrapSections is callable in test mode
+✔ extraction entry points remain live
+✔ extraction handles remain callable after repeated passes
+✔ extracts the assistant text from each provider's shape
+✔ fails CLOSED on a malformed capability value (only `true` enables)
+✔ fails closed when the trust root is unavailable
+✔ fallback accumulates nothing over 5 open/close cycles
+✔ fallback leaks nothing when closed via Cancel
+✔ fallback leaks nothing when closed via Esc
+✔ fallback leaks nothing when closed via backdrop
+✔ fallback leaks nothing when closed via close X
+✔ fallback logs via safeLog when createSpellDetailSection is absent
+✔ fallback when AssetCatalog absent — removes no-border
+✔ falls back to selecting the text and saying so, when the API is unavailable
+✔ falls back to the be-lock-shapes class when no LayerManager exists
+✔ falls back to window.confirm when confirmAction absent (native path)
+✔ falls back to window.confirm with title+message concatenation
+✔ falls back to window.fetchSpellWithCache seam and injectCloneButtons seam safely
+✔ feedback lane constants are the locked values
+✔ fetch-error when character fetch itself fails
+✔ fetchSpellWithCache resolves cleanly on an empty cache
+✔ filter sliders exist with correct ranges and defaults
+✔ findSectionTitle resolves the header span text
+✔ findSectionTitle resolves the second section title
+✔ finds a real step list (not vacuous)
+✔ finds the extension's fetch sites (so the check cannot pass on an empty set)
+✔ fingerprints a repeat identically, a different body differently, and never stores the material
+✔ fires a be-layout-moved notification after a nudge
+✔ flagExtractableElements keeps running on repeated passes
+✔ flags candidate extractable sections
+✔ flags every section that re-injects, not just the first
+✔ flags only runs that touch a span end as non-interior
+✔ floor clip note: appears when data-scaling-clipped=true, removed when false
+✔ focus moves into dialog, lands in body content not on X
+✔ folder-filtered switch keeps a single category (hidden tabs) + preselected current
+✔ folding COLLAPSES without REMOVING — the SAME nodes come back (AC-5, clause 1)
+✔ font slider reads % values as px (base 10): 200% -> 20
+✔ font slider: min 8, max 30, display sync, oninput -> SectionUtils.applyFontSize + updateLayoutBounds
+✔ foreign_object → a PRIOR good paint is CLEARED, not kept
+✔ foreign_object → never paints a PARTIALLY cleaned string
+✔ foreign_object → refused with the named AC-1 error, no custom property set
+✔ forwards the current record so the derived guard can run
+✔ fresh boot leaves shapes mode inactive
+✔ fresh clones start without active section state
+✔ fully-inked band PASSes the D3 terms; blank band FAILs them
+✔ gates the BATCH delete of selected chips (reason carries the count)
+✔ gates the CLONE delete
+✔ gates the LAYER delete, writing a backup whose reason names the layer
+✔ gates the in-sheet SHAPE delete
+✔ generates distinct ids for consecutive shapes
+✔ getActiveSection and getActiveTarget read the same value
+✔ getActiveShapesLayer falls back to the shapes layer without LayerManager
+✔ getApiKey is the ONLY accessor, and a spy proves the real store read ran
+✔ getBaseSelector maps class patterns to fixed selectors
+✔ getCharacterId is safe without a character context
+✔ getCharacterSheet falls back to #site-main when the desktop class is absent
+✔ getCharacterSheet prefers the desktop sheet over #site-main
+✔ getCharacterSpells flattens all sources, strips HTML, maps range
+✔ getCharacterSpells swallows chrome failure and returns undefined
+✔ getExtractionSelector prefers be-ext- class and returns selector+index, filters containers
+✔ getFilters defaults and reflects saved contrast + hue
+✔ getHueShift defaults to 0 and round-trips
+✔ getLayoutRoot resolves the #print-layout-wrapper element
+✔ getOrCreateActionContainer reuses the existing container
+✔ getShapesContainer creates #print-enhance-shapes-container
+✔ getShapesLayer creates the layer inside the shapes container
+✔ ghost snaps live to the 16px grid (ghost left/top multiples of 16)
+✔ gives every row exactly one of the three verdicts (never guesses, never omits)
+✔ gives every toast a keyboard-reachable dismiss control that is announced
+✔ global layout helpers store under GLOBAL
+✔ goes green on a clean fixture (the control) (147ms)
+✔ grid has 600 swatches (60 hues × 10 saturations), each 2×8px with hue-rotate filter
+✔ grip vs gripVertical: distinct dot families
+✔ groups contiguous qualifying rows into rules and computes coverage/gap/thickness
+✔ handleSaveBrowser saves global and character and toasts success
+✔ handleSaveBrowser surfaces error when scan fails
+✔ handleSavePC reports scan failure with typed error and no download
+✔ handleSavePC triggers download and shows success toast
+✔ handles tall image scaling correctly (ratio from width)
+✔ hands back the SANITIZED string, frozen, never the raw model text
+✔ has ZERO hardcoded 6-digit hex left in the three named files
+✔ has a TWO-argument contract (section, raw string) — no pre-sanitized variant
+✔ has no console.* or safeLog in the worker (credential hygiene)
+✔ has no duplicate entries
+✔ has no undefined/null holes
+✔ has no unguarded fetch — which is why an unhandled network pageerror is not ours
+✔ hasStoredKey reports a BOOLEAN, so no caller can print the credential by accident
+✔ header label text matches tray name
+✔ help button still has its aria-label
+✔ hideCoreInterface hides page furniture but not the sheet
+✔ hideCoreInterface never hides #site-main or the desktop sheet
+✔ hides generic sidebar-like elements outside the portal
+✔ hides layers flagged data-print-disabled=true inside the media query
+✔ hides stray nested section svgs
+✔ hides the first background when it is unprotected
+✔ honors an explicit force state regardless of current class
+✔ honors confirmLabel, cancelLabel, and danger styling
+✔ honors restoreData.id on the container
+✔ honours a custom inkLumaMax override
+✔ honours the new depth: N writes keep exactly the newest N, oldest evicted first
+✔ hover listeners toggle transform between scale(1) and scale(1.02)
+✔ hover never enables OK — only click-selection flips the enabled state (AC-2/AC-5 clause)
+✔ hue 720 (2*360) is also identity
+✔ hue slider is hidden (display:none) and lives with the Color Picker button in the same row
+✔ hue-rotate(360deg) is an identity (full slider range)
+✔ hue-rotate(360deg) is an identity too, so the whole slider range is covered
+✔ icon buttons render .be-ctl-ico + .be-ctl-label spans
+✔ identity by base64, not name: a duplicate-name upload selects the new (last) instance (115ms)
+✔ ignores arrow keys while typing in an input
+✔ imports the pure core and the store, ROOT-ABSOLUTELY, and nothing else
+✔ in-flight guard: a second concurrent upload is a no-op
+✔ in-sheet action buttons have explicit aria-label
+✔ includes both borders (assets/) and shapes (assets/shapes/)
+✔ includes container as alignment target
+✔ includes container edges as alignment targets
+✔ includes no-border and every metadata className
+✔ initDragAndDrop does not set draggable=true on wrappers
+✔ initDragAndDrop is a safe no-op without sections
+✔ initResizeLogic initializes without error
+✔ initResponsiveScaling + initZIndexManagement are safe in test mode
+✔ initialises merges:[] when absent
+✔ initializes one default shapes layer plus the sections layer
+✔ initializes the storage object
+✔ injectCloneButtons stays idempotent across repeated calls
+✔ injectClonesIntoSpellsView is safe with no spell markup (202ms)
+✔ injectClonesIntoSpellsView stays safe on a sheet without spell rows (211ms)
+✔ injectCompactStyles installs once after consolidation
+✔ injectCompactStyles single style block
+✔ injectDnDStyles block contains not-allowed cursor for locked wrappers and no .drag-over
+✔ injectDnDStyles creates style block and is idempotent
+✔ injectSpellDetailTriggers is safe without spell rows
+✔ injected CSS should use .webp for default-border (118ms)
+✔ injected styles carry no .drag-over rule and lock cursors are not-allowed
+✔ injects a single #ddb-print-compact-style block
+✔ injects a visible select button and a More Options trigger per section
+✔ injects exactly one Details button per spell row and is idempotent
+✔ input accumulates nothing over 5 open/close cycles
+✔ input accumulates nothing over 5 open/close cycles
+✔ input leaks nothing when closed via Cancel
+✔ input leaks nothing when closed via Cancel
+✔ input leaks nothing when closed via Esc
+✔ input leaks nothing when closed via Esc
+✔ input leaks nothing when closed via backdrop
+✔ input leaks nothing when closed via backdrop
+✔ input leaks nothing when closed via close X
+✔ input leaks nothing when closed via close X
+✔ inspects the export surface rather than passing on nothing (not vacuous)
+✔ interrupt paths: Esc and commit while a hover preview is active restore first
+✔ introduces no new hardcoded hex in the swept files' CSS
+✔ is GREEN on a matching inventory — so the cases above are not passing trivially (523ms)
+✔ is VOID when the fixture entry is metric:null
+✔ is a non-empty array of webp paths rooted at assets/
+✔ is a real process gate: the CLI exits 1 on a bad store and 0 on a good one (63ms)
+✔ is a role=menu of role=menuitem children, and opening moves focus into it
+✔ is a silent no-op for unknown ids
+✔ is a silent no-op when no skills box exists (no throw, no feedback)
+✔ is built from a LIVE scanLayout, one row per scanned id, with exactly the ratified fields
+✔ is dismissible, and dismissing PERSISTS the flag
+✔ is frozen and matches the product's printed band (24% slice @2x = 96 device px)
+✔ is honest when there are NO backups (it does not show an empty list) (42ms)
+✔ is idempotent across re-injection (the browser can inject twice)
+✔ is idempotent — a second createControls call does not duplicate the panel
+✔ is idempotent — repeated injectDnDStyles calls keep a single style block
+✔ is idempotent: a second render replaces, never stacks
+✔ is loaded by the product AFTER its seams and BEFORE its one caller
+✔ is mounted by the REAL boot path (createControls), inside the panel (48ms)
+✔ is pure — does not mutate the input array
+✔ is reachable from the control panel, not only from a load failure (AC-4)
+✔ is read by the gallery spec as its DEFAULT source, not the generator's run directory
+✔ is repeatable without duplicating the portrait
+✔ is safe to run when no portrait exists
+✔ is the ONLY onMessage listener that answers BYOK_CHAT
+✔ is the frozen 20-entry ordered fixture
+✔ is the single JSON-decode site: parses a string body, and calls un-parseable text model_output_not_json
+✔ isDragHandle false for null/primitive
+✔ isDragHandle false for plain button
+✔ isDragHandle true for descendant of handle
+✔ isDragHandle true for element with .be-drag-handle
+✔ isInteractiveTarget exempts drag handle even inside .be-section-actions
+✔ isInteractiveTarget false for plain content div, true for null
+✔ isInteractiveTarget flags .be-section-actions rail
+✔ isInteractiveTarget flags rotation/resize handles and form controls
+✔ isRecordedExtraction precedence: spell-detail / clone / shape are NOT extractions
+✔ it is the BASE class that is hidden, so every toast KIND is covered by construction
+✔ js/main.js should not have .png references for internal assets
+✔ js/print_styles.js must NOT declare a D4-retired overlay rule set
+✔ judgedScale is pinned (bandDevicePx/slicePercent/greyscale) — a metric measured at a different depth is not comparable
+✔ judges every documented script individually, so a failure names the file
+✔ keeps BOTH error toasts through an interleaved burst of six
+✔ keeps a well-formed border but refuses an ill-shaped one, with its own code
+✔ keeps container free of inline left/top at creation
+✔ keeps coordinates off the container (only the wrapper is positioned)
+✔ keeps creating distinct shapes after repeated calls (46ms)
+✔ keeps dwarf reachable as a shape asset too (172ms)
+✔ keeps every non-network error fatal, whatever the phase
+✔ keeps hue-rotate out of the decoration-only filter
+✔ keeps its own hit area honest at rest, on reveal, and while held
+✔ keeps only matching-stat rows in each stat clone
+✔ keeps rotation off the wrapper element (avoids transform conflicts)
+✔ keeps secondary buttons inside the context menu, not the main bar
+✔ keeps shapes at least 100 above sections they coexist with
+✔ keeps svg markup inside cloned content
+✔ keeps test handles intact after init
+✔ keeps the RAIL REVEAL in LOCKSTEP with the grip reveal — arm for arm (Muse GATE-5 audit)
+✔ keeps the character sheet visible after the full cleanup pass
+✔ keeps the clone when deletion is declined
+✔ keeps the first background when it belongs to an armor-class box
+✔ keeps the grip in the rail's FIRST slot across a section rebuild, and never stacks one
+✔ keeps the intentional display-vs-tool casing split (documented, not 'fixed')
+✔ keeps the portrait image intact after the move
+✔ keeps the provider's human message, redacting what looks like a key
+✔ keeps the same relative order as the shared debt-harness boot
+✔ keyPresent is DERIVED from the credential store — a hand-edited record claiming true does not pass
+✔ known icons produce valid SVG with expected attributes
+✔ label-based buttons exist for non-id actions
+✔ large file without any confirm primitive resolves to cancelled (false)
+✔ layer creation is idempotent (single container + layer)
+✔ layer print rules hide disabled layers inside the media query only
+✔ leak suite: 10 open-hover-leave-close cycles leave zero markers
+✔ leaves a hide-all to Phase 4's preview, NOT to the validator
+✔ leaves an explicit xmlns untouched and keeps sanitizeSvg idempotent on it
+✔ leaves no border class when the snapshot has none
+✔ leaves the locked quiet ornament treatment alone (no ornament added to the menu)
+✔ leaves the retired export retired (window.UiTheme stays gone)
+✔ legacy detection is ALLOWLIST-based (a current file with extra fields is fine)
+✔ lifts legacy associatedExtractions into merges (extractions, clones, sections)
+✔ lifts the system message out of `messages` and sets the version header
+✔ lists Ornament options in the border picker modal (76ms)
+✔ lists Ornament variants under the Borders tab (172ms)
+✔ lists cached spells including ours
+✔ lists corner assets under the shapes tab (165ms)
+✔ lists each backup with WHAT it was and WHEN, newest first, and restores one
+✔ lists js/main.js last (orchestrator loads after every module)
+✔ lists no file more than once
+✔ lists only .webp corner files (post-migration catalog) (172ms)
+✔ lists the Dwarf border asset under the Borders tab (168ms)
+✔ lives INSIDE the control panel (never over the sheet), on-identity and token-based
+✔ loadLayout returns undefined for a missing key
+✔ locked wrapper never drags even past threshold
+✔ locks font size and scale with !important priority
+✔ locks the default layer again when the mode is turned off
+✔ main.js delegates instead of keeping a second copy of the sequence
+✔ manifest.json should not have .png in web_accessible_resources for assets/
+✔ maps a 5xx to a distinct class from a 4xx (the user's fix differs)
+✔ maps a transport failure to `network`, and an unknown throw to an honest error
+✔ maps an ABORT (timeout / user cancel) to its own class, not to offline
+✔ markOn guards non-number tabId and paints ON badge; clearState clears it
+✔ marks clones with be-clone and the original id
+✔ marks exactly the stroke-bearing designs adjustable — MEASURED 9 of 11
+✔ marks the current asset as selected (78ms)
+✔ marks the currently selected asset option (143ms)
+✔ marks the message as an ERROR and the field aria-invalid, then clears on typing
+✔ marks the section and its .be-section-wrapper when set active
+✔ marks what it tolerated instead of swallowing it
+✔ matches when every executable low row has its case and every case is vouched for
+✔ measure reports per-edge pairCoverage and twoRulePerEdgeCoverageMin (blank band = 0)
+✔ measureBand reports the D3 per-edge-band terms (coverage, gap, rail/stile p50)
+✔ measures a corner mark against its control (a mark exists only if delta > 0)
+✔ measures every design, and the corpus still exists with designs in it
+✔ measures the stream: dropping a terminal line moves `unterminated_pids` (164ms)
+✔ message fallback uses file info even when title missing — via processImage opts
+✔ migrateLayout does not create phantom shape layer for modern record
+✔ migrateLayout returns falsy as-is and stamps version + shapeLayers
+✔ migrateLayout stamps the current schema version
+✔ migrates a corner grip left by the previous placement instead of stacking
+✔ migrates a legacy flat shapes array into a default shape layer
+✔ migrates legacy .gif to .webp in shapes and bumps version to 1.4.0
+✔ minimized/compact toggling
+✔ missing_viewbox → a PRIOR good paint is CLEARED, not kept
+✔ missing_viewbox → never paints a PARTIALLY cleaned string
+✔ missing_viewbox → refused with the named AC-1 error, no custom property set
+✔ module is idempotent — second eval does not break the API
+✔ module.exports is the same object when required in node (smoke)
+✔ mounting twice is idempotent (one card, never two) (47ms)
+✔ mouse Cancel leaves no listener behind
+✔ mouse OK leaves no listener behind
+✔ moveDefenses is a safe no-op without defense content
+✔ moveDefenses stays safe across calls
+✔ moveQuickInfo is a safe no-op without quick-info content
+✔ moveQuickInfo is safe without quick-info content
+✔ moves focus into the dialog on open, and traps it at both ends
+✔ moves source content into the target container
+✔ names a new, untracked script as an ADVISORY, not a failure (111ms)
+✔ names each cause differently and never generically (AC-6)
+✔ names exactly the patch keys spec AC-1 declares, and NO others
+✔ names its patterns rather than matching a bare substring
+✔ names the cost and the way out when the section is floored into a clip
+✔ names the custom_borders store and exposes it on the Storage object
+✔ names the exact defect this case was written for
+✔ names the layout source, and the default-applied case reads differently
+✔ names the offending line, and is not fooled by a legit ${...} template
+✔ names the test that reaches a test-seam row (a seam without a reason is not a seam)
+✔ names the untracked model-call sites as NOT WIRED, so the gap is visible and not silent
+✔ never JSON.stringifies the credential into a body or a log line
+✔ never applies filters to the control panel
+✔ never hides elements nested inside the portal
+✔ never leaves two be-active-wrapper hosts
+✔ never moves the sheet's content (sections are positioned in content space)
+✔ never prints
+✔ never puts the key in the body
+✔ never puts the key in the body or the url
+✔ never silently does nothing when the seam is missing (main.js fallback)
+✔ never throws for a hostile border member
+✔ never throws for hostile text
+✔ never throws on a malformed liveSectionIds either
+✔ never throws when neither the module nor the style list is present
+✔ never throws, whatever it is handed
+✔ new shapes default to left 50px / top 160px
+✔ no HELP tray — legacy tray was removed (AC-3 first_run_and_panel)
+✔ no JSON.stringify of a config object is fed into a log-ish expression
+✔ no host is a safe no-op; also accepts an explicit panelElement
+✔ no inline box-shadow — theme layer owns shadow (ISSUE_shadows.md)
+✔ no inline fixed pixel width overrides the shell
+✔ no keydown-listener leak after 5 open→close cycles (50ms)
+✔ no layer in add mode still rejects with feedback (legacy guard preserved)
+✔ no migrated dialog re-introduces a hand-rolled shell (the AC-1 regression guard)
+✔ no module added by the split captures a seam at LOAD time
+✔ no module aliases the seam into a local binding (the deferred-capture shape)
+✔ no non-credential write ever carries the credential's bytes
+✔ no off-palette literal survives anywhere in the product
+✔ no operation in the public surface writes chrome.storage.sync
+✔ no panel button relies on visible text alone without aria-label
+✔ no per-file npm script covers a spec the e2e glob already collects
+✔ no product file carries the inline three-branch capture dance at a call site
+✔ no product file outside js/persistence.js calls pushUndo or captureLiveLayout DIRECTLY
+✔ no safeLog call site exists, so no stored config can reach the product's sink
+✔ no settings call reaches __DDBStorage.saveLayout
+✔ no top-level binding is declared LEXICALLY in one module and again in another
+✔ no top-level binding shadows a window member the whole injected world shares
+✔ no-argument toggle flips the current state
+✔ no-border (string and object) — clears but does not add
+✔ no-op toggles do not re-issue the same lock request (feedback-loop guard)
+✔ non-error cap is exactly 3: oldest evicted, newest survive
+✔ non-numeric hue string keeps the chain (does not become none)
+✔ non-silent sync reports 'Layer order updated'
+✔ non-zero hue not divisible by 360 is NOT identity
+✔ non_svg_root → a PRIOR good paint is CLEARED, not kept
+✔ non_svg_root → never paints a PARTIALLY cleaned string
+✔ non_svg_root → refused with the named AC-1 error, no custom property set
+✔ nor does any of them write chrome.storage.session
+✔ normalises geometry and stacking order to numbers, and never carries an unknown field
+✔ nothing in the flow logs, and nothing prints a credential
+✔ nothing in the refusal path lost a cause it used to name (the re-cut was not a truncation)
+✔ nothing on the reply path ever carries the credential's bytes (122ms)
+✔ nudges one full grid step (16px) with Shift
+✔ nudges the active wrapper 1px with arrow keys
+✔ null guards — does not throw for null section or style
+✔ null layout does not throw (migrateLayout returns falsy)
+✔ null/undefined guard — does not throw
+✔ numeric strings are treated as numbers for identity check but emitted verbatim
+✔ object style {style: id}: extracts styleId
+✔ offers Default and None alongside named styles (79ms)
+✔ offers ONE control after a layer delete, and undoing restores the exact layout (45ms)
+✔ offers Reset to Default
+✔ offers Save to PC and Save to Browser
+✔ offers a Load button
+✔ offers a Print action
+✔ offers the undo for a SHAPE delete too
+✔ onMessage badge listener routes DDB_IS_ON / DDB_TURNED_OFF from sender.tab.id, ignores malformed
+✔ only one active at a time — switching clears the old marker pair
+✔ only one wrapper carries the active state at a time
+✔ openai 401 maps to auth
+✔ openai 403 maps to auth
+✔ openai 429 maps to rate_limit
+✔ opens a modal titled 'Select Section Border' (78ms)
+✔ operator overrides: exactly the four ruled ids carry a criterion override, each with provenance
+✔ option cells are focusable with roving tabindex + keyboard selection (Enter)
+✔ oversize → a PRIOR good paint is CLEARED, not kept
+✔ oversize → never paints a PARTIALLY cleaned string
+✔ oversize → refused with the named AC-1 error, no custom property set
+✔ package.json LINKS a release step to the gate (the half that was missing for 2.1.0)
+✔ paints a vertical stripe correctly (LEFT edge, paintedAt is along y)
+✔ pairs the container hue filter with its inverse
+✔ parses a non-empty files array from js/background.js
+✔ passes on a clean world
+✔ passes the matching panel-row button to the layer lock toggle
+✔ passes through a template that already has .data
+✔ passes: the inventory and the tracked surface agree in both directions (165ms)
+✔ path A — apply through the helper, then scan: the record holds the sanitized bytes
+✔ path B — applyLayout rehydrates through the helper (hostile record is refused)
+✔ path D — the library round-trips through the helper and refuses on save
+✔ path E — a cloned section re-renders through the helper
+✔ path F — the undo snapshot carries the border, and repair puts it back
+✔ path G — a preview render writes the same paint (no separate preview path)
+✔ pause is ref-counted and resume only releases on the last one
+✔ per-chain decision: hue identity + user decoration — hue collapses, decoration survives
+✔ per-chain decision: real hue + identity decoration — decoration collapses, hue emitted
+✔ per-edge-band CONTROL (synthetic): a full band on all four edges measures MET
+✔ per-edge-band FALSIFIER (synthetic): a hairline band (depth 1) fails the rail minimum
+✔ per-edge-band FALSIFIER (synthetic): an interior gap of 9 fails, exactly 8 passes (the clause's <=)
+✔ per-edge-band FALSIFIER (synthetic): an unpainted edge fails coverage and stroke minima
+✔ per-edge-band FALSIFIER (synthetic): the span-end tile margins are NOT interior gaps
+✔ per-edge-band solidStrokeP50PxMin (05's clause): a 6px band fails the >= 8 minimum, and the blank-edge contract keeps its UNRESOLVED shape
+✔ persists an uploaded base64 shape by id (data URL contract)
+✔ persists spell caches inside a saved layout
+✔ persists through the HOST-ORIGIN store when chrome.storage is absent (61ms)
+✔ persists well past the toast dwell it replaced (the actual defect) (3706ms)
+✔ picker exposes the three surface tabs and groups headers in fixed family order
+✔ picker greyscale slider previews and syncs the main greyscale slider
+✔ picker is position:fixed, width 150px, initially display:none !important
+✔ picker opens after shapes have been created (no leftover state) (104ms)
+✔ picker renders curated names from ASSET_CURATION (no filename-derived labels like 'Border Goth1 Hand')
+✔ picker title Tint is present
+✔ pins the nearest-rank percentile convention that reproduces the dossier's own numbers
+✔ pointercancel aborts without moving the wrapper and cleans up
+✔ pointerdown on interactive button does not arm drag
+✔ position commit: clamps negative, rounds, sets !important, calls captureUndo before the write, then bounds+autosave+notify (64ms)
+✔ position group: committed handlers are wired on change/Enter; syncPositionInputs reflects wrapper style
+✔ positions the wrapper with important inline styles from the template
+✔ prefers window.confirmAction — opts carry title/message/label
+✔ preselects the current style option (79ms)
+✔ presence checks: empty zIndex clears inline zIndex (truthiness-bug guard)
+✔ preserves an existing shapeLayers array during migration
+✔ print styles hide the layer-manager panel
+✔ print styles strip focus glow filters
+✔ print styles target locked layers for full opacity
+✔ print-hiding style block is injected once
+✔ printHidden cleared when false (so undo re-enables section) and innerWidths cleared for absent keys
+✔ processImage result can be a data URL consumed by shape_picker upload
+✔ produces a title-cased label and tag list per asset
+✔ product DEFAULT greyscale 100 is NOT neutral — ornaments stay grey
+✔ properties band collapses via its header
+✔ properties band has a collapsible head PROPERTIES with correct aria wiring
+✔ properties panel has flex layout and empty-state affordance before selection
+✔ properties panel starts empty until a section is selected
+✔ protects the armor-class svg class
+✔ provider and model come from the STORE, never from the instruction (108ms)
+✔ pruneBackups honours MAX_BACKUPS (deterministic FIFO)
+✔ pruneSelection clears a removed target and returns true; stable otherwise
+✔ publishes EVERY step it calls — a skipped step is a silent no-op, not an error
+✔ publishes SpellsUi on window with all handles and window.* aliases
+✔ publishes exactly ONE top-level binding: window.Boot
+✔ publishes exactly ONE window seam, and only because Phase 4 gave it a product caller
+✔ publishes window.Modals + window.confirmAction + module.exports surface
+✔ pulls focus back if it has escaped the dialog
+✔ puts the grip INSIDE the action rail, so no z-index yield exists or is needed (ISSUE_corner_grip_lands_on_first_action_button_20260922)
+✔ raises the focused wrapper above its siblings
+✔ raises the in-flight marker BEFORE the print call and clears it on afterprint
+✔ raster-only record on an AI-painted section -> AI paint gone, raster class paints
+✔ re-arms after the section is stripped bare: the removed-node arm, not the added one
+✔ re-saving a spell by name overwrites the cached entry
+✔ re-selecting the same target is idempotent — no duplicate writes
+✔ re-solves the collision by placement, not by a nudge or a level
+✔ readBorder via choke point — null when Api absent, swallow throw
+✔ reads strokeP50Px as the median ink-run length along the band depth
+✔ reads the declared shape from its wording, not from a line number
+✔ reconciles against the gate's own census line, and FAILS when they disagree (160ms)
+✔ record carrying BOTH -> borderSvg rehydrates last and wins
+✔ records clones via sanitized html (not raw overlay) + borderSvg via choke point
+✔ records duration_ms and one terminal event on success
+✔ records spell_details and extractions with selector resolution
+✔ reduces a synthetic day to exactly the counts its lines imply (84ms)
+✔ refining a fill-only border through the seam refuses AND tells the user why
+✔ refuses a budget override that states no reason, in BOTH runtimes (43ms)
+✔ refuses a fence rather than unwrapping it — the contract is JSON and nothing else
+✔ refuses a missing key / model / unknown provider with distinct codes
+✔ refuses a sample smaller than the cited minimum (so AC-1's 100 cannot be skipped)
+✔ refuses a table row whose id is not in liveSectionIds (AC-1's enum is enforced here too)
+✔ refuses an SVG the trust root rejects, and carries the AC-1 reason
+✔ refuses an instruction carrying a credential instead of shipping it (AC-4)
+✔ refuses base_url_contains_credential for "https://sk-a1b2c3d4e5f6g7h8i9j0@proxy.example/v1"
+✔ refuses base_url_insecure for "http://api.openai.com/v1"
+✔ refuses base_url_insecure for "javascript:alert(1)"
+✔ refuses base_url_invalid for "not a url"
+✔ refuses base_url_not_allowed for "https://random-host.example/v1"
+✔ refuses the LAYER delete when no backup can be written, and says why
+✔ refuses the SHAPE delete when no backup can be written
+✔ regenerate paints the design derived from the chosen weight and style, and says so
+✔ regenerates the inventory even when a spec logs at REQUIRE time (finding 3, the class) (188ms)
+✔ rejects <foreignObject>
+✔ rejects <image href='...'> to any URL
+✔ rejects <script>
+✔ rejects <style> containing @import
+✔ rejects `moves` and `hide` with `capability_disabled` when arrange is OFF (symmetric)
+✔ rejects a Infinity left
+✔ rejects a NaN left
+✔ rejects a NaN zIndex
+✔ rejects a body that smuggles credential- or transport-shaped fields (key_shape)
+✔ rejects a boolean left
+✔ rejects a boolean zIndex
+✔ rejects a border patch with `capability_disabled` when the border switch is OFF
+✔ rejects a duplicated id between moves and hide with section_id_duplicated
+✔ rejects a empty string left
+✔ rejects a fractional pixel — the resize handle can only write integers
+✔ rejects a missing viewBox
+✔ rejects a negative zIndex
+✔ rejects a non-boolean minimized
+✔ rejects a non-finite width and a negative geometry with geometry_value
+✔ rejects a non-integer zIndex
+✔ rejects a non-svg root
+✔ rejects a nonsense string left
+✔ rejects a null left
+✔ rejects a object left
+✔ rejects a patch with neither moves nor hide with envelope_empty
+✔ rejects a percentage / viewport / calc spelling outright
+✔ rejects a string with envelope_shape
+✔ rejects a unitless non-number left
+✔ rejects a width below the floor the product's own resize path clamps to
+✔ rejects a width that re-injects the record's derived value
+✔ rejects an array with envelope_shape
+✔ rejects an empty submit, shows a message and keeps the dialog open
+✔ rejects an entry that is not an object with envelope_shape
+✔ rejects an extra per-section key with geometry_shape
+✔ rejects an extra top-level key with envelope_key
+✔ rejects an id that is not on the live sheet, and names nothing else
+✔ rejects an overflow zIndex
+✔ rejects an unbounded width at the ceiling
+✔ rejects an unknown id in `hide` too
+✔ rejects animation elements
+✔ rejects bare fence with model_output_not_json
+✔ rejects external references via <use>
+✔ rejects fenced json block with model_output_not_json
+✔ rejects gracefully with feedback when no layer is active
+✔ rejects hide that is not a list with envelope_shape
+✔ rejects leading newline + prose with model_output_not_json
+✔ rejects markup over MAX_SVG_CHARS
+✔ rejects moves that is an array with envelope_shape
+✔ rejects moves that is not a map with envelope_shape
+✔ rejects null / non-string input
+✔ rejects null with envelope_shape
+✔ rejects on* event-handler attributes
+✔ rejects plain prose with model_output_not_json
+✔ rejects prose wrapped around JSON with model_output_not_json
+✔ rejects the consent field GATE-3 removed with envelope_key
+✔ rejects the fields the schema does not carry (height, top-level ids)
+✔ rejects truncated JSON with model_output_not_json
+✔ rejects undefined with envelope_shape
+✔ rejects when FileReader errors
+✔ rejects when Image fails to load
+✔ rejects when compress throws (propagation)
+✔ rejects with User cancelled when confirm returns false
+✔ release lands exactly on the ghost snapped slot (zero jump)
+✔ relocates the portrait into the primary box
+✔ removal-only: props + dataset go, and nothing is written where the guard watches
+✔ removeSearchBoxes is a safe no-op without search boxes
+✔ removeSearchBoxes is repeatable
+✔ removeSearchBoxes is repeatable on a modern sheet
+✔ removeSearchBoxes is safe after consolidation
+✔ removeSpecificSvgs is safe on this sheet
+✔ removes .be-shape-wrapper nodes and calls CatalogService.applyTemplate
+✔ removes ALL_BORDER_STYLES classes via window.AssetCatalog (and leaves others)
+✔ removes extension UI elements but preserves plain content
+✔ removes standardized header when DomManager present
+✔ removes the clone wrapper when its delete button is confirmed
+✔ removes the glow after the 2s timeout (2116ms)
+✔ removes the source container after a merge
+✔ removes the splitter button from generated clones
+✔ removing the key disables it again (the reverse direction, not only the forward one) (126ms)
+✔ renderClonedSection returns a single wrapped clone
+✔ renders DISTINCT copy per cause, with the manage-spells instruction only when actionable
+✔ renders clones/extractions and creates shapes per-layer; legacy shapes fallback
+✔ renders dwarf/ornament options through their border classes (171ms)
+✔ renders fixed overlay with Undo button and exposes handle
+✔ renders gold alignment guides when an edge aligns, clears them on release
+✔ renders grouped grid headers in the fixed family order without duplicates
+✔ renders only .webp border assets when filtering borders (172ms)
+✔ renders ornament shape assets through createShape without error
+✔ renders shape options on the Shapes tab (77ms)
+✔ renders the properties panel title from the section header span
+✔ renders title+message and both buttons with default labels
+✔ reorders real DOM so the bottom of the list renders first
+✔ repeated button injection does not duplicate controls
+✔ repeated injectCloneButtons does not stack triggers
+✔ reports NOT dismissed when neither store has anything (a genuinely fresh install)
+✔ reports a console.* call in the PRODUCT tree (the O-4 rule is still an error) (319ms)
+✔ reports a dead export only if it is explicitly handled (AC-3/AC-6)
+✔ reports a failed restore instead of pretending, and applies nothing (AC-6)
+✔ reports an ADVISORY, never a failure, when no interpreter answers (89ms)
+✔ reports an empty live-id list rather than silently rejecting everything
+✔ reports an undefined identifier in the PRODUCT tree (it does not declare everything) (318ms)
+✔ reports an unused binding in the PRODUCT tree (O-3's backlog cannot silently return) (305ms)
+✔ reports failure when the catalog cannot be fetched
+✔ reports full coverage and zero interior gap when the band is fully inked
+✔ reports no previously-uploaded shape before this suite adds one
+✔ requests no duplicate unlock when already unlocked (guard)
+✔ requires the declared interpreter on line 1
+✔ resize/scroll/be-layout-moved repositions the ring (no extra rings)
+✔ resolves null (not an empty string) on cancel
+✔ resolves the SAME effective budget in both runtimes (one budgets.json, two readers) (1711ms)
+✔ resolves the TRIMMED value on a valid submit
+✔ resolves when size exactly equals MAX_SIZE_BYTES (boundary)
+✔ resolves with base64 directly when file.size <= MAX_SIZE_BYTES
+✔ resolves without calling compress or confirm when small
+✔ respects id and role overrides
+✔ restoreBackupRecord handles missing / empty / success / apply-failure
+✔ restoreData honors explicit geometry and minimized flag without using coords
+✔ restoreData overrides default shape placement
+✔ restoreData placement overrides defaults
+✔ restoreLayout reports a RESULT OBJECT distinguishing empty / invalid / error
+✔ restoreLayout resolves cleanly when nothing was saved for this suite
+✔ restoreLayout: empty / invalid / restored
+✔ restores a saved rotation on the container, snapped
+✔ restores focus to invoker on every close path, falls back when invoker detached
+✔ restores focus to the invoking element on EVERY close path
+✔ restores merges for spell + group sources (merge-execute path)
+✔ restores saved dimensions onto the container
+✔ retrieves the spell back from the cache after save
+✔ returns 0 for black, 255 for white, and the weighted ITU-R value for primaries
+✔ returns VOID (pass:null) when the fixture entry is metric:null
+✔ returns a single interior-false run when the whole span is unpainted
+✔ returns a verdict instead of throwing for ""
+✔ returns a verdict instead of throwing for "2026-11-08T18:48:28.715Z"
+✔ returns a verdict instead of throwing for "moves"
+✔ returns a verdict instead of throwing for () => 0
+✔ returns a verdict instead of throwing for 0
+✔ returns a verdict instead of throwing for Symbol(Symbol.iterator)
+✔ returns a verdict instead of throwing for ["a"]
+✔ returns a verdict instead of throwing for []
+✔ returns a verdict instead of throwing for [object global]
+✔ returns a verdict instead of throwing for [{"toString":null}]
+✔ returns a verdict instead of throwing for false
+✔ returns a verdict instead of throwing for null
+✔ returns a verdict instead of throwing for true
+✔ returns a verdict instead of throwing for undefined
+✔ returns a verdict instead of throwing for {"PATCH_KEYS":{"moves":"moves","hide":"hide","note":"note","
+✔ returns a verdict instead of throwing for {"confirm":true}
+✔ returns a verdict instead of throwing for {"hide":[null,7,{}]}
+✔ returns a verdict instead of throwing for {"hide":null}
+✔ returns a verdict instead of throwing for {"moves":null}
+✔ returns a verdict instead of throwing for {"moves":{"__proto__":{"x":1}},"hide":["__proto__"]}
+✔ returns a verdict instead of throwing for {"moves":{}}
+✔ returns a verdict instead of throwing for {"note":42}
+✔ returns a verdict instead of throwing for {}
+✔ returns a verdict instead of throwing for {}
+✔ returns empty categories for an empty list
+✔ returns empty string for unknown icon name
+✔ returns false for a fill-only SVG (no stroke-width)
+✔ returns false for an SVG carrying a <filter> subtree (a blind transform there is unsafe)
+✔ returns false for empty/non-string input
+✔ returns false when neither confirmAction nor window.confirm exists
+✔ returns falsy input as-is
+✔ returns null for a malformed flat template
+✔ returns null when the container has no .print-section-content
+✔ returns the last path segment and sentinel 'characters'
+✔ returns the middle value for odd, the mean of the two middles for even, 0 for empty
+✔ returns true for a stroke-bearing SVG
+✔ returns zero rules on an empty (all-white) band
+✔ returns zero runs when the whole span is painted
+✔ reuses a single injected #be-global-filters-style block
+✔ reuses existing layer containers instead of duplicating them
+✔ reuses one style element across repeated updates
+✔ revert returns the artwork to the design bytes and the controls to 1x solid
+✔ round-trips a synthetic PNG via the filesystem
+✔ round-trips customShapes inside a saved layout JSON object
+✔ round-trips shape layers through saveLayout/loadLayout unchanged
+✔ round-trips: the feature marks, the panel explains, the switch clears both
+✔ rounds container-space coordinates to the 16px grid
+✔ routes an operator-approved compatible base URL, and refuses anything else
+✔ runs the envelope AND the enum on parsed output
+✔ same-millisecond backups get distinct ids (monotonic sequence tie-break)
+✔ same-millisecond backups get distinct ids via seq
+✔ sanitizeSettings drops an unknown provider and clamps oversized strings
+✔ sanitizeSvg is idempotent on clean input
+✔ sanitizeSvg returns a string or empty string, never the raw input when rejected
+✔ sanitizes internally: a payload the trust root rejects never paints
+✔ save/load per-character and global round-trips; missing returns undefined
+✔ save/load preserves the field byte-for-byte
+✔ saveLayout/loadLayout round-trips a layout
+✔ saves, lists and deletes an id-keyed border record
+✔ says DOWNLOAD failed, shows textarea with jsonData, has Close and Copy buttons
+✔ says nothing when every merged spell came back
+✔ says nothing while the floor costs nothing
+✔ says the DOWNLOAD failed rather than implying a generic problem
+✔ scales both of two different stroke widths by the same factor
+✔ scales down when width > TARGET_WIDTH, preserves aspect
+✔ scales every stroke-width by the weight factor, preserving per-path ratios
+✔ scanLayout includes spell_details without html and applyLayout restores one via cache (150ms)
+✔ scanLayout reads the field back from the DOM the choke point wrote
+✔ scanLayout returns a versioned layout object
+✔ scanLayout running inside the try yields a typed error toast and no rejection
+✔ scanLayout skips a spell detail that is a drag ghost and spell_cache has no html
+✔ scans a plain section with geometry, borderStyle, printHidden, innerWidths
+✔ scans each emitter's own template bodies
+✔ script → a PRIOR good paint is CLEARED, not kept
+✔ script → never paints a PARTIALLY cleaned string
+✔ script → refused with the named AC-1 error, no custom property set
+✔ scroll body exists and trays are inside it (pinned header contract)
+✔ search composes with the active tag pill
+✔ search filters by group name (Archer spans frame + shape families in tab)
+✔ search filters cells live by curated name
+✔ second call is idempotent — no duplicate panel (debt #1 fix)
+✔ section panel contains font slider + compact toggle + scaling toggle + border button + position inputs
+✔ section title: Editing: <header span text>
+✔ section: card gets be-active-target + be-active-section; wrapper gets be-active-wrapper
+✔ sees an interior gap when a mid-span gap is left unpainted (excludes edge margins that touch span ends)
+✔ selecting a variant paints that variant through the choke point
+✔ sends geometry + the heading only — never a section's content text
+✔ separateAbilities is safe on a plain sheet
+✔ separateQuickInfoBoxes is safe without quick-info content
+✔ setActiveSection(null) clears the store
+✔ setApiKey writes the credential FIRST and only then the flag (a half-save means NO key)
+✔ setMessage/clearMessage toggles error style + aria-invalid, field param honored
+✔ sets --border-img on the section and the record carries the sanitized bytes
+✔ sets canvas.width/height before drawing
+✔ sets img.src to the input base64
+✔ sets section width on the section element when configured
+✔ sets the single-init guard on boot
+✔ sets window.skillsSplit and removes the original wrapper
+✔ shape panel: has position inputs, missing font/compact/border controls, and an explanatory note
+✔ shape still paints the selection ring
+✔ shape title comes from the shape (label/title/img alt), not a fabricated section header
+✔ shape title prefers data-label/data-title/img alt, then Shape
+✔ shape: only be-active-target (+ wrapper) — never be-active-section
+✔ shell is built in exactly one place (AC-1 primitive)
+✔ should NOT commit a drag below the movement threshold (click/selection intact)
+✔ should NOT drag a locked layer (never arms, never moves)
+✔ should NOT have initHoverHighlights function available on window
+✔ should NOT have initHoverHighlights function called or defined
+✔ should NOT hide ddbc-armor-class-box-svg
+✔ should NOT initiate a drag when pressing an action-bar button (interactive content)
+✔ should NOT inject a rotation handle when NOT in Shapes Mode
+✔ should NOT use .be-hover-highlight in the CSS strings
+✔ should adjust width of immediate children in target containers
+✔ should allow marking a section as active
+✔ should apply a new border style when selected in the modal (62ms)
+✔ should apply border style from snapshot
+✔ should apply border styles to matching sections
+✔ should apply composite filter string to decorative elements
+✔ should apply confirmed default coordinates
+✔ should apply coordinates, sizes and inner widths
+✔ should apply defaults to ability sections in applyDefaultLayout
+✔ should apply inverse filters to excluded elements
+✔ should apply inverse hue-rotate variable to content
+✔ should apply move cursor to wrapper
+✔ should apply style to section when button clicked (68ms)
+✔ should apply valid inverse filter to portrait and NOT to shape asset
+✔ should apply zIndex correctly from default layout
+✔ should arrange sections in a grid
+✔ should be a singleton
+✔ should be hidden by default
+✔ should be moved to print layout and wrapped
+✔ should calculate angle from center and pointer correctly
+✔ should capture border style
+✔ should capture the content and remove interactive elements
+✔ should close the menu when a button inside it is clicked
+✔ should combine to snap a pointer position
+✔ should commit a pointer drag on the wrapper background after the movement threshold
+✔ should convert file to base64
+✔ should correctly target dialog siblings while excluding site-main
+✔ should create a More Options trigger button
+✔ should create a context menu with the correct class
+✔ should create a floating section shell at click coordinates
+✔ should create a hue slider in the controls panel
+✔ should create a new section container from snapshot data
+✔ should create a vertical control panel in the top-left
+✔ should create all five filter sliders in the controls panel
+✔ should create an overlay and modal with textarea
+✔ should define a valid layout schema structure
+✔ should demonstrate that !important styles are inherited by cloneNode and resist non-important updates
+✔ should destroy the source element instead of hiding it for spells during extraction
+✔ should differentiate between standalone and nested shapes
+✔ should discover all merge targets with correct naming
+✔ should drag an unlocked layer (commits, moves, cleans up)
+✔ should draw separators based on content width scaling
+✔ should ensure the border pseudo-element uses the decoration filter in the main style block
+✔ should exclude control panel from all filters
+✔ should expand layout bounds when section moves down/right
+✔ should extract coordinates, sizes and inner widths
+✔ should extract element on double click
+✔ should fetch from API and update cache on miss
+✔ should flag top-level extractable elements
+✔ should force full opacity even for locked layers on print
+✔ should generate @media print CSS based on data-print-z attributes
+✔ should get and set attributes
+✔ should handle malformed template JSON (missing data)
+✔ should handle non-object input gracefully
+✔ should handle template with no sections or shapes
+✔ should handle text content
+✔ should handle version mismatch in handleLoadFile (60ms)
+✔ should have .ddbc-ability-summary styles defined
+✔ should have .ddbc-ability-summary__secondary styles defined
+✔ should have CSS rules ensuring full opacity during print for locked sections
+✔ should have CSS rules ensuring full opacity during print for locked shapes
+✔ should have a Color Picker button and a hidden 2D grid modal
+✔ should have a createContextMenu function
+✔ should have a current version constant
+✔ should have a deleteShapeLayer method that removes the layer from state and DOM
+✔ should have a global reset button that resets all filters except Hue (109ms)
+✔ should have a reset button for each slider that restores default value
+✔ should have absolute containers in CSS
+✔ should have all action icons
+✔ should have all background service worker scripts
+✔ should have all content scripts
+✔ should have all declared icons
+✔ should have all web accessible resources (handling basic patterns)
+✔ should have native CSS :hover rules for wrappers scoped to active layer in main.js
+✔ should have secondary buttons inside the context menu
+✔ should hide <menu> tags and tab-filters in the clone
+✔ should hide core interface elements
+✔ should hide layers with data-print-disabled="true"
+✔ should hide other SVGs
+✔ should hide selection and hover highlights on print
+✔ should identify the active layer ID based on which one is unlocked
+✔ should ignore nested extractable elements
+✔ should include all new border options in the modal
+✔ should include clones in scanLayout
+✔ should include customShapes in scanned layout
+✔ should include extractions in scanLayout with selector info
+✔ should include layer states in scanLayout
+✔ should include quick-info boxes in scanLayout
+✔ should include rotation in scanned layout
+✔ should initialize UI from storage and apply filters (119ms)
+✔ should initialize draggable state
+✔ should initialize layers with isDisabledOnPrint: false
+✔ should initialize merges array if missing
+✔ should initialize with sections unlocked and shapes locked
+✔ should inject CSS for be-extractable
+✔ should inject a border button into each subsection
+✔ should inject a clone button into each subsection
+✔ should inject a rotation handle when a shape is clicked in Shapes Mode
+✔ should inject append button into extracted sections
+✔ should inject base print styles (hide manager and force opacity)
+✔ should inject lock buttons in the panel with correct initial states
+✔ should inject printer toggle buttons in the panel
+✔ should inject the properties panel shell into the control panel
+✔ should load a specific template
+✔ should load the catalog JSON
+✔ should manage classes
+✔ should merge sections and track associated IDs
+✔ should migrate .gif to .webp for versions older than 1.4.0
+✔ should migrate layout with customShapes
+✔ should mirror a custom ghost while dragging and restore the source on release
+✔ should move portrait to primary box
+✔ should move the live Spells node and clone others
+✔ should move the wrapper to grid-snapped coordinates on release
+✔ should not scale if content fits
+✔ should not throw ReferenceError for sectionsToCheck (276ms)
+✔ should not throw ReferenceError for visibleMatch or other loop variables
+✔ should not wrap content in extra DIV when re-extracting merged content
+✔ should offer a nine-dot drag handle instead of the glow (ISSUE_drag_and_drop.md)
+✔ should only allow one active section at a time
+✔ should only allow one layer to be unlocked at a time
+✔ should only show primary buttons in the action bar for regular sections
+✔ should open the border picker modal when clicked
+✔ should override fixed height on container and scale background SVG
+✔ should populate data after successful fetch
+✔ should position the properties panel above the filters
+✔ should preserve existing hue shift when saving new filters
+✔ should preserve filters inside .ct-spells container
+✔ should prevent duplicate shapes if IDs match
+✔ should provide a way to access the active section
+✔ should refresh UI based on current state
+✔ should remove all shapes contained in the layer when the layer is deleted
+✔ should remove multiple previous border styles when applyLayout is called
+✔ should remove previous border style when applying a new one (113ms)
+✔ should remove section when delete button is clicked
+✔ should render a delete button on each shape layer row
+✔ should render custom shapes when "Custom" tab is clicked (622ms)
+✔ should reposition clones relative to parents during handleLoadDefault
+✔ should reposition to left:0 and spell Y during handleLoadDefault
+✔ should reset max-height and overflow on cloned containers
+✔ should resolve with null when cancelled
+✔ should restore ability sections in applyLayout
+✔ should restore clones in applyLayout
+✔ should restore extractions in applyLayout using live content and selector
+✔ should restore layer states in applyLayout
+✔ should restore quick-info boxes in applyLayout
+✔ should restore rotation from layout data
+✔ should retrieve from cache if available
+✔ should retrieve navigation tabs
+✔ should retrieve spell rows
+✔ should retrieve spell rows within context
+✔ should retrieve spells container
+✔ should retrieve the character sheet
+✔ should retrieve the sidebar
+✔ should return 0 as default hue shift if not set
+✔ should return default filters if none are set
+✔ should return false for isVisible() if element is hidden
+✔ should return false for non-existent template
+✔ should return true for isVisible() if element is visible
+✔ should rollback all associated elements on close
+✔ should rollback all extractions during handleLoadDefault
+✔ should rollback extraction when section is closed
+✔ should save and load hue shift value
+✔ should save and load individual filters
+✔ should save and restore coordinates using real Storage
+✔ should save and restore merged sections
+✔ should save and restore merged spell details (232ms)
+✔ should save and restore printZIndex in layout
+✔ should save and restore root-level extractions correctly
+✔ should save and retrieve custom shapes globally
+✔ should scale down content if it exceeds container bounds
+✔ should separate abilities and include them in scanLayout
+✔ should separate abilities and remove parent section
+✔ should separate quick-info boxes into individual sections
+✔ should set CSS variables for hue-rotate filter
+✔ should show "Custom" tab in shape picker modal (109ms)
+✔ should show "Upload from disk" button in Custom tab (218ms)
+✔ should show a border style button when a section is active
+✔ should show a compact mode toggle when a section is active
+✔ should show a font size slider when a section is active
+✔ should show a modal and resolve with the input value
+✔ should show delete button for clones in the main action bar
+✔ should show empty state when no section is active
+✔ should show error state on fetch failure
+✔ should show the unified style picker (style mode) and return selected style
+✔ should snap to 15 degree increments
+✔ should snap width and height to 8px grid
+✔ should still include z-index styles
+✔ should support deleting a single shape (context menu logic mock)
+✔ should switch shape asset while preserving transforms
+✔ should sync the button preview with the section border style
+✔ should sync the slider with the section font size when activated
+✔ should sync the toggle with the section compact mode when activated
+✔ should target all elements with data-print-z and set layer ordering
+✔ should target shape assets and non-shape images correctly
+✔ should toggle be-compact-mode when compact button is clicked
+✔ should toggle body classes when toggleLayerLock is called
+✔ should toggle isDisabledOnPrint and update dataset when toggleLayerPrint is called
+✔ should toggle minimized state when toggleMinimize is called
+✔ should toggle visibility
+✔ should toggle visibility when calling toggleContextMenu
+✔ should trigger compression if file is too large
+✔ should trigger focus when a layer item is clicked
+✔ should unwrap data property from PREMADE templates
+✔ should update coordinates after drag and drop
+✔ should update element coordinates on pointer drag-and-drop
+✔ should update filter variables in real-time when sliders move (61ms)
+✔ should update printZIndex based on list order after reorder
+✔ should update state when a section becomes active
+✔ should update the section compact mode when the toggle is clicked
+✔ should update the section font size when the slider is moved
+✔ should update title on double-click (55ms)
+✔ should wrap an HTMLElement
+✔ showFeedback honours the type: errors are distinct and announced
+✔ showHelpSurface etc are idempotent via window shims (reachable via panel and directly)
+✔ showHelpSurface renders a modal titled 'Gestures & shortcuts' with dl.be-help-list
+✔ showInputModal closes via Cancel
+✔ showInputModal closes via Esc
+✔ showInputModal closes via backdrop
+✔ showInputModal closes via close X
+✔ showInputModal exposes role, aria-modal, an accessible name and a close X
+✔ showPrintSettingsSurface renders required and handled lists
+✔ showTurnOffSurface renders a modal with Turn off and Cancel controls
+✔ shows a delete button only for clone ids, not regular sections
+✔ shows a persistent dialog carrying the message AND a next-step hint
+✔ shows a visible delete button only for clones, in the main bar
+✔ shows an empty state for a query with no matches
+✔ shows the Border tab for unfiltered opens (173ms)
+✔ shows the current wrapper font size when re-opening the panel
+✔ shows title, message, optional hint, and Continue button
+✔ signals the controls layer when a shape layer is added
+✔ silent mode updates attributes without feedback
+✔ single close path: double close resolves once, second call is no-op
+✔ size param is reflected in width/height
+✔ skillsSplit initializes to false
+✔ skips rows without label and rows already carrying a button
+✔ skips transient drag ghosts and id-less nodes
+✔ slider covers the 8-30px range and defaults to 10px
+✔ slider oninput applies filters immediately; onchange persists on release
+✔ snaps large values on exact grid boundaries
+✔ snaps negative values and avoids -0
+✔ snaps to nearest 16 (positive)
+✔ snapshot and repair cover exactly the fields this flow can write
+✔ snapshot ids survive clone rendering after re-injection
+✔ solidStrokeP50PxMin is honoured on its own (05's extra clause) — 05-like blank still FAILs even if rail minima pass
+✔ speaks ONE geometry vocabulary in both directions (one source, no drift)
+✔ spell cache failure is tolerated (safeLog, no throw)
+✔ spell cache saveSpells / getSpell / getAllSpells
+✔ spells a store inside the checkout relative to the root, so the filed report survives its worktree
+✔ spells.js stub publishes initSpellEnhancements
+✔ splits borders vs shapes by path and filters to .webp only
+✔ stacks a second shape above the first
+✔ stacks lane: each toast has distinct top, ordered top-to-bottom
+✔ stacks the lane so no toast covers another's dismiss control (measured defect)
+✔ stages a guard below the collision threshold, with a way back
+✔ stamps 1.6.0 without inventing or dropping anything
+✔ stamps the SVG namespace on an xmlns-less root (the image decoder requires it)
+✔ standalone vs nested shape filter separation
+✔ starts null when nothing selected
+✔ starts shapes above the 110 baseline
+✔ states the allowed field names and the enum in the system message
+✔ states the width floor instead of a consent flag
+✔ stays SILENT when the restore failed — the recovery card owns that message
+✔ still caps the stack of NON-error toasts (the cap is not removed, it is re-aimed)
+✔ still reports a REAL rename, and says nothing on an empty submission
+✔ still self-injects its stylesheet at module scope (injectTheme() runs on load)
+✔ still sends the section table, so the model knows what exists
+✔ string styleId: clears then adds the class
+✔ style mode keeps flat curated style labels and hides the search field
+✔ style mode renders the Section Styles surface and resolves { style }
+✔ style mode shows title "Select Section Border" + verb "Apply Border Style"
+✔ style mode with no current defaults the selection to default-border
+✔ style mode: OK disabled at open while the current class is still chosen; enables on change; re-disables on switch-back
+✔ style uses CSS variables and targets required selectors
+✔ style-mode hover swaps only the controlled class and restores byte-identical on leave
+✔ submitting the SAME name reports that no change was made
+✔ success kind prefixes checkmark
+✔ summarizes a patch for the preview diff and the undo label
+✔ suppressResizeEvents installs without error
+✔ suppressResizeEvents is repeatable and side-effect free
+✔ switch mode shows title "Switch Shape Asset" + verb "Switch Asset"
+✔ switch mode: current asset preselected but OK disabled until a different asset is picked
+✔ switch mode: upload replaces the current selection (genuine change) and enables OK; Cancel leaves the target untouched
+✔ switch-mode asset hover swaps dataset + img src and restores exactly
+✔ switching back to a different section retitles the panel
+✔ syncDragHandles visits all wrappers and returns count
+✔ syncPositionInputs is a safe no-op when there is no panel or no selection
+✔ tabs.onUpdated clears badge only when changeInfo.status === loading
+✔ tags the container with the chosen asset path
+✔ targets .print-section-container.be-compact-mode
+✔ teaches BOTH schemas when both capabilities are on (the default)
+✔ teaches NONE of the certified border conventions when border design is OFF
+✔ teaches the three certified border conventions when border design is ON
+✔ teardown is owned by exactly ONE close path (no duplicate, no bypass)
+✔ terminalises a provider FAILURE (not omitted) and retries an error once, inside the session cap
+✔ the 2026-10-03 ruling: border ON with ARRANGE ALSO ON still refuses (the exception is gone) (93ms)
+✔ the ::before slot is the AI border's render contract, not a new overlay rule
+✔ the AI Arrange row exists, is DISABLED with no key, and explains itself (188ms)
+✔ the AI preview's ghost class is registered as transient in the SCANNER, not hoped for
+✔ the ONLY calls whose class is not resolvable statically are the recorded forwarding helpers (189ms)
+✔ the README documents the release step, so the link is discoverable
+✔ the REASONING IS MOVED, not deleted: the long form survives and answers the real question (AC-4)
+✔ the RUNTIME half: two representative consumers pick the seam up at call time
+✔ the artifact chosen is the newest RUN, not the newest file
+✔ the caller's gate halts boot at exactly the original point and resumes nothing
+✔ the choke point still owns the PAINT: after the clear, a fresh render repaints (round trip)
+✔ the clip marker paints, on screen ONLY
+✔ the close X cleans up
+✔ the close ✕ cancels
+✔ the compatible-host list starts EMPTY, so a host must arrive here AND in the manifest
+✔ the credential read path does NOT log its argument (no log-echo)
+✔ the custom_borders object store really exists in IndexedDB
+✔ the danger colour is the locked ember token
+✔ the dashed cycle writes '4 2' on a `none` dasharray
+✔ the data-scaling rule that the attribute drives still exists
+✔ the declaration and the extractor agree, tag for tag (193ms)
+✔ the declaration is FROZEN, and the window seam is the same object
+✔ the depth's cost is RECORDED in the source, with the number measured (AC-3b)
+✔ the destructive confirm is a real dialog (role/aria-modal) with a labelled title
+✔ the destructive gate has ONE helper, and the three wrappers delegate to it
+✔ the detector actually detects (synthetic reproduction of the BEYOND-10 collision)
+✔ the dialog names its purpose in the title so the screenshot gate has a caption
+✔ the dialog still opens on a browser that cannot persist, and SAYS so
+✔ the dotted cycle writes '1 3'
+✔ the error table covers EVERY class the core can return, plus exactly one local addition
+✔ the exported SETTINGS bundle carries the adjustment (AC-3's 'settings' half)
+✔ the extracted functions exist exactly ONCE and their bodies are the moved ones
+✔ the extraction leaves exactly ONE element carrying the source id
+✔ the extractor really reads the injected print block (so the checks below cannot pass vacuously)
+✔ the factories are separate objects, and each boot publishes its own
+✔ the failure card offers recovery and does not apply the default template
+✔ the fallback dialog gains a close X and Esc it never had (U-23)
+✔ the fast gate's one command carries lint (AC-1)
+✔ the fetch target's headers are the one legitimate use of the word — sent to fetch only
+✔ the field survives the TEMPLATE-EXPORT path (scanLayout → JSON)
+✔ the finished fetch target is pinned to a published origin (provider_origin_lock)
+✔ the first-run hint still exists and is unchanged in purpose (this surface ADDS, it does not replace)
+✔ the fixture is NOT gitignored (a public clone must carry the gate's input)
+✔ the flow reads every cross-module seam at CALL time, never from a captured reference
+✔ the ghost layer a preview draws is INVISIBLE to a live scanLayout
+✔ the guard is WIRED INTO the build, not an advisory
+✔ the init flag is untouched by later exposure calls
+✔ the injected file list parses the way the browser harness parses it
+✔ the input string is never mutated (pure function)
+✔ the instrument's own band model agrees with the fixture's judgedScale
+✔ the legacy section-border modal API is gone (surface + source grep)
+✔ the library is a REAL store, not a module-level array
+✔ the lint rule O-4 ratified is CONFIGURED (no-console is an error, with the logger allowlisted)
+✔ the live tree's own artifact state is REFUSED on 2.1.0's facts (the gate is not decorative)
+✔ the logger has ONE implementation, and no module rebuilds it
+✔ the long form is reachable as a dialog that STAYS, with its own title
+✔ the merge never mutates the patch, so a frozen verdict stays frozen
+✔ the modal opens through the shared shell and never reaches fetch when Test is clicked (47ms)
+✔ the modal shell stays hidden when a dialog carries no print-hiding id
+✔ the modal's <select> offers a provider for every id the core can build a request for
+✔ the module builds no request and therefore sends no header (AC-5 owns egress)
+✔ the module has ONE window seam, and no bare aliases beside it
+✔ the mutation class is named as the DECLARATION at the push site (AC-3, refactor_surface)
+✔ the opt-in that models a RELOAD still carries data over (so this guard can fail the other way)
+✔ the panel exposes a help control, and opening it uses the SHARED dialog shell
+✔ the parameters are ABSOLUTE: asking for 1.5x twice paints 1.5x, not 2.25x
+✔ the per-class expectations in the suite are LITERAL, not derived from the declaration
+✔ the pieces have the sizes the split claims, and no module owns four concerns
+✔ the policy lists permissions in `code` bullets, so this test is not reading an empty list
+✔ the policy names NO permission the manifest dropped (a revoked permission cannot stay disclosed)
+✔ the print rules do not reference the retired ::after ring
+✔ the print-hidden flag has exactly ONE DOM writer (AC-1's record contract)
+✔ the product still CONSUMES all four variables (so `none` is what reaches the paper)
+✔ the product's DEFAULT greyscale of 100% is NOT neutral: the ornaments stay grey
+✔ the prompt refuses a pasted key instead of shipping it, and says where to put it (108ms)
+✔ the properties panel offers a Refine AI border control exactly when the section carries one
+✔ the pure core is PUBLISHED to the page in this commit, because this commit gives it a reader
+✔ the real inventory and the real case table agree — both directions, on this tree
+✔ the real tree is CLEAN, and re-injecting a bypass makes it FAIL (53ms)
+✔ the refine surface renders the weight steps and the style steps, and marks the live one
+✔ the reject table covers EVERY code validatePatch can emit (plus the flow's own local codes), with no orphans
+✔ the rendered dialog carries no inline style and no raw color
+✔ the renderer installed by the harness (globalThis.safeLog) also stays silent
+✔ the resolver can only ever yield a DECLARED class (or throw) — driven through the real seam
+✔ the restore surface says how far back it reaches AND contrasts itself with undo (AC-3a) (38ms)
+✔ the reveal toggle flips the field and its aria-pressed, and can be hidden again
+✔ the row's action routes through the ONE seam, and says so when the module is missing (265ms)
+✔ the runner's own row is exempt by NAME, and only by name
+✔ the safe record's field set is EXACTLY provider/model/baseUrl/keyPresent — no key slot
+✔ the same render with NO stored key says the feature is off (O-2)
+✔ the scanned layout is stamped with the CURRENT schema version
+✔ the script exists and is syntactically valid
+✔ the seam is a single function on window, and a second registration is just a replacement
+✔ the seam set is the FROZEN 40 names the three modules publish
+✔ the section record carries the adjustment, so a reload has something to restore
+✔ the selection ring is a single fixed overlay that hides on clear
+✔ the settings ids are EXACTLY the ids the request builders know
+✔ the shared helper owns the skip, the frame and the probe
+✔ the shared modal shell's ✕ closes as a Cancel (the product close path, not just the button) (125ms)
+✔ the single .json() is the pre-existing FETCH_CHARACTER_DATA relay, and Phase 3 adds none
+✔ the solid dash cycle STRIPS an existing stroke-dasharray
+✔ the source contains no `storage.sync` reference at all (the store seam is single)
+✔ the store is exactly the normalized card (.print-section-container)
+✔ the stringified in-page half is the part that grew, and it is the part that was separated
+✔ the surface also settles WHERE the undo history went (AC-3's distinction, where the user looks)
+✔ the three legacy row toggles ask too — the mode strip is not a special case
+✔ the transformed bytes are RE-VALIDATED through the trust root — a transform that smuggles a <script> is sanitized before paint
+✔ the transient feedback lane (.be-feedback) is hidden — measured leaking onto every page
+✔ the two fill-only designs really carry no stroke-width at all (the no-op proof)
+✔ the undo control names its session scope, and points at the older history (AC-3a)
+✔ the undo control names the KEYBOARD route, which was never announced before (AC-2b)
+✔ the undo control's aria-label reflects stack state
+✔ the undo record holds the PRE-state — `repairAiLayout` runs on the settled capture (107ms)
+✔ the whole settings flow leaves a seeded layout record byte-identical
+✔ the wire body carries EXACTLY the keys the worker accepts, and no credential (119ms)
+✔ the z-index map is FROZEN and its values are the ones the sites carried
+✔ there is no telemetry sink in the module to write to
+✔ toggleContextMenu shows then hides, adding/removing mousedown listener
+✔ toggles the FIRST shape layer when shapes-default is absent
+✔ toggles the context menu open on trigger click and closed on second click
+✔ tolerates the equivalent messages another engine produces
+✔ tolerates the measured Chromium message
+✔ topbar contains title Beyond Print
+✔ topbar structure: two rows (title row + actions row)
+✔ tracks the source original id on the target
+✔ transport failure "aborted": its own copy, zero changes (123ms)
+✔ transport failure "auth": its own copy, zero changes (125ms)
+✔ transport failure "malformed": its own copy, zero changes (126ms)
+✔ transport failure "network": its own copy, zero changes (108ms)
+✔ transport failure "provider_unavailable": its own copy, zero changes (124ms)
+✔ transport failure "rate_limit": its own copy, zero changes (124ms)
+✔ transport failure "unknown": its own copy, zero changes (126ms)
+✔ traps Tab at both ends and pulls back escaped focus
+✔ tray heads still carry aria-expanded and aria-controls
+✔ treats a whitespace-only submit the same way
+✔ two clones from one snapshot stay independent
+✔ typing after error clears aria-invalid and error styling
+✔ undefined / missing decoration value prevents collapse
+✔ undoScreenLabel truncation is honoured when present
+✔ unrotated shapes leave no rotation data or transform
+✔ unwraps wrapped template {data:{sections...}} into top-level
+✔ updateControlsState enables/disables #be-btn-add-shape based on LayerManager.activeLayerId (no throw)
+✔ updateControlsState is safe right after creation
+✔ updateControlsState keeps the Add-Shape control disabled state in sync
+✔ updateControlsState never throws with or without a layer manager
+✔ updateControlsState stays safe when the layer manager has no active layer id
+✔ updateControlsState tolerates a missing layer manager
+✔ updateLayoutBounds is safe after setup
+✔ updateLayoutBounds runs after wrapper creation
+✔ updateLayoutBounds runs without error on an empty layout
+✔ updatePrintStyles single style block
+✔ upload keeps the modal open, refreshes the custom grid, preselects the new cell and enables OK (119ms)
+✔ upserts rather than duplicates when the same id is saved twice
+✔ user settings are emitted verbatim, not normalized
+✔ user-cancelled compression aborts before any persist/refresh/preselect (no toast, no error) (195ms)
+✔ uses DomManager.getSpellRows when available (ElementWrapper path)
+✔ uses LAST-accepted-wins in generation order, not a naive string sort of the round names
+✔ uses a higher z base for the shapes layer than sections
+✔ uses importScripts with leading slashes to /js/ai_layout.js and /js/ai_settings.js, exactly once
+✔ uses the async API when it IS available, and says so
+✔ valid submit resolves TRIMMED value and closes
+✔ validateLayout distinguishes valid vs invalid
+✔ validateSettingsBundle rejects bad shapes, version mismatch, missing layout, credential smuggling
+✔ version copy is accurate for older AND newer files (U-14)
+✔ versionNotice: null for current, older/newer copy
+✔ walks the real tree (not vacuous)
+✔ walks with ArrowDown/ArrowUp (wrapping), Home and End
+✔ warns when merge source missing (continue branch)
+✔ whitespace-only submit is treated as empty
+✔ window.Boot carries a callable boot and nothing else
+✔ window.Controls exposes the four surface seams
+✔ window.setActiveSection and window.PropertiesPanel.setActiveSection are the same function
+✔ wires shape actions: visible delete/rotate + menu with switch/clone
+✔ with AiBorder.clearBorderSvg present: delegates and returns early
+✔ with NO chrome at all: every read resolves, every write reports storage_unavailable, nothing throws
+✔ with a WORKING store, Test still refuses — the default ping is not a stub that passes (61ms)
+✔ with a store whose get THROWS (policy-blocked), reads degrade to unavailable, not to a crash
+✔ with a stored key: the field is type=password, EMPTY, and the state line says a key exists
+✔ with clipboard API: writes jsonData and flashes Copied!
+✔ with the product's OWN sink installed, the whole flow calls it zero times
+✔ without AiBorder: clears inline --border-* props and dataset.borderRawSvg
+✔ without a stored key the flow refuses at the gate and touches NOTHING (O-2) (111ms)
+✔ without clipboard API: Copy selects text and warns, does not claim Copied! 
+✔ without the modal shell the dialog degrades to null instead of taking the sheet down
+✔ wrapper precedes the container in the hierarchy (no double nesting)
+✔ wrappers are not native drag sources for the pointer dnd engine
+✔ wrappers expose the structure for the pointer dnd engine (native draggable superseded)
+✔ wraps a flat template layout (no .data) into {name,version,data}
+✔ writes a backup record before erasing and prunes to the newest MAX_BACKUPS (deterministic)
+✔ writes a single style element with id be-print-z-style
+✔ writes only the five AC-1 fields and leaves every other key alone
+✔ writes provider/model/baseUrl under ONE local key and the credential under its own
+✔ writes the z-index as an integer on the wrapper style
+✔ …and the store being fresh is what makes an exact count assertable (the recorded 3 !== 4)

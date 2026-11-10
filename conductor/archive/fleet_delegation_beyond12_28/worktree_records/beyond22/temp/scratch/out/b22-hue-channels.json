@@ -1,0 +1,67 @@
+{
+  "opened": {
+    "open": true,
+    "swatches": 600
+  },
+  "base": {
+    "meanR": 238.74,
+    "meanG": 224.76,
+    "meanB": 224.95
+  },
+  "steps": [
+    {
+      "deg": 0,
+      "sat": 100,
+      "applied": {
+        "ok": true,
+        "hue": "none",
+        "inv": "none",
+        "label": {
+          "slider": "0",
+          "label": "🎨 Hue Shift: 0°"
+        }
+      },
+      "pixels": {
+        "meanR": 238.74,
+        "meanG": 224.76,
+        "meanB": 224.95
+      }
+    },
+    {
+      "deg": 120,
+      "sat": 100,
+      "applied": {
+        "ok": true,
+        "hue": "hue-rotate(120deg)",
+        "inv": "hue-rotate(-120deg)",
+        "label": {
+          "slider": "120",
+          "label": "🎨 Hue Shift: 120°"
+        }
+      },
+      "pixels": {
+        "meanR": 222.52,
+        "meanG": 230.28,
+        "meanB": 221.05
+      }
+    },
+    {
+      "deg": 240,
+      "sat": 100,
+      "applied": {
+        "ok": true,
+        "hue": "hue-rotate(240deg)",
+        "inv": "hue-rotate(-240deg)",
+        "label": {
+          "slider": "240",
+          "label": "🎨 Hue Shift: 240°"
+        }
+      },
+      "pixels": {
+        "meanR": 226.01,
+        "meanG": 227.35,
+        "meanB": 237.2
+      }
+    }
+  ]
+}

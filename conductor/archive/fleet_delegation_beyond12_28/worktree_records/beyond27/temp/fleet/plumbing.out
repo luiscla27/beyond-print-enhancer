@@ -1,0 +1,12 @@
+
+
+  AC-6 — the capture plumbing is shared and the roster stopped growing
+    ✔ every capture spec builds its harness from the ONE helper
+    ✔ the shared helper owns the skip, the frame and the probe
+    ✔ no per-file npm script covers a spec the e2e glob already collects
+    ✔ _helpers.js is a SHIM: the two halves hold the bodies and the old names still resolve (180ms)
+    ✔ the stringified in-page half is the part that grew, and it is the part that was separated
+
+
+  5 passing (192ms)
+

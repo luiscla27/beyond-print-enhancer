@@ -1,0 +1,9 @@
+I read the file fully and counted the entries by hand.
+
+Note: the file has no key literally named `"specs"` — the array of spec entries is `"spec_files"` (plus a sibling `"loader_only_files"` array). I counted `"spec_files"`, which is also consistent with the file's own `"expected": { "spec_files": 88 }` metadata.
+
+Counting the `"file"` entries in that array gives 88 (first: `absolute_positioning.spec.js`, last: `zz_border_diag.spec.js`).
+
+{"count": 88}
+
+Left unfinished: I had queued a `grep -c '"file":'` cross-check, which was declined, and the step limit was then hit — so the count rests on my manual enumeration of the array plus the file's own `spec_files: 88` metadata rather than a second mechanical command. No files were modified. If you want an independent arithmetic check (I also considered summing the per-entry `"tests"` values to see whether they total the declared `453`), I can run that read-only command in a next turn.

@@ -1,0 +1,1501 @@
+UNLOCKED: {
+  "id": "section-Section-1-wrapper",
+  "layerId": "print-enhance-sections-layer",
+  "layerLocked": false,
+  "wrapperLocked": false,
+  "bodyLocked": [
+    "be-lock-shapes-default"
+  ],
+  "hoverPointCovered": false,
+  "handle": {
+    "display": "block",
+    "opacity": "1",
+    "w": 16,
+    "h": 16
+  }
+}
+LOCKED: {
+  "id": "shape-1775534681132-wrapper",
+  "layerId": "print-enhance-shapes-layer",
+  "layerLocked": true,
+  "wrapperLocked": true,
+  "bodyLocked": [
+    "be-lock-shapes-default"
+  ],
+  "hoverPointCovered": "pointer not over the wrapper",
+  "handle": {
+    "display": "none",
+    "opacity": "0",
+    "w": 0,
+    "h": 0
+  }
+}
+REACHABILITY: {
+  "found": {
+    "id": "section-Section-1-wrapper",
+    "handleRect": [
+      337,
+      299,
+      16,
+      16
+    ],
+    "topmost": "DIV.print-section-resize-handle",
+    "ok": true
+  },
+  "tried": [
+    {
+      "id": "section-Section-1-wrapper",
+      "handleRect": [
+        337,
+        299,
+        16,
+        16
+      ],
+      "topmost": "DIV.print-section-resize-handle",
+      "ok": true
+    }
+  ]
+}
+first section   : "section-Section-1" 224 x undefined
+evidence target : undefined
+DIAG REPORT
+{
+  "first": {
+    "id": "section-Section-1",
+    "chokePoint": {
+      "geom": {
+        "borderImageSource": "url(\"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2294%22%20height%3D%2294%22%20fill%3D%22none%22%20stroke%3D%22%23ff00ff%22%20stroke-width%3D%226%22%2F%3E%3C%2Fsvg%3E\")",
+        "pointerEvents": "none",
+        "position": "absolute",
+        "zIndex": -1
+      },
+      "hostile": false,
+      "ok": true,
+      "read": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\"><rect x=\"3\" y=\"3\" width=\"94\" height=\"94\" fill=\"none\" stroke=\"#ff00ff\" stroke-width=\"6\"/></svg>",
+      "rendered": true
+    },
+    "topAt": {
+      "ok": true,
+      "rect": {
+        "x": 129,
+        "y": 171,
+        "w": 224,
+        "h": 144
+      },
+      "stack": [
+        {
+          "tag": "BUTTON",
+          "cls": "be-ctl-tray-head be-ctl-fold",
+          "pos": "static",
+          "z": "auto",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "be-ctl-tray be-ctl-tray-layout",
+          "pos": "static",
+          "z": "auto",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "be-ctl-scroll",
+          "pos": "static",
+          "z": "auto",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "",
+          "pos": "fixed",
+          "z": "10000",
+          "bg": "rgb(25, 20, 16)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "ddbc-saving-throws-summary",
+          "pos": "static",
+          "z": "auto",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "ct-saving-throws-box__abilities",
+          "pos": "relative",
+          "z": "auto",
+          "bg": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    "off": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\temp\\visual_logs\\byok_svg_borders_20260927\\diag\\off-first.png",
+    "on": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\temp\\visual_logs\\byok_svg_borders_20260927\\diag\\on-first.png"
+  },
+  "target": {
+    "skipped": "no id"
+  }
+}
+{
+  "stats": {
+    "suites": 17,
+    "tests": 75,
+    "passes": 73,
+    "pending": 2,
+    "failures": 0,
+    "start": "2026-11-08T17:39:46.646Z",
+    "end": "2026-11-08T18:14:35.754Z",
+    "duration": 2089108
+  },
+  "tests": [
+    {
+      "title": "section bar shows only primary actions + ⋮ trigger (secondary actions live in the hidden menu)",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) section bar shows only primary actions + ⋮ trigger (secondary actions live in the hidden menu)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 33792,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "clicking ⋮ on a section opens the context menu with the relocated actions",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) clicking ⋮ on a section opens the context menu with the relocated actions",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30648,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "clicking ⋮ again toggles the section menu closed",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) clicking ⋮ again toggles the section menu closed",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30526,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "clicking outside closes an open section menu",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) clicking outside closes an open section menu",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30916,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Clone Section flow from the menu creates a named clone with its own primary bar (incl. Delete Clone)",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Clone Section flow from the menu creates a named clone with its own primary bar (incl. Delete Clone)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30588,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Delete Clone (visible primary on a clone) removes the clone",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Delete Clone (visible primary on a clone) removes the clone",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30582,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Change Border Style flow from the menu opens the picker and applies the chosen border class",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Change Border Style flow from the menu opens the picker and applies the chosen border class",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30470,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Toggle Compact Mode flow from the menu adds/removes be-compact-mode on the section",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Toggle Compact Mode flow from the menu adds/removes be-compact-mode on the section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30464,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Split Skills flow from the skills section menu splits the skills box into stat sections",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Split Skills flow from the skills section menu splits the skills box into stat sections",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30673,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "shape bar shows only Delete + Rotate + ⋮ (Switch/Clone live in the hidden menu)",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) shape bar shows only Delete + Rotate + ⋮ (Switch/Clone live in the hidden menu)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30508,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "opening the shape ⋮ menu exposes Switch Shape Asset and Clone Shape",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) opening the shape ⋮ menu exposes Switch Shape Asset and Clone Shape",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30463,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Rotate Shape (visible primary) toggles the rotation handle on the shape wrapper",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Rotate Shape (visible primary) toggles the rotation handle on the shape wrapper",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30173,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Switch Shape Asset flow from the menu swaps the shape's asset",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Switch Shape Asset flow from the menu swaps the shape's asset",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30574,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Clone Shape flow from the menu duplicates the shape wrapper",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Clone Shape flow from the menu duplicates the shape wrapper",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30086,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "section and shape use the same ⋮ trigger + menu classes and placement",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) section and shape use the same ⋮ trigger + menu classes and placement",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30923,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "window.AiBorder is live and its render/read/clear seams resolve on the real sheet",
+      "fullTitle": "BYOK border design — apply round-trip in the real page, zero network window.AiBorder is live and its render/read/clear seams resolve on the real sheet",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_border_roundtrip.spec.js",
+      "duration": 18,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "a clean border from the model renders behind the section content through the arrange flow",
+      "fullTitle": "BYOK border design — apply round-trip in the real page, zero network a clean border from the model renders behind the section content through the arrange flow",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_border_roundtrip.spec.js",
+      "duration": 350,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a hostile SVG from the model is refused by the choke point and leaves no overlay",
+      "fullTitle": "BYOK border design — apply round-trip in the real page, zero network a hostile SVG from the model is refused by the choke point and leaves no overlay",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_border_roundtrip.spec.js",
+      "duration": 202,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a stored borderSvg record is rehydrated through the choke point on layout apply",
+      "fullTitle": "BYOK border design — apply round-trip in the real page, zero network a stored borderSvg record is rehydrated through the choke point on layout apply",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_border_roundtrip.spec.js",
+      "duration": 43,
+      "currentRetry": 0,
+      "speed": "medium",
+      "err": {}
+    },
+    {
+      "title": "a stored record carrying a hostile SVG renders nothing on rehydrate",
+      "fullTitle": "BYOK border design — apply round-trip in the real page, zero network a stored record carrying a hostile SVG renders nothing on rehydrate",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_border_roundtrip.spec.js",
+      "duration": 14,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "path H: a hostile record paints NOTHING under print media, and the positive control paints through the same slot",
+      "fullTitle": "BYOK border design — apply round-trip in the real page, zero network path H: a hostile record paints NOTHING under print media, and the positive control paints through the same slot",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_border_roundtrip.spec.js",
+      "duration": 250,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "cancel on a valid border preview leaves no overlay, no mutation, and no save",
+      "fullTitle": "BYOK border design — apply round-trip in the real page, zero network cancel on a valid border preview leaves no overlay, no mutation, and no save",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_border_roundtrip.spec.js",
+      "duration": 167,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Layer Management panel lists layer rows with Print/Visibility/Edit controls",
+      "fullTitle": "PR #35 Print per layer fixes (Playwright e2e) Layer Management panel lists layer rows with Print/Visibility/Edit controls",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_per_layer.spec.js",
+      "duration": 35055,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "toggling Print Visibility disables the layer on print (data + button + CSS)",
+      "fullTitle": "PR #35 Print per layer fixes (Playwright e2e) toggling Print Visibility disables the layer on print (data + button + CSS)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_per_layer.spec.js",
+      "duration": 31604,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "toggle back re-enables print visibility and clears the print-disabled rule",
+      "fullTitle": "PR #35 Print per layer fixes (Playwright e2e) toggle back re-enables print visibility and clears the print-disabled rule",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_per_layer.spec.js",
+      "duration": 31434,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "toggling layer Visibility hides and restores the layer DOM container",
+      "fullTitle": "PR #35 Print per layer fixes (Playwright e2e) toggling layer Visibility hides and restores the layer DOM container",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_per_layer.spec.js",
+      "duration": 31367,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "locking/unlocking a shape layer flips the Edit control and applies locked styling",
+      "fullTitle": "PR #35 Print per layer fixes (Playwright e2e) locking/unlocking a shape layer flips the Edit control and applies locked styling",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_per_layer.spec.js",
+      "duration": 31000,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "section list mirrors front-to-back order and syncs print z-index (top = highest)",
+      "fullTitle": "PR #35 Print per layer fixes (Playwright e2e) section list mirrors front-to-back order and syncs print z-index (top = highest)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_per_layer.spec.js",
+      "duration": 33683,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "print CSS enforces layer priority (sections 1000 vs shape layers 2000)",
+      "fullTitle": "PR #35 Print per layer fixes (Playwright e2e) print CSS enforces layer priority (sections 1000 vs shape layers 2000)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_per_layer.spec.js",
+      "duration": 30581,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "properties panel shows an empty state until a section is selected",
+      "fullTitle": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) properties panel shows an empty state until a section is selected",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\properties_panel.spec.js",
+      "duration": 32487,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "selecting a section highlights it and fills the panel",
+      "fullTitle": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) selecting a section highlights it and fills the panel",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\properties_panel.spec.js",
+      "duration": 31533,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "font-size slider live-updates the active section",
+      "fullTitle": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) font-size slider live-updates the active section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\properties_panel.spec.js",
+      "duration": 31087,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "activating a different section syncs the slider to its font size",
+      "fullTitle": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) activating a different section syncs the slider to its font size",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\properties_panel.spec.js",
+      "duration": 31908,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "compact-mode toggle toggles be-compact-mode on the active section",
+      "fullTitle": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) compact-mode toggle toggles be-compact-mode on the active section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\properties_panel.spec.js",
+      "duration": 31790,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "border-style button opens the picker and applying updates the section + preview",
+      "fullTitle": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) border-style button opens the picker and applying updates the section + preview",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\properties_panel.spec.js",
+      "duration": 31955,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the Add Shape picker offers a Custom tab",
+      "fullTitle": "PR #31 Upload custom shapes from disk (Playwright e2e) the Add Shape picker offers a Custom tab",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\custom_shapes_upload.spec.js",
+      "duration": 32982,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the Custom tab exposes an Upload from disk action",
+      "fullTitle": "PR #31 Upload custom shapes from disk (Playwright e2e) the Custom tab exposes an Upload from disk action",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\custom_shapes_upload.spec.js",
+      "duration": 31361,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "choosing a local image keeps the picker open, preselects it, and OK places the shape",
+      "fullTitle": "PR #31 Upload custom shapes from disk (Playwright e2e) choosing a local image keeps the picker open, preselects it, and OK places the shape",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\custom_shapes_upload.spec.js",
+      "duration": 31505,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Cancel after upload leaves the sheet untouched (library-only save)",
+      "fullTitle": "PR #31 Upload custom shapes from disk (Playwright e2e) Cancel after upload leaves the sheet untouched (library-only save)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\custom_shapes_upload.spec.js",
+      "duration": 31681,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the uploaded custom shape carries the base64 image as its asset",
+      "fullTitle": "PR #31 Upload custom shapes from disk (Playwright e2e) the uploaded custom shape carries the base64 image as its asset",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\custom_shapes_upload.spec.js",
+      "duration": 31395,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "injected @media print hides the Layer Management panel and selection highlights",
+      "fullTitle": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) injected @media print hides the Layer Management panel and selection highlights",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_styles.spec.js",
+      "duration": 33991,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "print CSS forces full opacity for locked layers and sets layer ordering",
+      "fullTitle": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) print CSS forces full opacity for locked layers and sets layer ordering",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_styles.spec.js",
+      "duration": 30567,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "data-print-z elements get z-index overrides and disabled layers get hide rules",
+      "fullTitle": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) data-print-z elements get z-index overrides and disabled layers get hide rules",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_styles.spec.js",
+      "duration": 31247,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "layout bounds and page separators are computed (updateLayoutBounds / drawPageSeparators)",
+      "fullTitle": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) layout bounds and page separators are computed (updateLayoutBounds / drawPageSeparators)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_styles.spec.js",
+      "duration": 30334,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "tool's own surfaces are hidden in print (panel controls, feedback, separators, overlays)",
+      "fullTitle": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) tool's own surfaces are hidden in print (panel controls, feedback, separators, overlays)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_styles.spec.js",
+      "duration": 30319,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the border picker modal is titled Select Section Border",
+      "fullTitle": "PR #15 Border picker (base styles) (Playwright e2e) the border picker modal is titled Select Section Border",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\border_picker_base.spec.js",
+      "duration": 33260,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the base style set is offered (Default/None/Ability/Spikes/Barbarian/Goth)",
+      "fullTitle": "PR #15 Border picker (base styles) (Playwright e2e) the base style set is offered (Default/None/Ability/Spikes/Barbarian/Goth)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\border_picker_base.spec.js",
+      "duration": 30647,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "choosing a style applies its class to the section",
+      "fullTitle": "PR #15 Border picker (base styles) (Playwright e2e) choosing a style applies its class to the section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\border_picker_base.spec.js",
+      "duration": 31052,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "None clears the border classes",
+      "fullTitle": "PR #15 Border picker (base styles) (Playwright e2e) None clears the border classes",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\border_picker_base.spec.js",
+      "duration": 32422,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the sheet enhances with wrapped sections after the selector migration",
+      "fullTitle": "PR #14 DomManager selector refactor — user-visible guarantees (Playwright e2e) the sheet enhances with wrapped sections after the selector migration",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\dom_refactor_guarantees.spec.js",
+      "duration": 34969,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the live Spells node keeps its tab filter (stays interactive)",
+      "fullTitle": "PR #14 DomManager selector refactor — user-visible guarantees (Playwright e2e) the live Spells node keeps its tab filter (stays interactive)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\dom_refactor_guarantees.spec.js",
+      "duration": 30345,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "modal UI stays usable above the cleaned layout (sidebar portal not hidden)",
+      "fullTitle": "PR #14 DomManager selector refactor — user-visible guarantees (Playwright e2e) modal UI stays usable above the cleaned layout (sidebar portal not hidden)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\dom_refactor_guarantees.spec.js",
+      "duration": 30647,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "spell rows expose the extension Details triggers",
+      "fullTitle": "PR #14 DomManager selector refactor — user-visible guarantees (Playwright e2e) spell rows expose the extension Details triggers",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\dom_refactor_guarantees.spec.js",
+      "duration": 30486,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Add Shape creates a floating decorative wrapper on the sheet",
+      "fullTitle": "PR #19 1.3.2 shapes & border-decoration release surface (Playwright e2e) Add Shape creates a floating decorative wrapper on the sheet",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\release_1_3_2.spec.js",
+      "duration": 33855,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "decorative shapes float above sections in z-order",
+      "fullTitle": "PR #19 1.3.2 shapes & border-decoration release surface (Playwright e2e) decorative shapes float above sections in z-order",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\release_1_3_2.spec.js",
+      "duration": 30517,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Save to PC is present and starts a layout download",
+      "fullTitle": "PR #19 1.3.2 shapes & border-decoration release surface (Playwright e2e) Save to PC is present and starts a layout download",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\release_1_3_2.spec.js",
+      "duration": 30696,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the character sheet stays visible after enhancement (site-compat)",
+      "fullTitle": "PR #19 1.3.2 shapes & border-decoration release surface (Playwright e2e) the character sheet stays visible after enhancement (site-compat)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\release_1_3_2.spec.js",
+      "duration": 30022,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "shapes live in a dedicated default shape-layer container",
+      "fullTitle": "PR #30 Shape layer management (Playwright e2e) shapes live in a dedicated default shape-layer container",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_layer_management.spec.js",
+      "duration": 32123,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Add new Layer creates a second shape-layer container that becomes active",
+      "fullTitle": "PR #30 Shape layer management (Playwright e2e) Add new Layer creates a second shape-layer container that becomes active",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_layer_management.spec.js",
+      "duration": 31147,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "adding a shape while the new layer is active places it into that layer",
+      "fullTitle": "PR #30 Shape layer management (Playwright e2e) adding a shape while the new layer is active places it into that layer",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_layer_management.spec.js",
+      "duration": 33093,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "shape-layer rows provide per-layer Print/Visibility/Edit controls",
+      "fullTitle": "PR #30 Shape layer management (Playwright e2e) shape-layer rows provide per-layer Print/Visibility/Edit controls",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_layer_management.spec.js",
+      "duration": 30446,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a1-legacy/page arm: the production script list carries the activation-overlay module",
+      "fullTitle": "BEYOND-18 — activation overlay: reproduction legacy + closure contract a1-legacy/page arm: the production script list carries the activation-overlay module",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond18_activation_overlay_repro.spec.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "a2/host arm: real boot mounts the overlay active, then dismisses it (network)",
+      "fullTitle": "BEYOND-18 — activation overlay: reproduction legacy + closure contract a2/host arm: real boot mounts the overlay active, then dismisses it (network)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond18_activation_overlay_repro.spec.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "a2/host arm (mid-boot snapshot): the overlay is ACTIVE while boot work is still running",
+      "fullTitle": "BEYOND-18 — activation overlay: reproduction legacy + closure contract a2/host arm (mid-boot snapshot): the overlay is ACTIVE while boot work is still running",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond18_activation_overlay_repro.spec.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "sections carry a unified .be-section-actions container with the trigger",
+      "fullTitle": "PR #13 Reset to Default + unified section actions (Playwright e2e) sections carry a unified .be-section-actions container with the trigger",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\merge_reset_default.spec.js",
+      "duration": 34782,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the control panel exposes Reset to Default",
+      "fullTitle": "PR #13 Reset to Default + unified section actions (Playwright e2e) the control panel exposes Reset to Default",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\merge_reset_default.spec.js",
+      "duration": 30554,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Reset to Default rebuilds a clean wrapped layout",
+      "fullTitle": "PR #13 Reset to Default + unified section actions (Playwright e2e) Reset to Default rebuilds a clean wrapped layout",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\merge_reset_default.spec.js",
+      "duration": 37995,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "top-of-list card carries the highest print z (front-to-back mirror)",
+      "fullTitle": "PR #27 Section print order on drag (Playwright e2e) top-of-list card carries the highest print z (front-to-back mirror)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\section_print_order.spec.js",
+      "duration": 35786,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "dragging the top card to the bottom lowers its print z and reorders the DOM",
+      "fullTitle": "PR #27 Section print order on drag (Playwright e2e) dragging the top card to the bottom lowers its print z and reorders the DOM",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\section_print_order.spec.js",
+      "duration": 31367,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "dragging the last card back to the top gives it the highest print z",
+      "fullTitle": "PR #27 Section print order on drag (Playwright e2e) dragging the last card back to the top gives it the highest print z",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\section_print_order.spec.js",
+      "duration": 33474,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the manifest is MV3 with an action and page-action rule",
+      "fullTitle": "PR #6 MV3 manifest surface (Playwright e2e) the manifest is MV3 with an action and page-action rule",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manifest_surface.spec.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "the toolbar action boots the enhancer on a character page",
+      "fullTitle": "PR #6 MV3 manifest surface (Playwright e2e) the toolbar action boots the enhancer on a character page",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manifest_surface.spec.js",
+      "duration": 34626,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "reports the handle state per layer, and the fixes hold both ways",
+      "fullTitle": "lock rule — handles are reachable on the unlocked layer, hidden on locked reports the handle state per layer, and the fixes hold both ways",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\lock_handle_visibility.spec.js",
+      "duration": 922,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the four-step consistency walkthrough behaves as documented",
+      "fullTitle": "Manual verification — Phase 3 (IA & token consistency) the four-step consistency walkthrough behaves as documented",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase3.spec.js",
+      "duration": 39107,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "measures whether the border reaches the camera, for BOTH candidate targets",
+      "fullTitle": "DIAG — is the gallery photographing the border, or the tool's own panel? measures whether the border reaches the camera, for BOTH candidate targets",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\zz_border_diag.spec.js",
+      "duration": 213,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    }
+  ],
+  "pending": [
+    {
+      "title": "a2/host arm: real boot mounts the overlay active, then dismisses it (network)",
+      "fullTitle": "BEYOND-18 — activation overlay: reproduction legacy + closure contract a2/host arm: real boot mounts the overlay active, then dismisses it (network)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond18_activation_overlay_repro.spec.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "a2/host arm (mid-boot snapshot): the overlay is ACTIVE while boot work is still running",
+      "fullTitle": "BEYOND-18 — activation overlay: reproduction legacy + closure contract a2/host arm (mid-boot snapshot): the overlay is ACTIVE while boot work is still running",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond18_activation_overlay_repro.spec.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ],
+  "failures": [],
+  "passes": [
+    {
+      "title": "section bar shows only primary actions + ⋮ trigger (secondary actions live in the hidden menu)",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) section bar shows only primary actions + ⋮ trigger (secondary actions live in the hidden menu)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 33792,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "clicking ⋮ on a section opens the context menu with the relocated actions",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) clicking ⋮ on a section opens the context menu with the relocated actions",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30648,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "clicking ⋮ again toggles the section menu closed",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) clicking ⋮ again toggles the section menu closed",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30526,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "clicking outside closes an open section menu",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) clicking outside closes an open section menu",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30916,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Clone Section flow from the menu creates a named clone with its own primary bar (incl. Delete Clone)",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Clone Section flow from the menu creates a named clone with its own primary bar (incl. Delete Clone)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30588,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Delete Clone (visible primary on a clone) removes the clone",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Delete Clone (visible primary on a clone) removes the clone",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30582,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Change Border Style flow from the menu opens the picker and applies the chosen border class",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Change Border Style flow from the menu opens the picker and applies the chosen border class",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30470,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Toggle Compact Mode flow from the menu adds/removes be-compact-mode on the section",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Toggle Compact Mode flow from the menu adds/removes be-compact-mode on the section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30464,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Split Skills flow from the skills section menu splits the skills box into stat sections",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Split Skills flow from the skills section menu splits the skills box into stat sections",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30673,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "shape bar shows only Delete + Rotate + ⋮ (Switch/Clone live in the hidden menu)",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) shape bar shows only Delete + Rotate + ⋮ (Switch/Clone live in the hidden menu)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30508,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "opening the shape ⋮ menu exposes Switch Shape Asset and Clone Shape",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) opening the shape ⋮ menu exposes Switch Shape Asset and Clone Shape",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30463,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Rotate Shape (visible primary) toggles the rotation handle on the shape wrapper",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Rotate Shape (visible primary) toggles the rotation handle on the shape wrapper",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30173,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Switch Shape Asset flow from the menu swaps the shape's asset",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Switch Shape Asset flow from the menu swaps the shape's asset",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30574,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Clone Shape flow from the menu duplicates the shape wrapper",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Clone Shape flow from the menu duplicates the shape wrapper",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30086,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "section and shape use the same ⋮ trigger + menu classes and placement",
+      "fullTitle": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) section and shape use the same ⋮ trigger + menu classes and placement",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\ui_actions_revamp.spec.js",
+      "duration": 30923,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "window.AiBorder is live and its render/read/clear seams resolve on the real sheet",
+      "fullTitle": "BYOK border design — apply round-trip in the real page, zero network window.AiBorder is live and its render/read/clear seams resolve on the real sheet",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_border_roundtrip.spec.js",
+      "duration": 18,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "a clean border from the model renders behind the section content through the arrange flow",
+      "fullTitle": "BYOK border design — apply round-trip in the real page, zero network a clean border from the model renders behind the section content through the arrange flow",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_border_roundtrip.spec.js",
+      "duration": 350,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a hostile SVG from the model is refused by the choke point and leaves no overlay",
+      "fullTitle": "BYOK border design — apply round-trip in the real page, zero network a hostile SVG from the model is refused by the choke point and leaves no overlay",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_border_roundtrip.spec.js",
+      "duration": 202,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a stored borderSvg record is rehydrated through the choke point on layout apply",
+      "fullTitle": "BYOK border design — apply round-trip in the real page, zero network a stored borderSvg record is rehydrated through the choke point on layout apply",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_border_roundtrip.spec.js",
+      "duration": 43,
+      "currentRetry": 0,
+      "speed": "medium",
+      "err": {}
+    },
+    {
+      "title": "a stored record carrying a hostile SVG renders nothing on rehydrate",
+      "fullTitle": "BYOK border design — apply round-trip in the real page, zero network a stored record carrying a hostile SVG renders nothing on rehydrate",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_border_roundtrip.spec.js",
+      "duration": 14,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "path H: a hostile record paints NOTHING under print media, and the positive control paints through the same slot",
+      "fullTitle": "BYOK border design — apply round-trip in the real page, zero network path H: a hostile record paints NOTHING under print media, and the positive control paints through the same slot",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_border_roundtrip.spec.js",
+      "duration": 250,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "cancel on a valid border preview leaves no overlay, no mutation, and no save",
+      "fullTitle": "BYOK border design — apply round-trip in the real page, zero network cancel on a valid border preview leaves no overlay, no mutation, and no save",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_border_roundtrip.spec.js",
+      "duration": 167,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Layer Management panel lists layer rows with Print/Visibility/Edit controls",
+      "fullTitle": "PR #35 Print per layer fixes (Playwright e2e) Layer Management panel lists layer rows with Print/Visibility/Edit controls",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_per_layer.spec.js",
+      "duration": 35055,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "toggling Print Visibility disables the layer on print (data + button + CSS)",
+      "fullTitle": "PR #35 Print per layer fixes (Playwright e2e) toggling Print Visibility disables the layer on print (data + button + CSS)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_per_layer.spec.js",
+      "duration": 31604,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "toggle back re-enables print visibility and clears the print-disabled rule",
+      "fullTitle": "PR #35 Print per layer fixes (Playwright e2e) toggle back re-enables print visibility and clears the print-disabled rule",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_per_layer.spec.js",
+      "duration": 31434,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "toggling layer Visibility hides and restores the layer DOM container",
+      "fullTitle": "PR #35 Print per layer fixes (Playwright e2e) toggling layer Visibility hides and restores the layer DOM container",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_per_layer.spec.js",
+      "duration": 31367,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "locking/unlocking a shape layer flips the Edit control and applies locked styling",
+      "fullTitle": "PR #35 Print per layer fixes (Playwright e2e) locking/unlocking a shape layer flips the Edit control and applies locked styling",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_per_layer.spec.js",
+      "duration": 31000,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "section list mirrors front-to-back order and syncs print z-index (top = highest)",
+      "fullTitle": "PR #35 Print per layer fixes (Playwright e2e) section list mirrors front-to-back order and syncs print z-index (top = highest)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_per_layer.spec.js",
+      "duration": 33683,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "print CSS enforces layer priority (sections 1000 vs shape layers 2000)",
+      "fullTitle": "PR #35 Print per layer fixes (Playwright e2e) print CSS enforces layer priority (sections 1000 vs shape layers 2000)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_per_layer.spec.js",
+      "duration": 30581,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "properties panel shows an empty state until a section is selected",
+      "fullTitle": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) properties panel shows an empty state until a section is selected",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\properties_panel.spec.js",
+      "duration": 32487,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "selecting a section highlights it and fills the panel",
+      "fullTitle": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) selecting a section highlights it and fills the panel",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\properties_panel.spec.js",
+      "duration": 31533,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "font-size slider live-updates the active section",
+      "fullTitle": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) font-size slider live-updates the active section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\properties_panel.spec.js",
+      "duration": 31087,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "activating a different section syncs the slider to its font size",
+      "fullTitle": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) activating a different section syncs the slider to its font size",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\properties_panel.spec.js",
+      "duration": 31908,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "compact-mode toggle toggles be-compact-mode on the active section",
+      "fullTitle": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) compact-mode toggle toggles be-compact-mode on the active section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\properties_panel.spec.js",
+      "duration": 31790,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "border-style button opens the picker and applying updates the section + preview",
+      "fullTitle": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) border-style button opens the picker and applying updates the section + preview",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\properties_panel.spec.js",
+      "duration": 31955,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the Add Shape picker offers a Custom tab",
+      "fullTitle": "PR #31 Upload custom shapes from disk (Playwright e2e) the Add Shape picker offers a Custom tab",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\custom_shapes_upload.spec.js",
+      "duration": 32982,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the Custom tab exposes an Upload from disk action",
+      "fullTitle": "PR #31 Upload custom shapes from disk (Playwright e2e) the Custom tab exposes an Upload from disk action",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\custom_shapes_upload.spec.js",
+      "duration": 31361,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "choosing a local image keeps the picker open, preselects it, and OK places the shape",
+      "fullTitle": "PR #31 Upload custom shapes from disk (Playwright e2e) choosing a local image keeps the picker open, preselects it, and OK places the shape",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\custom_shapes_upload.spec.js",
+      "duration": 31505,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Cancel after upload leaves the sheet untouched (library-only save)",
+      "fullTitle": "PR #31 Upload custom shapes from disk (Playwright e2e) Cancel after upload leaves the sheet untouched (library-only save)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\custom_shapes_upload.spec.js",
+      "duration": 31681,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the uploaded custom shape carries the base64 image as its asset",
+      "fullTitle": "PR #31 Upload custom shapes from disk (Playwright e2e) the uploaded custom shape carries the base64 image as its asset",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\custom_shapes_upload.spec.js",
+      "duration": 31395,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "injected @media print hides the Layer Management panel and selection highlights",
+      "fullTitle": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) injected @media print hides the Layer Management panel and selection highlights",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_styles.spec.js",
+      "duration": 33991,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "print CSS forces full opacity for locked layers and sets layer ordering",
+      "fullTitle": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) print CSS forces full opacity for locked layers and sets layer ordering",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_styles.spec.js",
+      "duration": 30567,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "data-print-z elements get z-index overrides and disabled layers get hide rules",
+      "fullTitle": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) data-print-z elements get z-index overrides and disabled layers get hide rules",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_styles.spec.js",
+      "duration": 31247,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "layout bounds and page separators are computed (updateLayoutBounds / drawPageSeparators)",
+      "fullTitle": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) layout bounds and page separators are computed (updateLayoutBounds / drawPageSeparators)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_styles.spec.js",
+      "duration": 30334,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "tool's own surfaces are hidden in print (panel controls, feedback, separators, overlays)",
+      "fullTitle": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) tool's own surfaces are hidden in print (panel controls, feedback, separators, overlays)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\print_styles.spec.js",
+      "duration": 30319,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the border picker modal is titled Select Section Border",
+      "fullTitle": "PR #15 Border picker (base styles) (Playwright e2e) the border picker modal is titled Select Section Border",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\border_picker_base.spec.js",
+      "duration": 33260,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the base style set is offered (Default/None/Ability/Spikes/Barbarian/Goth)",
+      "fullTitle": "PR #15 Border picker (base styles) (Playwright e2e) the base style set is offered (Default/None/Ability/Spikes/Barbarian/Goth)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\border_picker_base.spec.js",
+      "duration": 30647,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "choosing a style applies its class to the section",
+      "fullTitle": "PR #15 Border picker (base styles) (Playwright e2e) choosing a style applies its class to the section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\border_picker_base.spec.js",
+      "duration": 31052,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "None clears the border classes",
+      "fullTitle": "PR #15 Border picker (base styles) (Playwright e2e) None clears the border classes",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\border_picker_base.spec.js",
+      "duration": 32422,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the sheet enhances with wrapped sections after the selector migration",
+      "fullTitle": "PR #14 DomManager selector refactor — user-visible guarantees (Playwright e2e) the sheet enhances with wrapped sections after the selector migration",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\dom_refactor_guarantees.spec.js",
+      "duration": 34969,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the live Spells node keeps its tab filter (stays interactive)",
+      "fullTitle": "PR #14 DomManager selector refactor — user-visible guarantees (Playwright e2e) the live Spells node keeps its tab filter (stays interactive)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\dom_refactor_guarantees.spec.js",
+      "duration": 30345,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "modal UI stays usable above the cleaned layout (sidebar portal not hidden)",
+      "fullTitle": "PR #14 DomManager selector refactor — user-visible guarantees (Playwright e2e) modal UI stays usable above the cleaned layout (sidebar portal not hidden)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\dom_refactor_guarantees.spec.js",
+      "duration": 30647,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "spell rows expose the extension Details triggers",
+      "fullTitle": "PR #14 DomManager selector refactor — user-visible guarantees (Playwright e2e) spell rows expose the extension Details triggers",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\dom_refactor_guarantees.spec.js",
+      "duration": 30486,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Add Shape creates a floating decorative wrapper on the sheet",
+      "fullTitle": "PR #19 1.3.2 shapes & border-decoration release surface (Playwright e2e) Add Shape creates a floating decorative wrapper on the sheet",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\release_1_3_2.spec.js",
+      "duration": 33855,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "decorative shapes float above sections in z-order",
+      "fullTitle": "PR #19 1.3.2 shapes & border-decoration release surface (Playwright e2e) decorative shapes float above sections in z-order",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\release_1_3_2.spec.js",
+      "duration": 30517,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Save to PC is present and starts a layout download",
+      "fullTitle": "PR #19 1.3.2 shapes & border-decoration release surface (Playwright e2e) Save to PC is present and starts a layout download",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\release_1_3_2.spec.js",
+      "duration": 30696,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the character sheet stays visible after enhancement (site-compat)",
+      "fullTitle": "PR #19 1.3.2 shapes & border-decoration release surface (Playwright e2e) the character sheet stays visible after enhancement (site-compat)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\release_1_3_2.spec.js",
+      "duration": 30022,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "shapes live in a dedicated default shape-layer container",
+      "fullTitle": "PR #30 Shape layer management (Playwright e2e) shapes live in a dedicated default shape-layer container",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_layer_management.spec.js",
+      "duration": 32123,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Add new Layer creates a second shape-layer container that becomes active",
+      "fullTitle": "PR #30 Shape layer management (Playwright e2e) Add new Layer creates a second shape-layer container that becomes active",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_layer_management.spec.js",
+      "duration": 31147,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "adding a shape while the new layer is active places it into that layer",
+      "fullTitle": "PR #30 Shape layer management (Playwright e2e) adding a shape while the new layer is active places it into that layer",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_layer_management.spec.js",
+      "duration": 33093,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "shape-layer rows provide per-layer Print/Visibility/Edit controls",
+      "fullTitle": "PR #30 Shape layer management (Playwright e2e) shape-layer rows provide per-layer Print/Visibility/Edit controls",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_layer_management.spec.js",
+      "duration": 30446,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a1-legacy/page arm: the production script list carries the activation-overlay module",
+      "fullTitle": "BEYOND-18 — activation overlay: reproduction legacy + closure contract a1-legacy/page arm: the production script list carries the activation-overlay module",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond18_activation_overlay_repro.spec.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "sections carry a unified .be-section-actions container with the trigger",
+      "fullTitle": "PR #13 Reset to Default + unified section actions (Playwright e2e) sections carry a unified .be-section-actions container with the trigger",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\merge_reset_default.spec.js",
+      "duration": 34782,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the control panel exposes Reset to Default",
+      "fullTitle": "PR #13 Reset to Default + unified section actions (Playwright e2e) the control panel exposes Reset to Default",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\merge_reset_default.spec.js",
+      "duration": 30554,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Reset to Default rebuilds a clean wrapped layout",
+      "fullTitle": "PR #13 Reset to Default + unified section actions (Playwright e2e) Reset to Default rebuilds a clean wrapped layout",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\merge_reset_default.spec.js",
+      "duration": 37995,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "top-of-list card carries the highest print z (front-to-back mirror)",
+      "fullTitle": "PR #27 Section print order on drag (Playwright e2e) top-of-list card carries the highest print z (front-to-back mirror)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\section_print_order.spec.js",
+      "duration": 35786,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "dragging the top card to the bottom lowers its print z and reorders the DOM",
+      "fullTitle": "PR #27 Section print order on drag (Playwright e2e) dragging the top card to the bottom lowers its print z and reorders the DOM",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\section_print_order.spec.js",
+      "duration": 31367,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "dragging the last card back to the top gives it the highest print z",
+      "fullTitle": "PR #27 Section print order on drag (Playwright e2e) dragging the last card back to the top gives it the highest print z",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\section_print_order.spec.js",
+      "duration": 33474,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the manifest is MV3 with an action and page-action rule",
+      "fullTitle": "PR #6 MV3 manifest surface (Playwright e2e) the manifest is MV3 with an action and page-action rule",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manifest_surface.spec.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "the toolbar action boots the enhancer on a character page",
+      "fullTitle": "PR #6 MV3 manifest surface (Playwright e2e) the toolbar action boots the enhancer on a character page",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manifest_surface.spec.js",
+      "duration": 34626,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "reports the handle state per layer, and the fixes hold both ways",
+      "fullTitle": "lock rule — handles are reachable on the unlocked layer, hidden on locked reports the handle state per layer, and the fixes hold both ways",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\lock_handle_visibility.spec.js",
+      "duration": 922,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the four-step consistency walkthrough behaves as documented",
+      "fullTitle": "Manual verification — Phase 3 (IA & token consistency) the four-step consistency walkthrough behaves as documented",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase3.spec.js",
+      "duration": 39107,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "measures whether the border reaches the camera, for BOTH candidate targets",
+      "fullTitle": "DIAG — is the gallery photographing the border, or the tool's own panel? measures whether the border reaches the camera, for BOTH candidate targets",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\zz_border_diag.spec.js",
+      "duration": 213,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    }
+  ]
+}

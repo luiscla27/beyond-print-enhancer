@@ -1,0 +1,31 @@
+M-12 / BEYOND-12 is delivered to integration-ready state. Six local commits on `beyond12_settings_export`, nothing pushed.
+
+## What the issue actually was
+
+BEYOND-12's product code already shipped (tray Export/Import Settings, `collectSettingsBundle` → `validateSettingsBundle` → `applySettingsBundle`, 6 browser cases). Checking the card's criterion 3 — *"Exported JSON includes all user customizations"* — against that code found **one measurably false claim**: the bundle carried five customizations and **not** the `be.ui` appearance record (BEYOND-11's High Contrast choice). Export on one machine, import on another, and the contrast choice was silently reset.
+
+## The fix (deliberation B, recorded in `deliberation/`)
+
+- `uiPreferences` added as a **6th, optional** bundle member read through the product's own seam (`window.UiPreferences.raw`), not a second reader of `be.ui`.
+- `hcPrefRawRead` is deliberately **not** `hcPrefRead`: an export must record the *stored* choice, or "never chose" (which inherits `prefers-contrast: more`) becomes a durable choice on import.
+- Import applies it **only when the bundle records one**, and writes+paints through the toggle's own path (`write` → `apply`, awaited), so an import cannot create a state a click never would.
+- `SETTINGS_BUNDLE_VERSION` stays `"1.0"` — the validator refuses any version ≠ current, so a bump would invalidate every file a user already exported. Rationale written at the validator; candidate D (bump) is in the ledger as rejected.
+
+## Measured
+
+| Command | Result |
+|---|---|
+| `npx mocha test/browser_e2e/settings_export_import.spec.js --timeout 900000` | **6/6 passing** |
+| `npx mocha test/unit/persistence.test.js` | **34/34** (+3 new) |
+| `npm run lint` | **0 violations** |
+| full suite vs base | **2239 / 7 pending / 30 failing** vs base **2235 / 7 / 31** — set diff = base minus one flaky 2000 ms timeout → **0 new failures** |
+| `tools/fleet_budget_watch.js --self-test` | **19/19** (with negative controls: 79 % soft GREEN, 80 % YELLOW, 100 % hard RED, missing `used` = UNKNOWN, GREEN log writes **no** handoff) |
+
+Also: 7 JSONL lines in `temp/fleet/fleet_progress.jsonl` (mirrored at the worktree root), YELLOW/RED handoffs generated (exit 2 / exit 3) in `prompts/`, `verification.md` + `final_report.md` written, `plan.md`/`tracks.md`/`metadata.json` flipped with the measured dispositions.
+
+## Two deviations, stated not smoothed
+
+1. **No external Builder fleet was spawned** — the prior external-Manager attempt left an empty `.out`, so the Manager executed the per-AC units itself. Manager AC-3 = **PARTIAL** (the log half is met).
+2. **`npm test` is not green on this branch** — 30 failures, all pre-existing at base and out of this track's scope; the honest claim is *zero delta with a characterised baseline*.
+
+One in-session regression was caught and fixed by a gate, not by me guessing: `window.UiPreferences` pushed the export-surface audit to 173 where `dead_exports.test.js` held 172 (bumped with the annotation that file demands), and my first `eslint.config.js` block disabled `no-console` for `conductor/**`, which `ac5_consolidation_guard.test.js` refuses — the tool now writes through `process.stdout`/`stderr` instead, and that gate passes 10/10.

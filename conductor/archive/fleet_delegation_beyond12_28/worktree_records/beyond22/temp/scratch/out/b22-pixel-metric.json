@@ -1,0 +1,122 @@
+[
+  {
+    "state": "default",
+    "chain": "hue-rotate(0deg) contrast(100%) saturate(100%) grayscale(100%) sepia(0%)",
+    "full": {
+      "pixels": 921600,
+      "meanSpread": 14.536,
+      "meanSat": 7.268
+    },
+    "right": {
+      "pixels": 630000,
+      "meanSpread": 12.108,
+      "meanSat": 6.054
+    },
+    "band": {
+      "pixels": 336000,
+      "meanSpread": 6.561,
+      "meanSat": 3.28
+    },
+    "sheetMid": {
+      "pixels": 291200,
+      "meanSpread": 4.856,
+      "meanSat": 2.428
+    }
+  },
+  {
+    "state": "grey0",
+    "chain": "none",
+    "full": {
+      "pixels": 921600,
+      "meanSpread": 26.66,
+      "meanSat": 13.33
+    },
+    "right": {
+      "pixels": 630000,
+      "meanSpread": 28.59,
+      "meanSat": 14.295
+    },
+    "band": {
+      "pixels": 336000,
+      "meanSpread": 30.875,
+      "meanSat": 15.438
+    },
+    "sheetMid": {
+      "pixels": 291200,
+      "meanSpread": 33.087,
+      "meanSat": 16.543
+    }
+  },
+  {
+    "state": "grey40",
+    "chain": "hue-rotate(0deg) contrast(100%) saturate(100%) grayscale(40%) sepia(0%)",
+    "full": {
+      "pixels": 921600,
+      "meanSpread": 19.734,
+      "meanSat": 9.867
+    },
+    "right": {
+      "pixels": 630000,
+      "meanSpread": 19.249,
+      "meanSat": 9.625
+    },
+    "band": {
+      "pixels": 336000,
+      "meanSpread": 17.216,
+      "meanSat": 8.608
+    },
+    "sheetMid": {
+      "pixels": 291200,
+      "meanSpread": 16.931,
+      "meanSat": 8.465
+    }
+  },
+  {
+    "state": "grey100",
+    "chain": "hue-rotate(0deg) contrast(100%) saturate(100%) grayscale(100%) sepia(0%)",
+    "full": {
+      "pixels": 921600,
+      "meanSpread": 14.536,
+      "meanSat": 7.268
+    },
+    "right": {
+      "pixels": 630000,
+      "meanSpread": 12.108,
+      "meanSat": 6.054
+    },
+    "band": {
+      "pixels": 336000,
+      "meanSpread": 6.561,
+      "meanSat": 3.28
+    },
+    "sheetMid": {
+      "pixels": 291200,
+      "meanSpread": 4.856,
+      "meanSat": 2.428
+    }
+  },
+  {
+    "state": "sepia80",
+    "chain": "hue-rotate(0deg) contrast(100%) saturate(100%) grayscale(0%) sepia(80%)",
+    "full": {
+      "pixels": 921600,
+      "meanSpread": 20.029,
+      "meanSat": 10.015
+    },
+    "right": {
+      "pixels": 630000,
+      "meanSpread": 19.587,
+      "meanSat": 9.794
+    },
+    "band": {
+      "pixels": 336000,
+      "meanSpread": 17.842,
+      "meanSat": 8.921
+    },
+    "sheetMid": {
+      "pixels": 291200,
+      "meanSpread": 17.752,
+      "meanSat": 8.876
+    }
+  }
+]

@@ -1,0 +1,2969 @@
+{
+  "schema": 1,
+  "runner": "scripts/browser_gate.js",
+  "started_at": "2026-11-08T17:39:45.873Z",
+  "mode": "sharded:4",
+  "collection": {
+    "status": "ok",
+    "marker": null,
+    "spec_files_expected": 89,
+    "spec_files_collected": 89,
+    "tests_expected": 458,
+    "tests_collected": 458,
+    "missing": [],
+    "unexpected": [],
+    "count_mismatch": [],
+    "spec_files": [
+      "absolute_positioning.spec.js",
+      "action_menu_registration.spec.js",
+      "affordance_drag_hover_shadows.spec.js",
+      "beyond18_activation_overlay_capture.spec.js",
+      "beyond18_activation_overlay_repro.spec.js",
+      "beyond21_print_path_e2e.spec.js",
+      "border_picker_base.spec.js",
+      "border_render_refine.spec.js",
+      "byok_arrange_roundtrip.spec.js",
+      "byok_border_gallery.spec.js",
+      "byok_border_roundtrip.spec.js",
+      "byok_relay.spec.js",
+      "byok_settings_persistence.spec.js",
+      "byok_settings_persistence_types.spec.js",
+      "byok_settings_storage.spec.js",
+      "byok_settings_visual_capture.spec.js",
+      "character_name_templates.spec.js",
+      "clone_polish.spec.js",
+      "color_picker.spec.js",
+      "content_extraction.spec.js",
+      "custom_shapes_upload.spec.js",
+      "custom_templates_visual_capture.spec.js",
+      "destructive_recovery_visual_capture.spec.js",
+      "dom_refactor_guarantees.spec.js",
+      "drag_glow_layers.spec.js",
+      "drag_ux_visual_capture.spec.js",
+      "encoding_classify.spec.js",
+      "feedback_visual_capture.spec.js",
+      "first_run_card_verify.spec.js",
+      "funding_placement_verify.spec.js",
+      "help_surface_verify.spec.js",
+      "high_contrast_accessibility.spec.js",
+      "icons_privacy_surface.spec.js",
+      "layer_delete_constraints.spec.js",
+      "layer_print_visibility.spec.js",
+      "layer_reorder_keyboard.spec.js",
+      "lock_handle_visibility.spec.js",
+      "manifest_surface.spec.js",
+      "manual_verification_phase0.spec.js",
+      "manual_verification_phase1.spec.js",
+      "manual_verification_phase2.spec.js",
+      "manual_verification_phase3.spec.js",
+      "manual_verification_phase4.spec.js",
+      "merge_reset_default.spec.js",
+      "modal_primitive_visual_capture.spec.js",
+      "ornament_symmetry_visual_capture.spec.js",
+      "ornaments_borders.spec.js",
+      "panel_measure.spec.js",
+      "persistence_panel.spec.js",
+      "picker_ux_visual_capture.spec.js",
+      "portrait_layout.spec.js",
+      "premade_templates.spec.js",
+      "print_filter_identity_probe.spec.js",
+      "print_output_audit.spec.js",
+      "print_per_layer.spec.js",
+      "print_settings_verify.spec.js",
+      "print_styles.spec.js",
+      "properties_panel.spec.js",
+      "quick_switch_print.spec.js",
+      "recovery_depth_verify.spec.js",
+      "reducible_panel_verify.spec.js",
+      "refusal_copy_verify.spec.js",
+      "release_1_3_2.spec.js",
+      "release_1_4_0.spec.js",
+      "responsive_scaling.spec.js",
+      "rotation_picker.spec.js",
+      "section_cloning.spec.js",
+      "section_print_order.spec.js",
+      "selection_visual_capture.spec.js",
+      "settings_export_import.spec.js",
+      "shape_decoration.spec.js",
+      "shape_layer_management.spec.js",
+      "shape_layer_ps_visual_capture.spec.js",
+      "shapes_core.spec.js",
+      "shapes_mode_layers.spec.js",
+      "sheet_autoscroll.spec.js",
+      "skill_splitter.spec.js",
+      "spell_detail_sections.spec.js",
+      "state_feedback_ai_arrange.spec.js",
+      "state_feedback_ai_borders.spec.js",
+      "state_feedback_save_to_browser.spec.js",
+      "svg_removal_styling.spec.js",
+      "turn_off_verify.spec.js",
+      "ui_actions_revamp.spec.js",
+      "ui_ux_audit_visual_capture.spec.js",
+      "undo_stack_class_verification.spec.js",
+      "undo_stack_visual_capture.spec.js",
+      "webp_assets.spec.js",
+      "zz_border_diag.spec.js"
+    ]
+  },
+  "pending": {
+    "status": "mismatch",
+    "count": 167,
+    "expected": 161,
+    "by_spec_diff": [
+      {
+        "file": "beyond18_activation_overlay_repro.spec.js",
+        "expected": 0,
+        "actual": 2
+      },
+      {
+        "file": "affordance_drag_hover_shadows.spec.js",
+        "expected": 0,
+        "actual": 2
+      },
+      {
+        "file": "beyond18_activation_overlay_capture.spec.js",
+        "expected": 0,
+        "actual": 2
+      }
+    ],
+    "cause_map": {
+      "byok_border_gallery.spec.js": 66,
+      "byok_settings_visual_capture.spec.js": 1,
+      "custom_templates_visual_capture.spec.js": 6,
+      "destructive_recovery_visual_capture.spec.js": 1,
+      "drag_ux_visual_capture.spec.js": 10,
+      "encoding_classify.spec.js": 3,
+      "feedback_visual_capture.spec.js": 2,
+      "first_run_card_verify.spec.js": 4,
+      "funding_placement_verify.spec.js": 3,
+      "help_surface_verify.spec.js": 3,
+      "modal_primitive_visual_capture.spec.js": 1,
+      "ornament_symmetry_visual_capture.spec.js": 2,
+      "panel_measure.spec.js": 1,
+      "picker_ux_visual_capture.spec.js": 18,
+      "print_filter_identity_probe.spec.js": 4,
+      "print_output_audit.spec.js": 5,
+      "print_settings_verify.spec.js": 3,
+      "recovery_depth_verify.spec.js": 4,
+      "reducible_panel_verify.spec.js": 4,
+      "refusal_copy_verify.spec.js": 2,
+      "selection_visual_capture.spec.js": 3,
+      "shape_layer_ps_visual_capture.spec.js": 7,
+      "turn_off_verify.spec.js": 3,
+      "ui_ux_audit_visual_capture.spec.js": 4,
+      "undo_stack_visual_capture.spec.js": 1
+    }
+  },
+  "execution": {
+    "status": "fail",
+    "passes": 287,
+    "failures": 4,
+    "pending": 167,
+    "tests": 458,
+    "failures_named": [
+      {
+        "spec": "manual_verification_phase0.spec.js",
+        "case": "Manual verification — Phase 0 (scaffold, gate, audit, baselines) walks the Phase-0 checkpoint: artifacts, baseline, audit re-read, blast radius, scaffold",
+        "error": "ENOENT: no such file or directory, open 'C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\vendor\\conductor\\archive\\selection_model_ia_20260910\\muse_review_1.md'"
+      },
+      {
+        "spec": "affordance_drag_hover_shadows.spec.js",
+        "case": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) the print sheet never shows the handle, the action bars, or the panel",
+        "error": "a hovered active-layer section to check on paper"
+      },
+      {
+        "spec": "drag_glow_layers.spec.js",
+        "case": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) hover and active glow highlight styles are injected (and print strips them)",
+        "error": "the handle exists to be revealed"
+      },
+      {
+        "spec": "manual_verification_phase4.spec.js",
+        "case": "Manual verification — Phase 4 (docs, issue, release, close-out) walks the Phase-4 checkpoint: issue, docs, version, archive, guard",
+        "error": "the parent issue was archived (a closed issue must not stay in temp/issues/)"
+      }
+    ],
+    "pending_mismatch": [
+      {
+        "file": "beyond18_activation_overlay_repro.spec.js",
+        "expected": 0,
+        "actual": 2
+      },
+      {
+        "file": "affordance_drag_hover_shadows.spec.js",
+        "expected": 0,
+        "actual": 2
+      },
+      {
+        "file": "beyond18_activation_overlay_capture.spec.js",
+        "expected": 0,
+        "actual": 2
+      }
+    ]
+  },
+  "host_canary": {
+    "boot_tolerated": 0
+  },
+  "contention": null,
+  "exit_code": 1,
+  "green": false,
+  "execution_coverage": {
+    "collected_tests": 458,
+    "executed_tests": 458,
+    "accounted_tests": 458,
+    "shards": 4,
+    "shards_empty": 0,
+    "status": "ok"
+  },
+  "cases": [
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) section bar shows only primary actions + ⋮ trigger (secondary actions live in the hidden menu)",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 33792
+    },
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) clicking ⋮ on a section opens the context menu with the relocated actions",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 30648
+    },
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) clicking ⋮ again toggles the section menu closed",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 30526
+    },
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) clicking outside closes an open section menu",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 30916
+    },
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Clone Section flow from the menu creates a named clone with its own primary bar (incl. Delete Clone)",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 30588
+    },
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Delete Clone (visible primary on a clone) removes the clone",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 30582
+    },
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Change Border Style flow from the menu opens the picker and applies the chosen border class",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 30470
+    },
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Toggle Compact Mode flow from the menu adds/removes be-compact-mode on the section",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 30464
+    },
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Split Skills flow from the skills section menu splits the skills box into stat sections",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 30673
+    },
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) shape bar shows only Delete + Rotate + ⋮ (Switch/Clone live in the hidden menu)",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 30508
+    },
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) opening the shape ⋮ menu exposes Switch Shape Asset and Clone Shape",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 30463
+    },
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Rotate Shape (visible primary) toggles the rotation handle on the shape wrapper",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 30173
+    },
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Switch Shape Asset flow from the menu swaps the shape's asset",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 30574
+    },
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) Clone Shape flow from the menu duplicates the shape wrapper",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 30086
+    },
+    {
+      "title": "PR #38 UI revamp — section/shape actions context menu (Playwright e2e) section and shape use the same ⋮ trigger + menu classes and placement",
+      "file": "ui_actions_revamp.spec.js",
+      "status": "pass",
+      "duration_ms": 30923
+    },
+    {
+      "title": "BYOK border design — apply round-trip in the real page, zero network window.AiBorder is live and its render/read/clear seams resolve on the real sheet",
+      "file": "byok_border_roundtrip.spec.js",
+      "status": "pass",
+      "duration_ms": 18
+    },
+    {
+      "title": "BYOK border design — apply round-trip in the real page, zero network a clean border from the model renders behind the section content through the arrange flow",
+      "file": "byok_border_roundtrip.spec.js",
+      "status": "pass",
+      "duration_ms": 350
+    },
+    {
+      "title": "BYOK border design — apply round-trip in the real page, zero network a hostile SVG from the model is refused by the choke point and leaves no overlay",
+      "file": "byok_border_roundtrip.spec.js",
+      "status": "pass",
+      "duration_ms": 202
+    },
+    {
+      "title": "BYOK border design — apply round-trip in the real page, zero network a stored borderSvg record is rehydrated through the choke point on layout apply",
+      "file": "byok_border_roundtrip.spec.js",
+      "status": "pass",
+      "duration_ms": 43
+    },
+    {
+      "title": "BYOK border design — apply round-trip in the real page, zero network a stored record carrying a hostile SVG renders nothing on rehydrate",
+      "file": "byok_border_roundtrip.spec.js",
+      "status": "pass",
+      "duration_ms": 14
+    },
+    {
+      "title": "BYOK border design — apply round-trip in the real page, zero network path H: a hostile record paints NOTHING under print media, and the positive control paints through the same slot",
+      "file": "byok_border_roundtrip.spec.js",
+      "status": "pass",
+      "duration_ms": 250
+    },
+    {
+      "title": "BYOK border design — apply round-trip in the real page, zero network cancel on a valid border preview leaves no overlay, no mutation, and no save",
+      "file": "byok_border_roundtrip.spec.js",
+      "status": "pass",
+      "duration_ms": 167
+    },
+    {
+      "title": "PR #35 Print per layer fixes (Playwright e2e) Layer Management panel lists layer rows with Print/Visibility/Edit controls",
+      "file": "print_per_layer.spec.js",
+      "status": "pass",
+      "duration_ms": 35055
+    },
+    {
+      "title": "PR #35 Print per layer fixes (Playwright e2e) toggling Print Visibility disables the layer on print (data + button + CSS)",
+      "file": "print_per_layer.spec.js",
+      "status": "pass",
+      "duration_ms": 31604
+    },
+    {
+      "title": "PR #35 Print per layer fixes (Playwright e2e) toggle back re-enables print visibility and clears the print-disabled rule",
+      "file": "print_per_layer.spec.js",
+      "status": "pass",
+      "duration_ms": 31434
+    },
+    {
+      "title": "PR #35 Print per layer fixes (Playwright e2e) toggling layer Visibility hides and restores the layer DOM container",
+      "file": "print_per_layer.spec.js",
+      "status": "pass",
+      "duration_ms": 31367
+    },
+    {
+      "title": "PR #35 Print per layer fixes (Playwright e2e) locking/unlocking a shape layer flips the Edit control and applies locked styling",
+      "file": "print_per_layer.spec.js",
+      "status": "pass",
+      "duration_ms": 31000
+    },
+    {
+      "title": "PR #35 Print per layer fixes (Playwright e2e) section list mirrors front-to-back order and syncs print z-index (top = highest)",
+      "file": "print_per_layer.spec.js",
+      "status": "pass",
+      "duration_ms": 33683
+    },
+    {
+      "title": "PR #35 Print per layer fixes (Playwright e2e) print CSS enforces layer priority (sections 1000 vs shape layers 2000)",
+      "file": "print_per_layer.spec.js",
+      "status": "pass",
+      "duration_ms": 30581
+    },
+    {
+      "title": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) properties panel shows an empty state until a section is selected",
+      "file": "properties_panel.spec.js",
+      "status": "pass",
+      "duration_ms": 32487
+    },
+    {
+      "title": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) selecting a section highlights it and fills the panel",
+      "file": "properties_panel.spec.js",
+      "status": "pass",
+      "duration_ms": 31533
+    },
+    {
+      "title": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) font-size slider live-updates the active section",
+      "file": "properties_panel.spec.js",
+      "status": "pass",
+      "duration_ms": 31087
+    },
+    {
+      "title": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) activating a different section syncs the slider to its font size",
+      "file": "properties_panel.spec.js",
+      "status": "pass",
+      "duration_ms": 31908
+    },
+    {
+      "title": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) compact-mode toggle toggles be-compact-mode on the active section",
+      "file": "properties_panel.spec.js",
+      "status": "pass",
+      "duration_ms": 31790
+    },
+    {
+      "title": "PR #34 Properties panel (Font size / Compact / Border) (Playwright e2e) border-style button opens the picker and applying updates the section + preview",
+      "file": "properties_panel.spec.js",
+      "status": "pass",
+      "duration_ms": 31955
+    },
+    {
+      "title": "PR #31 Upload custom shapes from disk (Playwright e2e) the Add Shape picker offers a Custom tab",
+      "file": "custom_shapes_upload.spec.js",
+      "status": "pass",
+      "duration_ms": 32982
+    },
+    {
+      "title": "PR #31 Upload custom shapes from disk (Playwright e2e) the Custom tab exposes an Upload from disk action",
+      "file": "custom_shapes_upload.spec.js",
+      "status": "pass",
+      "duration_ms": 31361
+    },
+    {
+      "title": "PR #31 Upload custom shapes from disk (Playwright e2e) choosing a local image keeps the picker open, preselects it, and OK places the shape",
+      "file": "custom_shapes_upload.spec.js",
+      "status": "pass",
+      "duration_ms": 31505
+    },
+    {
+      "title": "PR #31 Upload custom shapes from disk (Playwright e2e) Cancel after upload leaves the sheet untouched (library-only save)",
+      "file": "custom_shapes_upload.spec.js",
+      "status": "pass",
+      "duration_ms": 31681
+    },
+    {
+      "title": "PR #31 Upload custom shapes from disk (Playwright e2e) the uploaded custom shape carries the base64 image as its asset",
+      "file": "custom_shapes_upload.spec.js",
+      "status": "pass",
+      "duration_ms": 31395
+    },
+    {
+      "title": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) injected @media print hides the Layer Management panel and selection highlights",
+      "file": "print_styles.spec.js",
+      "status": "pass",
+      "duration_ms": 33991
+    },
+    {
+      "title": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) print CSS forces full opacity for locked layers and sets layer ordering",
+      "file": "print_styles.spec.js",
+      "status": "pass",
+      "duration_ms": 30567
+    },
+    {
+      "title": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) data-print-z elements get z-index overrides and disabled layers get hide rules",
+      "file": "print_styles.spec.js",
+      "status": "pass",
+      "duration_ms": 31247
+    },
+    {
+      "title": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) layout bounds and page separators are computed (updateLayoutBounds / drawPageSeparators)",
+      "file": "print_styles.spec.js",
+      "status": "pass",
+      "duration_ms": 30334
+    },
+    {
+      "title": "feature_06_print_styles — Print CSS + Layout Bounds (Playwright e2e) tool's own surfaces are hidden in print (panel controls, feedback, separators, overlays)",
+      "file": "print_styles.spec.js",
+      "status": "pass",
+      "duration_ms": 30319
+    },
+    {
+      "title": "PR #15 Border picker (base styles) (Playwright e2e) the border picker modal is titled Select Section Border",
+      "file": "border_picker_base.spec.js",
+      "status": "pass",
+      "duration_ms": 33260
+    },
+    {
+      "title": "PR #15 Border picker (base styles) (Playwright e2e) the base style set is offered (Default/None/Ability/Spikes/Barbarian/Goth)",
+      "file": "border_picker_base.spec.js",
+      "status": "pass",
+      "duration_ms": 30647
+    },
+    {
+      "title": "PR #15 Border picker (base styles) (Playwright e2e) choosing a style applies its class to the section",
+      "file": "border_picker_base.spec.js",
+      "status": "pass",
+      "duration_ms": 31052
+    },
+    {
+      "title": "PR #15 Border picker (base styles) (Playwright e2e) None clears the border classes",
+      "file": "border_picker_base.spec.js",
+      "status": "pass",
+      "duration_ms": 32422
+    },
+    {
+      "title": "PR #14 DomManager selector refactor — user-visible guarantees (Playwright e2e) the sheet enhances with wrapped sections after the selector migration",
+      "file": "dom_refactor_guarantees.spec.js",
+      "status": "pass",
+      "duration_ms": 34969
+    },
+    {
+      "title": "PR #14 DomManager selector refactor — user-visible guarantees (Playwright e2e) the live Spells node keeps its tab filter (stays interactive)",
+      "file": "dom_refactor_guarantees.spec.js",
+      "status": "pass",
+      "duration_ms": 30345
+    },
+    {
+      "title": "PR #14 DomManager selector refactor — user-visible guarantees (Playwright e2e) modal UI stays usable above the cleaned layout (sidebar portal not hidden)",
+      "file": "dom_refactor_guarantees.spec.js",
+      "status": "pass",
+      "duration_ms": 30647
+    },
+    {
+      "title": "PR #14 DomManager selector refactor — user-visible guarantees (Playwright e2e) spell rows expose the extension Details triggers",
+      "file": "dom_refactor_guarantees.spec.js",
+      "status": "pass",
+      "duration_ms": 30486
+    },
+    {
+      "title": "PR #19 1.3.2 shapes & border-decoration release surface (Playwright e2e) Add Shape creates a floating decorative wrapper on the sheet",
+      "file": "release_1_3_2.spec.js",
+      "status": "pass",
+      "duration_ms": 33855
+    },
+    {
+      "title": "PR #19 1.3.2 shapes & border-decoration release surface (Playwright e2e) decorative shapes float above sections in z-order",
+      "file": "release_1_3_2.spec.js",
+      "status": "pass",
+      "duration_ms": 30517
+    },
+    {
+      "title": "PR #19 1.3.2 shapes & border-decoration release surface (Playwright e2e) Save to PC is present and starts a layout download",
+      "file": "release_1_3_2.spec.js",
+      "status": "pass",
+      "duration_ms": 30696
+    },
+    {
+      "title": "PR #19 1.3.2 shapes & border-decoration release surface (Playwright e2e) the character sheet stays visible after enhancement (site-compat)",
+      "file": "release_1_3_2.spec.js",
+      "status": "pass",
+      "duration_ms": 30022
+    },
+    {
+      "title": "PR #30 Shape layer management (Playwright e2e) shapes live in a dedicated default shape-layer container",
+      "file": "shape_layer_management.spec.js",
+      "status": "pass",
+      "duration_ms": 32123
+    },
+    {
+      "title": "PR #30 Shape layer management (Playwright e2e) Add new Layer creates a second shape-layer container that becomes active",
+      "file": "shape_layer_management.spec.js",
+      "status": "pass",
+      "duration_ms": 31147
+    },
+    {
+      "title": "PR #30 Shape layer management (Playwright e2e) adding a shape while the new layer is active places it into that layer",
+      "file": "shape_layer_management.spec.js",
+      "status": "pass",
+      "duration_ms": 33093
+    },
+    {
+      "title": "PR #30 Shape layer management (Playwright e2e) shape-layer rows provide per-layer Print/Visibility/Edit controls",
+      "file": "shape_layer_management.spec.js",
+      "status": "pass",
+      "duration_ms": 30446
+    },
+    {
+      "title": "BEYOND-18 — activation overlay: reproduction legacy + closure contract a1-legacy/page arm: the production script list carries the activation-overlay module",
+      "file": "beyond18_activation_overlay_repro.spec.js",
+      "status": "pass",
+      "duration_ms": 0
+    },
+    {
+      "title": "BEYOND-18 — activation overlay: reproduction legacy + closure contract a2/host arm: real boot mounts the overlay active, then dismisses it (network)",
+      "file": "beyond18_activation_overlay_repro.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BEYOND-18 — activation overlay: reproduction legacy + closure contract a2/host arm (mid-boot snapshot): the overlay is ACTIVE while boot work is still running",
+      "file": "beyond18_activation_overlay_repro.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "PR #13 Reset to Default + unified section actions (Playwright e2e) sections carry a unified .be-section-actions container with the trigger",
+      "file": "merge_reset_default.spec.js",
+      "status": "pass",
+      "duration_ms": 34782
+    },
+    {
+      "title": "PR #13 Reset to Default + unified section actions (Playwright e2e) the control panel exposes Reset to Default",
+      "file": "merge_reset_default.spec.js",
+      "status": "pass",
+      "duration_ms": 30554
+    },
+    {
+      "title": "PR #13 Reset to Default + unified section actions (Playwright e2e) Reset to Default rebuilds a clean wrapped layout",
+      "file": "merge_reset_default.spec.js",
+      "status": "pass",
+      "duration_ms": 37995
+    },
+    {
+      "title": "PR #27 Section print order on drag (Playwright e2e) top-of-list card carries the highest print z (front-to-back mirror)",
+      "file": "section_print_order.spec.js",
+      "status": "pass",
+      "duration_ms": 35786
+    },
+    {
+      "title": "PR #27 Section print order on drag (Playwright e2e) dragging the top card to the bottom lowers its print z and reorders the DOM",
+      "file": "section_print_order.spec.js",
+      "status": "pass",
+      "duration_ms": 31367
+    },
+    {
+      "title": "PR #27 Section print order on drag (Playwright e2e) dragging the last card back to the top gives it the highest print z",
+      "file": "section_print_order.spec.js",
+      "status": "pass",
+      "duration_ms": 33474
+    },
+    {
+      "title": "PR #6 MV3 manifest surface (Playwright e2e) the manifest is MV3 with an action and page-action rule",
+      "file": "manifest_surface.spec.js",
+      "status": "pass",
+      "duration_ms": 0
+    },
+    {
+      "title": "PR #6 MV3 manifest surface (Playwright e2e) the toolbar action boots the enhancer on a character page",
+      "file": "manifest_surface.spec.js",
+      "status": "pass",
+      "duration_ms": 34626
+    },
+    {
+      "title": "lock rule — handles are reachable on the unlocked layer, hidden on locked reports the handle state per layer, and the fixes hold both ways",
+      "file": "lock_handle_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 922
+    },
+    {
+      "title": "Manual verification — Phase 3 (IA & token consistency) the four-step consistency walkthrough behaves as documented",
+      "file": "manual_verification_phase3.spec.js",
+      "status": "pass",
+      "duration_ms": 39107
+    },
+    {
+      "title": "DIAG — is the gallery photographing the border, or the tool's own panel? measures whether the border reaches the camera, for BOTH candidate targets",
+      "file": "zz_border_diag.spec.js",
+      "status": "pass",
+      "duration_ms": 213
+    },
+    {
+      "title": "AC-5 — the BYOK relay's three named refusals, in a real browser (byok_ai_layout_20260915 Phase 3) the manifest hosts the provider origins the relay can dial — and nothing else",
+      "file": "byok_relay.spec.js",
+      "status": "pass",
+      "duration_ms": 13
+    },
+    {
+      "title": "AC-5 — the BYOK relay's three named refusals, in a real browser (byok_ai_layout_20260915 Phase 3) no_sender_check_inheritance: the page's MAIN world cannot reach the handler at all",
+      "file": "byok_relay.spec.js",
+      "status": "pass",
+      "duration_ms": 3
+    },
+    {
+      "title": "AC-5 — the BYOK relay's three named refusals, in a real browser (byok_ai_layout_20260915 Phase 3) no_sender_check_inheritance: a message from the extension's OWN context never reaches the handler",
+      "file": "byok_relay.spec.js",
+      "status": "pass",
+      "duration_ms": 7
+    },
+    {
+      "title": "AC-5 — the BYOK relay's three named refusals, in a real browser (byok_ai_layout_20260915 Phase 3) no_sender_check_inheritance: extension identity ALONE is refused (sender_origin)",
+      "file": "byok_relay.spec.js",
+      "status": "pass",
+      "duration_ms": 3
+    },
+    {
+      "title": "AC-5 — the BYOK relay's three named refusals, in a real browser (byok_ai_layout_20260915 Phase 3) no_sender_check_inheritance: the content-script world IS the only accepted sender",
+      "file": "byok_relay.spec.js",
+      "status": "pass",
+      "duration_ms": 11
+    },
+    {
+      "title": "AC-5 — the BYOK relay's three named refusals, in a real browser (byok_ai_layout_20260915 Phase 3) provider_origin_lock: a stored baseUrl naming an unhosted origin is never dialed",
+      "file": "byok_relay.spec.js",
+      "status": "pass",
+      "duration_ms": 12
+    },
+    {
+      "title": "AC-5 — the BYOK relay's three named refusals, in a real browser (byok_ai_layout_20260915 Phase 3) provider_origin_lock: the lock's own predicate accepts the published pair and refuses the rest",
+      "file": "byok_relay.spec.js",
+      "status": "pass",
+      "duration_ms": 1
+    },
+    {
+      "title": "AC-5 — the BYOK relay's three named refusals, in a real browser (byok_ai_layout_20260915 Phase 3) provider_origin_lock: an EMPTY compatible allow-list means no third-party host is dialable",
+      "file": "byok_relay.spec.js",
+      "status": "pass",
+      "duration_ms": 4
+    },
+    {
+      "title": "AC-5 — the BYOK relay's three named refusals, in a real browser (byok_ai_layout_20260915 Phase 3) key_shape: a body smuggling its own credential or URL is refused, not trimmed",
+      "file": "byok_relay.spec.js",
+      "status": "pass",
+      "duration_ms": 62
+    },
+    {
+      "title": "AC-5 — the BYOK relay's three named refusals, in a real browser (byok_ai_layout_20260915 Phase 3) the worker answers with its OWN field list, never the request's shape",
+      "file": "byok_relay.spec.js",
+      "status": "pass",
+      "duration_ms": 7
+    },
+    {
+      "title": "AC-5 — the BYOK relay's three named refusals, in a real browser (byok_ai_layout_20260915 Phase 3) the key never appears in anything the relay can hand back, on every path",
+      "file": "byok_relay.spec.js",
+      "status": "pass",
+      "duration_ms": 38
+    },
+    {
+      "title": "AC-5 — the BYOK relay's three named refusals, in a real browser (byok_ai_layout_20260915 Phase 3) network failure: inject fetch failure and verify network error class",
+      "file": "byok_relay.spec.js",
+      "status": "pass",
+      "duration_ms": 6
+    },
+    {
+      "title": "AC-5 — the BYOK relay's three named refusals, in a real browser (byok_ai_layout_20260915 Phase 3) network failure: the NEXT dial reaches the provider gate once the network is back",
+      "file": "byok_relay.spec.js",
+      "status": "pass",
+      "duration_ms": 11
+    },
+    {
+      "title": "AC-5 — the BYOK relay's three named refusals, in a real browser (byok_ai_layout_20260915 Phase 3) network failure: clear actionable error message for network class",
+      "file": "byok_relay.spec.js",
+      "status": "pass",
+      "duration_ms": 6
+    },
+    {
+      "title": "BYOK store + dialog in the real extension, as the shipped manifest grants it (Phase 3) js/ai_settings.js is injected, and the real permission set is the one this spec describes",
+      "file": "byok_settings_storage.spec.js",
+      "status": "pass",
+      "duration_ms": 6
+    },
+    {
+      "title": "BYOK store + dialog in the real extension, as the shipped manifest grants it (Phase 3) the real dialog is the shared shell, masked at first paint, and says nothing alarming",
+      "file": "byok_settings_storage.spec.js",
+      "status": "pass",
+      "duration_ms": 100
+    },
+    {
+      "title": "BYOK store + dialog in the real extension, as the shipped manifest grants it (Phase 3) the reveal toggle masks and unmasks, and never reveals a stored value",
+      "file": "byok_settings_storage.spec.js",
+      "status": "pass",
+      "duration_ms": 105
+    },
+    {
+      "title": "BYOK store + dialog in the real extension, as the shipped manifest grants it (Phase 3) a save against the real store PERSISTS, clears the field, and marks nothing invalid",
+      "file": "byok_settings_storage.spec.js",
+      "status": "pass",
+      "duration_ms": 268
+    },
+    {
+      "title": "BYOK store + dialog in the real extension, as the shipped manifest grants it (Phase 3) a rejected base URL marks the BASE field, not the first input it finds",
+      "file": "byok_settings_storage.spec.js",
+      "status": "pass",
+      "duration_ms": 261
+    },
+    {
+      "title": "BYOK store + dialog in the real extension, as the shipped manifest grants it (Phase 3) the credential stays out of the layout record and out of host storage",
+      "file": "byok_settings_storage.spec.js",
+      "status": "pass",
+      "duration_ms": 278
+    },
+    {
+      "title": "BYOK store + dialog in the real extension, as the shipped manifest grants it (Phase 3) the store is invisible to the page world; a key being TYPED is NOT, and that is the recorded residual",
+      "file": "byok_settings_storage.spec.js",
+      "status": "pass",
+      "duration_ms": 107
+    },
+    {
+      "title": "BYOK store + dialog in the real extension, as the shipped manifest grants it (Phase 3) …but after a successful save the shared DOM holds NOTHING credential-shaped",
+      "file": "byok_settings_storage.spec.js",
+      "status": "pass",
+      "duration_ms": 387
+    },
+    {
+      "title": "BYOK store + dialog in the real extension, as the shipped manifest grants it (Phase 3) closing the dialog removes it, and a second open does not stack",
+      "file": "byok_settings_storage.spec.js",
+      "status": "pass",
+      "duration_ms": 201
+    },
+    {
+      "title": "BYOK store + dialog with `storage` REVOKED (the AC-4 no-permission path, staged) chrome.storage is absent, and loadSettings says so instead of guessing",
+      "file": "byok_settings_storage.spec.js",
+      "status": "pass",
+      "duration_ms": 5
+    },
+    {
+      "title": "BYOK store + dialog with `storage` REVOKED (the AC-4 no-permission path, staged) a save against the ungranted store reports failure instead of lying",
+      "file": "byok_settings_storage.spec.js",
+      "status": "pass",
+      "duration_ms": 257
+    },
+    {
+      "title": "AC-4's real persistence round-trip, against the now-storage-granted worktree (Phase 3) chrome.storage exists in the content world of this build",
+      "file": "byok_settings_persistence.spec.js",
+      "status": "pass",
+      "duration_ms": 9
+    },
+    {
+      "title": "AC-4's real persistence round-trip, against the now-storage-granted worktree (Phase 3) set -> the credential is in chrome.storage.local, under its own key, and NOT in the safe record",
+      "file": "byok_settings_persistence.spec.js",
+      "status": "pass",
+      "duration_ms": 271
+    },
+    {
+      "title": "AC-4's real persistence round-trip, against the now-storage-granted worktree (Phase 3) close -> reopen -> the settings still read back from storage, and the field is still empty",
+      "file": "byok_settings_persistence.spec.js",
+      "status": "pass",
+      "duration_ms": 101
+    },
+    {
+      "title": "AC-4's real persistence round-trip, against the now-storage-granted worktree (Phase 3) a page reload + re-injection still reads the same stored value",
+      "file": "byok_settings_persistence.spec.js",
+      "status": "pass",
+      "duration_ms": 7422
+    },
+    {
+      "title": "AC-4's real persistence round-trip, against the now-storage-granted worktree (Phase 3) remove key -> the credential AND the settings record are gone from the real store",
+      "file": "byok_settings_persistence.spec.js",
+      "status": "pass",
+      "duration_ms": 267
+    },
+    {
+      "title": "AC-4's real persistence round-trip, against the now-storage-granted worktree (Phase 3) a save with NO key stores a record that still says keyPresent:false",
+      "file": "byok_settings_persistence.spec.js",
+      "status": "pass",
+      "duration_ms": 365
+    },
+    {
+      "title": "AC-3 (BEYOND-12) settings export/import round trip (ux_quick_wins_20261025 Phase 6) the control panel exposes both Export Settings and Import Settings",
+      "file": "settings_export_import.spec.js",
+      "status": "pass",
+      "duration_ms": 35320
+    },
+    {
+      "title": "AC-3 (BEYOND-12) settings export/import round trip (ux_quick_wins_20261025 Phase 6) Export Settings downloads a JSON settings file",
+      "file": "settings_export_import.spec.js",
+      "status": "pass",
+      "duration_ms": 30763
+    },
+    {
+      "title": "AC-3 (BEYOND-12) settings export/import round trip (ux_quick_wins_20261025 Phase 6) the exported bundle carries every customization type the criterion names",
+      "file": "settings_export_import.spec.js",
+      "status": "pass",
+      "duration_ms": 30414
+    },
+    {
+      "title": "AC-3 (BEYOND-12) settings export/import round trip (ux_quick_wins_20261025 Phase 6) validateSettingsBundle refuses a malformed bundle by name and accepts a real one",
+      "file": "settings_export_import.spec.js",
+      "status": "pass",
+      "duration_ms": 30454
+    },
+    {
+      "title": "AC-3 (BEYOND-12) settings export/import round trip (ux_quick_wins_20261025 Phase 6) Import merges: filters and AI settings land, the reuse libraries are not wiped",
+      "file": "settings_export_import.spec.js",
+      "status": "pass",
+      "duration_ms": 30671
+    },
+    {
+      "title": "AC-3 (BEYOND-12) settings export/import round trip (ux_quick_wins_20261025 Phase 6) G-PERSIST: export → mutate → import restores the exported values",
+      "file": "settings_export_import.spec.js",
+      "status": "pass",
+      "duration_ms": 30542
+    },
+    {
+      "title": "BEYOND-11 / SC-H3 — high contrast accessibility mode (Playwright e2e) AC-1: the OUTPUT tray carries a High Contrast row that fits the 232px tray",
+      "file": "high_contrast_accessibility.spec.js",
+      "status": "pass",
+      "duration_ms": 2
+    },
+    {
+      "title": "BEYOND-11 / SC-H3 — high contrast accessibility mode (Playwright e2e) AC-2: turning it on lifts every pair the live page renders to WCAG AA (>= 4.5:1)",
+      "file": "high_contrast_accessibility.spec.js",
+      "status": "pass",
+      "duration_ms": 1137
+    },
+    {
+      "title": "BEYOND-11 / SC-H3 — high contrast accessibility mode (Playwright e2e) AC-2: the reading is sensitive — with the mode off the same pairs include sub-4.5:1 values",
+      "file": "high_contrast_accessibility.spec.js",
+      "status": "pass",
+      "duration_ms": 514
+    },
+    {
+      "title": "BEYOND-11 / SC-H3 — high contrast accessibility mode (Playwright e2e) AC-1: the preference survives a reload (one reload, one reinject)",
+      "file": "high_contrast_accessibility.spec.js",
+      "status": "pass",
+      "duration_ms": 4959
+    },
+    {
+      "title": "BEYOND-11 / SC-H3 — high contrast accessibility mode (Playwright e2e) AC-3: print output maintains high contrast (print media, never pinned back to screen)",
+      "file": "high_contrast_accessibility.spec.js",
+      "status": "pass",
+      "duration_ms": 35
+    },
+    {
+      "title": "PR #1 Absolute positioning engine + UX (Playwright e2e) sections are absolutely positioned on a 16px grid",
+      "file": "absolute_positioning.spec.js",
+      "status": "pass",
+      "duration_ms": 33467
+    },
+    {
+      "title": "PR #1 Absolute positioning engine + UX (Playwright e2e) sections expose resize handles",
+      "file": "absolute_positioning.spec.js",
+      "status": "pass",
+      "duration_ms": 30620
+    },
+    {
+      "title": "PR #1 Absolute positioning engine + UX (Playwright e2e) clicking a section brings it to the front (z-index)",
+      "file": "absolute_positioning.spec.js",
+      "status": "pass",
+      "duration_ms": 30395
+    },
+    {
+      "title": "PR #1 Absolute positioning engine + UX (Playwright e2e) sections move through the pointer drag engine (no native drag sources)",
+      "file": "absolute_positioning.spec.js",
+      "status": "pass",
+      "duration_ms": 30784
+    },
+    {
+      "title": "PR #9 Clone UI polish + input modal (Playwright e2e) every section offers a clone action",
+      "file": "clone_polish.spec.js",
+      "status": "pass",
+      "duration_ms": 33117
+    },
+    {
+      "title": "PR #9 Clone UI polish + input modal (Playwright e2e) cloning prompts via the input modal and creates a named clone",
+      "file": "clone_polish.spec.js",
+      "status": "pass",
+      "duration_ms": 32636
+    },
+    {
+      "title": "PR #9 Clone UI polish + input modal (Playwright e2e) clone renders as a real sized section (dimensions preserved via CSS/size)",
+      "file": "clone_polish.spec.js",
+      "status": "pass",
+      "duration_ms": 31063
+    },
+    {
+      "title": "PR #9 Clone UI polish + input modal (Playwright e2e) clone title is editable and the clone deletable with feedback",
+      "file": "clone_polish.spec.js",
+      "status": "pass",
+      "duration_ms": 31008
+    },
+    {
+      "title": "PR #16 Ornaments / expanded border palette (Playwright e2e) the border picker lists the expanded (ornament) style set",
+      "file": "ornaments_borders.spec.js",
+      "status": "pass",
+      "duration_ms": 35164
+    },
+    {
+      "title": "PR #16 Ornaments / expanded border palette (Playwright e2e) the border picker grid is scrollable",
+      "file": "ornaments_borders.spec.js",
+      "status": "pass",
+      "duration_ms": 32599
+    },
+    {
+      "title": "PR #16 Ornaments / expanded border palette (Playwright e2e) applying an ornament style adds the class to the section",
+      "file": "ornaments_borders.spec.js",
+      "status": "pass",
+      "duration_ms": 34059
+    },
+    {
+      "title": "PR #16 Ornaments / expanded border palette (Playwright e2e) the properties-panel picker preselects the section's current style",
+      "file": "ornaments_borders.spec.js",
+      "status": "pass",
+      "duration_ms": 32777
+    },
+    {
+      "title": "PR #20 Picker tabs/tags + shape rotation (Playwright e2e) the Add Shape modal separates assets into Borders and Shapes tabs",
+      "file": "rotation_picker.spec.js",
+      "status": "pass",
+      "duration_ms": 39179
+    },
+    {
+      "title": "PR #20 Picker tabs/tags + shape rotation (Playwright e2e) the Shapes tab renders a grid with tag filters that narrow it",
+      "file": "rotation_picker.spec.js",
+      "status": "pass",
+      "duration_ms": 32256
+    },
+    {
+      "title": "PR #20 Picker tabs/tags + shape rotation (Playwright e2e) selecting a shape asset adds a shape carrying that asset path",
+      "file": "rotation_picker.spec.js",
+      "status": "pass",
+      "duration_ms": 31470
+    },
+    {
+      "title": "PR #20 Picker tabs/tags + shape rotation (Playwright e2e) Rotate toggles a handle and dragging snaps rotation to 15°",
+      "file": "rotation_picker.spec.js",
+      "status": "pass",
+      "duration_ms": 30575
+    },
+    {
+      "title": "PR #17 Shapes decoration core (Playwright e2e) the Add Shape picker exposes Borders and Shapes as addable categories",
+      "file": "shapes_core.spec.js",
+      "status": "pass",
+      "duration_ms": 35838
+    },
+    {
+      "title": "PR #17 Shapes decoration core (Playwright e2e) adding a shape from the Borders tab creates a floating decoration",
+      "file": "shapes_core.spec.js",
+      "status": "pass",
+      "duration_ms": 33345
+    },
+    {
+      "title": "PR #17 Shapes decoration core (Playwright e2e) new shapes appear in the Layer Manager thumbnail list",
+      "file": "shapes_core.spec.js",
+      "status": "pass",
+      "duration_ms": 33436
+    },
+    {
+      "title": "PR #17 Shapes decoration core (Playwright e2e) deleting a shape removes it from the sheet and the layer list",
+      "file": "shapes_core.spec.js",
+      "status": "pass",
+      "duration_ms": 32951
+    },
+    {
+      "title": "PR #8 Section border rendering refinement (Playwright e2e) bordered sections carry their classes and injected CSS renders them",
+      "file": "border_render_refine.spec.js",
+      "status": "pass",
+      "duration_ms": 32685
+    },
+    {
+      "title": "PR #8 Section border rendering refinement (Playwright e2e) Default border is rendered from the default asset",
+      "file": "border_render_refine.spec.js",
+      "status": "pass",
+      "duration_ms": 30385
+    },
+    {
+      "title": "PR #8 Section border rendering refinement (Playwright e2e) applying a named style renders its asset border-image",
+      "file": "border_render_refine.spec.js",
+      "status": "pass",
+      "duration_ms": 30621
+    },
+    {
+      "title": "PR #22 1.4.0 release-surface smoke (Playwright e2e) extension boots cleanly and the character sheet stays visible",
+      "file": "release_1_4_0.spec.js",
+      "status": "pass",
+      "duration_ms": 32560
+    },
+    {
+      "title": "PR #22 1.4.0 release-surface smoke (Playwright e2e) the control panel shows the 1.4.0 headline actions",
+      "file": "release_1_4_0.spec.js",
+      "status": "pass",
+      "duration_ms": 30594
+    },
+    {
+      "title": "PR #22 1.4.0 release-surface smoke (Playwright e2e) the 1.4.0 decoration/layer surfaces are present",
+      "file": "release_1_4_0.spec.js",
+      "status": "pass",
+      "duration_ms": 30430
+    },
+    {
+      "title": "PR #24 WebP asset migration renders correctly (Playwright e2e) a shape added from the picker renders from a .webp asset",
+      "file": "webp_assets.spec.js",
+      "status": "pass",
+      "duration_ms": 33342
+    },
+    {
+      "title": "PR #24 WebP asset migration renders correctly (Playwright e2e) picker previews load from .webp assets (no .gif references)",
+      "file": "webp_assets.spec.js",
+      "status": "pass",
+      "duration_ms": 31669
+    },
+    {
+      "title": "PR #24 WebP asset migration renders correctly (Playwright e2e) Layer Manager shape thumbnails point at .webp assets that load",
+      "file": "webp_assets.spec.js",
+      "status": "pass",
+      "duration_ms": 30724
+    },
+    {
+      "title": "Sheet auto-scroll (sheet_autoscroll_20260909) the sections layer is a natively scrollable screen scrollport",
+      "file": "sheet_autoscroll.spec.js",
+      "status": "pass",
+      "duration_ms": 37628
+    },
+    {
+      "title": "Sheet auto-scroll (sheet_autoscroll_20260909) dragging toward the viewport bottom edge auto-scrolls the sheet while held",
+      "file": "sheet_autoscroll.spec.js",
+      "status": "pass",
+      "duration_ms": 32114
+    },
+    {
+      "title": "State feedback — AI arrange progress (BEYOND-19 AC-1) shows showBusy('Asking your AI…') BEFORE the fetch and clears it AFTER preview/error",
+      "file": "state_feedback_ai_arrange.spec.js",
+      "status": "pass",
+      "duration_ms": 10050
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page window.AiBorder is live in the ISOLATED world (the world the product's own code runs in)",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page the README's demo sheet exposes a section a border can actually be SEEN on",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 01-gilded-frame (Gilded double frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 02-runic-band (Runic tick band) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 03-thornvine (Thorn vine) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 04-dragon-scale (Dragon scale rail) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 06-chainmail (Chainmail interlace) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 07-corner-arcs (Concentric corner arcs) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 08-flame-crest (Flame crest rails) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 09-frost-shards (Frost shard frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 10-ink-brush (Ink brush stroke) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 11-starlit-void (Starlit void band) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 12-knotwork (Celtic knotwork rails) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 01-gilded-frame (Gilded double frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 01-gilded-frame (Gilded double frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 01-gilded-frame (Gilded double frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 01-gilded-frame (Gilded double frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 01-gilded-frame (Gilded double frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 01-gilded-frame (Gilded double frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 01-gilded-frame (Gilded double frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 01-gilded-frame (Gilded double frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 01-gilded-frame (Gilded double frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 01-gilded-frame (Gilded double frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 01-gilded-frame (Gilded double frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 02-runic-band (Runic tick band) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 02-runic-band (Runic tick band) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 02-runic-band (Runic tick band) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 03-thornvine (Thorn vine) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 03-thornvine (Thorn vine) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 04-dragon-scale (Dragon scale rail) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 04-dragon-scale (Dragon scale rail) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 04-dragon-scale (Dragon scale rail) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 04-dragon-scale (Dragon scale rail) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 04-dragon-scale (Dragon scale rail) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 04-dragon-scale (Dragon scale rail) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 04-dragon-scale (Dragon scale rail) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 05-celestial-arcs (Celestial arcs) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 05-celestial-arcs (Celestial arcs) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 05-celestial-arcs (Celestial arcs) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 05-celestial-arcs (Celestial arcs) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 05-celestial-arcs (Celestial arcs) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 06-chainmail (Chainmail interlace) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 07-corner-arcs (Concentric corner arcs) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 07-corner-arcs (Concentric corner arcs) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 07-corner-arcs (Concentric corner arcs) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 08-flame-crest (Flame crest rails) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 08-flame-crest (Flame crest rails) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 08-flame-crest (Flame crest rails) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 08-flame-crest (Flame crest rails) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 09-frost-shards (Frost shard frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 09-frost-shards (Frost shard frame) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 10-ink-brush (Ink brush stroke) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 10-ink-brush (Ink brush stroke) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 10-ink-brush (Ink brush stroke) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 11-starlit-void (Starlit void band) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 12-knotwork (Celtic knotwork rails) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 12-knotwork (Celtic knotwork rails) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 12-knotwork (Celtic knotwork rails) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page renders 12-knotwork (Celtic knotwork rails) behind content and captures a frame",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page AC-2 refinement loop (option A) — through the real choke point exposes adjust/transform/canAdjust on the isolated-world AiBorder seam",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page AC-2 refinement loop (option A) — through the real choke point adjusts a stroke-bearing border in place: weight +1.5x increases the painted stroke-width, original preserved",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page AC-2 refinement loop (option A) — through the real choke point DISABLES refinement on a fill-only border: adjustBorder returns not_adjustable and paints NOTHING new",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page BEYOND-10 refinement flow — the controls, in the real page AC-1 the product offers the refine control, and the surface exposes weight + style",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page BEYOND-10 refinement flow — the controls, in the real page AC-2 select → adjust → regenerate → compare changes the artwork, and the surface says so",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page BEYOND-10 refinement flow — the controls, in the real page AC-3 the adjustment reaches the product's OWN record, and survives a reopen",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BYOK SVG border gallery — FROZEN corpus through the real choke point, real page BEYOND-10 refinement flow — the controls, in the real page AC-1 a fill-only border opens with every adjustment DISABLED and an inline reason",
+      "file": "byok_border_gallery.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "byok_ai_layout Phase 2 — AI settings dialog visual captures (AC-V1-lite) captures the new dialog in three states and two existing dialogs for comparison",
+      "file": "byok_settings_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Custom upload + templates visual captures phase 0 baseline (current behaviors) captures the Custom tab upload affordance (pre-fix)",
+      "file": "custom_templates_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Custom upload + templates visual captures phase 0 baseline (current behaviors) captures the current stacked Templates catalog (grid) + detail double-overlay",
+      "file": "custom_templates_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Custom upload + templates visual captures phase 1 upload keeps the modal open captures the custom tab after a real upload (grid refreshed, new shape selected, OK enabled)",
+      "file": "custom_templates_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Custom upload + templates visual captures phase 2 templates shell captures the upgraded templates grid (single overlay, cards)",
+      "file": "custom_templates_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Custom upload + templates visual captures phase 2 templates shell captures the in-modal detail view (no stacked overlay) + apply confirm",
+      "file": "custom_templates_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Custom upload + templates visual captures phase 3 thumbnails captures the Basic template card with its real thumbnail + a placeholder card",
+      "file": "custom_templates_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Destructive-recovery visual captures (phase 2) captures the undo offer, the undone state and the restore surfaces",
+      "file": "destructive_recovery_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Drag UX visual captures phase 0 baseline (native-HTML5 drag behavior) captures the sheet layout and a wrapper rest/hover state",
+      "file": "drag_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Drag UX visual captures phase 1 pointer engine captures a committed pointer drag with the custom ghost (mouse)",
+      "file": "drag_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Drag UX visual captures phase 1 pointer engine captures the same-session before/after pair (source restored, wrapper moved)",
+      "file": "drag_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Drag UX visual captures phase 1 pointer engine captures a touch-pointer drag mid-gesture (pointerType touch)",
+      "file": "drag_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Drag UX visual captures phase 2 live snap + guides captures a live-snapped drag with gold alignment guides and the zero-jump drop",
+      "file": "drag_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Drag UX visual captures phase 2 live snap + guides captures the locked-layer state (no drag affordance, dimmed)",
+      "file": "drag_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Drag UX visual captures phase 3 bounds + autosave captures the post-drop autosave toast after release",
+      "file": "drag_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Drag UX visual captures phase 3 bounds + autosave captures a drop clamped to the sheet origin (never negative)",
+      "file": "drag_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Drag UX visual captures phase 4 precision nudge + position inputs captures the selected section, the Position inputs, and a nudged delta",
+      "file": "drag_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Drag UX visual captures phase 5 layer reorder polish captures the resting chips, the custom ghost and the gold insertion marker",
+      "file": "drag_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "encoding classification — what actually reaches the DOM (AC-1a) reads the rendered text of every glyph site and classifies it",
+      "file": "encoding_classify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "encoding classification — what actually reaches the DOM (AC-1a) classifies the OFF-PANEL surfaces: the restore list, a modal close, the layer menu",
+      "file": "encoding_classify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "encoding classification — what actually reaches the DOM (AC-1a) measures U+2026 itself (the exact character the original claim was about) and the CSS glyph",
+      "file": "encoding_classify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "feedback lifecycle visual captures phase 1 — toast lane: dismissal affordance, retained error, new copy (AC-1..AC-3)",
+      "file": "feedback_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "feedback lifecycle visual captures phase 2 — persistent empty state, keyboard menu, clamped menu (AC-5..AC-7)",
+      "file": "feedback_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 1 — the gesture surfaces converge in the real product (AC-1) AC-1a/b: the card renders in the real panel carrying its three gestures and a path to the reference",
+      "file": "first_run_card_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 1 — the gesture surfaces converge in the real product (AC-1) AC-1b: the keyboard — not the mouse — can open the reference from the card",
+      "file": "first_run_card_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 1 — the gesture surfaces converge in the real product (AC-1) AC-1b: opening the reference does NOT dismiss the card",
+      "file": "first_run_card_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 1 — the gesture surfaces converge in the real product (AC-1) GATE 3 D2: after a RELOAD the card stays dismissed, and the reference route still exists",
+      "file": "first_run_card_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 3 — the funding asks moved, and nothing was lost (AC-3) AC-3a: the live panel carries no fundraising row, and no empty HELP tray",
+      "file": "funding_placement_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 3 — the funding asks moved, and nothing was lost (AC-3) AC-3b/d: every destination is still REACHABLE — asserted at runtime, not from source",
+      "file": "funding_placement_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 3 — the funding asks moved, and nothing was lost (AC-3) AC-3c: the number of asks did not increase",
+      "file": "funding_placement_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 2 — every feature is discoverable from the real UI (AC-2) the panel header exposes the help control in the real panel",
+      "file": "help_surface_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 2 — every feature is discoverable from the real UI (AC-2) opening it in the REAL product teaches all six committed gestures (AC-2c)",
+      "file": "help_surface_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 2 — every feature is discoverable from the real UI (AC-2) the undo control names its keyboard route in the live panel (AC-2b)",
+      "file": "help_surface_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "modal primitive visual captures captures the migrated dialog, the untouched dialogs, and probes affordances",
+      "file": "modal_primitive_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "ornament + symmetry visual captures phase 1 — golden double hairline + corner terminations captures and measures the ornamented, quiet and plain surfaces",
+      "file": "ornament_symmetry_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "ornament + symmetry visual captures phase 2 — fixed clickable-height tiers measures every audited clickable and captures the tier frames",
+      "file": "ornament_symmetry_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 5 — measurement of the panel's default surface (AC-5) measures what the panel actually shows at the pinned viewport",
+      "file": "panel_measure.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 0 baseline (two separate picker surfaces) captures the Add Shape modal — Borders/Shapes/Custom tabs (pre-merge tabs+tags grid)",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 0 baseline (two separate picker surfaces) captures the separate Select Section Border modal (20 hard-coded styles)",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 0 baseline (two separate picker surfaces) captures the Switch Shape Asset picker (pre-filtered to Shapes)",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 1 unified shell (one picker, three modes) captures style mode (Change Border Style → Section Styles surface)",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 1 unified shell (one picker, three modes) captures switch mode (Switch Shape Asset → folder-filtered picker)",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 1 unified shell (one picker, three modes) captures add mode (Add Shape → Borders/Shapes/Custom tabs)",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 2 mode-driven OK state (disabled → enabled) captures style mode OK disabled at open + enabled after a different pick",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 2 mode-driven OK state (disabled → enabled) captures add mode OK disabled (no fabricated default) + enabled on first choice",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 2 mode-driven OK state (disabled → enabled) captures switch mode OK disabled at open (current preselected) + enabled on change",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 3 keyboard/cancel + a11y states captures the style modal with its close ✕ affordance",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 3 keyboard/cancel + a11y states captures a keyboard-focused option cell with its visible focus ring",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 3 keyboard/cancel + a11y states captures the sheet after Escape closes the modal (cancel path)",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 4 grouped grid + live search captures the grouped Borders grid with family headers",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 4 grouped grid + live search captures a live search query mid-type on the Shapes tab",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 4 grouped grid + live search captures the empty state for a no-match query",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 5 hover-swap preview frames captures a style-mode hover-swap on a real section + the restored state",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 5 hover-swap preview frames captures a switch-mode asset hover-swap on a real shape",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Picker UX visual captures phase 5 hover-swap preview frames captures the add-mode magnified hover strip (no sheet mutation)",
+      "file": "picker_ux_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "print filter identity probe — what the rasterisation fix decided (issue print_sheet_rasterised_20260911) the rule that shipped: the identity chains are `none` and the sheet's own type reaches the paper",
+      "file": "print_filter_identity_probe.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "print filter identity probe — what the rasterisation fix decided (issue print_sheet_rasterised_20260911) the rule that was REJECTED: all sliders at their defaults is not neutral, and it costs colour",
+      "file": "print_filter_identity_probe.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "print filter identity probe — what the rasterisation fix decided (issue print_sheet_rasterised_20260911) a user's own setting still reaches the paper: Greyscale 0% through the panel's own slider",
+      "file": "print_filter_identity_probe.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "print filter identity probe — what the rasterisation fix decided (issue print_sheet_rasterised_20260911) a real hue is emitted again rather than neutralised, and the defaults come back byte-identical",
+      "file": "print_filter_identity_probe.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "PRINT OUTPUT audit — the printed sheet, measured (issue print_output_never_assessed_20260911) the sheet prints at all: four Letter pages, every one of them carrying ink",
+      "file": "print_output_audit.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "PRINT OUTPUT audit — the printed sheet, measured (issue print_output_never_assessed_20260911) none of the tool's own chrome reaches the paper — with all of it provably on screen",
+      "file": "print_output_audit.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "PRINT OUTPUT audit — the printed sheet, measured (issue print_output_never_assessed_20260911) the four documented settings each still do something to the PAGE (not just to the byte size)",
+      "file": "print_output_audit.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "PRINT OUTPUT audit — the printed sheet, measured (issue print_output_never_assessed_20260911) the margins claim is confirmed on the page regions, with a control that proves the method is sensitive",
+      "file": "print_output_audit.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "PRINT OUTPUT audit — the printed sheet, measured (issue print_output_never_assessed_20260911) records what the printer actually receives, and that the sheet's own type is TEXT",
+      "file": "print_output_audit.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 2 — print settings at the moment of printing (AC-2) the control is rendered in the OUTPUT tray, immediately after Print",
+      "file": "print_settings_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 2 — print settings at the moment of printing (AC-2) opening it does NOT sit in front of the print dialog, and it names the settings",
+      "file": "print_settings_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 2 — print settings at the moment of printing (AC-2) it is re-openable without a reload — a dialog that stays, not a toast that expires",
+      "file": "print_settings_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 3 — the recovery models are distinguishable in the REAL product (AC-3) the restore surface is REACHABLE from the panel and its empty state is honest",
+      "file": "recovery_depth_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 3 — the recovery models are distinguishable in the REAL product (AC-3) a backup can be written through the product's own path, then the surface names the depth and contrasts undo",
+      "file": "recovery_depth_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 3 — the recovery models are distinguishable in the REAL product (AC-3) the undo control names its session scope in the real panel, and stays short on screen",
+      "file": "recovery_depth_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 3 — the recovery models are distinguishable in the REAL product (AC-3) the depth the LIVE product enforces is the raised one (O-3)",
+      "file": "recovery_depth_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 5 — the panel reduced, every control reachable (AC-5) measures the panel BEFORE, and folds every group — geometry falls",
+      "file": "reducible_panel_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 5 — the panel reduced, every control reachable (AC-5) AC-5: EVERY control is still reachable in the reduced state, by KEYBOARD — and a failure names it",
+      "file": "reducible_panel_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 5 — the panel reduced, every control reachable (AC-5) AC-5: a folded group unfolds again, and its controls are the SAME nodes (live)",
+      "file": "reducible_panel_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 5 — the panel reduced, every control reachable (AC-5) AC-5 entry condition 4: where `Restore backup...` sits now, reported honestly",
+      "file": "reducible_panel_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 4 — the refusal copy as the user meets it (AC-4) the SHORT toast appears, fits its window, and the long form opens in a dialog that stays",
+      "file": "refusal_copy_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 4 — the refusal copy as the user meets it (AC-4) the long form is reachable in the product, in the shared dialog shell",
+      "file": "refusal_copy_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Selection-model visual captures (phase 3 — consistency) captures the narrow viewport and the resolved layer controls",
+      "file": "selection_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Selection-model visual captures (phase 2 — discoverability) captures the fresh hint, the dismissed state, and its persistence",
+      "file": "selection_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Selection-model visual captures (phase 1) captures the four states of the unified selection language",
+      "file": "selection_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Shape Layers PS visual captures phase 0 baseline (current panel) captures the layer panel with the default giant shape layer",
+      "file": "shape_layer_ps_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Shape Layers PS visual captures phase 0 baseline (current panel) captures a newly added (empty, unnamed) shape layer row",
+      "file": "shape_layer_ps_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Shape Layers PS visual captures phase 2 split/move flows captures the chip context menu + the split result (zoomed)",
+      "file": "shape_layer_ps_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Shape Layers PS visual captures phase 1 identity + counts + empty affordance captures the default layer with captioned chips + a live count badge",
+      "file": "shape_layer_ps_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Shape Layers PS visual captures phase 1 identity + counts + empty affordance captures a renamed layer + an empty layer affordance",
+      "file": "shape_layer_ps_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Shape Layers PS visual captures phase 3 layer-row restack captures a mid-row-drag (gold ghost + insertion marker) and the after-drop order",
+      "file": "shape_layer_ps_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Shape Layers PS visual captures phase 4 chip multi-select + batch captures multi-selected chips, the batch menu, and a split-each result",
+      "file": "shape_layer_ps_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 4 — turn off, and read the state (AC-4) the extension is ON: injected surface present, and the badge says so",
+      "file": "turn_off_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 4 — turn off, and read the state (AC-4) AC-4: turning off leaves NOTHING behind — the reloaded page carries none of the extension",
+      "file": "turn_off_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Phase 4 — turn off, and read the state (AC-4) AC-4: clicking the toolbar icon brings it back, and the badge says ON again",
+      "file": "turn_off_verify.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "UI/UX audit visual captures captures the boot restore-failure card (corrupt saved layout, real boot path)",
+      "file": "ui_ux_audit_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "UI/UX audit visual captures phase 1 trust primitive captures the Reset confirm (backup copy, in-app dialog) + the restore-failure card",
+      "file": "ui_ux_audit_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "UI/UX audit visual captures phase 1 trust primitive captures a success toast, then a REAL error toast from a failed backup write",
+      "file": "ui_ux_audit_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "UI/UX audit visual captures phase 2 editor fixes captures a locked layer that stays reachable, and the themed rotation handle",
+      "file": "ui_ux_audit_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Undo-stack visual captures (AC-V1) captures the idle, named, applied and keyboard states of the undo affordance",
+      "file": "undo_stack_visual_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) the Layer Management panel is hidden inside @media print",
+      "file": "layer_print_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 37815
+    },
+    {
+      "title": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) locked layers are forced fully opaque on print",
+      "file": "layer_print_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 30499
+    },
+    {
+      "title": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) Disable on Print marks the layer container and hides it in print CSS",
+      "file": "layer_print_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 31051
+    },
+    {
+      "title": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) re-enabling a layer clears data-print-disabled and its hide rule",
+      "file": "layer_print_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 31527
+    },
+    {
+      "title": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: every layer group carries the three-state strip, naming all three modes",
+      "file": "layer_print_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 30221
+    },
+    {
+      "title": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: `Print only` hides the layer on screen and UNDOES that hide at print time",
+      "file": "layer_print_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 31234
+    },
+    {
+      "title": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: `Screen only` stays visible now and is skipped on print",
+      "file": "layer_print_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 30830
+    },
+    {
+      "title": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: `Both` clears both flags and both print rules (the three states are ONE choice)",
+      "file": "layer_print_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 31556
+    },
+    {
+      "title": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: the mode survives a layout round-trip through the persisted record (G-PERSIST)",
+      "file": "layer_print_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 31248
+    },
+    {
+      "title": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: the strip costs no horizontal overflow in the real panel (G-PIX-OVERFLOW)",
+      "file": "layer_print_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 30390
+    },
+    {
+      "title": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) BEYOND-9 certification pass — per layer, rendered print media, real reload AC-1: EVERY layer group carries the three-state strip, and exactly one mode is lit in each",
+      "file": "layer_print_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 31291
+    },
+    {
+      "title": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) BEYOND-9 certification pass — per layer, rendered print media, real reload AC-2: the PRINT PREVIEW renders the three states as the criterion says (emulated print media)",
+      "file": "layer_print_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 37503
+    },
+    {
+      "title": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) BEYOND-9 certification pass — per layer, rendered print media, real reload AC-3: the mode a user picks survives a RELOAD with no Save click (G-PERSIST, real reload)",
+      "file": "layer_print_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 46895
+    },
+    {
+      "title": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) BEYOND-9 certification pass — per layer, rendered print media, real reload AC-1: a legacy record with BOTH flags set lights no segment, and `Both` recovers it",
+      "file": "layer_print_visibility.spec.js",
+      "status": "pass",
+      "duration_ms": 34149
+    },
+    {
+      "title": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) the flow is WIRED in the live page, and its single request is served by the worker stub — so nothing leaves the machine",
+      "file": "byok_arrange_roundtrip.spec.js",
+      "status": "pass",
+      "duration_ms": 103
+    },
+    {
+      "title": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) AC-2: a rejected patch leaves the live record byte-identical, gains no undo entry, saves nothing, and applies nothing",
+      "file": "byok_arrange_roundtrip.spec.js",
+      "status": "pass",
+      "duration_ms": 116
+    },
+    {
+      "title": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) AC-2's other half: Cancel on a VALID patch touches nothing, and the ghosts are gone",
+      "file": "byok_arrange_roundtrip.spec.js",
+      "status": "pass",
+      "duration_ms": 182
+    },
+    {
+      "title": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) the ghost preview is INVISIBLE to a live scanLayout: the layout is read while the overlay is on screen",
+      "file": "byok_arrange_roundtrip.spec.js",
+      "status": "pass",
+      "duration_ms": 118
+    },
+    {
+      "title": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) AC-3: an accepted patch applies once, saves once, and ONE real Ctrl+Z keystroke restores the pre-AI layout byte for byte",
+      "file": "byok_arrange_roundtrip.spec.js",
+      "status": "pass",
+      "duration_ms": 774
+    },
+    {
+      "title": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) O-2: the AI Arrange row is present and DISABLED with no key, its click dials nothing, and storing a key enables it without a reload",
+      "file": "byok_arrange_roundtrip.spec.js",
+      "status": "pass",
+      "duration_ms": 717
+    },
+    {
+      "title": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) AC-V1 evidence: one real arrangement photographed before, with its ghosts, and after",
+      "file": "byok_arrange_roundtrip.spec.js",
+      "status": "pass",
+      "duration_ms": 1052
+    },
+    {
+      "title": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) ArrowUp moves the tail layer exactly one slot toward the head — through the row's own keydown handler",
+      "file": "layer_reorder_keyboard.spec.js",
+      "status": "pass",
+      "duration_ms": 34451
+    },
+    {
+      "title": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) ArrowDown moves a layer one slot toward the tail — the two directions write mirror-image stacks",
+      "file": "layer_reorder_keyboard.spec.js",
+      "status": "pass",
+      "duration_ms": 31194
+    },
+    {
+      "title": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) three rapid presses in a row — ↑ then ↓ then ↑ — all land on the SAME layer without a manual re-click (restoreRowFocus)",
+      "file": "layer_reorder_keyboard.spec.js",
+      "status": "pass",
+      "duration_ms": 30898
+    },
+    {
+      "title": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) Home and End bookend the stack in ONE press (Home → head, End → tail) — through the same keydown handler",
+      "file": "layer_reorder_keyboard.spec.js",
+      "status": "pass",
+      "duration_ms": 30947
+    },
+    {
+      "title": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) a locked row's arrows are a NO-OP — the handler refuses before the manager is even called, no stack change, NO undo entry",
+      "file": "layer_reorder_keyboard.spec.js",
+      "status": "pass",
+      "duration_ms": 30650
+    },
+    {
+      "title": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) already-at-the-boundary presses are safe no-ops (tail's ArrowDown, head's ArrowUp) — depth untouched",
+      "file": "layer_reorder_keyboard.spec.js",
+      "status": "pass",
+      "duration_ms": 32244
+    },
+    {
+      "title": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) the stack the keyboard writes is POSITIONALLY IDENTICAL to the stack a drag drop writes for the same swap (keyboard and mouse are the same edit)",
+      "file": "layer_reorder_keyboard.spec.js",
+      "status": "pass",
+      "duration_ms": 67710
+    },
+    {
+      "title": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) the control panel exposes the persistence controls",
+      "file": "persistence_panel.spec.js",
+      "status": "pass",
+      "duration_ms": 33633
+    },
+    {
+      "title": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) Save on Browser persists without a page error",
+      "file": "persistence_panel.spec.js",
+      "status": "pass",
+      "duration_ms": 33971
+    },
+    {
+      "title": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) Save on PC downloads the layout as a JSON file",
+      "file": "persistence_panel.spec.js",
+      "status": "pass",
+      "duration_ms": 30317
+    },
+    {
+      "title": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) the layout wrapper is sized to fit and page separators are drawn",
+      "file": "persistence_panel.spec.js",
+      "status": "pass",
+      "duration_ms": 30067
+    },
+    {
+      "title": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) the Load control is the icon-labelled action (no emoji prefix)",
+      "file": "persistence_panel.spec.js",
+      "status": "pass",
+      "duration_ms": 29992
+    },
+    {
+      "title": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) the relocated asks are still reachable from the action-icon menu",
+      "file": "persistence_panel.spec.js",
+      "status": "pass",
+      "duration_ms": 30337
+    },
+    {
+      "title": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) a custom shape survives a reload — IndexedDB store + the layout record both read it back",
+      "file": "byok_settings_persistence_types.spec.js",
+      "status": "pass",
+      "duration_ms": 42252
+    },
+    {
+      "title": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) a custom border selection survives a reload — the reuse library reads it back",
+      "file": "byok_settings_persistence_types.spec.js",
+      "status": "pass",
+      "duration_ms": 38418
+    },
+    {
+      "title": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) layer state — a Screen-only mode on a shape layer — survives a reload",
+      "file": "byok_settings_persistence_types.spec.js",
+      "status": "pass",
+      "duration_ms": 38814
+    },
+    {
+      "title": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) a template application persists — its shapes/sections/borders are in the saved layout record after a reload",
+      "file": "byok_settings_persistence_types.spec.js",
+      "status": "pass",
+      "duration_ms": 38955
+    },
+    {
+      "title": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) the undo stack is 0-deep after a reload, and the boot-restore toast announces the saved record",
+      "file": "byok_settings_persistence_types.spec.js",
+      "status": "pass",
+      "duration_ms": 38180
+    },
+    {
+      "title": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) shape layers carry a Delete control; the Sections layer does not",
+      "file": "layer_delete_constraints.spec.js",
+      "status": "pass",
+      "duration_ms": 33486
+    },
+    {
+      "title": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) unlocking a layer activates it and enables Add Shape",
+      "file": "layer_delete_constraints.spec.js",
+      "status": "pass",
+      "duration_ms": 31031
+    },
+    {
+      "title": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) adding a Shape Layer auto-activates it with its own container",
+      "file": "layer_delete_constraints.spec.js",
+      "status": "pass",
+      "duration_ms": 31140
+    },
+    {
+      "title": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) Delete Layer removes the layer row (confirm accepted)",
+      "file": "layer_delete_constraints.spec.js",
+      "status": "pass",
+      "duration_ms": 32115
+    },
+    {
+      "title": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) locking the active layer disables Add Shape (no active layer)",
+      "file": "layer_delete_constraints.spec.js",
+      "status": "pass",
+      "duration_ms": 30827
+    },
+    {
+      "title": "the action menu is registered once and survives a worker start registers the five entries from onInstalled, and NOTHING from the worker's top level",
+      "file": "action_menu_registration.spec.js",
+      "status": "pass",
+      "duration_ms": 1
+    },
+    {
+      "title": "the action menu is registered once and survives a worker start the FIRST worker start leaves all five present, and its own registration is the one that created them",
+      "file": "action_menu_registration.spec.js",
+      "status": "pass",
+      "duration_ms": 56
+    },
+    {
+      "title": "the action menu is registered once and survives a worker start a SECOND start of the same profile registers NOTHING new — asked without registering anything",
+      "file": "action_menu_registration.spec.js",
+      "status": "pass",
+      "duration_ms": 405
+    },
+    {
+      "title": "the action menu is registered once and survives a worker start a THIRD start is still quiet — the guard is not a two-boot artefact",
+      "file": "action_menu_registration.spec.js",
+      "status": "pass",
+      "duration_ms": 385
+    },
+    {
+      "title": "PR #12 Dynamic content extraction (Playwright e2e) extractable elements are flagged with identification classes",
+      "file": "content_extraction.spec.js",
+      "status": "pass",
+      "duration_ms": 34473
+    },
+    {
+      "title": "PR #12 Dynamic content extraction (Playwright e2e) double-clicking an extractable creates a floating extracted section with its title",
+      "file": "content_extraction.spec.js",
+      "status": "pass",
+      "duration_ms": 32399
+    },
+    {
+      "title": "PR #12 Dynamic content extraction (Playwright e2e) double-clicking again adds exactly one more (no runaway duplication)",
+      "file": "content_extraction.spec.js",
+      "status": "pass",
+      "duration_ms": 35576
+    },
+    {
+      "title": "PR #12 Dynamic content extraction (Playwright e2e) undoing an extraction puts the block back on the sheet and removes the card",
+      "file": "content_extraction.spec.js",
+      "status": "pass",
+      "duration_ms": 35330
+    },
+    {
+      "title": "PR #25 Premade sheets — Archer template (Playwright e2e) the Templates catalog lists the Archer template with a thumbnail",
+      "file": "premade_templates.spec.js",
+      "status": "pass",
+      "duration_ms": 31839
+    },
+    {
+      "title": "PR #25 Premade sheets — Archer template (Playwright e2e) Archer's detail modal summarizes its contents (borders + shapes)",
+      "file": "premade_templates.spec.js",
+      "status": "pass",
+      "duration_ms": 30384
+    },
+    {
+      "title": "PR #25 Premade sheets — Archer template (Playwright e2e) applying the Archer template re-styles the sheet and closes the modals",
+      "file": "premade_templates.spec.js",
+      "status": "pass",
+      "duration_ms": 30442
+    },
+    {
+      "title": "PR #25 Premade sheets — Archer template (Playwright e2e) archer accent shapes are offered in the Add Shape picker (Shapes tab)",
+      "file": "premade_templates.spec.js",
+      "status": "pass",
+      "duration_ms": 31445
+    },
+    {
+      "title": "PR #18 Shape decoration (floating shapes preview) (Playwright e2e) the Add Shape picker offers decorative shape assets in a grid",
+      "file": "shape_decoration.spec.js",
+      "status": "pass",
+      "duration_ms": 33188
+    },
+    {
+      "title": "PR #18 Shape decoration (floating shapes preview) (Playwright e2e) adding a shape creates an independent floating wrapper above sections",
+      "file": "shape_decoration.spec.js",
+      "status": "pass",
+      "duration_ms": 31593
+    },
+    {
+      "title": "PR #18 Shape decoration (floating shapes preview) (Playwright e2e) floating shapes are resizable (handle) and pointer-dragged",
+      "file": "shape_decoration.spec.js",
+      "status": "pass",
+      "duration_ms": 31123
+    },
+    {
+      "title": "PR #18 Shape decoration (floating shapes preview) (Playwright e2e) the Delete control removes the decoration",
+      "file": "shape_decoration.spec.js",
+      "status": "pass",
+      "duration_ms": 31459
+    },
+    {
+      "title": "PR #11 Spell detail sheets (Playwright e2e) spell rows expose a Details trigger",
+      "file": "spell_detail_sections.spec.js",
+      "status": "pass",
+      "duration_ms": 32216
+    },
+    {
+      "title": "PR #11 Spell detail sheets (Playwright e2e) clicking Details creates a floating spell detail section",
+      "file": "spell_detail_sections.spec.js",
+      "status": "pass",
+      "duration_ms": 30423
+    },
+    {
+      "title": "PR #11 Spell detail sheets (Playwright e2e) re-requesting the same spell does not duplicate the section",
+      "file": "spell_detail_sections.spec.js",
+      "status": "pass",
+      "duration_ms": 34016
+    },
+    {
+      "title": "PR #11 Spell detail sheets (Playwright e2e) the opened spell detail eventually shows content or a retry/delete error state",
+      "file": "spell_detail_sections.spec.js",
+      "status": "pass",
+      "duration_ms": 36098
+    },
+    {
+      "title": "PR #21 Quick switch + print opacity (Playwright e2e) Switch Shape Asset opens the picker pre-filtered to Shapes",
+      "file": "quick_switch_print.spec.js",
+      "status": "pass",
+      "duration_ms": 33098
+    },
+    {
+      "title": "PR #21 Quick switch + print opacity (Playwright e2e) switching a shape's asset preserves its transform and updates the path",
+      "file": "quick_switch_print.spec.js",
+      "status": "pass",
+      "duration_ms": 31430
+    },
+    {
+      "title": "PR #21 Quick switch + print opacity (Playwright e2e) print CSS makes shapes fully opaque and hides the UI chrome",
+      "file": "quick_switch_print.spec.js",
+      "status": "pass",
+      "duration_ms": 30443
+    },
+    {
+      "title": "PR #2 Targeted SVG removal + box styling (Playwright e2e) Armor Class and Initiative content survive the cleanup",
+      "file": "svg_removal_styling.spec.js",
+      "status": "pass",
+      "duration_ms": 34770
+    },
+    {
+      "title": "PR #2 Targeted SVG removal + box styling (Playwright e2e) decorative/duplicated SVGs are stripped from sanitized section content",
+      "file": "svg_removal_styling.spec.js",
+      "status": "pass",
+      "duration_ms": 30406
+    },
+    {
+      "title": "PR #2 Targeted SVG removal + box styling (Playwright e2e) the armor-class box renders as a box-styled section",
+      "file": "svg_removal_styling.spec.js",
+      "status": "pass",
+      "duration_ms": 30335
+    },
+    {
+      "title": "Manual verification — Phase 0 (scaffold, gate, audit, baselines) walks the Phase-0 checkpoint: artifacts, baseline, audit re-read, blast radius, scaffold",
+      "file": "manual_verification_phase0.spec.js",
+      "status": "fail",
+      "duration_ms": 0
+    },
+    {
+      "title": "Manual verification — Phase 0 (scaffold, gate, audit, baselines) boots the extension clean and exposes the seams the blast-radius read enumerated",
+      "file": "manual_verification_phase0.spec.js",
+      "status": "pass",
+      "duration_ms": 31563
+    },
+    {
+      "title": "Manual verification — Phase 1 (one selection model) the five-step selection walkthrough behaves as documented",
+      "file": "manual_verification_phase1.spec.js",
+      "status": "pass",
+      "duration_ms": 39538
+    },
+    {
+      "title": "State feedback — AI borders progress (BEYOND-19 AC-2) shows showBusy('Generating border…') BEFORE the fetch and clears it AFTER preview/error",
+      "file": "state_feedback_ai_borders.spec.js",
+      "status": "pass",
+      "duration_ms": 10055
+    },
+    {
+      "title": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) the green hover glow no longer paints on a hovered, draggable section",
+      "file": "affordance_drag_hover_shadows.spec.js",
+      "status": "pass",
+      "duration_ms": 38545
+    },
+    {
+      "title": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) every section wrapper carries ONE nine-dot handle in its rail's first slot, hidden and unhittable at rest",
+      "file": "affordance_drag_hover_shadows.spec.js",
+      "status": "pass",
+      "duration_ms": 31924
+    },
+    {
+      "title": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) hovering the ACTIVE layer reveals the handle in the rail's first slot, grabbable, with no glow",
+      "file": "affordance_drag_hover_shadows.spec.js",
+      "status": "pass",
+      "duration_ms": 32930
+    },
+    {
+      "title": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) with the decorative layer hidden through its own control, every revealed grip is grabbable",
+      "file": "affordance_drag_hover_shadows.spec.js",
+      "status": "pass",
+      "duration_ms": 44858
+    },
+    {
+      "title": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) an INACTIVE (locked) layer's section reveals no handle even while hovered",
+      "file": "affordance_drag_hover_shadows.spec.js",
+      "status": "pending",
+      "duration_ms": 37287
+    },
+    {
+      "title": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) a section can really be DRAGGED from the handle, and a click on it does not move it",
+      "file": "affordance_drag_hover_shadows.spec.js",
+      "status": "pass",
+      "duration_ms": 33472
+    },
+    {
+      "title": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) a section hue shift does not travel into the handle's own chrome",
+      "file": "affordance_drag_hover_shadows.spec.js",
+      "status": "pass",
+      "duration_ms": 31735
+    },
+    {
+      "title": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) hovering the ACTIVE layer reveals .be-section-actions (visible and clickable)",
+      "file": "affordance_drag_hover_shadows.spec.js",
+      "status": "pass",
+      "duration_ms": 32778
+    },
+    {
+      "title": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) hovering an INACTIVE layer reveals NO action bar, and the hidden bar is out of the hit test",
+      "file": "affordance_drag_hover_shadows.spec.js",
+      "status": "pending",
+      "duration_ms": 37418
+    },
+    {
+      "title": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) locking a DIFFERENT layer keeps its sections bar-less while the active one still reveals",
+      "file": "affordance_drag_hover_shadows.spec.js",
+      "status": "pass",
+      "duration_ms": 33613
+    },
+    {
+      "title": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) #print-enhance-controls has no inline shadow and casts no blurred shadow",
+      "file": "affordance_drag_hover_shadows.spec.js",
+      "status": "pass",
+      "duration_ms": 31816
+    },
+    {
+      "title": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) the layer manager keeps its lift: only the control panel was reported",
+      "file": "affordance_drag_hover_shadows.spec.js",
+      "status": "pass",
+      "duration_ms": 31808
+    },
+    {
+      "title": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) the print sheet never shows the handle, the action bars, or the panel",
+      "file": "affordance_drag_hover_shadows.spec.js",
+      "status": "fail",
+      "duration_ms": 31972
+    },
+    {
+      "title": "undo stack — per-class round trip in a real browser (AC-3) 1. drag to move — round trip",
+      "file": "undo_stack_class_verification.spec.js",
+      "status": "pass",
+      "duration_ms": 2587
+    },
+    {
+      "title": "undo stack — per-class round trip in a real browser (AC-3) 2. keyboard nudge — round trip",
+      "file": "undo_stack_class_verification.spec.js",
+      "status": "pass",
+      "duration_ms": 2023
+    },
+    {
+      "title": "undo stack — per-class round trip in a real browser (AC-3) 3. position fields — round trip",
+      "file": "undo_stack_class_verification.spec.js",
+      "status": "pass",
+      "duration_ms": 2819
+    },
+    {
+      "title": "undo stack — per-class round trip in a real browser (AC-3) 4. corner resize — round trip (REAL pointer input)",
+      "file": "undo_stack_class_verification.spec.js",
+      "status": "pass",
+      "duration_ms": 3149
+    },
+    {
+      "title": "undo stack — per-class round trip in a real browser (AC-3) 5. rotate — round trip (REAL pointer input)",
+      "file": "undo_stack_class_verification.spec.js",
+      "status": "pass",
+      "duration_ms": 4378
+    },
+    {
+      "title": "undo stack — per-class round trip in a real browser (AC-3) 6. layer restack — round trip",
+      "file": "undo_stack_class_verification.spec.js",
+      "status": "pass",
+      "duration_ms": 2201
+    },
+    {
+      "title": "undo stack — per-class round trip in a real browser (AC-3) 7. chip reparenting — round trip",
+      "file": "undo_stack_class_verification.spec.js",
+      "status": "pass",
+      "duration_ms": 2064
+    },
+    {
+      "title": "undo stack — per-class round trip in a real browser (AC-3) 8. compact mode — round trip",
+      "file": "undo_stack_class_verification.spec.js",
+      "status": "pass",
+      "duration_ms": 2046
+    },
+    {
+      "title": "undo stack — per-class round trip in a real browser (AC-3) 9. border style — round trip",
+      "file": "undo_stack_class_verification.spec.js",
+      "status": "pass",
+      "duration_ms": 2500
+    },
+    {
+      "title": "undo stack — per-class round trip in a real browser (AC-3) 10. layer flags (print / visibility / lock) — round trip each",
+      "file": "undo_stack_class_verification.spec.js",
+      "status": "pass",
+      "duration_ms": 10351
+    },
+    {
+      "title": "undo stack — per-class round trip in a real browser (AC-3) 11. layer rename — round trip",
+      "file": "undo_stack_class_verification.spec.js",
+      "status": "pass",
+      "duration_ms": 2574
+    },
+    {
+      "title": "undo stack — per-class round trip in a real browser (AC-3) 12. structural — clone shape and add shape round trip",
+      "file": "undo_stack_class_verification.spec.js",
+      "status": "pass",
+      "duration_ms": 2441
+    },
+    {
+      "title": "PR #36 Character name section + Templates catalog (Playwright e2e) renders the character name in its own draggable tidbit section",
+      "file": "character_name_templates.spec.js",
+      "status": "pass",
+      "duration_ms": 39864
+    },
+    {
+      "title": "PR #36 Character name section + Templates catalog (Playwright e2e) shows a TEMPLATES button in the control panel",
+      "file": "character_name_templates.spec.js",
+      "status": "pass",
+      "duration_ms": 30749
+    },
+    {
+      "title": "PR #36 Character name section + Templates catalog (Playwright e2e) opens the Templates catalog listing the active templates with thumbnails",
+      "file": "character_name_templates.spec.js",
+      "status": "pass",
+      "duration_ms": 30419
+    },
+    {
+      "title": "PR #36 Character name section + Templates catalog (Playwright e2e) selecting a template opens its detail modal with Apply Template + Back",
+      "file": "character_name_templates.spec.js",
+      "status": "pass",
+      "duration_ms": 30319
+    },
+    {
+      "title": "PR #36 Character name section + Templates catalog (Playwright e2e) Back returns from the template detail to the catalog",
+      "file": "character_name_templates.spec.js",
+      "status": "pass",
+      "duration_ms": 30603
+    },
+    {
+      "title": "PR #36 Character name section + Templates catalog (Playwright e2e) Apply Template runs the apply flow (confirm) and shows success feedback",
+      "file": "character_name_templates.spec.js",
+      "status": "pass",
+      "duration_ms": 37448
+    },
+    {
+      "title": "BEYOND-21 — the print path, exercised end to end the shipped PRINT control is pressed, calls window.print() exactly once, and nothing sits in front of it",
+      "file": "beyond21_print_path_e2e.spec.js",
+      "status": "pass",
+      "duration_ms": 424
+    },
+    {
+      "title": "BEYOND-21 — the print path, exercised end to end the print settings surface opens at the moment of printing and names the settings",
+      "file": "beyond21_print_path_e2e.spec.js",
+      "status": "pass",
+      "duration_ms": 318
+    },
+    {
+      "title": "BEYOND-21 — the print path, exercised end to end a real press enters the browser's print pipeline, and the session is announced as finished when it closes",
+      "file": "beyond21_print_path_e2e.spec.js",
+      "status": "pass",
+      "duration_ms": 1227
+    },
+    {
+      "title": "BEYOND-21 — the print path, exercised end to end the printed page for that same session is measured page by page — and it is the SHEET, not the tool",
+      "file": "beyond21_print_path_e2e.spec.js",
+      "status": "pass",
+      "duration_ms": 2846
+    },
+    {
+      "title": "BEYOND-21 — the print path, exercised end to end print media is a different LAYOUT: the tool's surfaces leave, and the sheet stays",
+      "file": "beyond21_print_path_e2e.spec.js",
+      "status": "pass",
+      "duration_ms": 49
+    },
+    {
+      "title": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) sections and shapes are headerless wrappers titled via data-title",
+      "file": "drag_glow_layers.spec.js",
+      "status": "pass",
+      "duration_ms": 34625
+    },
+    {
+      "title": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) pointer drags arm on the wrapper background but not on action bars or buttons",
+      "file": "drag_glow_layers.spec.js",
+      "status": "pass",
+      "duration_ms": 30541
+    },
+    {
+      "title": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) locked layers are interaction-safe (styled locked + never armed for drag)",
+      "file": "drag_glow_layers.spec.js",
+      "status": "pass",
+      "duration_ms": 30601
+    },
+    {
+      "title": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) hover and active glow highlight styles are injected (and print strips them)",
+      "file": "drag_glow_layers.spec.js",
+      "status": "fail",
+      "duration_ms": 30675
+    },
+    {
+      "title": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) Layer Management panel minimizes and restores",
+      "file": "drag_glow_layers.spec.js",
+      "status": "pass",
+      "duration_ms": 31419
+    },
+    {
+      "title": "PR #37 Skill splitter (Playwright e2e) exposes a Split Skills control for the skills section (inside its ⋮ menu)",
+      "file": "skill_splitter.spec.js",
+      "status": "pass",
+      "duration_ms": 32597
+    },
+    {
+      "title": "PR #37 Skill splitter (Playwright e2e) splitting creates exactly the 5 stat sections STR/INT/WIS/CHA/DEX",
+      "file": "skill_splitter.spec.js",
+      "status": "pass",
+      "duration_ms": 30937
+    },
+    {
+      "title": "PR #37 Skill splitter (Playwright e2e) each stat section keeps only skill rows matching its ability score",
+      "file": "skill_splitter.spec.js",
+      "status": "pass",
+      "duration_ms": 30732
+    },
+    {
+      "title": "PR #37 Skill splitter (Playwright e2e) generated stat sections carry no Split Skills control (no re-split)",
+      "file": "skill_splitter.spec.js",
+      "status": "pass",
+      "duration_ms": 30584
+    },
+    {
+      "title": "PR #37 Skill splitter (Playwright e2e) removes the original combined skills-box section from the enhancer layout",
+      "file": "skill_splitter.spec.js",
+      "status": "pass",
+      "duration_ms": 30840
+    },
+    {
+      "title": "PR #23 Color picker / hue shift (Playwright e2e) control panel exposes the Color Picker button and filter controls",
+      "file": "color_picker.spec.js",
+      "status": "pass",
+      "duration_ms": 34538
+    },
+    {
+      "title": "PR #23 Color picker / hue shift (Playwright e2e) Color Picker opens the 2D grid (swatches + greyscale + Continue)",
+      "file": "color_picker.spec.js",
+      "status": "pass",
+      "duration_ms": 31136
+    },
+    {
+      "title": "PR #23 Color picker / hue shift (Playwright e2e) choosing a swatch previews the hue and Continue closes the picker",
+      "file": "color_picker.spec.js",
+      "status": "pass",
+      "duration_ms": 31948
+    },
+    {
+      "title": "PR #23 Color picker / hue shift (Playwright e2e) Reset All Filters restores default filter values",
+      "file": "color_picker.spec.js",
+      "status": "pass",
+      "duration_ms": 30934
+    },
+    {
+      "title": "PR #4 Portrait positioning + layout cleanup (Playwright e2e) the character portrait is moved into the primary box",
+      "file": "portrait_layout.spec.js",
+      "status": "pass",
+      "duration_ms": 32614
+    },
+    {
+      "title": "PR #4 Portrait positioning + layout cleanup (Playwright e2e) sections carry border styling and readable font sizing",
+      "file": "portrait_layout.spec.js",
+      "status": "pass",
+      "duration_ms": 30425
+    },
+    {
+      "title": "PR #4 Portrait positioning + layout cleanup (Playwright e2e) sections are positioned (default coordinates applied), not stacked",
+      "file": "portrait_layout.spec.js",
+      "status": "pass",
+      "duration_ms": 30380
+    },
+    {
+      "title": "PR #4 Portrait positioning + layout cleanup (Playwright e2e) the enhanced layout cleanup is active (search boxes removed)",
+      "file": "portrait_layout.spec.js",
+      "status": "pass",
+      "duration_ms": 30526
+    },
+    {
+      "title": "PR #10 Section cloning (named clone, edit title, delete) (Playwright e2e) cloning prompts for a name and creates a titled clone",
+      "file": "section_cloning.spec.js",
+      "status": "pass",
+      "duration_ms": 33750
+    },
+    {
+      "title": "PR #10 Section cloning (named clone, edit title, delete) (Playwright e2e) clone preserves content but excludes extension chrome and spell filters",
+      "file": "section_cloning.spec.js",
+      "status": "pass",
+      "duration_ms": 30923
+    },
+    {
+      "title": "PR #10 Section cloning (named clone, edit title, delete) (Playwright e2e) double-clicking the clone title renames it via the input modal",
+      "file": "section_cloning.spec.js",
+      "status": "pass",
+      "duration_ms": 30476
+    },
+    {
+      "title": "PR #10 Section cloning (named clone, edit title, delete) (Playwright e2e) a clone can be deleted via its visible Delete control",
+      "file": "section_cloning.spec.js",
+      "status": "pass",
+      "duration_ms": 30936
+    },
+    {
+      "title": "PR #26 Layer content visualization + edit mode (Playwright e2e) the panel shows sections as mini cards and shapes as thumbnails",
+      "file": "shapes_mode_layers.spec.js",
+      "status": "pass",
+      "duration_ms": 34324
+    },
+    {
+      "title": "PR #26 Layer content visualization + edit mode (Playwright e2e) edit-mode toggles exist for both Sections and Shapes rows",
+      "file": "shapes_mode_layers.spec.js",
+      "status": "pass",
+      "duration_ms": 30395
+    },
+    {
+      "title": "PR #26 Layer content visualization + edit mode (Playwright e2e) locking the sections layer fades it and refuses the move drag; unlock restores",
+      "file": "shapes_mode_layers.spec.js",
+      "status": "pass",
+      "duration_ms": 31113
+    },
+    {
+      "title": "PR #26 Layer content visualization + edit mode (Playwright e2e) locking the shapes layer dims it; unlocking restores (default lock honored)",
+      "file": "shapes_mode_layers.spec.js",
+      "status": "pass",
+      "duration_ms": 30498
+    },
+    {
+      "title": "PR #7 Icons + privacy policy surface (Playwright e2e) all manifest-declared icons exist on disk",
+      "file": "icons_privacy_surface.spec.js",
+      "status": "pass",
+      "duration_ms": 0
+    },
+    {
+      "title": "PR #7 Icons + privacy policy surface (Playwright e2e) the privacy policy and readme are packaged",
+      "file": "icons_privacy_surface.spec.js",
+      "status": "pass",
+      "duration_ms": 1
+    },
+    {
+      "title": "PR #7 Icons + privacy policy surface (Playwright e2e) the extension UI renders on a character sheet",
+      "file": "icons_privacy_surface.spec.js",
+      "status": "pass",
+      "duration_ms": 32928
+    },
+    {
+      "title": "Responsive scaling in a real browser (Playwright e2e) the default sheet has sections whose content actually overflows",
+      "file": "responsive_scaling.spec.js",
+      "status": "pass",
+      "duration_ms": 2
+    },
+    {
+      "title": "Responsive scaling in a real browser (Playwright e2e) at least one section is scaled down and carries data-scaling",
+      "file": "responsive_scaling.spec.js",
+      "status": "pass",
+      "duration_ms": 2
+    },
+    {
+      "title": "Responsive scaling in a real browser (Playwright e2e) scaled content fits its container, or says so — and no observer loop was reported",
+      "file": "responsive_scaling.spec.js",
+      "status": "pass",
+      "duration_ms": 1
+    },
+    {
+      "title": "BEYOND-18 closure camera — the overlay on screen mid-transition: the extension claims the screen with its OWN loading state",
+      "file": "beyond18_activation_overlay_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "BEYOND-18 closure camera — the overlay on screen the overlay never reaches paper (print reinforcement)",
+      "file": "beyond18_activation_overlay_capture.spec.js",
+      "status": "pending",
+      "duration_ms": 0
+    },
+    {
+      "title": "Manual verification — Phase 4 (docs, issue, release, close-out) walks the Phase-4 checkpoint: issue, docs, version, archive, guard",
+      "file": "manual_verification_phase4.spec.js",
+      "status": "fail",
+      "duration_ms": 1
+    },
+    {
+      "title": "Manual verification — Phase 4 (docs, issue, release, close-out) the released build boots — the close-out's own smoke check",
+      "file": "manual_verification_phase4.spec.js",
+      "status": "pass",
+      "duration_ms": 31604
+    },
+    {
+      "title": "Manual verification — Phase 2 (first-run discoverability) the four-step discoverability walkthrough behaves as documented",
+      "file": "manual_verification_phase2.spec.js",
+      "status": "pass",
+      "duration_ms": 65943
+    },
+    {
+      "title": "State feedback — Save to browser marker (BEYOND-19 AC-5) raises .be-progress for the duration of the store write and clears it after",
+      "file": "state_feedback_save_to_browser.spec.js",
+      "status": "pass",
+      "duration_ms": 474
+    }
+  ],
+  "finished_at": "2026-11-08T18:15:28.820Z",
+  "wall_clock_s": 2143
+}

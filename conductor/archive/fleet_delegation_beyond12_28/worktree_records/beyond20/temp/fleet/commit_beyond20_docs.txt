@@ -1,0 +1,26 @@
+docs(beyond20): verification ledger, plan close-out, final report, YELLOW handoff (BEYOND-20)
+
+Closes the Manager's own contract for BEYOND-20 and records what is NOT closed rather than
+rounding it up:
+
+  verification.md   every AC as a command + the count it printed, including the RED rows
+                    (pre-fix code: 0/8 failing on the settings cases, 31/1 on the download
+                    case) and the CONTROL that proves the 30 remaining `npm test` failures
+                    are pre-existing (same 30 with this track stashed).
+  plan.md           all 22 boxes [x] — each one where its command was RUN.
+  final_report.md   what the class was, why the old dialog failed a VISUAL judge while
+                    carrying the right words, the AC table with AC-3 and AC-5 marked
+                    deviated / not-green instead of "met", and the Orchestrator's open items.
+  handoff_M-20_*.md the first live YELLOW handoff: this lane crossed its soft budget
+                    (~172k/150k/240k), so the protocol applies to the Manager too.
+
+Also recorded honestly, in three places rather than buried: both Builders were spawned and
+both were stopped by the workspace write lease (verbatim notice + trajectory counts), so the
+units were executed in-session by M-20 against the same sealed briefs.
+
+Additional browser evidence gathered while closing AC-5:
+  npx mocha test/browser_e2e/persistence_panel.spec.js          6 passing (3m)
+    (including "Save on PC downloads the layout as a JSON file" — the download path this
+     track retitled, still green in a real browser)
+
+Local commit only; nothing pushed.
