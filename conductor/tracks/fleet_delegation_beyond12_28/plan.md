@@ -97,8 +97,23 @@ Verification vehicles are named per step. Every claim in `verification.md` is a 
       upstream's boot extraction; test-only re-anchor, 6/6 green). 12 honest manifests built with
       measured fields and adjudicated VERIFIED by the trusted channel
       (`temp/scratch/p54_manifests/` + provenance sidecars). Full record: verification.md §Phase 5.4.
-- [ ] 5.5 Clean up worktrees: `git worktree remove <path>` for all 12
-- [ ] 5.6 Archive this track to `conductor/archive/fleet_delegation_beyond12_28/`
+- [ ] 5.5 Clean up worktrees: `git worktree remove <path>` for all 12 — **NOT EXECUTED (operator
+      go-ahead required; `git worktree remove` is destructive and the ask prompt timed out).**
+      Readiness measured 2026-11-10 so the step is turnkey: all 12 worktrees still exist
+      (`git worktree list`), every worktree HEAD is an ANCESTOR of `master_nov04`
+      (`merge-base --is-ancestor` → true ×12, so no unmerged commit is at risk), and each carries
+      16-17 lines of dirty state that is CRLF-only for tracked files (`diff` empty; `cmp` of the
+      index blob vs HEAD blob identical) plus UNTRACKED Manager launch prompts. Those prompts were
+      the only unmerged RECORD, so they were harvested byte-for-byte into
+      `conductor/tracks/fleet_delegation_beyond12_28/prompts/launch_record/` (25 files + README)
+      BEFORE any removal could destroy them. Removal is now: `git worktree remove <path>` ×12, then
+      re-create with the Phase 1.3 recipe if needed.
+- [ ] 5.6 Archive this track to `conductor/archive/fleet_delegation_beyond12_28/` — **PARTIALLY
+      DONE**: `3d232ec` already archived 5 delivered Manager tracks (beyond20/24/25/26/27) to
+      `conductor/archive/`; the remaining 8 Manager tracks (beyond12/13/14/15/21/22/23) and this
+      fleet track itself are still under `conductor/tracks/`. Deferred with 5.5 so the archive move
+      happens in one pass after the worktrees go — the fleet track must be last (it is the parent
+      that cites every other track's artifacts).
 
 ## Phase 6 — MSF YouTrack Issue
 
