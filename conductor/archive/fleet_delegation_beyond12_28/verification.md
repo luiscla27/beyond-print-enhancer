@@ -420,3 +420,99 @@ fleet's un-merged Manager branches were deleted: the branches (`beyond12_setting
 `beyond14_extension_reload`, `beyond24_rotate_keyboard`, `beyond25_upload_lifecycle`, and the
 detached HEADs whose commits are merged) still exist where they existed; removing a worktree never
 deletes a branch, and nothing here pruned one.
+
+## Amendment (2026-11-10): the housekeeping-guard numbers, corrected to the measured values
+
+**Appends to:** sha256:77f3dd80133ea6ddd47ed231a34c0d50bac303ae269fa39502ec5652bbccc41b
+
+The section above ("Post-removal re-measurement") stated the guard baseline as **73 items -> 3**
+and left the exit codes unstated. Both are corrected here by addition, because a filed record is
+amended, never re-worded, and the first numbers were wrong in two ways:
+
+1. **The baseline was 67, not 73.** The 73 came from the interrupted session's compaction summary,
+   not from a guard run. Re-measured properly: `python vendor/housekeeping_guard.py check` in a
+   detached worktree at `ee71b67` (the pre-5.5/5.6 commit) with the untracked `vendor/` overlay
+   copied in — the guard resolves its root by the presence of `conductor/`, and a detached worktree
+   without the overlay cannot run the guard's root half at all. Measured baseline: **FAIL, 67 debt
+   items, exit 1** (`temp/scratch/hk_ee71b67_proper.log`; the first baseline attempt in
+   `hk_ee71b67.log` is INVALID — it ran the MAIN tree's guard because the worktree had no overlay,
+   and printed the main tree's path in its header; discarded and repeated).
+2. **The post-move guard FAILED, it did not pass.** Measured on the committed tree `10f3e42`:
+   **FAIL, 3 debt items, exit 1** (`temp/scratch/hk_after.log`): the two issue `Status:` markers
+   below, and this track's own deliberation record at 7 findings (AC-2b + 6x AC-3).
+3. **The debt trajectory, measured end to end: 67 (at ee71b67) -> 3 (at 10f3e42, the archive move)
+   -> 2 (after the deliberation amendment) -> 0** (`python vendor/housekeeping_guard.py check`
+   -> **OK, exit 0**, `temp/scratch/hk_after_cards.log`). The 67 -> 3 drop is the archived Manager
+   tracks leaving the live seal-checked set, exactly as the section above states — their
+   `CRITERION REMOVED` findings are not fixed, they are no longer read. The 3 -> 2 -> 0 steps are
+   real cures, stated next.
+4. **The deliberation record was cured by the guard's own AC-5 amendment route** — the sealed
+   `deliberation/evaluation_matrix.md` was NOT re-worded. One dated amendment was appended to it
+   (pinned `sha256:9d3433a218128d10c4411e5607ea95cb8e8fdd3b9e2160d58833e321aa073a6e` of the text
+   above the marker): a `**Basis:**` that cites `metadata.json` / `prompts/orchestrator_prompt.md`
+   / `spec.md` (AC-1), a `**Basis tie:**` to the sealed criterion labels `[ORCH-1]`..`[ORCH-8]`
+   (AC-1a), and six subject-scoped `**Verdict (for: candidate_<x>.md):** ADOPTED` markers
+   restating the verdicts the sealed `candidates.md` already carried in prose ("Verdicts: 6/6
+   ADOPTED"). Guard read-back: "deliberation COMPLIANT BY AMENDMENT (dated 2026-11-10)" — the
+   record's 7 findings are gone WITH the amendment applied and the sealed text above the marker
+   byte-identical. This is what the guard's AC-5 exists for; it is not a re-wording of the record.
+5. **The two issue-card debts were pre-existing cards in the gitignored `temp/issues/` inbox**
+   (not repo content; the 2026-10-13 rule routes new findings to YouTrack, and no new card was
+   created here). Each was cured by an ADDITION, content untouched:
+   - `EVOLVED_DAY_547_IDLE_GATE_HARVEST.md` — its own text records the work complete ("nothing
+     outstanding"); appended a dated `**Status:** DONE` line and moved the card to `temp/archived/`,
+     which is the guard's own prescribed home for a DONE-state card.
+   - `ISSUE_MSF318_three_level_orchestration_default_20261103.md` — honestly WAITING on the
+     framework's live create act (RF-09 binds the create actor out-of-band; this tree has no
+     consumer-side create CLI); appended `**Status:** WAITING` plus its `closes on:` condition
+     (the live BEYOND issue created from the card + `temp/scratch/msf318_payload.json` confirmed
+     in the broker's store, or the operator ruling the mandate void).
+
+**What this amendment does NOT claim:** it does not claim the 64 archived Manager tracks'
+`CRITERION REMOVED` drift is repaired (it is not; it left the live census), and it does not claim
+the guard's remaining advisories are debt (they are not: 13 advisories incl. the 5 pre-existing
+rowless archived folders of earlier commits, and this repo's 27-row registry convention gap the
+guard itself names as a fact about WHICH FILE holds the registry). The gate that matters for this
+phase is stated above: **guard OK, exit 0, on the tree as committed plus these worktree-local card
+dispositions** — the two cards are outside version control by this repo's own convention, so the
+committed tree alone still FAILs at 2 items if a fresh clone runs the guard without them; that is
+a property of the gitignored inbox, recorded here so nobody reads "OK" as a claim about the
+committed bytes alone.
+
+### Correction to the name-diff counts, measured twice
+
+The pre-amendment body reported the baseline-versus-integrated failing-set diff as **27 common /
+3 baseline-only / 2 integrated-only**. Re-measured with a title-keyed extractor over the saved logs
+(`temp/scratch/p56_faildiff_final.py`, which reads only mocha's numbered failure HEADERS — a plain
+substring search double-counts, because each title also appears later in the detail section):
+
+- baseline `3270021`: **2236 passing / 30 failing / 7 pending** (`p54_unit_baseline_canon2.log`)
+- integrated `3d232ec`: **2349 passing / 28 failing** (`p54_unit_full2.log`)
+- post-archive `10f3e42`: **2349 passing / 28 failing** (`p56_unit_after.log`)
+
+Measured diff, identical for BOTH comparisons (baseline vs 3d232ec, and baseline vs post-archive):
+**26 common · 4 baseline-only · 2 integrated-only**. The corrected attribution of the 4
+baseline-only titles — one of them is NOT an ENOENT and MUST NOT be filed under that heading:
+
+1. `5. main.js mounts before Storage.init() and dismisses after restore/announceBootRestore` —
+   the activation-overlay contract check 5, i.e. the ONE real defect Phase 5.4 found and repaired
+   (re-anchored to the revamp's `js/boot.js` topology; 6/6 green afterwards). It failed at baseline
+   and passes now: this is a FIXED test, not an environmental one.
+2. `says PUBLIC in the lock — and the lock says what the block says` — `ENOENT … modelstack.lock`
+   (`test/unit/vendored_overlay.test.js:37`), an untracked overlay file.
+3. `the instrument is DETERMINISTIC: the same pixels yield byte-identical readings` — `ENOENT …
+   temp/visual_logs/byok_svg_borders_20260927/gallery-r…` (`byok_border_criteria_metrics.test.js:301`),
+   an untracked capture artifact.
+4. `D3 reference verdicts on the REAL cells…` — the same `ENOENT` capture artifact
+   (`byok_border_criteria_metrics.test.js:464`).
+
+The 2 integrated-only titles are the gitignored operator-owned `input_budget_alignment` harness pair
+(`test/unit/input_budget_alignment.test.js`, `.gitignore:205`), which exists on disk in the main
+worktree and in no fresh checkout — open operator debt recorded in AGENTS.md, not a fleet regression.
+So the honest summary is: **26 pre-existing environmental failures, 1 defect found and FIXED, 3
+untracked-artifact ENOENTs that only "pass" where the artifact sits on disk, 2 gitignored-harness
+failures that only exist in the main worktree — and ZERO fleet-attributable regressions, measured by
+name in both directions.** The count moved 30 → 28 for exactly two measured reasons: the repaired
+activation-overlay check (−1) and the 2 main-worktree-only harness tests (+2) netting one fewer,
+with the 3 ENOENT titles now failing in the baseline worktree because that worktree carries no
+`temp/` captures.
