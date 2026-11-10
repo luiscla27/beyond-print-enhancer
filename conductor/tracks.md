@@ -71,7 +71,7 @@
 ### beyond20_success_confirmation — M-20: success confirmation after Save (Manager; BEYOND-20)
 
 - **Created**: 2026-11-07
-- **Status**: [ ] active — Manager `M-20` **RUN 2** alive (PID 5288) in worktree `../dndbeyond-printenhance-beyond20` at `a47f87a` off `master_nov04`, relaunched 2026-11-08 11:10 with `--max-steps 0` (no cap) and `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP`. RUN 1 paused this Manager at `--max-steps 40` with 0 bytes in `fleet_progress.jsonl`; the surviving RUN 1 reconnaissance is recorded in this track's own artefacts. Parent fleet: fleet_delegation_beyond12_28. Progress lands in `temp/fleet/fleet_progress.jsonl`; liveness is watched by `temp/fleet/monitor_fleet.py`.
+- **Status**: [x] completed — Manager `M-20` (BEYOND-20: performance profiling & regression guard) **delivered final report** 2026-11-09; all ACs met on integrated tree (master_nov04). RUN 2 process exited cleanly; worktree removed Phase 5.5. Parent fleet: fleet_delegation_beyond12_28.
 - **Owner**: agent session (Manager M-20, 2026-11-07)
 - **Issues**: BEYOND-20 (success confirmation after Save) — single issue
 - **Track folder**: `conductor/tracks/beyond20_success_confirmation/` (metadata.json, spec.md, plan.md)
