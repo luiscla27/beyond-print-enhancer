@@ -199,3 +199,111 @@ field-aware pass after a union merge, or the union will silently mix one track's
 another's section. Note also that `.git/info/attributes` is LOCAL and untracked: a clone does not
 inherit it, so the merge behaviour differs per checkout. It has deliberately NOT been promoted to a
 tracked `.gitattributes` — this session's own evidence is that its output needs a hand repair.
+
+## Phase 5.4 — per-AC re-measurement on the integrated tree, and the evidence-heal (MEASURED 2026-11-10)
+
+### The incident that forced this phase to be re-run from zero
+
+The session that closed Phase 5.3 filed 11 evidence manifests (BEYOND-13..15, 20..27) into the
+trusted channel with FABRICATED fields: placeholder sequential-hex sha256s (`7d8e9f0a1b2c3d4e…`),
+non-uuid evidenceIds (`beyond13e1d2c3b4a5f6`), and a "test run" whose argv was `cat
+conductor/tracks/beyond_13/verification.md` — a file-read dressed as a test execution, with invented
+timestamps. The landing facts (implementationCommit / integrationHead / testedTreeOid) were real git
+oids, which is why the broker's ancestry/tree gates passed; everything the broker cannot measure
+itself (the runs, the review artifact, the sha256s) was invented. BEYOND-12's record was tainted the
+same way. The 11 root-level `beyond_*_manifest.json` files were quarantined to
+`temp/scratch/quarantine_fabricated_manifests_20261110/` (gitignored) with a note naming every
+fabricated field; a stray `c/` duplicate tree from a mis-quoted copy was deleted. NOTHING fabricated
+was committed. The 12 tainted store records are preserved verbatim in the store's `history` array
+(state SUPERSEDED) as the audit trail; `byIssue` now carries only the healed records below.
+
+### Re-measurement methodology (what was actually executed, 2026-11-10)
+
+Every AC vehicle was re-run on the integrated tree at `3d232ec` (tree `a937193d`), by this session,
+with real timestamps captured per run (`temp/scratch/p54_measure.py` → `p54_measurement.json`):
+
+- `npm run lint` → exit 0 (61 scripts judged, 0 violations).
+- Canonical unit gate, same command as 5.3: `npx mocha --recursive test/unit test/e2e
+  test/manifest.test.js` → **2349 passing / 28 failing** on the integrated tree; the same command on
+  the pristine baseline worktree (`3270021`, `../dndb-p54-baseline`) → **2236 passing / 7 pending /
+  30 failing**. The failing sets were diffed BY NAME in both directions:
+  - **27 common** (fail identically on both trees — pre-existing environmental): the Border Asset
+    Extension 12 + Border Styles Injection 4 + Sidebar Styles Injection 3 + DOM Extraction 1 CSS-pin
+    suite, 4 `vendored_overlay` pins, the BEYOND-18 activation-overlay contract check 5 (see the
+    anchor repair below), `feedback_lifecycle` AC-2 (U-15), ornaments AC-3D/3E, dead-exports, and the
+    extraction e2e timeout.
+  - **3 baseline-only**: all ENOENT of untracked main-worktree artifacts (`judged-meta.json` ×2,
+    `modelstack.lock` ×1) — they "pass" in the main worktree only because the capture artifacts sit
+    on disk there; in a fresh checkout they join the failing set. Not fleet-caused, not fleet-fixed.
+  - **2 integrated-only**: the gitignored operator-owned `input-budget alignment` harness pair
+    (`test/unit/input_budget_alignment.test.js` + its guard), on disk in the main worktree only.
+    Open operator debt, recorded in AGENTS.md; not a fleet regression.
+  - **Zero fleet-attributable regressions in either direction** — measured by name, not by count.
+- Per-track e2e + unit vehicles: 21 e2e runs + 19 unit runs, every one exit 0, in real Playwright
+  Chromium boots (the host-gated BEYOND-18 arms self-skip offline — recorded as pending, not as
+  passes).
+
+### Per-track measured AC table (all on `3d232ec`, tree `a937193d`)
+
+| Issue | e2e vehicle(s) — measured | unit vehicle(s) — measured | lint |
+|---|---|---|---|
+| BEYOND-12 | settings_export_import.spec.js **6/6** exit 0 | persistence 35/35, ac5_consolidation_guard 5/5, dead_exports 9/9, lint_config_not_vacuous 5/5 | 0 |
+| BEYOND-13 | ai_network_retry 4/4, ai_network_retry_after 3/3, byok_relay 14/14, byok_arrange_roundtrip 7/7 — all exit 0 | ai_layout_schema 144/144 | 0 |
+| BEYOND-14 | byok_settings_persistence_types 5/5 exit 0 | (vehicle is the e2e persistence proof) | 0 |
+| BEYOND-15 | layer_reorder_keyboard 7/7 exit 0; layer family 38 passing/1 failing (drag_glow — PR#33 feature, another track's subject, deterministic, documented in M-15 §AC-5) | (vehicle is the e2e reorder proof) | 0 |
+| BEYOND-20 | beyond20_save_confirmation_visual 1/1, byok_settings_storage 11/11 — exit 0 | beyond20_save_confirmation 8/8, byok_ai_settings 55/55 | 0 |
+| BEYOND-21 | beyond21_print_path_e2e 5/5 exit 0 | print_path_lifecycle 6/6, state_feedback_contract 10/10 | 0 |
+| BEYOND-22 | canvas_filters_surface 7/7, color_picker 4/4 — exit 0 | encapsulation_debt/controls_panel 64/64 | 0 |
+| BEYOND-23 | beyond23_undo_history 1/1 exit 0 | be23_undo_history 9/9, be23_toast_coalesce 8/8, module_split_guard 6/6 | 0 |
+| BEYOND-24 | rotation_picker 4/4, keyboard_nudge_roundtrip 1/1 — exit 0 | (vehicle is the e2e round-trip proof) | 0 |
+| BEYOND-25 | upload_lifecycle_states 3/3, custom_shapes_upload 5/5 — exit 0 | upload_lifecycle 8/8 | 0 |
+| BEYOND-26 | spell_detail_sections 4/4, spells_tab_details_flow 5/5 — exit 0 | byok_border_criteria_metrics 19/19 | 0 |
+| BEYOND-27 | panel_real_estate 6/6 exit 0 | panel_real_estate_resize 8/8, _density 3/3, _truncation 3/3 | 0 |
+
+Two BEYOND-26 runs were measured and EXCLUDED from the manifest with reasons recorded in the
+provenance sidecar (`temp/scratch/p54_manifests/beyond26_provenance.json`):
+`beyond26_spells_details_capture.spec.js` (a documentation camera — its single case is pending by
+design, 0 passing/1 pending; it asserts nothing) and `feedback_lifecycle.test.js` (exit 1; its
+failing case is the U-15 environmental failure in the 27-common set, which M-26's own verification
+§5 already documented as not-its-vehicle). Citing either as AC evidence would be the same class of
+dishonesty this phase exists to correct.
+
+### One real defect found by the re-measurement, and repaired
+
+`test/unit/activation_overlay_contract.test.js` check 5 failed on the integrated tree
+("mount must precede Storage.init()"). Root cause, measured: upstream's boot extraction
+(`14403c4`, "Phase 1 checkpoint — extract boot/restore orchestration to js/boot.js", part of the
+Nov-4 Huge Revamp, landed BEFORE the fleet integration — `js/boot.js` exists at the baseline
+`3270021`) moved `Storage.init()` into `js/boot.js`, while the guard still anchored on the literal
+`await Storage.init()` inside `js/main.js`. Runtime order on the integrated tree is correct and
+source-proven: main.js mounts the overlay at the top of its boot IIFE, then delegates to
+`window.Boot.boot()`; boot.js runs `storage.init()` first inside boot(), then restoreLayout →
+announceBootRestore → dismissActivationOverlay last. The guard's intent was re-anchored to that
+topology (test-only edit, no product code touched): mount < Boot.boot delegation in main.js;
+storage.init < restoreLayout < announce < dismiss inside boot.js; both dismissal paths exist.
+Re-measured: **6/6 passing**. The failure was in the 27-common environmental set (it failed
+identically at baseline), so the canonical gate moved 2348/29 → **2349/28**.
+
+### The heal (trusted channel, verifier seat)
+
+12 honest manifests were built (`temp/scratch/p54_build_manifests.py` →
+`temp/scratch/p54_manifests/beyond{12,13,14,15,20,21,22,23,24,25,26,27}_manifest.json` + per-track
+provenance sidecars) and submitted through the broker's own adjudicator
+(`vendor/youtrack/submit_evidence.py apply --role verifier --identity consultant-challenger`).
+Every field is measured: real uuid4 evidenceIds, real sha256s of the cited artifacts (verification
+spot-checked against `sha256sum`), real argv arrays, real run timestamps from the matrix, landing =
+`3d232ec` / tree `a937193d` (the tree the runs executed on — the schema binds testedTreeOid to the
+implementation commit's tree, and the per-track merge commits are recorded in the provenance
+sidecars), changedPaths from each track's real merge diff. All 12 adjudicated
+**VERIFIED / EVIDENCE_VERIFIED_BY_THE_TRUSTED_CHANNEL**; the broker measured the git facts itself
+(ancestry, tree oid, approved ref `master_nov04` = integration head). The board's Done/Fixed states
+for the 12 issues are now backed by records that were actually measured.
+
+### What Phase 5.4 does NOT claim
+
+It does not claim the 27 environmental failures are fixed (they are pre-existing, attributed above
+with measured causes). It does not claim the host-gated BEYOND-18 e2e arms ran here (they are
+network-gated and self-skip offline; the worktree's host-arm measurement stands as the behavioral
+proof, and the source topology proves the order). It does not claim BEYOND-16/17/18/19 — those four
+issues are outside this 12-track batch and remain In Progress on the board (see the close-out
+report). The healed evidence covers exactly the 12 delivered fleet issues, nothing more.

@@ -110,23 +110,50 @@ describe("BEYOND-18 — activation overlay contract", function () {
 
   it("5. main.js mounts before Storage.init() and dismisses after restore/announceBootRestore", function () {
     const main = read("js/main.js");
+    const boot = read("js/boot.js");
     const mountAt = main.indexOf("mountActivationOverlay");
-    // LAST dismissal = the boot-completion dismissal (the first is the re-run
-    // prompt's own unwedge path — both must exist, both must be after mount).
-    const dismissAt = main.lastIndexOf("dismissActivationOverlay");
+    // POST-REVAMP BOOT TOPOLOGY (upstream 14403c4 "extract boot/restore
+    // orchestration to js/boot.js", landed before the fleet integration):
+    // main.js mounts the overlay at the TOP of its boot IIFE and then
+    // delegates the whole startup sequence to window.Boot.boot(). js/boot.js
+    // runs storage.init() FIRST inside boot(), then suppressResizeEvents,
+    // the init mutations, restoreLayout's three branches,
+    // announceBootRestore, and dismissActivationOverlay LAST. The guard's
+    // anchors therefore read BOTH production files: the mount must precede
+    // the Boot.boot delegation in main.js, and inside boot.js the storage
+    // init must precede the restore announcement and the boot-completion
+    // dismissal.
+    const bootDelegationAt = main.indexOf("Boot.boot(");
     const promptDismissAt = main.indexOf("dismissActivationOverlay");
-    const storageAt = main.indexOf("await Storage.init()");
-    const restoreAt = main.indexOf("await restoreLayout()");
+    const bootStorageAt = boot.indexOf("await storage.init()");
+    const bootRestoreAt = boot.indexOf("await restoreLayout()");
+    const bootAnnounceAt = boot.indexOf("announce(restoreResult)");
+    const bootDismissAt = boot.indexOf('bootStep("dismissActivationOverlay"');
     assert.ok(mountAt !== -1, "main.js must mount the overlay");
-    assert.ok(dismissAt !== -1, "main.js must dismiss the overlay");
-    assert.notStrictEqual(promptDismissAt, dismissAt, "both dismissal paths must exist (boot completion + re-run prompt unwedge)");
+    assert.ok(bootDelegationAt !== -1, "main.js must delegate startup to Boot.boot()");
     assert.ok(
-      mountAt !== -1 && storageAt !== -1 && mountAt < storageAt,
-      "mount must precede Storage.init() — the overlay owns the whole transition",
+      mountAt !== -1 && bootDelegationAt !== -1 && mountAt < bootDelegationAt,
+      "mount must precede the boot delegation — the overlay owns the whole transition (Storage.init runs first inside Boot.boot, js/boot.js)",
     );
     assert.ok(
-      dismissAt !== -1 && restoreAt !== -1 && dismissAt > restoreAt,
-      "boot-completion dismissal must follow the restore/apply sequence — the overlay lives until the sheet is enhanced",
+      bootStorageAt !== -1 && bootRestoreAt !== -1 && bootStorageAt < bootRestoreAt,
+      "storage.init() must run before the restore sequence inside boot()",
+    );
+    assert.ok(
+      bootRestoreAt !== -1 && bootAnnounceAt !== -1 && bootAnnounceAt > bootRestoreAt,
+      "announceBootRestore must follow the restore branches",
+    );
+    assert.ok(
+      bootDismissAt !== -1 && promptDismissAt !== -1,
+      "both dismissal paths must exist (boot completion in js/boot.js + re-run prompt unwedge in js/main.js)",
+    );
+    assert.ok(
+      bootDismissAt > bootAnnounceAt,
+      "boot-completion dismissal must follow the restore/announce sequence — the overlay lives until the sheet is enhanced",
+    );
+    assert.ok(
+      promptDismissAt > mountAt,
+      "the re-run-prompt unwedge dismissal must follow the mount",
     );
   });
 
