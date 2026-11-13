@@ -419,7 +419,18 @@ function createControls() {
   collapseBtn.title = "Minimize panel";
   collapseBtn.setAttribute("aria-label", "Minimize panel");
   collapseBtn.innerHTML = window.Icons && window.Icons.svg ? window.Icons.svg("x", 12) : "×";
-  collapseBtn.addEventListener("click", () => container.classList.toggle("be-ctl-collapsed"));
+  // Cluster C (track accessibility_rescore_20261112, Phase 3): this control IS a disclosure — it
+  // folds the panel down to its header — but it exposed only a name, never a STATE, so assistive
+  // tech could not tell a collapsed panel from an expanded one and `be-ctl-collapsed` (js/ui_theme.js
+  // hides the trays/bands under it) was a purely visual fact. It now carries the same pair the tray
+  // heads already carry via makeCollapsibleHead (:55-58): `aria-expanded` kept in sync by the click
+  // handler, and `aria-controls` naming the scroll port those trays live in.
+  collapseBtn.setAttribute("aria-expanded", "true");
+  collapseBtn.setAttribute("aria-controls", "be-ctl-scroll");
+  collapseBtn.addEventListener("click", () => {
+    const collapsed = container.classList.toggle("be-ctl-collapsed");
+    collapseBtn.setAttribute("aria-expanded", String(!collapsed));
+  });
   // AC-2 (ux_gaps_20260911): the panel's reference surface. Before this, the product taught
   // exactly THREE gestures, once, in a card that never returns — while its double-click
   // extract, right-click layer menu and Ctrl/Cmd+Z were reachable only by accident (measured:
@@ -474,6 +485,9 @@ function createControls() {
   // TEMPLATES and the collapse control are always at hand.
   const scrollBody = document.createElement("div");
   scrollBody.className = "be-ctl-scroll";
+  // Cluster C (Phase 3): the id `#be-ctl-collapse`'s `aria-controls` resolves to. The id is set
+  // here rather than in CSS because it is the ARIA relationship's anchor, not a style hook.
+  scrollBody.id = "be-ctl-scroll";
   container.appendChild(scrollBody);
 
   // AC-3 (first_run_and_panel_20260911): the `help` tray is GONE. It held exactly two rows, both of

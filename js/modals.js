@@ -42,9 +42,21 @@ const FOCUSABLE_SELECTOR = [
 
 let modalSeq = 0;
 
+/** Local focusable selector (used if focusManagement seam not available yet). */
+function localFocusableWithin(root) {
+  return Array.from(root.querySelectorAll(FOCUSABLE_SELECTOR));
+}
+
+/** Resolve focusableWithin at call time: prefer focusManagement seam, fall back to local. */
+function getFocusableWithin() {
+  return (window.focusManagement && window.focusManagement.focusableWithin)
+    ? window.focusManagement.focusableWithin
+    : localFocusableWithin;
+}
+
 /** Focusable descendants, in DOM order. */
 function focusableWithin(root) {
-  return Array.from(root.querySelectorAll(FOCUSABLE_SELECTOR));
+  return getFocusableWithin()(root);
 }
 
 /**
@@ -153,6 +165,7 @@ function createModal(opts) {
   let resolveFn = null;
   let onKeyDown = null;
   let downOnOverlay = false;
+  let focusTrapHandle = null;
 
   // Backdrop cancel. Tracked from mousedown so a drag that STARTS inside the
   // dialog and ENDS on the backdrop does not count as a cancel.
@@ -165,15 +178,20 @@ function createModal(opts) {
   }
 
   function restoreFocus() {
-    // The invoker may have been removed while the dialog was open (a layer can
-    // be deleted from under its own rename box). Focusing a detached node
-    // silently does nothing, leaving focus stranded, so fall back deliberately.
-    if (invoker && invoker.isConnected && typeof invoker.focus === "function") {
-      invoker.focus();
-      return;
-    }
-    if (document.body && typeof document.body.focus === "function") {
-      document.body.focus();
+    // Prefer focusManagement seam for consistency with Cluster B
+    if (window.focusManagement && window.focusManagement.restoreFocus) {
+      window.focusManagement.restoreFocus(invoker);
+    } else {
+      // The invoker may have been removed while the dialog was open (a layer can
+      // be deleted from under its own rename box). Focusing a detached node
+      // silently does nothing, leaving focus stranded, so fall back deliberately.
+      if (invoker && invoker.isConnected && typeof invoker.focus === "function") {
+        invoker.focus();
+        return;
+      }
+      if (document.body && typeof document.body.focus === "function") {
+        document.body.focus();
+      }
     }
   }
 
@@ -181,6 +199,10 @@ function createModal(opts) {
   function close(result) {
     if (settled) return;
     settled = true;
+    if (focusTrapHandle) {
+      focusTrapHandle.release();
+      focusTrapHandle = null;
+    }
     if (onKeyDown) {
       document.removeEventListener("keydown", onKeyDown, true);
       onKeyDown = null;
@@ -200,43 +222,51 @@ function createModal(opts) {
   overlay.addEventListener("mousedown", onOverlayMouseDown);
   overlay.addEventListener("click", onOverlayClick);
 
-  // Esc + the focus trap, captured on `document` so the trap still holds when
-  // focus has escaped the dialog.
-  onKeyDown = function (e) {
-    if (e.key === "Escape") {
-      e.stopPropagation();
-      close(null);
-      return;
-    }
-    if (e.key !== "Tab") return;
-    const items = focusableWithin(modal);
-    if (!items.length) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    const active = document.activeElement;
-    if (!modal.contains(active)) {
-      // focus escaped (or never entered): pull it back to the boundary
-      e.preventDefault();
-      (e.shiftKey ? last : first).focus();
-      return;
-    }
-    if (e.shiftKey && active === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && active === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  };
-  document.addEventListener("keydown", onKeyDown, true);
+  // Set up focus trap using focusManagement seam (Cluster B)
+  if (window.focusManagement && window.focusManagement.trapFocus) {
+    focusTrapHandle = window.focusManagement.trapFocus({
+      trapElement: modal,
+      onEscape: () => close(null),
+      initialFocus: focusableWithin(modal).find((el) => el !== closeBtn)
+    });
+  } else {
+    // Fallback: inline focus trap (pre-Cluster B behavior)
+    onKeyDown = function (e) {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        close(null);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = focusableWithin(modal);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (!modal.contains(active)) {
+        // focus escaped (or never entered): pull it back to the boundary
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+        return;
+      }
+      if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown, true);
+  }
 
   const promise = new Promise((r) => {
     resolveFn = r;
   });
 
   document.body.appendChild(overlay);
-  // Land in the body content, not on the close X: for a form dialog the user
-  // should end up in the field.
+
+  // Set initial focus (land in body content, not on the close X)
   const initial = focusableWithin(modal).filter((el) => el !== closeBtn);
   if (initial.length) initial[0].focus();
 
@@ -659,6 +689,13 @@ function showFeedback(msg, type, opts) {
   feedback.className = `be-feedback be-feedback-${kind}`;
   feedback.setAttribute("role", kind === "error" ? "alert" : "status");
   feedback.setAttribute("aria-live", kind === "error" ? "assertive" : "polite");
+  // Cluster C (track accessibility_rescore_20261112, Phase 3 — candidate_c.md's requirement): the
+  // toast is a multi-part node (tick glyph + message + ×N counter + dismiss button). Without
+  // `aria-atomic` a screen reader may announce only the CHANGED part of the region — the counter, or
+  // the message alone — instead of the whole sentence as one unit. Atomic makes the pill one
+  // utterance, still inside the ONE house region per politeness level (this seam), never a second
+  // competing live region.
+  feedback.setAttribute("aria-atomic", "true");
   if (toastClass) {
     feedback.setAttribute("data-be-toast-class", toastClass);
     feedback.setAttribute("data-be-toast-at", String(Date.now()));
@@ -826,6 +863,9 @@ function showProgress(text) {
   // interrupted by it (an interruption is the error path's job, via showFeedback).
   node.setAttribute("role", "status");
   node.setAttribute("aria-live", "polite");
+  // Cluster C (Phase 3): one utterance, not a per-node stream — the same atomicity rule the toast
+  // seam takes (candidate_c.md: single atomic container per politeness level).
+  node.setAttribute("aria-atomic", "true");
   node.textContent = text;
   document.body.appendChild(node);
   return node;
@@ -861,6 +901,9 @@ function showUndoToast(label, onInvoke, opts = {}) {
   feedback.className = "be-feedback be-feedback-undo";
   feedback.setAttribute("role", "status");
   feedback.setAttribute("aria-live", "polite");
+  // Cluster C (Phase 3): atomic, for the same reason as the toast seam above — the offer carries a
+  // sentence plus a control, and the sentence is what has to be heard as one unit.
+  feedback.setAttribute("aria-atomic", "true");
 
   const text = document.createElement("span");
   text.className = "be-feedback-msg";

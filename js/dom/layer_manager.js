@@ -365,6 +365,15 @@ class LayerManager {
         minBtn.textContent = this.isMinimized ? 'Restore' : 'Minimize';
         minBtn.title = this.isMinimized ? 'Restore' : 'Minimize';
         minBtn.setAttribute('aria-label', this.isMinimized ? 'Restore' : 'Minimize');
+        // Cluster C (track accessibility_rescore_20261112, Phase 3): this is the panel's disclosure
+        // control — minimize folds the panel to a rail, restore expands it — and it carried a name
+        // but no STATE, so assistive tech could not tell which of the two it was in. The state is now
+        // `aria-expanded` (true = expanded panel), kept in sync by refreshMinimizeControl() below.
+        // `aria-controls` is deliberately NOT set: the collapsed content has no single container id
+        // (the rows, group headers and add button are siblings inside the panel itself), and pointing
+        // it at an ancestor of the button would be a false relationship. Recorded as a partial in the
+        // phase report rather than faked.
+        minBtn.setAttribute('aria-expanded', String(!this.isMinimized));
         minBtn.style.cssText = 'background: none; border: none; color: #ddd; cursor: pointer; padding: 0 4px; font-weight: bold; font-size: 11px; letter-spacing: 0.02em;';
         minBtn.onclick = (e) => {
             e.stopPropagation();
@@ -825,7 +834,10 @@ class LayerManager {
             this.removeDropMarker();
             if (this._rowDropped) {
                 this._rowDropped = false;
-                this.updatePrintZIndexes(); // toast 'Layer order updated'
+                // Cluster C (Phase 3): announced WITH the new position (see orderAnnouncement). The
+                // moved id is parked by the drop handler, which runs before this dragend.
+                this.updatePrintZIndexes(false, this._lastMovedLayerId);
+                this._lastMovedLayerId = null;
                 // Phase 2c: the DOM work above — including the print-z banding
                 // updatePrintZIndexes just recomputed — stays SYNCHRONOUS; the record is
                 // pushed afterwards and a late capture is repaired from the stack snapshot.
@@ -873,7 +885,7 @@ class LayerManager {
                 const mut = window.beginMutation ? window.beginMutation(snapshot) : null;
                 const changed = this.reorderShapeLayers(layer.id, beforeId);
                 if (changed) {
-                    this.updatePrintZIndexes();
+                    this.updatePrintZIndexes(false, layer.id);
                     if (mut && window.pushMutation) {
                         window.pushMutation(mut, 'Reorder layers (keyboard)', window.MUTATION_CLASSES.RESTACK,
                             (layout, snap) => this.repairStackState(layout, snap));
@@ -932,6 +944,9 @@ class LayerManager {
             if (!draggedId || !move) return;
             if (this.reorderShapeLayers(draggedId, move.beforeId || null)) {
                 this._rowDropped = true;
+                // Cluster C (Phase 3): this handler nulls `_draggedLayerId` BEFORE dragend fires, so
+                // the id the dragend announcement needs is parked here.
+                this._lastMovedLayerId = draggedId;
             }
         });
     }
@@ -1022,7 +1037,7 @@ class LayerManager {
         const changed = this.reorderShapeLayers(layerId, beforeId);
         if (changed) {
             // Same tail as a successful drop: the print-z banding + the undoable record.
-            this.updatePrintZIndexes(); // toast 'Layer order updated'
+            this.updatePrintZIndexes(false, layerId); // announced WITH the new position
             if (mut && window.pushMutation) {
                 window.pushMutation(mut, 'Reorder layers (keyboard)', window.MUTATION_CLASSES.RESTACK,
                     (layout, snap) => this.repairStackState(layout, snap));
@@ -1489,9 +1504,34 @@ class LayerManager {
     }
 
     /**
+     * The announcement text for a completed restack.
+     *
+     * Cluster C (track accessibility_rescore_20261112, Phase 3): the toast used to say only
+     * "Layer order updated". That sentence is TRUE and useless to the one user who cannot see the
+     * panel: after an arrow-key restack the rows are rebuilt and focus is restored, so a
+     * screen-reader user hears the same four words whether the layer rose one slot or hit the head
+     * of the stack. The position is the SINGLE fact the visual panel conveys and the announcement
+     * did not, so it is now part of the SAME message on the SAME seam (`window.showFeedback`) —
+     * no second live region, and the existing prefix is preserved so every `includes()` assertion
+     * and every human reading the log still matches.
+     * @param {string|null} movedLayerId the layer that was restacked, when the caller knows it
+     * @returns {string}
+     */
+    orderAnnouncement(movedLayerId) {
+        const base = 'Layer order updated';
+        if (!movedLayerId) return base;
+        const idx = this.shapeLayers.findIndex((l) => l.id === movedLayerId);
+        if (idx === -1) return base;
+        return `${base} — ${this.shapeLayers[idx].label} is now ${idx + 1} of ${this.shapeLayers.length}`;
+    }
+
+    /**
      * Updates the printZIndex attribute of all elements based on their order in the layer list.
      */
-    updatePrintZIndexes(silent = false) {
+    updatePrintZIndexes(silent = false, movedLayerId = null) {
+        // Callers that know WHICH layer moved pass it (`reorderLayerByKeyboard`, a row drop, the
+        // Home/End bookends) so the announcement can state the new position; callers that are only
+        // resyncing the banding keep the old positionless sentence.
         // We'll iterate layers in reverse order for Z-Index management
         const allLayers = [this.sectionsLayer, ...this.shapeLayers];
         
@@ -1529,7 +1569,9 @@ class LayerManager {
         });
 
         if (window.updatePrintStyles) window.updatePrintStyles();
-        if (!silent && window.showFeedback) window.showFeedback('Layer order updated');
+        if (!silent && window.showFeedback) {
+            window.showFeedback(this.orderAnnouncement(movedLayerId));
+        }
     }
 
     /**
@@ -2303,6 +2345,10 @@ class LayerManager {
         btn.textContent = this.isMinimized ? 'Restore' : 'Minimize';
         btn.title = this.isMinimized ? 'Restore' : 'Minimize';
         btn.setAttribute('aria-label', this.isMinimized ? 'Restore' : 'Minimize');
+        // Cluster C (Phase 3): the disclosure STATE, not just its copy — one writer for both the
+        // user's own toggle and the narrow-viewport guard's, so the announced state can never
+        // disagree with the `minimized` class that actually hides the rows.
+        btn.setAttribute('aria-expanded', String(!this.isMinimized));
     }
 
     /**
