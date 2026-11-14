@@ -22,6 +22,7 @@ const assert = require("assert");
 const path = require("path");
 const {
   detailedEvidenceFor,
+  measurementErrors,
   REPRESENTATIVE_SHEETS,
 } = require("../../scripts/measure_zero_click.js");
 
@@ -35,7 +36,29 @@ function sheetsFor(ids) {
 
 /** results as main() finalises them: summary.total is the number the guard reads. */
 function results(total) {
-  return { summary: { total, passed: total, failed: 0, pass_rate: 1 } };
+  return {
+    summary: { total, passed: total, failed: 0, pass_rate: 1 },
+    sheets: Array.from({ length: total }, (_, i) => ({ id: String(200000000 + i), defects: [] })),
+  };
+}
+
+/**
+ * The SAME shape main() produces when a sheet throws: every sheet attempted, one row is a
+ * `measurement_error` with `pages: 0`. The consultant found this hole on 2026-11-14 — `summary.total`
+ * alone reads 10 here, so a total-only guard would let a holed record replace a good one.
+ */
+function holed(total) {
+  const r = results(total);
+  r.sheets[total - 1] = {
+    id: "999999999",
+    pages: 0,
+    passes: false,
+    defects: [{ class: "measurement_error", page: 0, detail: "TimeoutError: boom" }],
+    defect_count: 1,
+    per_page: [],
+  };
+  r.summary = { total, passed: total - 1, failed: 1, pass_rate: (total - 1) / total };
+  return r;
 }
 
 const isFullSetPath = (p) => path.basename(p) === FULL_NAME;
@@ -110,6 +133,45 @@ describe("zero-click detailed evidence — a subset may not overwrite the full-s
     const e = detailedEvidenceFor(results(N - 1), REPRESENTATIVE_SHEETS);
     assert.strictEqual(e.fullSet, false);
     assert.ok(!isFullSetPath(e.detailedPath), e.detailedPath);
+  });
+
+  it("REFUSES the full-set path when a sheet row is a measurement_error", function () {
+    // The 2026-11-14 consultant finding: all ten ids attempted, one threw, so summary.total is 10
+    // and a total-only guard would overwrite a good ten-row record with a holed one.
+    const e = detailedEvidenceFor(holed(N), REPRESENTATIVE_SHEETS);
+    assert.strictEqual(e.fullSet, false, "a run with a measurement_error row must not be a full set");
+    assert.ok(!isFullSetPath(e.detailedPath), `holed run was routed to the full record: ${e.detailedPath}`);
+    assert.ok(e.reason.includes("did not measure"), e.reason);
+    assert.ok(e.reason.includes("999999999"), `the reason must name the failing sheet: ${e.reason}`);
+    // Both files must agree, so the reason has to distinguish the two failure shapes.
+    const subset = detailedEvidenceFor(results(3), sheetsFor(["151911403"]));
+    assert.notStrictEqual(e.reason, subset.reason, "a holed run and a short run are different defects");
+    assert.match(subset.reason, /partial run — 3\/10 sheets/);
+  });
+
+  it("still routes a CLEAN ten-row run to the full-set record", function () {
+    const e = detailedEvidenceFor(results(N), REPRESENTATIVE_SHEETS);
+    assert.strictEqual(e.fullSet, true);
+    assert.strictEqual(e.reason, "");
+    assert.ok(isFullSetPath(e.detailedPath), e.detailedPath);
+  });
+
+  it("names every errored sheet when more than one fails", function () {
+    const r = holed(N);
+    r.sheets[0] = { id: "888888888", defects: [{ class: "measurement_error" }] };
+    const e = detailedEvidenceFor(r, REPRESENTATIVE_SHEETS);
+    assert.strictEqual(e.fullSet, false);
+    assert.ok(e.reason.includes("2 sheet(s) did not measure"), e.reason);
+    assert.ok(e.reason.includes("888888888") && e.reason.includes("999999999"), e.reason);
+  });
+
+  it("measurementErrors() ignores every non-error defect class", function () {
+    const r = results(N);
+    r.sheets[0] = { id: "777777777", defects: [{ class: "clipped_content" }, { class: "blank_page" }] };
+    assert.deepStrictEqual(measurementErrors(r), []);
+    // A defect list that is absent is not an error either — older rows predate the field.
+    assert.deepStrictEqual(measurementErrors({ summary: { total: 1 }, sheets: [{ id: "1" }] }), []);
+    assert.deepStrictEqual(measurementErrors({ summary: { total: 0 } }), []);
   });
 
   it("mirrors the gate file's discipline: same condition, same refusal wording", function () {
