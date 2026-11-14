@@ -38,7 +38,7 @@ const TOKENS = {
   boneDim: "#CFC2A4", // secondary descriptions
   // Taupe — secondary tool text
   taupe: "#AB9F86", // tool labels, slider values (replaces --muted)
-  taupeFaint: "#7E7460", // icons/ticks/reset only — never 11px text (replaces --dim)
+  taupeFaint: "#7E7460", // decorative ONLY — hairlines/seams; never ink (accessibility_rescore_20261112 moved its ink uses to taupe)
   // Antique gold — light, not fill
   gold: "#C6A15B", // hairlines, icon strokes, focus, Print plaque (replaces --brass)
   goldHi: "#E9D6A4", // hover light + focus ring + Print highlight (replaces --brass-hover)
@@ -49,7 +49,7 @@ const TOKENS = {
   oxbloodDeep: "#3A1211", // pressed selected, danger row hover wash
   // Ember — error / destructive
   ember: "#D86A3D", // replaces #B3402E
-  emberDim: "#8A4430", // error hairline, print-off icon
+  emberDim: "#8A4430", // decorative ONLY — error hairline; never ink (ink uses take ember since accessibility_rescore_20261112)
   // Row states
   rowHover: "#2A231B", // + 1px hair-gold top line
   rowSelected: "#2B1A17", // oxblood-tinted wash + 2px gold left bar
@@ -79,7 +79,9 @@ const TOKENS = {
   // goldShadow and taupeFaint are included precisely because the base values are the two families
   // this file's own comments forbid as text and the only ones that fail AA today (2.52-2.89:1 and
   // 3.66-4.19:1): those are the families HC exists to lift, so shipping HC without them would be
-  // the "relabel" this card was filed against.
+  // the "relabel" this card was filed against. (accessibility_rescore_20261112 Phase 1 later moved
+  // the BASE-mode ink uses of these two families onto taupe/ember, which clear AA on every ground;
+  // the dim values remain for decorative hairline/seam use where sub-AA contrast is legitimate.)
   hcBone: "#FFFFFF", // body/title ink — 19.3:1 on groundPanel
   hcBoneDim: "#F5EFE0", // secondary ink — 17.4:1
   hcTaupe: "#EDE3CB", // tool labels/values — 13.4:1
@@ -512,7 +514,7 @@ const THEME_CSS = `
 #be-ctl-collapse {
   background: transparent !important;
   border: none !important;
-  color: ${TOKENS.taupeFaint} !important;
+  color: ${TOKENS.taupe} !important;
   width: ${TIERS.icon}px; /* T2 (AC-4) */
   height: ${TIERS.icon}px;
   padding: 0;
@@ -540,7 +542,7 @@ const THEME_CSS = `
 #be-ctl-off {
   background: transparent !important;
   border: none !important;
-  color: ${TOKENS.taupeFaint} !important;
+  color: ${TOKENS.taupe} !important;
   width: ${TIERS.icon}px;
   height: ${TIERS.icon}px;
   padding: 0;
@@ -686,7 +688,7 @@ const THEME_CSS = `
   height: 0;
   border-left: 4px solid transparent;
   border-right: 4px solid transparent;
-  border-top: 5px solid ${TOKENS.taupeFaint};
+  border-top: 5px solid ${TOKENS.taupe};
   transition: transform 120ms ease;
 }
 .be-ctl-fold[aria-expanded="false"] .be-ctl-fold-caret {
@@ -926,7 +928,7 @@ const THEME_CSS = `
   font-variant-numeric: tabular-nums;
 }
 .be-filters-container button {
-  color: ${TOKENS.taupeFaint} !important;
+  color: ${TOKENS.taupe} !important;
   background: none !important;
   border: none !important;
   font-size: 13px !important;
@@ -1013,7 +1015,7 @@ div[style*="z-index: 20000"] label {
   margin: 0 0 6px !important;
 }
 .be-layer-panel-header button {
-  color: ${TOKENS.taupeFaint} !important;
+  color: ${TOKENS.taupe} !important;
   background: transparent !important;
   width: ${TIERS.icon}px; /* T2 (AC-4) */
   height: ${TIERS.icon}px;
@@ -1185,11 +1187,24 @@ div[style*="z-index: 20000"] label {
   color: ${TOKENS.ember} !important;
 }
 .be-layer-controls button[data-state="locked"] {
-  color: ${TOKENS.taupeFaint} !important;
+  color: ${TOKENS.taupe} !important;
 }
 .be-layer-controls button[data-state="off"],
 .be-layer-controls button[data-state="hidden"] {
-  color: ${TOKENS.emberDim} !important;
+  color: ${TOKENS.ember} !important;
+}
+/* Cluster A follow-through (accessibility_rescore_20261112): the off/hidden state buttons' HOVER
+   was ember ink on the generic hover wash (rowHover) — measured 4.47:1, below the 4.5:1 AA floor.
+   The mechanism is the same one the error-toast dismiss hover shipped: the generic hover rule
+   (above) declares the rowHover wash with !important, and the state rule keeps its ember ink
+   (equal specificity, later in source) — so the hover painted ember on rowHover. The cure is the
+   delete-layer recipe: the state's OWN hover rule, after the generic one, deepens the ground to
+   the same oxblood wash the danger controls use and keeps the ember ink (ember on oxbloodDeep =
+   4.75:1). The off/hidden reading stays in the ember family — it never goes gold on hover. */
+.be-layer-controls button[data-state="off"]:hover,
+.be-layer-controls button[data-state="hidden"]:hover {
+  background: ${TOKENS.oxbloodDeep} !important;
+  color: ${TOKENS.ember} !important;
 }
 .be-add-layer-btn {
   background: transparent !important;
@@ -2116,7 +2131,7 @@ div[style*="z-index: 20000"] label {
   background: transparent;
   border: none;
   border-radius: 4px;
-  color: ${TOKENS.taupeFaint};
+  color: ${TOKENS.taupe};
   width: ${TIERS.icon}px; /* T2 (AC-4) */
   height: ${TIERS.icon}px;
   padding: 0;
@@ -2135,10 +2150,17 @@ div[style*="z-index: 20000"] label {
   outline: none;
 }
 .be-feedback-error .be-feedback-dismiss {
-  color: ${TOKENS.emberDim};
+  color: ${TOKENS.ember};
 }
+/* Cluster A follow-through (accessibility_rescore_20261112): the error dismiss's HOVER was
+   ember ink on the plain dismiss's rowHover wash — measured 4.47:1, below the 4.5:1 AA floor
+   this track holds every ink to. The rest state is ember on the toast's own oxbloodDeep
+   (4.75:1); the hover deepens the ground to the same oxblood wash the danger menu items use
+   (ember on oxbloodDeep, 4.75:1) rather than swapping the ink to goldHi, which would make an
+   error control read as a success control the moment the pointer lands on it. */
 .be-feedback-error .be-feedback-dismiss:hover,
 .be-feedback-error .be-feedback-dismiss:focus-visible {
+  background: ${TOKENS.oxbloodDeep};
   color: ${TOKENS.ember};
 }
 .be-color-picker-title {
@@ -2547,6 +2569,8 @@ body.hc-mode .be-feedback-dismiss:focus-visible {
 }
 /* hcEmber / hcEmberDim (was ember / emberDim) — error and destructive ink */
 body.hc-mode .be-layer-controls .be-delete-layer-btn:hover,
+body.hc-mode .be-layer-controls button[data-state="off"]:hover,
+body.hc-mode .be-layer-controls button[data-state="hidden"]:hover,
 body.hc-mode .be-context-menu-item.be-danger-item,
 body.hc-mode .be-context-menu-item[data-danger="true"],
 body.hc-mode .be-context-menu-item.be-danger-item:hover,

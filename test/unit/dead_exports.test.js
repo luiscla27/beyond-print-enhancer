@@ -225,7 +225,7 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // real page with 0 seams while the namespace WAS present: the step silently no-oped. Its
     // product reader is in the same commit (`js/boot.js`, immediately after `createControls`, the
     // step that creates BOTH panels), so the re-rot guard below has a real caller to find.
-    assert.strictEqual(SUMMARY.directExports, 176, "direct `window.*` assignments");
+    assert.strictEqual(SUMMARY.directExports, 177, "direct `window.*` assignments (+1 focusManagement from Cluster B)");
     // 168 -> 169 with the same +1: `window.BorderRefine` is a module export (the module assigns
     // `window.BorderRefine = BorderRefine`, exactly like `window.AiBorder`), not a bare global.
     // 171 -> 172 by the same rule for `window.UiPreferences`: the module assigns the namespace
@@ -237,12 +237,13 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // surface, not a bare global.
     // directExports - hostProperties == moduleExports holds at 176 - 1 == 175, which is the
     // invariant `summarize()` computes (scripts/audit_dead_exports.js).
-    assert.strictEqual(SUMMARY.moduleExports, 175, "of which module exports");
+    assert.strictEqual(SUMMARY.moduleExports, 176, "of which module exports (+1 focusManagement from Cluster B)");
     assert.strictEqual(SUMMARY.hostProperties, 1, "of which host-object properties");
     assert.ok(
       SUMMARY.namespaceMembers > 50,
       "namespace members are audited too (got " + SUMMARY.namespaceMembers + ")",
     );
+    assert.strictEqual(SUMMARY.moduleExports + SUMMARY.hostProperties, SUMMARY.directExports, "invariant: directExports = moduleExports + hostProperties");
     assert.ok(
       ROWS.some((r) => r.surface === "direct") && ROWS.some((r) => r.surface === "namespace"),
       "both surfaces are represented",

@@ -9,8 +9,8 @@
   "analysis": "vendor/.reasonix/skills/ux-scoring-matrix/matrix.json",
   "phases": {
     "phase0": {
-      "status": "pending",
-      "summary": "Nominate the Direct Manipulation cluster(s) to improve. Candidates: (a) drag initiation threshold — reduce accidental drags, add press-delay or distance threshold, (b) drop targeting — improve drop zone visualization, snap-to-slot, clearer valid/invalid targets, (c) visual feedback during drag — ghost preview, section outline, page-break indicators, (d) keyboard alternative — full drag-reorder via keyboard (arrow keys + modifier), meeting accessibility requirements. Run OSD to pick one cluster for Phase 1."
+      "status": "complete",
+      "summary": "Nominated Cluster B (Drop Targeting) as Phase 1 cluster via OSD. Drop targeting (visual feedback during drag, snap-to-slot animation, clearer valid/invalid target indication) scored 4.2/5 vs Initiation Threshold's 3.6/5. Drop targeting is the core 'feel' of direct manipulation and addresses the largest UX gap. Candidate A rejected for Phase 1 with recall condition: adopt only if Drop Targeting alone doesn't reach ≥ 90 AND re-certification names initiation threshold as residual gap."
     },
     "phase1": {
       "status": "pending",
