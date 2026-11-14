@@ -315,6 +315,21 @@ the repo's own 4-page print gate — no new control mode was invented, because t
 already measured; finding 4 by stating the margin honestly (worst passing sheet 1.32× above the 0.30
 floor; floor ~1.7× above the un-injected 0.175 signature) and naming what was NOT run.
 
+**Hygiene corrections (same day, lock-safe).** Consultant 2 found stale *prescriptive* text still
+demanding a `gate_caps` value the instrument never emits: `spec.md:57` ("confirm `gate_caps.zero_click
+== 100`"), `metadata.json` phase2 `open` and phase3 `carry_forward`, and a synthesized `gate_caps`
+object inside `evidence.json`'s `live_recompute`. A demand the instrument cannot satisfy must not
+survive in the instructions a fresh session reads, so all four were corrected and the `evidence.json`
+object is now explicitly labelled as this record's own transcription of `matrix.json` thresholds, not
+a runner output. The edits are OUTSIDE `spec.md`'s `## Acceptance Criteria` section; all five sealed
+hashes were recomputed immediately after and are unchanged (`#1=0bb9b0d5e8a7`, `#2=33e5c7b6e573`,
+`#3=eae713d62bf0`, `#4=fb5403304ff2`, `#5=f5d26695bed6`), guard `check` exit 0, no CRITERION CHANGED
+debt.
+
+**The re-run gate record is `phase4_gate_rerun_20261114.md`** — GATE 3 PASS and the three consultants'
+re-run verdicts, including the one remaining dissent (consultant 1 on AC-3) and this record's answer
+to it.
+
 **What REMAINS before this track can close.**
 
 1. **Re-run the frontier review (GATE 3) and the three consultants against this remediated tree.**
