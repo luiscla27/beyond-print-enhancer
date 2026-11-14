@@ -105,12 +105,29 @@
         "impact '~88-89' — the score measured at this rate is 75.25, and ceiling_effect_proof already called the lift conditional"
       ],
       "open_work": [
-        "Make the rate checkable without a browser: commit a per-sheet evidence record outside temp/ plus one scoring run's literal stdout.",
+        "Make the rate checkable without a browser AND stop it being overwritten: commit a per-sheet evidence record outside temp/ plus one scoring run's literal stdout; give zero_click_evidence.json the same full-set write guard zero_click_gate_evidence.json has.",
         "[SUPERSEDED] the unsatisfiable AC-2 wording, add a checkable replacement, re-seal.",
         "Settle trailing_decoration_page (7/10 sheets) with an un-injected control.",
         "Widen the completeness calibration to n>=3 repeats per sheet (floor 0.30 vs worst passing 0.396 / un-injected 0.175 is a narrow margin).",
         "Then re-run the frontier review and the three consultants; only a unanimous PASS closes Phase 4."
-      ]
+      ],
+      "per_sheet_record_overwritten": {
+        "measured": "2026-11-14",
+        "file": "temp/ux_matrix/zero_click_evidence.json",
+        "stamped": "2026-11-12T19:44:31.864Z",
+        "representative_sheets_tested": 1,
+        "summary": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "pass_rate": 1
+        },
+        "sheet_ids": [
+          "151911403"
+        ],
+        "significance": "The per-sheet support for the other nine sheets no longer exists on disk: what survives is the gate file's evidence_summary STRING (stamped 2026-11-05T22:21:13.744Z) asserting 10/10 in prose. The script guarded the GATE file against a subset (main() writes it only when results.summary.total === REPRESENTATIVE_SHEETS.length) but not the DETAILED file, which is written unconditionally. The gate rate itself was never lowered by the subset — that guard held — but AC-1/AC-3's 'a fresh session can re-run it and get the same result' cannot be checked against nine rows that are gone.",
+        "fix": "Re-run the full set to regenerate all ten rows, and give zero_click_evidence.json the same full-set guard the gate file has. Then commit a per-sheet record outside temp/."
+      }
     }
   }
 }
