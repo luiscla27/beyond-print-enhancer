@@ -10,9 +10,11 @@
  * Run:  node scripts/measure_zero_click.js            # all 10 sheets
  *       node scripts/measure_zero_click.js 151911403  # a subset, by character id
  *
- * Output (both gitignored, both re-derivable):
- *   temp/ux_matrix/zero_click_evidence.json        detailed per-sheet / per-page measurement
- *   temp/ux_matrix/zero_click_gate_evidence.json   run.py-compatible (`gate_results.*`)
+ * Output (all gitignored, all re-derivable):
+ *   temp/ux_matrix/zero_click_evidence.json        detailed per-sheet / per-page measurement —
+ *       written ONLY by a full-set run, so a subset cannot replace the complete record
+ *   temp/ux_matrix/zero_click_gate_evidence.json   run.py-compatible (`gate_results.*`), same guard
+ *   temp/ux_matrix/zero_click_evidence_subset_<sorted ids>.json  a subset run's detailed record
  *
  * ── WHY THIS FILE LOOKS THE WAY IT DOES (2026-11-05, measured) ───────────────────────────────────
  *
@@ -773,6 +775,40 @@ function buildGateEvidence(detailed) {
   };
 }
 
+/**
+ * Where the DETAILED per-sheet record goes, and what to say about it.
+ *
+ * The guard the gate file already had, extended to the detailed artifact. Measured 2026-11-14:
+ * `node scripts/measure_zero_click.js 151911403` wrote its one-sheet record straight over
+ * `zero_click_evidence.json` and destroyed the per-sheet rows of the other nine sheets — the gate
+ * file was protected by the full-set condition, the detailed file was not. A subset run is still
+ * worth recording, so it is written to a path keyed by its own sorted sheet ids, which cannot
+ * collide with the full-set record. Pure (no fs, no browser), so the rule is testable.
+ *
+ * @param {{summary: {total: number}}} results The run's results, as finalised above.
+ * @param {{id: string}[]} sheets The sheets this run actually measured.
+ * @param {number} representativeCount Size of the full representative set.
+ * @returns {{fullSet: boolean, detailedPath: string, message: string}}
+ */
+function detailedEvidenceFor(results, sheets, representativeCount = REPRESENTATIVE_SHEETS.length) {
+  const fullPath = path.join(EVIDENCE_DIR, "zero_click_evidence.json");
+  if (results.summary.total === representativeCount) {
+    return { fullSet: true, detailedPath: fullPath, message: `Detailed evidence : ${fullPath}` };
+  }
+  const subsetPath = path.join(
+    EVIDENCE_DIR,
+    `zero_click_evidence_subset_${sheets.map((s) => s.id).sort().join("-")}.json`,
+  );
+  return {
+    fullSet: false,
+    detailedPath: subsetPath,
+    message:
+      `Detailed evidence : NOT written to ${path.basename(fullPath)} (partial run — ` +
+      `${results.summary.total}/${representativeCount} sheets). Subset record written to ${subsetPath}. ` +
+      "A subset must not overwrite the full-set per-sheet record.",
+  };
+}
+
 // ─────────────────────────────────────────────────────────────────────────────────────────────
 // Main
 // ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -927,8 +963,9 @@ async function main(argv = process.argv.slice(2)) {
     defectInventory[d.class] = (defectInventory[d.class] || 0) + 1;
   }
 
-  const detailedPath = path.join(EVIDENCE_DIR, "zero_click_evidence.json");
-  fs.writeFileSync(detailedPath, JSON.stringify(results, null, 2));
+  // A subset may not overwrite the full-set record: it is written to its own path instead.
+  const evidence = detailedEvidenceFor(results, sheets);
+  fs.writeFileSync(evidence.detailedPath, JSON.stringify(results, null, 2));
 
   console.log("\n==================================================");
   console.log("SUMMARY");
@@ -943,7 +980,7 @@ async function main(argv = process.argv.slice(2)) {
       ? JSON.stringify(observationInventory) : "none"} (non-blocking)`,
   );
   for (const d of structuralDefects) console.log(`  ! [${d.class}] ${d.detail}`);
-  console.log(`\nDetailed evidence : ${detailedPath}`);
+  console.log(`\n${evidence.message}`);
 
   // Only write the run.py-format file when every sheet was actually measured — a partial run must
   // not be able to overwrite a complete one with a rate computed from a subset.
@@ -976,6 +1013,7 @@ if (require.main === module) {
 module.exports = {
   main,
   classifyBlockingDefects,
+  detailedEvidenceFor,
   REPRESENTATIVE_SHEETS,
   PAPER_SIZE_LEGS,
   MARGIN_LEGS,
