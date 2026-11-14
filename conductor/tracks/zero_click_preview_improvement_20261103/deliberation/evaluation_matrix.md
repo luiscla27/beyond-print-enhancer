@@ -88,3 +88,25 @@ raises the rate, and it becomes executable the moment A names the defect classes
 possible form and cannot be chosen before the inventory exists. D is not an alternative to A — it is
 A's deliverable. The nomination therefore adopts A and pre-declares B as the expected Phase-2 body,
 with C and D positions decided by what A measures rather than by preference.
+
+---
+
+## Amendment 2026-11-14 — the basis tie, stated (the original `**Basis:**` line above is unchanged)
+
+The record above was filed before the guard's AC-1a tie rule could be satisfied by it: it states its
+judgment manifold as a FILE (`spec.md`) plus `matrix.json` plus `evidence_current.json`, and a basis
+that resolves to a file is not the manifold this track was sealed against. Nothing above this heading
+is edited — the sealed record is brought forward by addition, which is the amendment route the guard
+documents for a record filed before the current floor.
+
+**Basis tie:** the judgment manifold is this track's own sealed criteria baseline, recorded in
+`metadata.json` at `2026-11-14T03:13:27Z` and named here positionally because `spec.md`'s criteria are
+written as `- **AC-1**: …` bullets (no leading `[AC-xx]` bracket label), so the guard keys them by
+position: `#1` (sha256 `0bb9b0d5e8a7`, the rate `>= 95%` on an evidence artifact that feeds
+`gate_results.zero_click_preview_success_rate`), `#2` (sha256 `756488117d90`, the runner reporting a
+zero-click gate cap of 100), `#3` (sha256 `eae713d62bf0`, re-runnable by a fresh session), `#4`
+(sha256 `fb5403304ff2`, no regressions and lint clean). The admissibility filter R1–R5 and the
+`verdict candidate_*` attributions above judge the candidates against exactly those four criteria —
+`#1`/`#3` drive R1 and R2, `#2` is why R4 keeps the cap contract arithmetic rather than a criterion
+move, and `#4` is why R5 treats the print certs as non-negotiable. A candidate that could not serve
+`#1` or `#3` could not be adopted, whatever its other merits.

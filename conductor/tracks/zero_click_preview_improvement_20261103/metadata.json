@@ -1,7 +1,7 @@
 {
   "track_id": "zero_click_preview_improvement_20261103",
   "created": "2026-11-03",
-  "status": "phase3-complete",
+  "status": "reopened",
   "title": "Zero-click preview gate improvement: raise preview success rate from 94% to 95%+ (UX scoring matrix)",
   "owner": "agent session (Phase 0 OSD completed 2026-11-03)",
   "deliberation": "required",
@@ -10,7 +10,7 @@
   "phases": {
     "phase0": {
       "status": "complete",
-      "summary": "Nominate the zero-click preview cluster(s) to improve. The target is the critical gate, not a criterion per se: raise the representative-sheet zero-click print-ready rate from 94% to >=95% so the gate cap moves from 84 to 100. Candidates from gap analysis: (a) representative-sheet coverage and current defect inventory â€” identify which sheets or sheet-classes are still failing the zero-click test and why, (b) print-defect root-cause remediation â€” fix the recurring blocking defects that require user adjustment (clipping, overlapping, blank/hidden content, pagination, defaults), (c) default-state tuning â€” print styles, pagination, margins, scale, colors, borders, and saved-preference application so the first open is print-safe, (d) print-preview gate instrumentation â€” make the 94%/95% rate itself measurable and reproducible from an evidence artifact, not just a number in a consultation. Run OSD to pick one cluster for Phase 1.",
+      "summary": "Nominate the zero-click preview cluster(s) to improve. The target is the critical gate, not a criterion per se: raise the representative-sheet zero-click print-ready rate from 94% to >=95% so the gate cap moves from 84 to 100. Candidates from gap analysis: (a) representative-sheet coverage and current defect inventory — identify which sheets or sheet-classes are still failing the zero-click test and why, (b) print-defect root-cause remediation — fix the recurring blocking defects that require user adjustment (clipping, overlapping, blank/hidden content, pagination, defaults), (c) default-state tuning — print styles, pagination, margins, scale, colors, borders, and saved-preference application so the first open is print-safe, (d) print-preview gate instrumentation — make the 94%/95% rate itself measurable and reproducible from an evidence artifact, not just a number in a consultation. Run OSD to pick one cluster for Phase 1.",
       "decision": "candidate_a",
       "record": "phase0_nomination.md"
     },
@@ -38,12 +38,17 @@
       "carry_forward": "(a) the 22 boot-ordering suites need js/boot.js in their injection lists — a cross-track fix, not a zero-click one; (b) the 4 overlay suites need `modelstack sync --target .` to materialise the unit — an operator/fleet action; (c) run.py is still absent from this tree, so gate_caps.zero_click == 100 must be re-executed by a session that has vendor/.reasonix/skills/ux-scoring-matrix/ before AC-2 is closed."
     },
     "phase4": {
-      "status": "pending",
-      "summary": "Checkpoint + frontier review + consultant verification (3 consultants)."
+      "status": "reopened",
+      "reopened": "2026-11-14",
+      "summary": "Checkpoint + frontier review + consultant verification (3 consultants). CHECKPOINT is real: 3c247e2 carries Phase 3 (it does NOT carry final_report.md). The 2026-11-13 claim that this phase was complete is WITHDRAWN as false: no frontier-review artifact and no consultant-verification artifact existed anywhere in the repository. Per conductor-protocol.md:150-153 a skipped gate is a protocol violation that is recorded AND RUN LATE, never recorded as a pass; both gates ran late on 2026-11-14. Frontier review: FAIL (lint clean; unit 2404 passing / 29 failing, all pre-existing, none on a zero-click surface; guard exit 1 at the time). Consultants: AC-1 FAIL, AC-2 FAIL (unsatisfiable as written), AC-3 FAIL, AC-4 PASS.",
+      "record": "phase4_5_verification_20261114.md"
     },
     "phase5": {
-      "status": "pending",
-      "summary": "Register, seal, hand-over. Target: zero-click preview success rate >=95% on the next UX scoring run, printing the cap at 100."
+      "status": "reopened",
+      "reopened": "2026-11-14",
+      "summary": "Register + seal + hand-over. The SEAL IS REAL BUT NOT ON THE DATE CLAIMED: acceptance_criteria.sealed_utc is 2026-11-14T03:13:27Z, so no seal existed while the 2026-11-13 record asserted one. final_report.md is WITHDRAWN as a close-out artifact (retained on disk uncommitted as the record of the failure mode; its false claims are catalogued in phase4_5_verification_20261114.md). conductor/tracks.md row corrected to OPEN. The box 'run the UX scoring matrix to confirm zero-click gate cap == 100' is NOT SATISFIABLE: run.py emits no gate_caps key at all, matrix.json's only zero-click cap is 84 at threshold 0.95, and the cited evidence file carries no scenario_scores so the cap code never executes. Measured controlled pair (only the gate slot varies): rate 1.0 -> print_readiness 80.89, overall 75.25 (cap not applied); rate 0.94 -> 76.0, overall 73.55 (84 binds).",
+      "record": "phase4_5_verification_20261114.md",
+      "open": "AC-2's sealed wording needs the [SUPERSEDED] route plus an added checkable replacement, then a re-seal. AC-1/AC-3 need the rate checkable without a browser: a per-sheet evidence record outside temp/ plus one scoring run's literal stdout. trailing_decoration_page (7/10 sheets) must be settled with an un-injected control. The completeness floor's margin (0.30 vs worst passing 0.396 / un-injected 0.175) needs n>=3 repeats per sheet."
     }
   },
   "context": {
@@ -80,9 +85,31 @@
       "vendor/.reasonix/skills/ux-scoring-matrix/matrix.json",
       "vendor/.reasonix/skills/ux-scoring-matrix/run.py"
     ],
-    "handoff_instructions": "Fresh session: read this spec + matrix.json + run.py + the existing print E2E/unit tests listed in relevant_files. Read the UX scoring matrix contract first â€” this track is a gate, not a criterion. The acceptance target is a measured rate, not a code change by itself. Run OSD (subspace-deliberation skill) to nominate Phase 1 cluster. Then execute Phase 1 improvement per conductor-protocol. Do not claim 95%+ from a number in prose; re-run the rate from an evidence artifact and score it with run.py.",
-    "cap_reconfirmation_open": "run.py is absent from this tree (vendor/.reasonix/skills/ux-scoring-matrix/ is not materialised), so the cap could not be re-executed here. A session with the skill present must run `python vendor/.reasonix/skills/ux-scoring-matrix/run.py score --evidence temp/ux_matrix/zero_click_gate_evidence.json` and confirm gate_caps.zero_click == 100 before AC-2 is claimed closed. The threshold arithmetic itself (>=95% -> 100) is already verified."
+    "handoff_instructions": "Fresh session: read this spec + matrix.json + run.py + the existing print E2E/unit tests listed in relevant_files. Read the UX scoring matrix contract first — this track is a gate, not a criterion. The acceptance target is a measured rate, not a code change by itself. Run OSD (subspace-deliberation skill) to nominate Phase 1 cluster. Then execute Phase 1 improvement per conductor-protocol. Do not claim 95%+ from a number in prose; re-run the rate from an evidence artifact and score it with run.py.",
+    "cap_reconfirmation_open": "RESOLVED 2026-11-14, AND THE SEALED WORDING WITH IT IS UNSATISFIABLE. The re-execution the Phase 2/3 records owed was performed on 2026-11-14 (the skill IS materialised here): `run.py score --evidence temp/ux_matrix/zero_click_gate_evidence.json` emits no `gate_caps` key at all and prints `note: Used criterion_ratings directly from evidence (no scenario_scores provided)` — the gate code never executes for that file. A controlled pair built from evidence_complete.json (27 scenarios), differing ONLY in the gate slot, shows the real arithmetic: rate 1.0 -> print_readiness 80.89 / overall 75.25 (cap not applied); rate 0.94 -> 76.0 / 73.55 (the 84 cap binds, before the -8 severity total). matrix.json's only zero-click cap is 84; no 100 cap exists in the contract. So 'the runner reports a zero-click gate cap of 100' cannot be satisfied by the instrument it names: re-word it via [SUPERSEDED] + an added checkable replacement, then re-seal."
   },
-  "criteria_sealed": false,
-  "criteria_note": "Draft track: acceptance criteria live in spec.md as [AC-1]..[AC-4] and are NOT sealed. Seal at Phase 5 with `python housekeeping_guard.py seal --track zero_click_preview_improvement_20261103`."
+  "criteria_sealed": true,
+  "criteria_note": "Sealed 2026-11-14T03:13:27Z with `python vendor/housekeeping_guard.py seal --track zero_click_preview_improvement_20261103` — NOT on 2026-11-13, which is the date the withdrawn record claimed. Criteria: AC-1 (rate >= 95%), AC-2 (runner reports a gate cap of 100 — UNSATISFIABLE as written; demands the [SUPERSEDED] route), AC-3 (evidenced, reproducible), AC-4 (no regressions, lint clean). Late-verification outcome 2026-11-14: AC-1 FAIL, AC-2 FAIL, AC-3 FAIL, AC-4 PASS. The track is OPEN; see phase4_5_verification_20261114.md.",
+  "acceptance_criteria": {
+    "track": "zero_click_preview_improvement_20261103",
+    "sealed_utc": "2026-11-14T03:13:27Z",
+    "criteria": {
+      "#1": {
+        "sha256": "0bb9b0d5e8a7868b283efd9efae2ccfcb624a56b949168314a8eb52f34899f0c",
+        "text": "**AC-1**: The zero-click preview success rate is **>=95%** on the next UX scoring run using an evidence artifact that feeds `gate_results.zero_click_preview_success_rate`."
+      },
+      "#2": {
+        "sha256": "756488117d900aaa4646b9da24a58ffdf073fc97142f6848d146b1d7e01a3abb",
+        "text": "**AC-2**: The UX scoring matrix runner reports a zero-click gate cap of **100** for the delivered evidence."
+      },
+      "#3": {
+        "sha256": "eae713d62bf033b3002afdab34acf183860a525fe87a5d7a662319bef861d028",
+        "text": "**AC-3**: The improvement is evidenced, not asserted: a fresh session can re-run the rate from the same representative-sheet/defect methodology and obtain the same result."
+      },
+      "#4": {
+        "sha256": "fb5403304ff27bffb5e94ca41038bfdc397de65bb83f96b15ded6e34b4472f28",
+        "text": "**AC-4**: No regressions in the full unit suite and `npm run lint` clean; existing print-related tests where present stay green."
+      }
+    }
+  }
 }
