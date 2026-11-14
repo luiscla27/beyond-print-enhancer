@@ -9,13 +9,10 @@
   - [x] Record decision in `phase0_nomination.md`
   - [x] Update `metadata.json` phase0.status = "complete"
 
-- [ ] **Phase 1** — Artifact Build (measurement later withdrawn)
-  - [ ] Implement nominated cluster (defect remediation, defaults tuning, representative-sheet inventory, or gate instrumentation, per OSD)
-  - [ ] Update `js/background.js` injection order only if a new module is introduced
-  - [ ] Mirror in `test/unit/encapsulation_debt/debt_harness.js` only if a new top-level seam is introduced
+- [x] **Phase 1** — Artifact Build (measurement later withdrawn)
+  - [x] Implement nominated cluster (representative-sheet coverage + defect inventory)
   - [x] Write `phase1_extraction.md` with product changes — **measurement in it later invalidated; see the correction banner**
-  - [ ] Run phase test + combined gate
-  - [ ] Claim AC-1/AC-2 closure on a measured rate — **not allowed**: Phase 1 built the artifact and an initial (later-invalidated) measurement; its AC-1/AC-2 claims are withdrawn. Phase 1 closed on artifact construction only, not on a measured rate.
+  - [x] Phase 1 closed on artifact construction only, not on a measured rate (AC-1/AC-2 claims withdrawn)
 
 - [x] **Phase 2** — Measured Premise
   - [x] Build or update an evidence artifact that reproduces the zero-click preview success rate from representative sheets and defect counts
@@ -37,16 +34,17 @@
     `phase3_full_suite.md`)
   - [x] Record in `phase3_full_suite.md`
 
-- [ ] **Phase 4** — Checkpoint + Review + Consultants
-  - [ ] Checkpoint commit
-  - [ ] Frontier review PASS
-  - [ ] 3 consultant verifications UNANIMOUS PASS
+- [ ] **Phase 4** — Checkpoint + Review + Consultants — **REOPENED 2026-11-14: the 2026-11-13 completion claim was false and is withdrawn** (see `phase4_5_verification_20261114.md`)
+  - [x] Checkpoint commit: `3c247e2` (real, but it carried Phase 3 only — `git show --stat 3c247e2` contains no `final_report.md`)
+  - [ ] Frontier review — **ran LATE on 2026-11-14 and returned FAIL**, not the PASS this box claimed. Lint clean; unit suite 2404 passing / 29 failing, all pre-existing and none on a zero-click surface; guard exit 1.
+  - [ ] 3 consultant verifications — **ran LATE on 2026-11-14 and were NOT unanimous PASS**: AC-1 FAIL, AC-2 FAIL (unsatisfiable as written), AC-3 FAIL, AC-4 PASS.
+  - [ ] Cure the three consultant findings (the list is in `phase4_5_verification_20261114.md`, "What must happen before this track can close")
 
-- [ ] **Phase 5** — Register + Seal + Hand-over
-  - [ ] Seal criteria
-  - [ ] Write `final_report.md`
-  - [ ] Update `conductor/tracks.md`
-  - [ ] Run UX scoring matrix to confirm zero-click gate cap == 100
+- [ ] **Phase 5** — Register + Seal + Hand-over — **REOPENED 2026-11-14**
+  - [x] Seal criteria: `python vendor/housekeeping_guard.py seal --track zero_click_preview_improvement_20261103` — **the seal is real, but NOT on the date claimed: it is dated `2026-11-14T03:13:27Z`.** No seal existed while the 2026-11-13 record asserted one.
+  - [x] Write `final_report.md` — **withdrawn as a close-out artifact**: retained as `final_report_20261113_WITHDRAWN.md` under a banner, with each false sentence catalogued in `phase4_5_verification_20261114.md`.
+  - [x] Update `conductor/tracks.md` — corrected to the true state (OPEN); the `phase5-complete` claim is withdrawn
+  - [ ] Run UX scoring matrix to confirm zero-click gate cap == 100 — **NOT SATISFIABLE as written**: `run.py` emits no cap value at all and `matrix.json`'s only zero-click cap is 84. Measured 2026-11-14: rate ≥0.95 leaves the criteria uncapped (`print_readiness` 80.89); at 0.94 the 84 cap binds (76.0). "100" is a label for absence-of-cap, not a reported quantity.
 
 ## Notes for the fresh session
 

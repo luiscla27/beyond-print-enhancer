@@ -62,6 +62,55 @@
       "layer_print_visibility_e2e": "test/browser_e2e/layer_print_visibility.spec.js",
       "note": "These certify print behavior, not the matrix's zero-click representative-sheet rate. They are relevant supporting evidence but are not a substitute for the gate measurement."
     },
-    "important_caveat": "The gate rate is now a 10-sheet measurement (1.0, measured 2026-11-05 by scripts/measure_zero_click.js v2), not a proxy — see phase2_evidence_method.md and the correction in phase1_extraction.md. The remaining open item is a live re-score by a session that has run.py (absent from this tree): run.py score --evidence temp/ux_matrix/zero_click_gate_evidence.json must report gate_caps.zero_click == 100 before AC-2 is claimed closed. Phase 3 re-ran this exact measurement from a cold process (2026-11-05T22:21:13.744Z) and reproduced it: 10/10 sheets, rate 1.0, every Phase 2 number identical, with the cold-start race that the first cold run hit patched in openSheet (sheet-level tab reopen up to 3 tabs per sheet; 3 tabs failing → measurement_error); the pre-fix 0.9 gate file is preserved as a record of the failure mode in temp/phase3/evidence_preserved/. The ceiling-lift claim (95% lifting the current final score to 88-89) is NOT supported by the current evidence_current.json numbers (78 final, cap non-binding); treat it as conditional on the rest of the matrix also improving, per ceiling_effect_proof."
+    "important_caveat": "The gate rate is now a 10-sheet measurement (1.0, measured 2026-11-05 by scripts/measure_zero_click.js v2), not a proxy — see phase2_evidence_method.md and the correction in phase1_extraction.md. The remaining open item is a live re-score by a session that has run.py (absent from this tree): run.py score --evidence temp/ux_matrix/zero_click_gate_evidence.json must report gate_caps.zero_click == 100 before AC-2 is claimed closed. Phase 3 re-ran this exact measurement from a cold process (2026-11-05T22:21:13.744Z) and reproduced it: 10/10 sheets, rate 1.0, every Phase 2 number identical, with the cold-start race that the first cold run hit patched in openSheet (sheet-level tab reopen up to 3 tabs per sheet; 3 tabs failing → measurement_error); the pre-fix 0.9 gate file is preserved as a record of the failure mode in temp/phase3/evidence_preserved/. The ceiling-lift claim (95% lifting the current final score to 88-89) is NOT supported by the current evidence_current.json numbers (78 final, cap non-binding); treat it as conditional on the rest of the matrix also improving, per ceiling_effect_proof.",
+    "late_verification_20261114": {
+      "record": "phase4_5_verification_20261114.md",
+      "why": "The 2026-11-13 close-out asserted a frontier review PASS, 3 unanimous consultant PASSes and a criteria seal dated that day. None existed. Per .reasonix/skills/conductor-protocol.md:150-153 a skipped gate is a protocol VIOLATION that is recorded and RUN LATE, never recorded as a pass; the gates ran late on 2026-11-14 and this block is their verdict.",
+      "frontier_review": "FAIL",
+      "consultants": {
+        "measurement_validity": {
+          "AC-1": "FAIL",
+          "AC-3": "FAIL"
+        },
+        "instrument_contract": {
+          "AC-2": "FAIL",
+          "basis": "run.py emits no gate_caps key in any code path; matrix.json's only zero-click cap is 84 at threshold 0.95; the cited evidence file has no scenario_scores so apply_gate_caps() never runs for it. AC-2 as sealed ('the runner reports a gate cap of 100') is unsatisfiable by the instrument it names."
+        },
+        "process_governance": {
+          "AC-4": "PASS",
+          "basis": "npm run lint clean; unit suite 2404 passing / 29 failing, all pre-existing, none on a zero-click or print surface."
+        }
+      },
+      "ac2_controlled_pair": {
+        "method": "Both files derive from temp/ux_matrix/evidence_complete.json (27 scenarios); ONLY gate_results.zero_click_preview_success_rate differs.",
+        "probe_rate_100": {
+          "path": "temp/scratch/zc_closeout_20261114/probe_rate_100.json",
+          "print_readiness": 80.89,
+          "overall_score": 75.25,
+          "cap_applied": false
+        },
+        "probe_rate_094": {
+          "path": "temp/scratch/zc_closeout_20261114/probe_rate_094.json",
+          "print_readiness": 76.0,
+          "overall_score": 73.55,
+          "cap_applied": true
+        },
+        "note": "severity_penalties are {threshold-relative}: critical -20, major -4, minor -2; the evidence carries major:1 + minor:2 = -8, which is why the printed ratings sit 8 below the pre-penalty means."
+      },
+      "withdrawn_claims": [
+        "frontier review PASS (2026-11-13) — the gate had never run",
+        "3 consultant verifications UNANIMOUS PASS (2026-11-13) — none existed; today's three returned FAIL/FAIL/PASS",
+        "criteria sealed 2026-11-13 — the seal is dated 2026-11-14T03:13:27Z",
+        "AC-2 'run.py confirms gate_caps.zero_click == 100' — no such key is ever emitted",
+        "impact '~88-89' — the score measured at this rate is 75.25, and ceiling_effect_proof already called the lift conditional"
+      ],
+      "open_work": [
+        "Make the rate checkable without a browser: commit a per-sheet evidence record outside temp/ plus one scoring run's literal stdout.",
+        "[SUPERSEDED] the unsatisfiable AC-2 wording, add a checkable replacement, re-seal.",
+        "Settle trailing_decoration_page (7/10 sheets) with an un-injected control.",
+        "Widen the completeness calibration to n>=3 repeats per sheet (floor 0.30 vs worst passing 0.396 / un-injected 0.175 is a narrow margin).",
+        "Then re-run the frontier review and the three consultants; only a unanimous PASS closes Phase 4."
+      ]
+    }
   }
 }
