@@ -1,6 +1,11 @@
 # AC-5 scoring receipt — run 2026-11-14, from the project root
 # command: python vendor/.reasonix/skills/ux-scoring-matrix/run.py score --evidence conductor/tracks/zero_click_preview_improvement_20261103/zero_click_gate_evidence_20261114.json
 # exit code: 0
+# RELOCATION NOTE (2026-11-14, Phase 5 archive): the track folder moved to conductor/archive/
+#   the same day. The command above is the verbatim receipt header as printed at run time; the
+#   equivalent command over the archived file is the same with conductor/archive/ in place of
+#   conductor/tracks/. Re-run 2026-11-14 over the ARCHIVED path: exit 0, stdout byte-identical to
+#   the JSON body below, gate file sha256 unchanged (4d8f5be7…33d53).
 # the evidence file below is the one committed in this track folder (byte-identical to temp/ux_matrix/zero_click_gate_evidence.json
 #   written by the full-set live run stamped 2026-11-14T15:50:13.387Z, sha256 of the committed gate file:
 #   4d8f5be7cf3efeabcb1f2c84de721c93e0a49fbd131a215dafec97f17d533d53

@@ -54,5 +54,5 @@ This is a **critical gate**, not a criterion. It does not add weighted points by
 3. **Run OSD**: Invoke `subspace-deliberation` skill to nominate the Phase 1 cluster (must declare `"deliberation": "required"` in metadata — already set).
 4. **Execute Phase 1**: Improve the nominated cluster per conductor-protocol. Keep changes as small as the evidence supports; do not refactor print readiness wholesale just to move one gate.
 5. **Produce evidence**: Build or update an evidence artifact that reproduces the zero-click rate from representative sheets and defect counts.
-6. **Score it**: Run `python vendor/.reasonix/skills/ux-scoring-matrix/run.py score --evidence <updated_evidence.json>` and confirm `gate_caps.zero_click == 100`.
+6. **Score it**: Run `python vendor/.reasonix/skills/ux-scoring-matrix/run.py score --evidence <updated_evidence.json>` and read what it actually prints. `run.py` emits NO `gate_caps` key in any code path — a demand to `confirm gate_caps.zero_click == 100` was unsatisfiable and is why AC-2 was superseded 2026-11-14. What you CAN check: `gate_results.zero_click_preview_success_rate` reflects your evidence, and at rate >= 0.95 the 84 cap is not applied (see AC-5 and `probe_ac2_pair.py`).
 7. **Continue**: Phases 3-5 per conductor-protocol.

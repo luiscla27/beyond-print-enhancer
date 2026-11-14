@@ -23,7 +23,9 @@
       },
       "final_score": 78,
       "score_band": "Good",
-      "note": "Live run from evidence_current.json against run.py."
+      "note": "Live run from evidence_current.json against run.py.",
+      "gate_caps_NOTE": "The `gate_caps` numbers below are THIS RECORD's own transcription of the thresholds in matrix.json, NOT a value any runner emits: `run.py score` produces no `gate_caps` key in any code path (measured 2026-11-14). They are kept because they were the arithmetic used at the time, and they are labelled here so the record cannot be read as an instrument output. The live gate value is `gate_results.zero_click_preview_success_rate`, and the binding behaviour is demonstrated by probe_ac2_pair.py.",
+      "read_as": "hand-computed from matrix.json thresholds — not a run.py output"
     },
     "gate_state_proof": {
       "gate": "Zero-click preview success rate",
