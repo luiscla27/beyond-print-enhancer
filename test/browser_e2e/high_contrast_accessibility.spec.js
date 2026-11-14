@@ -14,8 +14,10 @@
  *   2. AC-2  turning it ON lifts every measured text/glyph pair to >= 4.5:1 (WCAG 2.1 AA), measured
  *            from `getComputedStyle` on the live page with the ground resolved by compositing the
  *            ancestor background chain.
- *   3. AC-2  the READING IS SENSITIVE: with the mode OFF the same pairs include values below 4.5:1
- *            (the base theme's taupeFaint rows), so the pass in (2) is a change, not a constant.
+ *   3. AC-2  the READING IS SENSITIVE: the base theme is measured on its own — and, since
+ *            accessibility_rescore_20261112 (Cluster A), clears AA itself, its two dim families
+ *            having been lifted onto taupe/ember — and switching the mode still moves the ink, so
+ *            neither reading is a constant the other could be confused with.
  *   4. AC-1  the preference SURVIVES a reload — one reload, one reinject() (the project's rule: one
  *            spec file per mocha process, because a batched reload breaks reinject()).
  *   5. AC-3  print output maintains the mode: with `emulateMedia({ media: "print" })` the print sheet
@@ -234,17 +236,25 @@ describe("BEYOND-11 / SC-H3 — high contrast accessibility mode (Playwright e2e
     await page.waitForTimeout(300);
   });
 
-  it("AC-2: the reading is sensitive — with the mode off the same pairs include sub-4.5:1 values", async function () {
+  it("AC-2: the reading is sensitive — base mode clears AA on its own, and switching the mode still moves the ink", async function () {
     await page.click(HC_ROW);
     await page.waitForFunction(() => !document.body.classList.contains("hc-mode"), { timeout: 5000 });
     const off = await measurePairs();
     const state = await rowState();
     assert.deepStrictEqual(state, { pressed: "false", on: false }, "off restores the row's off state");
 
-    const baseFailing = off.filter((m) => m.ratio < AA_FLOOR);
-    assert.ok(
-      baseFailing.length > 0,
-      "the base theme is measured, not assumed: at least one pair must read below 4.5:1 for the HC pass to mean a change",
+    // Cluster A (accessibility_rescore_20261112) lifted the base theme's two dim families onto
+    // AA-clearing ink (taupe/ember). The OLD control — "base must still read below 4.5:1
+    // somewhere, or the HC pass is vacuous" — guarded against exactly the defect this work cures,
+    // so the control evolves with it. What it must still prove, now stated as two claims:
+    //   (a) the base theme itself clears AA on every rendered pair — measured, not assumed;
+    //   (b) the mode is still a REAL change: turning it on moves the ink, so the HC reading is a
+    //       change, not a constant.
+    const baseFailing = off.filter((m) => m.found && m.ratio < AA_FLOOR);
+    assert.deepStrictEqual(
+      baseFailing.map((m) => `${m.id}=${m.ratio}:1 (${m.fg} on ${m.ground})`),
+      [],
+      "base mode clears WCAG AA on every rendered pair — the standard theme is sub-AA nowhere (accessibility_rescore_20261112)",
     );
 
     // And on again: the same measurement flips, which is what makes the two readings a MODE.
@@ -263,9 +273,10 @@ describe("BEYOND-11 / SC-H3 — high contrast accessibility mode (Playwright e2e
       changed.length >= Math.floor(present * 0.7),
       `${changed.length} of ${present} rendered pairs changed ink when the mode went on`,
     );
+    const worstBase = off.filter((m) => m.found).sort((a, b) => a.ratio - b.ratio)[0];
     console.log(
-      `  [AC-2] base reading below AA: ${baseFailing.map((m) => `${m.id} ${m.ratio}:1`).join(", ")}; ` +
-        `${changed.length}/${on.length} pairs changed ink`,
+      `  [AC-2] base clears AA (worst ${worstBase ? worstBase.id + " " + worstBase.ratio + ":1" : "n/a"}); ` +
+        `${changed.length}/${on.length} rendered pairs changed ink when the mode went back on`,
     );
   });
 

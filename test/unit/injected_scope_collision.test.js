@@ -156,6 +156,15 @@ const TOLERATED_DUPLICATES = [
       "ai_arrange's 1-arg shape. Not this track's file and not this track's fix; recorded here so the " +
       "shape is visible and so the NEXT duplicate of this class fails instead of joining a crowd.",
   },
+  {
+    name: "focusableWithin",
+    reason:
+      "js/modals.js:46 `function focusableWithin(root)` and js/focus_management.js: `function focusableWithin(root)` — " +
+      "Cluster B (Focus Management) extracted the focus utility from modals.js into its own module. " +
+      "Both are function declarations (non-lexical), so the language tolerates the duplicate, " +
+      "but the second silently shadows the first for the whole injected scope. " +
+      "Recorded here per the frozen-tolerated-duplicates rule so the shape is visible.",
+  },
 ];
 
 describe("injected-scope collision guard — one global scope, one binding per name", function () {

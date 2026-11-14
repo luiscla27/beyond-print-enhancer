@@ -21,6 +21,13 @@
  * ---------------------------------------------------------------------
  *   ratio_floor    : every measured pair with `.hc-mode` ON must be >= 4.5:1 — WCAG 2.1 AA for
  *                    normal text, which is the card's own AC-2/AC-5 number.
+ *   base_floor     : every measured pair with `.hc-mode` OFF (standard mode — the default the
+ *                    operator actually sees) must ALSO be >= 4.5:1. Extended by
+ *                    accessibility_rescore_20261112 Phase 1: the two dim families (taupeFaint,
+ *                    emberDim) were painted as ink on six base-mode surfaces (collapse/help
+ *                    header buttons, locked/off layer controls, toast dismiss buttons) and
+ *                    measured 2.31-4.19:1. Their ink uses now take taupe/ember, which clear AA
+ *                    on every chrome ground; the dim tokens remain for decorative hairlines.
  *   aaa_report     : every pair also reports its 7:1 (AAA) status. AAA is NOT the floor: the scored
  *                    matrix's SC-H3 text says 7:1 while the card says 4.5:1, and the AC wins. A pair
  *                    that cannot reach 7:1 is named with its number rather than rounded up.
@@ -67,6 +74,18 @@ const RULE = {
   min_visible_pairs: 26, // and this many must actually render on the page
   require_hc_to_change_at_least: 20, // `.hc-mode` must be doing real work
   paint_agreement: 0.9, // see paint_agrees
+  // Phase 1 of accessibility_rescore_20261112 (Cluster A): the floor the HC-mode card
+  // established now also applies to STANDARD (base) mode. The base palette is the identity
+  // the operator sees by default, so a base pair below AA is the same defect HC mode was
+  // filed to cure — measured, not chosen by eye. Base mode asserts the floor directly; HC
+  // mode keeps its own (stricter) token-identity + paint checks.
+  base_ratio_floor: 4.5,
+  // F-P1-2 (2026-11-12, accessibility_rescore_20261112 Phase 4): the settle the modes are read
+  // after, stated here because a run that reads mid-transition is not a repeatable run.
+  // Transitions/animations are disabled in the page (see the GATE SCAFFOLD (time) block) so this
+  // wait only settles layout; measured stability: hero-print-row's ground is #F2D79A on 4/4
+  // consecutive runs of unchanged bytes (temp/scratch/be12_phase4/stability.js), vs 4/6 before.
+  settle_ms: 120,
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -82,8 +101,8 @@ const PAIRS = [
   { id: "hc-toggle-icon", selector: "#be-btn-high-contrast .be-ctl-ico", base: "taupe", hc: "hcTaupe" },
   { id: "hero-print-row", selector: ".be-ctl-btn.be-ctl-hero", base: "goldInk", hc: "goldInk" },
   { id: "add-shape-row", selector: "#be-btn-add-shape", base: "bone", hc: "hcBone" },
-  { id: "header-collapse", selector: "#be-ctl-collapse", base: "taupeFaint", hc: "hcTaupeFaint" },
-  { id: "header-help", selector: "#be-ctl-help", base: "taupeFaint", hc: "hcTaupeFaint" },
+  { id: "header-collapse", selector: "#be-ctl-collapse", base: "taupe", hc: "hcTaupeFaint" },
+  { id: "header-help", selector: "#be-ctl-help", base: "taupe", hc: "hcTaupeFaint" },
   { id: "props-label", selector: "#print-enhance-properties-panel label", base: "bone", hc: "hcBone" },
   { id: "props-empty", selector: ".be-prop-panel-empty", base: "bone", hc: "hcBone" },
   { id: "layer-header", selector: ".be-layer-panel-header", base: "bone", hc: "hcBone" },
@@ -91,8 +110,8 @@ const PAIRS = [
   { id: "layer-row", selector: ".be-layer-row", base: "bone", hc: "hcBone" },
   { id: "layer-row-hidden", selector: ".be-layer-row-hidden > span:first-child", base: "taupe", hc: "hcTaupe" },
   { id: "layer-ctl", selector: ".be-layer-controls button:not([data-state])", base: "taupe", hc: "hcTaupe" },
-  { id: "layer-ctl-locked", selector: '.be-layer-controls button[data-state="locked"]', base: "taupeFaint", hc: "hcTaupeFaint" },
-  { id: "layer-ctl-off", selector: '.be-layer-controls button[data-state="off"]', base: "emberDim", hc: "hcEmberDim" },
+  { id: "layer-ctl-locked", selector: '.be-layer-controls button[data-state="locked"]', base: "taupe", hc: "hcTaupeFaint" },
+  { id: "layer-ctl-off", selector: '.be-layer-controls button[data-state="off"]', base: "ember", hc: "hcEmberDim" },
   { id: "layer-mode-seg", selector: ".be-layer-mode-seg:not(.be-layer-mode-on)", base: "taupe", hc: "hcTaupe" },
   { id: "layer-mode-on", selector: ".be-layer-mode-seg.be-layer-mode-on", base: "bone", hc: "hcBone" },
   { id: "add-layer", selector: ".be-add-layer-btn", base: "bone", hc: "hcBone" },
@@ -108,9 +127,9 @@ const PAIRS = [
   { id: "menu-item", selector: ".be-context-menu-item", base: "bone", hc: "hcBone" },
   { id: "menu-danger", selector: '.be-context-menu-item[data-danger="true"]', base: "ember", hc: "hcEmber" },
   { id: "toast", selector: ".be-feedback", base: "bone", hc: "hcBone" },
-  { id: "toast-dismiss", selector: ".be-feedback .be-feedback-dismiss", base: "taupeFaint", hc: "hcTaupeFaint" },
+  { id: "toast-dismiss", selector: ".be-feedback .be-feedback-dismiss", base: "taupe", hc: "hcTaupeFaint" },
   { id: "toast-error", selector: ".be-feedback-error", base: "bone", hc: "hcBone" },
-  { id: "toast-error-dismiss", selector: ".be-feedback-error .be-feedback-dismiss", base: "emberDim", hc: "hcEmberDim" },
+  { id: "toast-error-dismiss", selector: ".be-feedback-error .be-feedback-dismiss", base: "ember", hc: "hcEmberDim" },
   { id: "hint-text", selector: "#be-onboarding-hint .be-onboarding-hint-text", base: "bone", hc: "hcBone" },
   { id: "hint-more", selector: "#be-onboarding-hint .be-onboarding-hint-more", base: "bone", hc: "hcBone" },
   { id: "progress", selector: ".be-progress", base: "boneDim", hc: "hcBoneDim" },
@@ -393,7 +412,9 @@ async function main() {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
     await page.setContent(chromeMarkup(), { waitUntil: "load" });
     await page.addStyleTag({ content: css });
-    // GATE SCAFFOLD — not product CSS, and deliberately the ONLY thing this gate neutralises.
+    // GATE SCAFFOLD (geometry) — not product CSS. Where a scaffold is needed it must be the kind
+    // that cannot move a contrast number, and every scaffold this gate installs is listed here and
+    // below (the second one neutralises TIME, not colour: see F-P1-2).
     // The chrome's surfaces are position:fixed/absolute because in the product they float over the
     // sheet; rendered together they would stack on top of each other and every pixel crop would
     // sample a neighbour. This puts them in normal flow so each pair's box is its own paint.
@@ -418,6 +439,24 @@ html body .be-activation-overlay {
   transform: none !important;
   margin: 10px !important;
   max-height: none !important;
+}`,
+    });
+    // GATE SCAFFOLD, second half — TIME, not colour (F-P1-2, accessibility_rescore_20261112).
+    // `.be-ctl-btn` declares `transition: border-color 0.15s, background-color 0.15s`, and the
+    // settle wait below is 120 ms, so toggling `.hc-mode` could be sampled MID-FLIGHT:
+    // `hero-print-row`'s ground alternated #F2D79A (11.48:1) and #F1D598 (11.29:1, an interpolated
+    // frame) across runs of the SAME bytes. Measured rates, each against its own instrument: the
+    // pre-cure GATE showed the alternation in 4 of 6 runs (2 of 6 stable, temp/scratch/be12_phase4/
+    // out_bare.txt vs out_bare2.txt); the deterministic root-cause REPRO (transition_race.js, exit
+    // 0) sampled the hero's computed background at the gate's own 120 ms settle and read 5 of 6
+    // samples MID-FLIGHT while all 6 settled reads agreed (#F2D79A). A gate whose numbers move on
+    // their own cannot be the acceptance instrument for a contrast claim. Killing transitions asks the page for its STEADY STATE,
+    // which is what every pair in this gate declares; it changes no colour value, only when the
+    // value is read. The wait below stays because pseudo-element layout still needs a frame.
+    await page.addStyleTag({
+      content: `html body *, html body *::before, html body *::after {
+  transition: none !important;
+  animation: none !important;
 }`,
     });
     await page.emulateMedia({ media: "screen" });
@@ -483,6 +522,16 @@ html body .be-activation-overlay {
         } else {
           row.verdict = row.token_matches ? "BASE_AS_DESIGNED" : "BASE_TOKEN_MISMATCH";
           if (!row.token_matches) failures.push(`base/${def.id}: expected ${expectedToken} ${expectedHex} but the browser painted ${m.fg}`);
+          // Base-mode AA floor (accessibility_rescore_20261112 Phase 1). Token identity says the
+          // browser painted what the palette declares; this says what the palette declares is
+          // actually legible. A pair can pass identity and still fail here — that is the defect
+          // class this extension exists to catch.
+          if (m.ratio < RULE.base_ratio_floor) {
+            row.verdict = "BASE_BELOW_AA";
+            failures.push(
+              `base/${def.id}: ${m.ratio}:1 < ${RULE.base_ratio_floor}:1 (${m.fg} on ${m.ground}) — standard-mode pair is below WCAG AA`,
+            );
+          }
         }
         report.modes[mode].pairs.push(row);
       }
@@ -563,8 +612,9 @@ html body .be-activation-overlay {
       console.log("G-CONTRAST FAIL — %d failure(s):", failures.length);
       for (const f of failures) console.log("  - %s", f);
     } else {
+      const baseBelow = basePairs.filter((p) => typeof p.ratio === "number" && p.ratio < RULE.base_ratio_floor);
       console.log(
-        `G-CONTRAST PASS — every measured pair clears ${RULE.ratio_floor}:1 in high-contrast mode (worst ${worst.id} at ${worst.ratio.toFixed(2)}:1, ${belowAaa.length} pair(s) AA-only).`,
+        `G-CONTRAST PASS — every measured pair clears ${RULE.ratio_floor}:1 in high-contrast mode (worst ${worst.id} at ${worst.ratio.toFixed(2)}:1, ${belowAaa.length} pair(s) AA-only); standard mode clears the same ${RULE.base_ratio_floor}:1 floor on all ${basePairs.length - baseBelow.length}/${basePairs.length} pairs.`,
       );
     }
     return failures.length === 0 ? 0 : 1;

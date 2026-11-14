@@ -5,6 +5,17 @@
 
 ## Active
 
+### accessibility_rescore_20261112 — Accessibility re-score: raise criterion from 62 to 90+ (deferred AC-1)
+
+- **Created**: 2026-11-12
+- **Status**: [x] phase4-complete — Cluster A (Contrast/SC-H3) DELIVERED and verified (accessibility criterion 62 → 70.33); Cluster B (Focus Management) DELIVERED (criterion 70.33 → 77.0, `js/focus_management.js` + 28 tests, all guards GREEN); Phase 4 = frontier review + 3-consultant verification UNANIMOUS PASS; **Cluster C (Phase 3b) DELIVERED 2026-11-13 at checkpoint `f5f5853`** — atomic live-region seam, `aria-expanded`/`aria-controls` disclosure state, position-bearing restack announcements, accessible names + disabled reasons, 22 new tests (record: `orchestrator/reports/3_report.md`; launch history: `phase3_escalation_unattended_run_20261113.md`). Criterion stays 77.0 — Cluster C's net cell increment is +0.0 (residual polish, honestly reported). Cross-project fix filed as **MSF-482** (`docs/governance/MSF-482_ceo_mission_unattended_filing_20261113.md`). Residual: a severity-load cure (or matrix re-baseline) owns the gap to 90 (track stays OPEN at seal).
+- **Owner**: agent session (to be assigned)
+- **Predecessor**: `accessibility_improvement_20261103` (sealed, AC-1 deferred)
+- **Analysis**: `vendor/.reasonix/skills/ux-scoring-matrix/matrix.json` + predecessor final_report.md
+- **Track folder**: `conductor/tracks/accessibility_rescore_20261112/` (metadata.json, spec.md, plan.md, deliberation/)
+- **Target**: Accessibility criterion ≥ 90 on UX scoring matrix (weight 6%, current 62), core-flow accessibility gate PASS, all guard disciplines green, no regressions.
+- **Phase 0 decision**: Cluster A (Contrast/SC-H3) nominated; Clusters B (Focus) and C (Names/States) retained for Phase 2/3. Decision ID: `d-accessibility_rescore-phase1-cluster-a`.
+
 ### beyond11_high_contrast_a11y — SC-H3: high-contrast accessibility mode (BEYOND-11)
 
 - **Created**: 2026-11-01

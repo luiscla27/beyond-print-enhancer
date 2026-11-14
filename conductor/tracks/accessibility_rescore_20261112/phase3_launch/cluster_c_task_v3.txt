@@ -1,0 +1,51 @@
+Cluster C (Phase 3b) — residual names/states for accessibility_rescore_20261112.
+
+FIRST ACT (host gate precondition, measured 2026-11-13): before ANY state-changing
+tool call, call todo_write with a concrete, verifiable task list for this phase,
+with acceptance criteria per item, and keep it current as you work. The host refuses
+state-changing work in a session that has no acceptance criteria declared. Do not
+attempt a write, an edit, or a git mutation before that list exists.
+
+Scope anchors (from the track's decision_projection.md and phase3_brief.md):
+- js/controls.js, js/sidebar.js, js/layer_panel.js (or the layer-panel surface): icon-only
+  buttons that render without an accessible name — give each an aria-label (or a
+  visually-hidden text span) naming its action.
+- js/modals.js / js/toast*.js (or the toast surface): dynamic updates announced via a
+  live region (the Cluster B module already exports announceFocus for focus
+  announcements — reuse window.focusManagement.announceFocus or a sibling live-region
+  seam; do NOT create a second competing live region per candidate_c.md's recorded
+  failure mode).
+- Collapsible sections (filters container, layer-panel groups, any <details>/<button
+  aria-expanded> surface): aria-expanded + aria-controls wired to the toggled region's id.
+
+Constraints:
+- No new top-level module unless the audit proves the seams cannot be placed in existing
+  files (candidate_c.md's competing-live-region risk caps how many cells can be pushed to
+  5 in one phase — prefer ONE live-region seam).
+- Reuse the Cluster B seam pattern (window.focusManagement) where it already covers the need.
+- Guard disciplines must stay GREEN (injected-scope collision, dead-exports tripod,
+  scripts hygiene, lint, smoke) and the UX matrix re-score must be re-run with an
+  evidence file for the accessibility criterion.
+
+Delivery contract (what "done" means for this phase):
+1. The audit of current live regions / icon-only buttons / aria-expanded surfaces, with
+   file:line citations, written into the phase 3 report.
+2. The product edits (labels, live-region seam usage, aria-expanded/aria-controls wiring).
+3. Regression tests in test/unit/accessibility/ for every seam you add or use.
+4. Guard checks re-run and GREEN: npx mocha on the guard suites, npm run lint,
+   node scripts/smoke_low_risk.js.
+5. The UX matrix re-score with a NEW evidence file (temp/ux_matrix/evidence_phase3.json)
+   and its result artifact, using the ux-scoring-matrix skill CLI.
+6. This phase's completion report written to
+   conductor/tracks/accessibility_rescore_20261112/orchestrator/reports/3_report.md with
+   the report_contract fields (what_i_did, architecture_decisions, plan_amendments,
+   struggles, knowledge_to_document, budget_spent_tokens, evidence_pointers,
+   next_phase_first_three_actions, do_not_redo).
+7. Commit the product work as a conductor checkpoint (local commit only — NEVER push;
+   the user alone syncs remotes).
+
+Handoff context: the previous phase's completion report and handoff card are in
+conductor/tracks/accessibility_rescore_20261112/ (phase2_execution_review.md,
+orchestrator/handoffs/phase2_handoff.json). Cluster B delivered js/focus_management.js
+with window.focusManagement (announceFocus et al.) injected via js/background.js after
+js/modals.js — reuse that seam; do not build a second competing live region.

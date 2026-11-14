@@ -143,6 +143,9 @@ chrome.action.onClicked.addListener(function(tab) {
       'js/filters.js',
       'js/spells_ui.js',
       'js/modals.js',
+      // Cluster B (Focus Management): extracted from js/modals.js focus utilities.
+      // Loaded AFTER js/modals.js so callers resolve `window.focusManagement` at CALL time.
+      'js/focus_management.js',
       // Track byok_ai_layout_20260915 (Phase 2): the BYOK config store and its dialog. Placed
       // AFTER js/modals.js because the dialog resolves the `Modals.__createModal` seam — at CALL
       // time, not at load — so this is tidiness, not a correctness constraint.
