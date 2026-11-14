@@ -42,9 +42,10 @@ This is a **critical gate**, not a criterion. It does not add weighted points by
 ## Acceptance Criteria
 
 - **AC-1**: The zero-click preview success rate is **>=95%** on the next UX scoring run using an evidence artifact that feeds `gate_results.zero_click_preview_success_rate`.
-- **AC-2**: The UX scoring matrix runner reports a zero-click gate cap of **100** for the delivered evidence.
+- **AC-2**: [SUPERSEDED] The UX scoring matrix runner reports a zero-click gate cap of **100** for the delivered evidence. — Superseded 2026-11-14: unsatisfiable by the instrument it names. `run.py score` emits `{criterion_ratings, gate_results, severity_issues, overall_score}` and never a `gate_caps` key; `matrix.json`'s only zero-click cap is **84**, at threshold 0.95; the cited evidence carries no `scenario_scores`, so the gate arithmetic never executes for it. "Cap 100" was a label for absence-of-cap, not a reported quantity. Replaced by AC-5.
 - **AC-3**: The improvement is evidenced, not asserted: a fresh session can re-run the rate from the same representative-sheet/defect methodology and obtain the same result.
 - **AC-4**: No regressions in the full unit suite and `npm run lint` clean; existing print-related tests where present stay green.
+- **AC-5**: The delivered evidence feeds `python vendor/.reasonix/skills/ux-scoring-matrix/run.py score --evidence <committed gate evidence>` and the printed receipt is committed in the track; the controlled pair (`probe_ac2_pair.py`) demonstrates that at rate >= 0.95 the 84 cap does not bind (`print_readiness` 80.89, `overall` 75.25) while at rate 0.94 it does (76.0 / 73.55).
 
 ## Handoff Instructions for Fresh Session
 
