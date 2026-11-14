@@ -1,0 +1,1650 @@
+{
+  "timestamp": "2026-11-14T15:50:13.387Z",
+  "matrix_gate_definition": "Percentage of representative sheets that enter preview with no blocking print defect and require no user adjustment",
+  "methodology": {
+    "artifact": "scripts/measure_zero_click.js",
+    "injection": "reinject() over the production file list (js/background.js), asserted present",
+    "completeness": "printed chars / on-screen chars >= 0.3 (measured 0.396 injected floor, 0.175 not injected)",
+    "chrome": "control requires the markers to be ON SCREEN first; absent markers = chrome_control_vacuous",
+    "paper_sizes": [
+      "letter",
+      "a4",
+      "legal"
+    ],
+    "margin_legs": [
+      "none",
+      "1in",
+      "half",
+      "25mm"
+    ],
+    "defect_classes": [
+      "extension_not_injected",
+      "incomplete_capture",
+      "completeness_unmeasurable",
+      "blank_page",
+      "clipped_content",
+      "text_rasterized",
+      "chrome_leakage",
+      "chrome_control_vacuous",
+      "measurement_error"
+    ],
+    "observation_classes": [
+      "trailing_decoration_page"
+    ]
+  },
+  "representative_sheets_tested": 10,
+  "sheets": [
+    {
+      "id": "151911403",
+      "url": "https://www.dndbeyond.com/characters/151911403",
+      "type": "baseline",
+      "description": "Demo sheet from README — mid-level, two classes, largest inventory in the set",
+      "facts": {
+        "level": 6,
+        "classes": "Druid5/Fighter1",
+        "inventory": 36,
+        "spells": 11,
+        "homebrew": "none"
+      },
+      "bytes": 8882445,
+      "pages": 4,
+      "passes": true,
+      "defects": [],
+      "defect_count": 0,
+      "observations": [],
+      "observation_count": 0,
+      "capture": {
+        "injected": true,
+        "reinjectError": null,
+        "selector": ".ct-character-sheet-desktop",
+        "domChars": 12257,
+        "printedChars": 10113,
+        "renderRatio": 0.825
+      },
+      "chrome": {
+        "onScreen": [
+          "boot toast",
+          "first-run card",
+          "panel output tray",
+          "properties panel",
+          "page separator"
+        ],
+        "inPdf": []
+      },
+      "page_errors": [],
+      "elapsed_ms": 28510,
+      "per_page": [
+        {
+          "page": 1,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 19.26,
+          "ink_box_pt": {
+            "x": 0,
+            "y": 0,
+            "w": 612,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "text_items": 250,
+          "max_chroma": 221,
+          "ink_bands": 1
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 10.78,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 602.67,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 2.67,
+            "bottom": 0
+          },
+          "text_items": 243,
+          "max_chroma": 148,
+          "ink_bands": 1
+        },
+        {
+          "page": 3,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 10.19,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 0
+          },
+          "text_items": 418,
+          "max_chroma": 210,
+          "ink_bands": 1
+        },
+        {
+          "page": 4,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 3.84,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 341.33
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 450.67
+          },
+          "text_items": 96,
+          "max_chroma": 166,
+          "ink_bands": 1
+        }
+      ]
+    },
+    {
+      "id": "168588918",
+      "url": "https://www.dndbeyond.com/characters/168588918",
+      "type": "low_level",
+      "description": "Level 1 single-class caster — the thinnest sheet in the set (fewest printed chars)",
+      "facts": {
+        "level": 1,
+        "classes": "Druid1",
+        "inventory": 17,
+        "spells": 0,
+        "homebrew": "none"
+      },
+      "bytes": 5353133,
+      "pages": 4,
+      "passes": true,
+      "defects": [],
+      "defect_count": 0,
+      "observations": [
+        {
+          "class": "trailing_decoration_page",
+          "page": 4,
+          "detail": "page 4 carries decoration only: no text operators, 2.69% ink vs a 10.16% median text page (share 0.26). No content is lost — every section's text was found on the text pages."
+        }
+      ],
+      "observation_count": 1,
+      "capture": {
+        "injected": true,
+        "reinjectError": null,
+        "selector": ".ct-character-sheet-desktop",
+        "domChars": 5014,
+        "printedChars": 4669,
+        "renderRatio": 0.931
+      },
+      "chrome": {
+        "onScreen": [
+          "boot toast",
+          "first-run card",
+          "panel output tray",
+          "properties panel",
+          "page separator"
+        ],
+        "inPdf": []
+      },
+      "page_errors": [],
+      "elapsed_ms": 19734,
+      "per_page": [
+        {
+          "page": 1,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 19.81,
+          "ink_box_pt": {
+            "x": 0,
+            "y": 0,
+            "w": 612,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "text_items": 182,
+          "max_chroma": 198,
+          "ink_bands": 1
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 10.16,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 602.67,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 2.67,
+            "bottom": 0
+          },
+          "text_items": 106,
+          "max_chroma": 148,
+          "ink_bands": 1
+        },
+        {
+          "page": 3,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 7.24,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 0
+          },
+          "text_items": 129,
+          "max_chroma": 211,
+          "ink_bands": 1
+        },
+        {
+          "page": 4,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 2.69,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 341.33
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 450.67
+          },
+          "text_items": 0,
+          "max_chroma": 0,
+          "ink_bands": 1
+        }
+      ]
+    },
+    {
+      "id": "168539111",
+      "url": "https://www.dndbeyond.com/characters/168539111",
+      "type": "high_level",
+      "description": "Level 20 single-class martial — no spells at all",
+      "facts": {
+        "level": 20,
+        "classes": "Rogue20",
+        "inventory": 18,
+        "spells": 0,
+        "homebrew": "homebrew race"
+      },
+      "bytes": 5470468,
+      "pages": 4,
+      "passes": true,
+      "defects": [],
+      "defect_count": 0,
+      "observations": [],
+      "observation_count": 0,
+      "capture": {
+        "injected": true,
+        "reinjectError": null,
+        "selector": ".ct-character-sheet-desktop",
+        "domChars": 12703,
+        "printedChars": 9584,
+        "renderRatio": 0.754
+      },
+      "chrome": {
+        "onScreen": [
+          "boot toast",
+          "first-run card",
+          "panel output tray",
+          "properties panel",
+          "page separator"
+        ],
+        "inPdf": []
+      },
+      "page_errors": [],
+      "elapsed_ms": 19546,
+      "per_page": [
+        {
+          "page": 1,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 20.2,
+          "ink_box_pt": {
+            "x": 0,
+            "y": 0,
+            "w": 612,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "text_items": 232,
+          "max_chroma": 221,
+          "ink_bands": 1
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 10.06,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 602.67,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 2.67,
+            "bottom": 0
+          },
+          "text_items": 158,
+          "max_chroma": 148,
+          "ink_bands": 1
+        },
+        {
+          "page": 3,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 8.89,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 0
+          },
+          "text_items": 219,
+          "max_chroma": 221,
+          "ink_bands": 1
+        },
+        {
+          "page": 4,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 2.48,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 341.33
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 450.67
+          },
+          "text_items": 1,
+          "max_chroma": 59,
+          "ink_bands": 1
+        }
+      ]
+    },
+    {
+      "id": "144328058",
+      "url": "https://www.dndbeyond.com/characters/144328058",
+      "type": "spell_heavy_caster",
+      "description": "Level 18 wizard with the most spells in the candidate pool",
+      "facts": {
+        "level": 18,
+        "classes": "Wizard18",
+        "inventory": 34,
+        "spells": 58,
+        "homebrew": "none"
+      },
+      "bytes": 5563779,
+      "pages": 4,
+      "passes": true,
+      "defects": [],
+      "defect_count": 0,
+      "observations": [],
+      "observation_count": 0,
+      "capture": {
+        "injected": true,
+        "reinjectError": null,
+        "selector": ".ct-character-sheet-desktop",
+        "domChars": 19722,
+        "printedChars": 11146,
+        "renderRatio": 0.565
+      },
+      "chrome": {
+        "onScreen": [
+          "boot toast",
+          "first-run card",
+          "panel output tray",
+          "properties panel",
+          "page separator"
+        ],
+        "inPdf": []
+      },
+      "page_errors": [],
+      "elapsed_ms": 21652,
+      "per_page": [
+        {
+          "page": 1,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 19.97,
+          "ink_box_pt": {
+            "x": 0,
+            "y": 0,
+            "w": 612,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "text_items": 250,
+          "max_chroma": 211,
+          "ink_bands": 1
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 9.37,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 602.67,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 2.67,
+            "bottom": 0
+          },
+          "text_items": 141,
+          "max_chroma": 63,
+          "ink_bands": 1
+        },
+        {
+          "page": 3,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 8.58,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 0
+          },
+          "text_items": 218,
+          "max_chroma": 211,
+          "ink_bands": 1
+        },
+        {
+          "page": 4,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 3.16,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 341.33
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 450.67
+          },
+          "text_items": 12,
+          "max_chroma": 120,
+          "ink_bands": 1
+        }
+      ]
+    },
+    {
+      "id": "146810516",
+      "url": "https://www.dndbeyond.com/characters/146810516",
+      "type": "multiclass",
+      "description": "Level 20 across three classes",
+      "facts": {
+        "level": 20,
+        "classes": "Fighter4/Warlock12/Bard4",
+        "inventory": 26,
+        "spells": 25,
+        "homebrew": "none"
+      },
+      "bytes": 5566239,
+      "pages": 4,
+      "passes": true,
+      "defects": [],
+      "defect_count": 0,
+      "observations": [
+        {
+          "class": "trailing_decoration_page",
+          "page": 4,
+          "detail": "page 4 carries decoration only: no text operators, 2.69% ink vs a 10.04% median text page (share 0.27). No content is lost — every section's text was found on the text pages."
+        }
+      ],
+      "observation_count": 1,
+      "capture": {
+        "injected": true,
+        "reinjectError": null,
+        "selector": ".ct-character-sheet-desktop",
+        "domChars": 26161,
+        "printedChars": 10358,
+        "renderRatio": 0.396
+      },
+      "chrome": {
+        "onScreen": [
+          "boot toast",
+          "first-run card",
+          "panel output tray",
+          "properties panel",
+          "page separator"
+        ],
+        "inPdf": []
+      },
+      "page_errors": [],
+      "elapsed_ms": 21145,
+      "per_page": [
+        {
+          "page": 1,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 18.82,
+          "ink_box_pt": {
+            "x": 0,
+            "y": 0,
+            "w": 612,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "text_items": 284,
+          "max_chroma": 221,
+          "ink_bands": 1
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 10.04,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 602.67,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 2.67,
+            "bottom": 0
+          },
+          "text_items": 256,
+          "max_chroma": 148,
+          "ink_bands": 1
+        },
+        {
+          "page": 3,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 8.76,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 0
+          },
+          "text_items": 186,
+          "max_chroma": 221,
+          "ink_bands": 1
+        },
+        {
+          "page": 4,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 2.69,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 341.33
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 450.67
+          },
+          "text_items": 0,
+          "max_chroma": 0,
+          "ink_bands": 1
+        }
+      ]
+    },
+    {
+      "id": "165000190",
+      "url": "https://www.dndbeyond.com/characters/165000190",
+      "type": "inventory_heavy",
+      "description": "Level 4 barbarian with 39 inventory rows — the largest inventory found",
+      "facts": {
+        "level": 4,
+        "classes": "Barbarian4",
+        "inventory": 39,
+        "spells": 0,
+        "homebrew": "none"
+      },
+      "bytes": 5429078,
+      "pages": 4,
+      "passes": true,
+      "defects": [],
+      "defect_count": 0,
+      "observations": [],
+      "observation_count": 0,
+      "capture": {
+        "injected": true,
+        "reinjectError": null,
+        "selector": ".ct-character-sheet-desktop",
+        "domChars": 9208,
+        "printedChars": 8565,
+        "renderRatio": 0.93
+      },
+      "chrome": {
+        "onScreen": [
+          "boot toast",
+          "first-run card",
+          "panel output tray",
+          "properties panel",
+          "page separator"
+        ],
+        "inPdf": []
+      },
+      "page_errors": [],
+      "elapsed_ms": 21915,
+      "per_page": [
+        {
+          "page": 1,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 20.04,
+          "ink_box_pt": {
+            "x": 0,
+            "y": 0,
+            "w": 612,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "text_items": 248,
+          "max_chroma": 221,
+          "ink_bands": 1
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 10.75,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 602.67,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 2.67,
+            "bottom": 0
+          },
+          "text_items": 125,
+          "max_chroma": 148,
+          "ink_bands": 1
+        },
+        {
+          "page": 3,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 8.21,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 0
+          },
+          "text_items": 221,
+          "max_chroma": 221,
+          "ink_bands": 1
+        },
+        {
+          "page": 4,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 3.79,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 341.33
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 450.67
+          },
+          "text_items": 67,
+          "max_chroma": 148,
+          "ink_bands": 1
+        }
+      ]
+    },
+    {
+      "id": "168588803",
+      "url": "https://www.dndbeyond.com/characters/168588803",
+      "type": "custom_content",
+      "description": "Homebrew RACE ('Dreamer') — definition-level homebrew, not an instance flag",
+      "facts": {
+        "level": 6,
+        "classes": "Paladin6",
+        "inventory": 5,
+        "spells": 6,
+        "homebrew": "homebrew race"
+      },
+      "bytes": 5495527,
+      "pages": 4,
+      "passes": true,
+      "defects": [],
+      "defect_count": 0,
+      "observations": [
+        {
+          "class": "trailing_decoration_page",
+          "page": 4,
+          "detail": "page 4 carries decoration only: no text operators, 2.69% ink vs a 10.91% median text page (share 0.25). No content is lost — every section's text was found on the text pages."
+        }
+      ],
+      "observation_count": 1,
+      "capture": {
+        "injected": true,
+        "reinjectError": null,
+        "selector": ".ct-character-sheet-desktop",
+        "domChars": 11583,
+        "printedChars": 8913,
+        "renderRatio": 0.769
+      },
+      "chrome": {
+        "onScreen": [
+          "boot toast",
+          "first-run card",
+          "panel output tray",
+          "properties panel",
+          "page separator"
+        ],
+        "inPdf": []
+      },
+      "page_errors": [],
+      "elapsed_ms": 20851,
+      "per_page": [
+        {
+          "page": 1,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 20.13,
+          "ink_box_pt": {
+            "x": 0,
+            "y": 0,
+            "w": 612,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "text_items": 236,
+          "max_chroma": 221,
+          "ink_bands": 1
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 10.91,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 602.67,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 2.67,
+            "bottom": 0
+          },
+          "text_items": 248,
+          "max_chroma": 16,
+          "ink_bands": 1
+        },
+        {
+          "page": 3,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 7.41,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 0
+          },
+          "text_items": 105,
+          "max_chroma": 221,
+          "ink_bands": 1
+        },
+        {
+          "page": 4,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 2.69,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 341.33
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 450.67
+          },
+          "text_items": 0,
+          "max_chroma": 0,
+          "ink_bands": 1
+        }
+      ]
+    },
+    {
+      "id": "151911467",
+      "url": "https://www.dndbeyond.com/characters/151911467",
+      "type": "custom_content",
+      "description": "Custom sense entry declared on the character (customSenses[0])",
+      "facts": {
+        "level": 4,
+        "classes": "Paladin4",
+        "inventory": 29,
+        "spells": 5,
+        "homebrew": "custom sense"
+      },
+      "bytes": 8620430,
+      "pages": 4,
+      "passes": true,
+      "defects": [],
+      "defect_count": 0,
+      "observations": [
+        {
+          "class": "trailing_decoration_page",
+          "page": 4,
+          "detail": "page 4 carries decoration only: no text operators, 2.69% ink vs a 12.89% median text page (share 0.21). No content is lost — every section's text was found on the text pages."
+        }
+      ],
+      "observation_count": 1,
+      "capture": {
+        "injected": true,
+        "reinjectError": null,
+        "selector": ".ct-character-sheet-desktop",
+        "domChars": 8905,
+        "printedChars": 7881,
+        "renderRatio": 0.885
+      },
+      "chrome": {
+        "onScreen": [
+          "boot toast",
+          "first-run card",
+          "panel output tray",
+          "properties panel",
+          "page separator"
+        ],
+        "inPdf": []
+      },
+      "page_errors": [],
+      "elapsed_ms": 19580,
+      "per_page": [
+        {
+          "page": 1,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 20.04,
+          "ink_box_pt": {
+            "x": 0,
+            "y": 0,
+            "w": 612,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "text_items": 251,
+          "max_chroma": 221,
+          "ink_bands": 1
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 12.89,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 602.67,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 2.67,
+            "bottom": 0
+          },
+          "text_items": 216,
+          "max_chroma": 33,
+          "ink_bands": 1
+        },
+        {
+          "page": 3,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 7.58,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 0
+          },
+          "text_items": 114,
+          "max_chroma": 221,
+          "ink_bands": 1
+        },
+        {
+          "page": 4,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 2.69,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 341.33
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 450.67
+          },
+          "text_items": 0,
+          "max_chroma": 0,
+          "ink_bands": 1
+        }
+      ]
+    },
+    {
+      "id": "86096113",
+      "url": "https://www.dndbeyond.com/characters/86096113",
+      "type": "mid_level",
+      "description": "Level 1 variant-human wizard — the smallest printed sheet after 168588918",
+      "facts": {
+        "level": 1,
+        "classes": "Wizard1",
+        "inventory": 14,
+        "spells": 11,
+        "homebrew": "none"
+      },
+      "bytes": 5792841,
+      "pages": 4,
+      "passes": true,
+      "defects": [],
+      "defect_count": 0,
+      "observations": [
+        {
+          "class": "trailing_decoration_page",
+          "page": 4,
+          "detail": "page 4 carries decoration only: no text operators, 2.69% ink vs a 10.66% median text page (share 0.25). No content is lost — every section's text was found on the text pages."
+        }
+      ],
+      "observation_count": 1,
+      "capture": {
+        "injected": true,
+        "reinjectError": null,
+        "selector": ".ct-character-sheet-desktop",
+        "domChars": 5570,
+        "printedChars": 5218,
+        "renderRatio": 0.937
+      },
+      "chrome": {
+        "onScreen": [
+          "boot toast",
+          "first-run card",
+          "panel output tray",
+          "properties panel",
+          "page separator"
+        ],
+        "inPdf": []
+      },
+      "page_errors": [],
+      "elapsed_ms": 19961,
+      "per_page": [
+        {
+          "page": 1,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 20.65,
+          "ink_box_pt": {
+            "x": 0,
+            "y": 0,
+            "w": 612,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "text_items": 233,
+          "max_chroma": 161,
+          "ink_bands": 1
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 10.66,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 602.67,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 2.67,
+            "bottom": 0
+          },
+          "text_items": 158,
+          "max_chroma": 159,
+          "ink_bands": 1
+        },
+        {
+          "page": 3,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 7.28,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 0
+          },
+          "text_items": 116,
+          "max_chroma": 211,
+          "ink_bands": 1
+        },
+        {
+          "page": 4,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 2.69,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 341.33
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 450.67
+          },
+          "text_items": 0,
+          "max_chroma": 0,
+          "ink_bands": 1
+        }
+      ]
+    },
+    {
+      "id": "111778772",
+      "url": "https://www.dndbeyond.com/characters/111778772",
+      "type": "multiclass_caster",
+      "description": "Level 7 two-caster multiclass — a second multiclass shape, not a second instance of the same",
+      "facts": {
+        "level": 7,
+        "classes": "Wizard2/Warlock5",
+        "inventory": 22,
+        "spells": 29,
+        "homebrew": "none"
+      },
+      "bytes": 5396691,
+      "pages": 4,
+      "passes": true,
+      "defects": [],
+      "defect_count": 0,
+      "observations": [
+        {
+          "class": "trailing_decoration_page",
+          "page": 4,
+          "detail": "page 4 carries decoration only: no text operators, 2.69% ink vs a 11.23% median text page (share 0.24). No content is lost — every section's text was found on the text pages."
+        }
+      ],
+      "observation_count": 1,
+      "capture": {
+        "injected": true,
+        "reinjectError": null,
+        "selector": ".ct-character-sheet-desktop",
+        "domChars": 10463,
+        "printedChars": 8434,
+        "renderRatio": 0.806
+      },
+      "chrome": {
+        "onScreen": [
+          "boot toast",
+          "first-run card",
+          "panel output tray",
+          "properties panel",
+          "page separator"
+        ],
+        "inPdf": []
+      },
+      "page_errors": [],
+      "elapsed_ms": 21095,
+      "per_page": [
+        {
+          "page": 1,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 19.78,
+          "ink_box_pt": {
+            "x": 0,
+            "y": 0,
+            "w": 612,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "text_items": 227,
+          "max_chroma": 198,
+          "ink_bands": 1
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 11.23,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 602.67,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 2.67,
+            "bottom": 0
+          },
+          "text_items": 263,
+          "max_chroma": 148,
+          "ink_bands": 1
+        },
+        {
+          "page": 3,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 8.46,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 792
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 0
+          },
+          "text_items": 167,
+          "max_chroma": 211,
+          "ink_bands": 1
+        },
+        {
+          "page": 4,
+          "box_pt": [
+            612,
+            792
+          ],
+          "coverage": 2.69,
+          "ink_box_pt": {
+            "x": 6.67,
+            "y": 0,
+            "w": 596,
+            "h": 341.33
+          },
+          "margins_pt": {
+            "left": 6.67,
+            "top": 0,
+            "right": 9.33,
+            "bottom": 450.67
+          },
+          "text_items": 0,
+          "max_chroma": 0,
+          "ink_bands": 1
+        }
+      ]
+    }
+  ],
+  "structure": {
+    "sheet": "151911403",
+    "base_chars": 10113,
+    "base_pages": 4,
+    "paper_sizes": [
+      {
+        "label": "letter",
+        "requested": "8.5in x 11in",
+        "expected_box_pt": [
+          612,
+          792
+        ],
+        "boxes_pt": [
+          [
+            612,
+            792
+          ],
+          [
+            612,
+            792
+          ],
+          [
+            612,
+            792
+          ],
+          [
+            612,
+            792
+          ]
+        ],
+        "pages": 4,
+        "chars": 10113,
+        "chars_drift": 0,
+        "coverage": [
+          19.26,
+          10.78,
+          10.19,
+          3.84
+        ],
+        "size_as_requested": true,
+        "content_preserved": true,
+        "passes": true
+      },
+      {
+        "label": "a4",
+        "requested": "8.27in x 11.69in",
+        "expected_box_pt": [
+          596,
+          842
+        ],
+        "boxes_pt": [
+          [
+            596,
+            842
+          ],
+          [
+            596,
+            842
+          ],
+          [
+            596,
+            842
+          ],
+          [
+            596,
+            842
+          ]
+        ],
+        "pages": 4,
+        "chars": 10111,
+        "chars_drift": 0.0002,
+        "coverage": [
+          17.97,
+          9.81,
+          9.32,
+          3.6
+        ],
+        "size_as_requested": true,
+        "content_preserved": true,
+        "passes": true
+      },
+      {
+        "label": "legal",
+        "requested": "8.5in x 14in",
+        "expected_box_pt": [
+          612,
+          1008
+        ],
+        "boxes_pt": [
+          [
+            612,
+            1008
+          ],
+          [
+            612,
+            1008
+          ],
+          [
+            612,
+            1008
+          ],
+          [
+            612,
+            1008
+          ]
+        ],
+        "pages": 4,
+        "chars": 10113,
+        "chars_drift": 0,
+        "coverage": [
+          15.14,
+          8.47,
+          8.01,
+          3.02
+        ],
+        "size_as_requested": true,
+        "content_preserved": true,
+        "passes": true
+      }
+    ],
+    "margins": [
+      {
+        "label": "none",
+        "margin": {
+          "top": "0",
+          "right": "0",
+          "bottom": "0",
+          "left": "0"
+        },
+        "pages": 4,
+        "chars": 10113,
+        "chars_drift": 0,
+        "ink_box_page1": {
+          "x": 0,
+          "y": 0,
+          "w": 612,
+          "h": 792
+        },
+        "coverage": [
+          19.26,
+          10.78,
+          10.19,
+          3.84
+        ],
+        "content_preserved": true
+      },
+      {
+        "label": "1in",
+        "margin": {
+          "top": "1in",
+          "right": "1in",
+          "bottom": "1in",
+          "left": "1in"
+        },
+        "pages": 4,
+        "chars": 10113,
+        "chars_drift": 0,
+        "ink_box_page1": {
+          "x": 0,
+          "y": 0,
+          "w": 612,
+          "h": 792
+        },
+        "coverage": [
+          19.26,
+          10.78,
+          10.19,
+          3.84
+        ],
+        "content_preserved": true
+      },
+      {
+        "label": "half",
+        "margin": {
+          "top": "0.5in",
+          "right": "0.5in",
+          "bottom": "0.5in",
+          "left": "0.5in"
+        },
+        "pages": 4,
+        "chars": 10113,
+        "chars_drift": 0,
+        "ink_box_page1": {
+          "x": 0,
+          "y": 0,
+          "w": 612,
+          "h": 792
+        },
+        "coverage": [
+          19.26,
+          10.78,
+          10.19,
+          3.84
+        ],
+        "content_preserved": true
+      },
+      {
+        "label": "25mm",
+        "margin": {
+          "top": "25mm",
+          "right": "25mm",
+          "bottom": "25mm",
+          "left": "25mm"
+        },
+        "pages": 4,
+        "chars": 10113,
+        "chars_drift": 0,
+        "ink_box_page1": {
+          "x": 0,
+          "y": 0,
+          "w": 612,
+          "h": 792
+        },
+        "coverage": [
+          19.26,
+          10.78,
+          10.19,
+          3.84
+        ],
+        "content_preserved": true
+      }
+    ],
+    "margin_override_holds": true,
+    "margin_distinct_signatures": 1
+  },
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "pass_rate": 1
+  },
+  "defect_inventory": {},
+  "observation_inventory": {
+    "trailing_decoration_page": 6
+  },
+  "structural_defects": []
+}

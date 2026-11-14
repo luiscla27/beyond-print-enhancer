@@ -1,0 +1,64 @@
+==================================================
+Zero-Click Preview Success Rate — measured, not proxied
+10 representative sheet(s), 3 paper sizes
+==================================================
+
+=== 151911403 (baseline) — L6 Druid5/Fighter1 ===
+  PASSES — 4 page(s), 10113 chars (ratio 0.825), chrome on screen 5/5
+
+=== 168588918 (low_level) — L1 Druid1 ===
+  PASSES — 4 page(s), 4669 chars (ratio 0.931), chrome on screen 5/5
+    ~ [trailing_decoration_page] page 4 carries decoration only: no text operators, 2.69% ink vs a 10.16% median text page (share 0.26). No content is lost — every section's text was found on the text pages.
+
+=== 168539111 (high_level) — L20 Rogue20 ===
+  PASSES — 4 page(s), 9584 chars (ratio 0.754), chrome on screen 5/5
+
+=== 144328058 (spell_heavy_caster) — L18 Wizard18 ===
+  PASSES — 4 page(s), 11146 chars (ratio 0.565), chrome on screen 5/5
+
+=== 146810516 (multiclass) — L20 Fighter4/Warlock12/Bard4 ===
+  PASSES — 4 page(s), 10358 chars (ratio 0.396), chrome on screen 5/5
+    ~ [trailing_decoration_page] page 4 carries decoration only: no text operators, 2.69% ink vs a 10.04% median text page (share 0.27). No content is lost — every section's text was found on the text pages.
+
+=== 165000190 (inventory_heavy) — L4 Barbarian4 ===
+  PASSES — 4 page(s), 8565 chars (ratio 0.93), chrome on screen 5/5
+
+=== 168588803 (custom_content) — L6 Paladin6 ===
+  PASSES — 4 page(s), 8913 chars (ratio 0.769), chrome on screen 5/5
+    ~ [trailing_decoration_page] page 4 carries decoration only: no text operators, 2.69% ink vs a 10.91% median text page (share 0.25). No content is lost — every section's text was found on the text pages.
+
+=== 151911467 (custom_content) — L4 Paladin4 ===
+  PASSES — 4 page(s), 7881 chars (ratio 0.885), chrome on screen 5/5
+    ~ [trailing_decoration_page] page 4 carries decoration only: no text operators, 2.69% ink vs a 12.89% median text page (share 0.21). No content is lost — every section's text was found on the text pages.
+
+=== 86096113 (mid_level) — L1 Wizard1 ===
+  PASSES — 4 page(s), 5218 chars (ratio 0.937), chrome on screen 5/5
+    ~ [trailing_decoration_page] page 4 carries decoration only: no text operators, 2.69% ink vs a 10.66% median text page (share 0.25). No content is lost — every section's text was found on the text pages.
+
+=== 111778772 (multiclass_caster) — L7 Wizard2/Warlock5 ===
+  PASSES — 4 page(s), 8434 chars (ratio 0.806), chrome on screen 5/5
+    ~ [trailing_decoration_page] page 4 carries decoration only: no text operators, 2.69% ink vs a 11.23% median text page (share 0.24). No content is lost — every section's text was found on the text pages.
+
+=== structural legs on 151911403 (paper size + margins) ===
+  paper letter  4p boxes=[612,792] chars=10113 drift=0 sizeOk=true contentOk=true
+  paper a4      4p boxes=[596,842] chars=10111 drift=0.0002 sizeOk=true contentOk=true
+  paper legal   4p boxes=[612,1008] chars=10113 drift=0 sizeOk=true contentOk=true
+  margin none   4p chars=10113 drift=0 ink0={"x":0,"y":0,"w":612,"h":792}
+  margin 1in    4p chars=10113 drift=0 ink0={"x":0,"y":0,"w":612,"h":792}
+  margin half   4p chars=10113 drift=0 ink0={"x":0,"y":0,"w":612,"h":792}
+  margin 25mm   4p chars=10113 drift=0 ink0={"x":0,"y":0,"w":612,"h":792}
+  -> paper sizes: 3/3 pass; margin override holds: true (1 distinct of 4)
+
+==================================================
+SUMMARY
+==================================================
+Sheets tested     : 10
+Passed            : 10
+Failed            : 0
+Zero-click rate   : 100.0%
+Defect inventory  : none
+Observation inv.  : {"trailing_decoration_page":6} (non-blocking)
+
+Detailed evidence : C:\luiscla27\projects\dndbeyond-printenhance\temp\ux_matrix\zero_click_evidence.json
+Gate evidence     : C:\luiscla27\projects\dndbeyond-printenhance\temp\ux_matrix\zero_click_gate_evidence.json
+Rate fed to run.py: 1

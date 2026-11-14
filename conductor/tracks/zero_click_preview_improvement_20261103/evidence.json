@@ -128,6 +128,45 @@
         "significance": "The per-sheet support for the other nine sheets no longer exists on disk: what survives is the gate file's evidence_summary STRING (stamped 2026-11-05T22:21:13.744Z) asserting 10/10 in prose. The script guarded the GATE file against a subset (main() writes it only when results.summary.total === REPRESENTATIVE_SHEETS.length) but not the DETAILED file, which is written unconditionally. The gate rate itself was never lowered by the subset — that guard held — but AC-1/AC-3's 'a fresh session can re-run it and get the same result' cannot be checked against nine rows that are gone.",
         "fix": "Re-run the full set to regenerate all ten rows, and give zero_click_evidence.json the same full-set guard the gate file has. Then commit a per-sheet record outside temp/."
       }
+    },
+    "per_sheet_evidence_20261114": {
+      "what": "The full-set live run of 2026-11-14, copied OUT of temp/ into the track folder so AC-1/AC-3 are checkable without driving a browser.",
+      "committed_files": {
+        "per_sheet_detailed": "conductor/tracks/zero_click_preview_improvement_20261103/zero_click_evidence_20261114.json",
+        "gate_evidence_for_runpy": "conductor/tracks/zero_click_preview_improvement_20261103/zero_click_gate_evidence_20261114.json",
+        "run_stdout": "conductor/tracks/zero_click_preview_improvement_20261103/live_run_stdout_20261114.txt"
+      },
+      "naming_note": "The run's console output is committed as .txt, not .log: .gitignore:59 ignores `*.log`, which would have kept the stdout record out of the commit and defeated the point of committing it. Its content is byte-identical to temp/zero_click_mission/live_run_stdout.log.",
+      "source_run": {
+        "command": "node scripts/measure_zero_click.js",
+        "exit_code": 0,
+        "run_timestamp": "2026-11-14T15:50:13.387Z",
+        "sheets_tested": 10,
+        "passed": 10,
+        "failed": 0,
+        "zero_click_rate": 1.0,
+        "per_sheet_ratios": {
+          "151911403": 0.825,
+          "168588918": 0.931,
+          "168539111": 0.754,
+          "144328058": 0.565,
+          "146810516": 0.396,
+          "165000190": 0.93,
+          "168588803": 0.769,
+          "151911467": 0.885,
+          "86096113": 0.937,
+          "111778772": 0.806
+        },
+        "structural_legs": "paper 3/3 pass (letter 612x792, a4 596x842, legal 612x1008; chars drift 0/0.0002/0); margin override holds: 1 distinct signature of 4",
+        "defect_inventory": "empty",
+        "observation_inventory": {
+          "trailing_decoration_page": 6
+        }
+      },
+      "verify_facts": "node scripts/measure_zero_click.js --verify-facts reported 2 drifted descriptive labels (168539111 inventory claim 18 vs payload 19; 165000190 inventory claim 39 vs payload 40): the owners edited their sheets, so the exit is 1 by design. Labels are descriptive metadata, not gate inputs; they moved no verdict (the fact block the classifier reads is pages/chars/ratio/chrome, all re-measured).",
+      "comparison_to_2026_11_05": "9 of 10 ratios are numerically identical to the Phase 2/3 record; the only ratio that moved is 168539111 (0.765 -> 0.754, chars 9,415 -> 9,584). 165000190's chars also moved (8,493 -> 8,565) but its ratio is unchanged (0.93 = the recorded 0.930). Both are the two label-drift sheets above, i.e. owner edits, not instrument drift. Every other row is byte-equal: chars 10113/4669/11146/10358/8913/7881/5218/8434 and ratios 0.825/0.931/0.565/0.396/0.769/0.885/0.937/0.806. trailing_decoration_page moved 7 -> 6 because 168539111's page-4 shape changed (it now carries text_items 1 / max_chroma 59, so it is no longer a textless decoration page and the classifier correctly stops calling it one).",
+      "write_guard": "The detailed artifact now carries the full-set write guard (M1, commit 3bf2f5d): a subset run writes zero_click_evidence_subset_<ids>.json and cannot overwrite the 10-sheet record, which is what let a 1/10 subset erase nine rows on 2026-11-12.",
+      "significance": "This closes item 1 of 'What must happen before this track can close' in phase4_5_verification_20261114.md: the per-sheet support for all ten sheets now exists in the committed tree, next to the scoring receipt and the controlled pair."
     }
   }
 }

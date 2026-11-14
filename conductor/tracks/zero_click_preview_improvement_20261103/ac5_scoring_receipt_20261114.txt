@@ -1,0 +1,31 @@
+# AC-5 scoring receipt — run 2026-11-14, from the project root
+# command: python vendor/.reasonix/skills/ux-scoring-matrix/run.py score --evidence conductor/tracks/zero_click_preview_improvement_20261103/zero_click_gate_evidence_20261114.json
+# exit code: 0
+# the evidence file below is the one committed in this track folder (byte-identical to temp/ux_matrix/zero_click_gate_evidence.json
+#   written by the full-set live run stamped 2026-11-14T15:50:13.387Z, sha256 of the committed gate file:
+#   4d8f5be7cf3efeabcb1f2c84de721c93e0a49fbd131a215dafec97f17d533d53
+{
+  "criterion_ratings": {
+    "print_readiness": 89,
+    "print_fidelity": 89,
+    "sidebar_information_architecture": 80,
+    "sidebar_control_quality": 83,
+    "direct_manipulation": 83,
+    "layer_visibility": 80,
+    "ai_arrange": 89,
+    "feedback_and_state": 80,
+    "accessibility": 62,
+    "error_prevention_and_recovery": 87
+  },
+  "gate_results": {
+    "zero_click_preview_success_rate": 1,
+    "data_state_safety": true,
+    "core_flow_accessibility": true
+  },
+  "severity_issues": {
+    "critical": 0,
+    "major": 1,
+    "minor": 2
+  },
+  "note": "Used criterion_ratings directly from evidence (no scenario_scores provided)"
+}
