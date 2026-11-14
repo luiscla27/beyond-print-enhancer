@@ -36,6 +36,19 @@ scoring run"; no scoring run is recorded that reads this rate and reports a verd
 cannot drive Playwright against D&D Beyond cannot check the claim at all. The honest statement is
 "measured 10/10 on 2026-11-05 by a re-runnable artifact", not "AC-1 met".
 
+**A second, independent reason AC-1/AC-3 do not close — MEASURED 2026-11-14.** The per-sheet
+record has been overwritten by a subset run: `temp/ux_matrix/zero_click_evidence.json` is stamped
+`2026-11-12T19:44:31.864Z`, carries `representative_sheets_tested: 1`, `summary
+{total: 1, passed: 1}`, and lists exactly one sheet id (`151911403`). The artifact that survives for
+the other nine sheets is the gate file's `evidence_summary` STRING (stamped
+`2026-11-05T22:21:13.744Z`), which asserts 10/10 and the per-sheet ratios in prose but carries no
+per-sheet rows a reviewer can check. The script behaved correctly here — `main()` writes the run.py
+format file only when `results.summary.total === REPRESENTATIVE_SHEETS.length`, so the subset could
+not lower the gate rate — but the DETAILED record was overwritten without that guard. Nothing
+verifiable about the other nine sheets exists on disk today. This is the concrete form of the
+admissibility finding: the rate is real, and today its per-sheet support is one sheet plus a
+sentence.
+
 **AC-2 — the runner reports a zero-click gate cap of 100 — FAIL, and not satisfiable as written.**
 Three runs, today:
 
@@ -54,6 +67,13 @@ named `gate_caps`; `matrix.json`'s only zero-click cap is **84**, at threshold 0
 carries no `scenario_scores`, so the cited command cannot reach the gate arithmetic at all. "Cap 100"
 is a label for *absence of cap*, not a quantity any instrument reports. AC-2's wording cannot be
 satisfied by the instrument it names.
+
+This pair is **committed** so a reviewer can re-derive it without a browser:
+`probe_ac2_pair.py` beside this file, plus its two receipts `ac2_receipt_rate_100.txt` /
+`ac2_receipt_rate_094.txt`. Run it from the project root; it rebuilds both legs from
+`temp/ux_matrix/evidence_complete.json` into the system temp dir, invokes `run.py`, prints the two
+lines above, and exits non-zero if a committed receipt has drifted or if `run.py` ever starts
+emitting a `gate_caps` key (which would make this finding stale and force a re-measurement).
 
 **AC-3 — evidenced, not asserted; a fresh session re-runs it — FAIL.**
 The method is documented and the cold-run record is credible, but a fresh session cannot re-run it
@@ -96,10 +116,15 @@ a close-out artifact and must not be committed as one.
 
 ## What must happen before this track can close
 
-1. **Make the rate checkable without a browser.** Commit a per-sheet evidence record (sheet ids,
-   pages, printed chars, DOM chars, ratio, injection assertion, paper box, timestamp, script digest)
-   outside `temp/`, and record one scoring run's literal stdout beside it. That is what turns AC-1
-   from an assertion into something a reviewer can diff.
+1. **Make the rate checkable without a browser, and stop it being overwritten.** Commit a per-sheet
+   evidence record (sheet ids, pages, printed chars, DOM chars, ratio, injection assertion, paper box,
+   timestamp, script digest) outside `temp/`, and record one scoring run's literal stdout beside it.
+   **Also give the detailed artifact the guard the gate file already has:** `main()` writes
+   `zero_click_gate_evidence.json` only for a full set, but writes `zero_click_evidence.json`
+   unconditionally — which is how today's on-disk per-sheet record came to describe a single sheet
+   (measured 2026-11-14: stamped `2026-11-12T19:44:31.864Z`, `representative_sheets_tested: 1`). A
+   re-run of the full set regenerates all ten rows; the guard is what stops the next subset from
+   erasing them.
 2. **Re-word AC-2 lawfully.** The sealed text cannot be met. The lawful route is `[SUPERSEDED]` in
    that criterion's OWN text plus an added, checkable replacement (e.g. "the matrix's 84 cap does not
    bind at the delivered rate, demonstrated by a controlled pair in which only the gate slot varies"),
