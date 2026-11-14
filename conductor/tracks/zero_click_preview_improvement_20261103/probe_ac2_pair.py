@@ -56,8 +56,10 @@ def main() -> int:
     if not SOURCE.is_file():
         die("%s is absent — it is the gitignored source evidence, so this probe cannot run in a "
             "fresh clone. That absence is itself the AC-1/AC-3 finding, not a defect in this "
-            "script: `evidence_complete.json` must move out of temp/ before AC-1 can be checked "
-            "by a reviewer." % SOURCE.relative_to(ROOT))
+            "script: the per-sheet evidence must move out of temp/ before AC-1 can be checked "
+            "by a reviewer. In this worktree, restore it by re-running the full measurement: "
+            "`node scripts/measure_zero_click.js` (browser + live sheets, ~10 sheets)."
+            % SOURCE.relative_to(ROOT))
     if not RUNNER.is_file():
         die("%s is absent — the ux-scoring-matrix skill is not materialised in this tree"
             % RUNNER.relative_to(ROOT))
