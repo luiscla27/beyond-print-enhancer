@@ -785,28 +785,66 @@ function buildGateEvidence(detailed) {
  * worth recording, so it is written to a path keyed by its own sorted sheet ids, which cannot
  * collide with the full-set record. Pure (no fs, no browser), so the rule is testable.
  *
- * @param {{summary: {total: number}}} results The run's results, as finalised above.
+ * A SUBSET IS NOT THE ONLY WAY TO REACH A BROKEN FULL SET, which is why the test is not just
+ * `summary.total`. A run given all ten ids still writes ten rows when one of them throws — the
+ * catch in `main()` pushes a `measurement_error` row with `pages: 0` — so `summary.total === 10`
+ * would happily overwrite a good record with a ten-row one that has a hole in it. The invariant is
+ * therefore BOTH halves: all sheets attempted AND none of them a measurement error. A total that is
+ * short of the set and a total that is complete-but-errored are the same refusal, for the same
+ * reason: the record must describe a measurement, not an attempt.
+ *
+ * @param {{summary: {total: number}, sheets?: {defects?: {class: string}[]}[]}} results
+ *   The run's results, as finalised above.
  * @param {{id: string}[]} sheets The sheets this run actually measured.
  * @param {number} representativeCount Size of the full representative set.
- * @returns {{fullSet: boolean, detailedPath: string, message: string}}
+ * @returns {{fullSet: boolean, detailedPath: string, reason: string, message: string}}
  */
 function detailedEvidenceFor(results, sheets, representativeCount = REPRESENTATIVE_SHEETS.length) {
   const fullPath = path.join(EVIDENCE_DIR, "zero_click_evidence.json");
-  if (results.summary.total === representativeCount) {
-    return { fullSet: true, detailedPath: fullPath, message: `Detailed evidence : ${fullPath}` };
+  const errored = measurementErrors(results);
+  if (results.summary.total === representativeCount && errored.length === 0) {
+    return {
+      fullSet: true,
+      detailedPath: fullPath,
+      reason: "",
+      message: `Detailed evidence : ${fullPath}`,
+    };
   }
   const subsetPath = path.join(
     EVIDENCE_DIR,
     `zero_click_evidence_subset_${sheets.map((s) => s.id).sort().join("-")}.json`,
   );
+  // Two different defects, one refusal: the reader of the console line has to be able to tell
+  // "you only asked for some sheets" from "every sheet was attempted and some did not measure".
+  const reason = errored.length
+    ? `${errored.length} sheet(s) did not measure (${errored.join(", ")})`
+    : `partial run — ${results.summary.total}/${representativeCount} sheets`;
   return {
     fullSet: false,
     detailedPath: subsetPath,
+    reason,
     message:
-      `Detailed evidence : NOT written to ${path.basename(fullPath)} (partial run — ` +
-      `${results.summary.total}/${representativeCount} sheets). Subset record written to ${subsetPath}. ` +
+      `Detailed evidence : NOT written to ${path.basename(fullPath)} (${reason}). ` +
+      `Subset record written to ${subsetPath}. ` +
       "A subset must not overwrite the full-set per-sheet record.",
   };
+}
+
+/**
+ * The sheet ids whose row is a `measurement_error` rather than a measurement.
+ *
+ * `main()`'s catch pushes one of these when `measureSheet()` throws, and it carries
+ * `defects: [{class: "measurement_error"}]` with `pages: 0` — a row that exists so the denominator
+ * does not silently shrink, and which must never be counted as evidence that the set was measured.
+ *
+ * @param {{sheets?: {id?: string, defects?: {class: string}[]}[]}} results
+ * @returns {string[]} the offending sheet ids, in run order
+ */
+function measurementErrors(results) {
+  const rows = Array.isArray(results.sheets) ? results.sheets : [];
+  return rows
+    .filter((s) => (s.defects || []).some((d) => d && d.class === "measurement_error"))
+    .map((s) => String(s.id));
 }
 
 // ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -982,9 +1020,11 @@ async function main(argv = process.argv.slice(2)) {
   for (const d of structuralDefects) console.log(`  ! [${d.class}] ${d.detail}`);
   console.log(`\n${evidence.message}`);
 
-  // Only write the run.py-format file when every sheet was actually measured — a partial run must
-  // not be able to overwrite a complete one with a rate computed from a subset.
-  if (results.summary.total === REPRESENTATIVE_SHEETS.length) {
+  // Only write the run.py-format file when every sheet was actually MEASURED — a partial run must
+  // not be able to overwrite a complete one with a rate computed from a subset, and a run that
+  // attempted all ten but failed to measure one is a subset for this purpose too (same invariant as
+  // the detailed record, read from the one helper, so the two files cannot disagree).
+  if (evidence.fullSet) {
     const gate = buildGateEvidence(results);
     const gatePath = path.join(EVIDENCE_DIR, "zero_click_gate_evidence.json");
     fs.writeFileSync(gatePath, JSON.stringify(gate, null, 2));
@@ -992,8 +1032,7 @@ async function main(argv = process.argv.slice(2)) {
     console.log(`Rate fed to run.py: ${gate.gate_results.zero_click_preview_success_rate}`);
   } else {
     console.log(
-      "Gate evidence     : NOT written (partial run — " +
-      `${results.summary.total}/${REPRESENTATIVE_SHEETS.length} sheets). The measured rate for a ` +
+      `Gate evidence     : NOT written (${evidence.reason}). The measured rate for a ` +
       "subset is not the gate's rate.",
     );
   }
@@ -1014,6 +1053,7 @@ module.exports = {
   main,
   classifyBlockingDefects,
   detailedEvidenceFor,
+  measurementErrors,
   REPRESENTATIVE_SHEETS,
   PAPER_SIZE_LEGS,
   MARGIN_LEGS,
