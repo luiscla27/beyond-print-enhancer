@@ -42,8 +42,8 @@ describe('DnD Phase 1 - Drop Targeting (Cluster B)', () => {
         const prev = global.window;
         global.window = {};
         try {
-            delete require.cache[require.resolve('../../../js/dnd.js')];
-            const m = require('../../../js/dnd.js');
+            delete require.cache[require.resolve('../../js/dnd.js')];
+            const m = require('../../js/dnd.js');
             return m;
         } finally {
             global.window = prev;
@@ -75,7 +75,7 @@ describe('DnD Phase 1 - Drop Targeting (Cluster B)', () => {
         };
         window.getComputedStyle = () => ({ transform: 'none' });
 
-        const code = fs.readFileSync(path.join(__dirname, '../../../js/dnd.js'), 'utf8');
+        const code = fs.readFileSync(path.join(__dirname, '../../js/dnd.js'), 'utf8');
         const script = document.createElement('script');
         script.textContent = code;
         document.head.appendChild(script);
