@@ -43,6 +43,7 @@ No score claim was manufactured to hide that. The one place a bigger claim exist
 | AC-2 certificates | `npx mocha test/unit/dnd.test.js test/unit/encapsulation_debt/controls_panel.test.js` | **97 passing** (33 + 63 + extras) |
 | AC-3 full suite | `npm test` | **2430 passing / 30 failing** |
 | AC-3 baseline (product change stashed) | `npm test` | **2421 / 30** — identical failure set ⇒ 0 new failures |
+| AC-3 re-runs of the same tree | `npm test` | 2429 / 31 and 2427 / 33 — the suite's documented flake band (jsdom "boot.js did not load" + e2e timeout flip run-to-run); no DnD test appears in any failing list |
 | AC-3 lint | `npm run lint` | clean (eslint + 40/40 border-SVG + `SCRIPTS HYGIENE OK`) |
 | AC-4 guards | injected-scope · dead-exports · scripts-hygiene · smoke | 5 passing · 409 checked / 0 violations · 31 passing · 11/11 |
 | Guard | `python vendor/housekeeping_guard.py check` | **exit 0** (after the basis-tie repair below) |

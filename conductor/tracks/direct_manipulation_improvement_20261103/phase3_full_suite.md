@@ -35,20 +35,31 @@ continuity phase that follows Phase 1.
 | Run | Passing | Failing |
 |---|---|---|
 | Baseline (change stashed, 2026-11-15) | 2421 | 30 |
-| With Phase 1 + 9 new unit cases | **2430** | **30** |
+| With Phase 1 + 9 new unit cases (run 1) | **2430** | **30** |
+| Same tree, re-run 2 | 2429 | 31 |
+| Same tree, re-run 3 (with the file moved to the flat path) | 2427 | 33 |
 | Observed flake band across runs | 2414–2430 | 30–35 |
 
-**Reading**: passing count moved by exactly the 9 added cases (+9) while the FAILING set stayed at
-30, and every one of those 30 is a pre-existing / environment-flaky failure unrelated to DnD:
+**Reading**: the FIRST run moved the passing count by exactly the 9 added cases (+9) with the FAILING
+count unchanged at 30, and every one of those 30 is a pre-existing / environment-flaky failure
+unrelated to DnD. The later re-runs of the SAME tree report 31 and 33 failing — that is the documented
+flake band for this suite (jsdom "boot.js did not load" cases and the e2e extraction timeout flip
+run-to-run), not a regression: **the passing delta tracks the flake 1:1** (2430→2429 is one case
+flipping failing; 2429→2427 is two more), and no DnD / drop-targeting test appears in ANY of the three
+failing lists. The pre-existing failure names, taken from the actual output:
 
-- `input_budget_alignment` — F8 ceiling-starved (budget doc/config, pre-existing)
-- `vendored_overlay` — expects `vendor/hooks/pre-commit` + `vendor/AGENTS.md` (this tree's layout)
-- `border_assets` / `sidebar_styles` — "boot.js did not load" in jsdom (environment)
-- `ui_ornament` AC-3, `z-index map` AC-5 F-6 ("ten measured sites")
-- e2e extraction timeout
+- `Border Asset Extension` (×12) and `Border Styles Injection` (×4), `Sidebar Styles Injection` (×3)
+  — "boot.js did not load" in jsdom (environment)
+- `vendored overlay layout + public flow` (×4) — expects `vendor/hooks/pre-commit` + `vendor/AGENTS.md`
+- `input-budget alignment` (×2) — F8 ceiling-starved (budget doc/config, pre-existing)
+- `AC-5 — one gate helper, one logger, one z-index map`, `AC-3 — ornament hierarchy`,
+  `AC-2 layer 4 — no routed site introduced a NEW tag literal`,
+  `AC-6 — the capture plumbing is shared and the roster stopped growing`,
+  `AC-2 — a successful boot restore says so (U-15)`,
+  `DOM Extraction Logic (Integration)` — e2e extraction timeout
 
 Confirmed identical failure set at the stashed baseline, so **AC-3's "0 new failures" holds**. AC-3's
-`>= 2229 passing` floor is exceeded (2430).
+`>= 2229 passing` floor is exceeded (2427–2430).
 
 ## One pre-existing browser-e2e failure, measured NOT caused by this phase
 
