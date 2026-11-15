@@ -25,7 +25,7 @@ continuity phase that follows Phase 1.
 | DnD cert (AC-2) | `npx mocha test/unit/dnd.test.js` | **33 passing** |
 | Controls-panel cert (AC-2) | `npx mocha test/unit/encapsulation_debt/controls_panel.test.js` | **63 passing** |
 | Combined (both files) | `npx mocha test/unit/dnd.test.js test/unit/encapsulation_debt/controls_panel.test.js` | **97 passing** |
-| NEW Cluster B units | `npx mocha test/unit/dnd/drop_targeting.test.js` | **9 passing** |
+| NEW Cluster B units | `npx mocha test/unit/dnd_drop_targeting.test.js` | **9 passing** |
 | NEW Cluster B browser spec | `npx mocha test/browser_e2e/drop_targeting.spec.js --timeout 300000` | **3 passing** (2m) |
 
 ## Full suite — parity against a stashed baseline (the regression test)

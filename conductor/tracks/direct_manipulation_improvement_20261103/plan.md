@@ -14,7 +14,7 @@
   - [x] Update `js/background.js` injection order if new module — N/A (no new module)
   - [x] Mirror in `test/unit/encapsulation_debt/debt_harness.js` — N/A (no new module)
   - [x] Write `phase1_extraction.md` with product changes
-  - [x] Run phase test + combined gate (preserve dnd.test.js 33/33, controls_panel.test.js 63/63) — green; +9 NEW regression cases in test/unit/dnd/drop_targeting.test.js; full suite 2430 passing / 30 pre-existing failures (identical set to stashed baseline)
+  - [x] Run phase test + combined gate (preserve dnd.test.js 33/33, controls_panel.test.js 63/63) — green; +9 NEW regression cases in test/unit/dnd_drop_targeting.test.js; full suite 2430 passing / 30 pre-existing failures (identical set to stashed baseline)
   - [x] Honest-score discipline: NO rating increment claimed — no scenario re-measurement exists; evidence_current.json restored to rating 83 after the earlier hand-edit (91) was voided as circular; AC-1 requires a scenario-derived re-score
 
 - [ ] **Phase 2** — Measured Premise (if applicable)

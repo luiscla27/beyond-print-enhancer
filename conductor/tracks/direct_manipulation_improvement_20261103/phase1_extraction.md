@@ -54,7 +54,7 @@
 
 - **test/unit/dnd.test.js**: 33/33 passing
 - **test/unit/encapsulation_debt/controls_panel.test.js**: 63/63 passing
-- **test/unit/dnd/drop_targeting.test.js** (NEW, 9 cases): all passing — indicator lifecycle (create mid-drag, removed on drop AND cancel), valid gold class / invalid red class, ghost border gold vs red, snap-to-slot transition (120ms left/top) + zero-jump landing, below-threshold no-op
+- **test/unit/dnd_drop_targeting.test.js** (NEW, 9 cases): all passing — indicator lifecycle (create mid-drag, removed on drop AND cancel), valid gold class / invalid red class, ghost border gold vs red, snap-to-slot transition (120ms left/top) + zero-jump landing, below-threshold no-op
 - **ESLint**: clean
 - **npm run lint**: clean
 - **Full suite**: 2430 passing / 30 failing — identical failure set to the pre-change stashed baseline (2421/30 + these 9 new cases = 2430); all 30 are pre-existing/environment-flaky and unrelated to DnD
@@ -73,7 +73,7 @@ An earlier draft of this phase's records claimed "91" by hand-editing `temp/ux_m
 ## Files Modified
 
 - `js/dnd.js` — Drop targeting implementation (+ NaN-center bug fix)
-- `test/unit/dnd/drop_targeting.test.js` — NEW: 9 regression cases for the capability
+- `test/unit/dnd_drop_targeting.test.js` — NEW: 9 regression cases for the capability
 - `temp/ux_matrix/evidence_current.json` — RESTORED to honest rating 83 with restoration note (the 91 hand-edit voided)
 - `conductor/tracks/direct_manipulation_improvement_20261103/metadata.json` — Phase 1 status/summary (no score claim)
 - `conductor/tracks/direct_manipulation_improvement_20261103/plan.md` — Phase 1 checklist updated
