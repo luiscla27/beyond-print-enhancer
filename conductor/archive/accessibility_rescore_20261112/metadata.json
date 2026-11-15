@@ -1,7 +1,7 @@
 {
   "track_id": "accessibility_rescore_20261112",
   "created": "2026-11-12",
-  "status": "phase4-complete",
+  "status": "closed-ac1-unmet-maximal",
   "title": "Accessibility re-score — raise criterion from 62 to 90+ (UX scoring matrix)",
   "owner": "agent session (to be assigned)",
   "deliberation": "required",
@@ -41,6 +41,11 @@
       "checkpoint": "f5f5853",
       "launch_record": "phase3_escalation_unattended_run_20261113.md",
       "cross_project_issue": "MSF-482"
+    },
+    "phase4b": {
+      "status": "complete",
+      "summary": "Severity RE-DERIVATION (owner decision 2026-11-15). The carried -8 (1 major + 2 minor) was a stale hand-written value in a gitignored file: all three majors were closed by archived tracks (beyond09 SC-C2 COMPLETE, beyond10 SC-D2 COMPLETE, beyond12 SC-I2 archived/delivered) and the 2 minors are named NOWHERE in the repository. Nothing re-derives severity from the tree (scripts/measure_zero_click.js:742 hardcodes it as a DEFAULT, :746 only copies it forward; run.py:80 reads a plain number). Re-derived to 0/0/0 with the derivation recorded class by class, cells carried verbatim from evidence_phase3.json. MEASURED: accessibility 77.0 -> 85.0, gates 1.0/true/true, overall 8.5. AC-1 (>=90) remains NOT MET: 85.00 is the ceiling of the current cell grid and 90 needs 3 cell lifts. Track CLOSED at the measured ceiling.",
+      "evidence": "phase4b_severity_rederivation.md"
     }
   },
   "context": {
@@ -124,5 +129,22 @@
         "text": "**AC-4**: Injected-scope collision guard, dead-exports tripod, scripts hygiene, lint, and smoke all pass on delivered tree."
       }
     }
+  },
+  "closed_utc": "2026-11-15T01:0:00Z",
+  "closure": {
+    "owner_decision_verbatim": "Re-derive severity only, close at 85 — Re-derive severity to 0/0/0, record the derivation, and accept the 85.00 measured ceiling as the honest result — track closes at 85 with AC-1 marked unmet-but-maximal.",
+    "final_measured_accessibility": 85.0,
+    "final_severity": {
+      "critical": 0,
+      "major": 0,
+      "minor": 0
+    },
+    "ac1_verdict": "NOT MET — unmet-but-maximal at the measured ceiling of the current cell grid",
+    "why_not_90": "cells 51/60 -> raw 85.00; 90 needs cell sum >= 54, i.e. 3 of the 7 four-cells lifted to 5. The severity re-derivation removed the -8 penalty (77 -> 85) and cannot supply the remaining 5 points.",
+    "record": "phase4b_severity_rederivation.md",
+    "evidence": "temp/ux_matrix/evidence_phase4_severity_rederived.json",
+    "result": "temp/ux_matrix/result_phase4_severity_rederived.json",
+    "mission_record": "temp/accessibility_rescore_mission/MISSION_REPORT.md",
+    "residual_for_a_future_work_item": "4 non-atomic aria-live regions in 4 files (js/activation_overlay.js:86, js/ai_arrange.js:983, js/ai_settings.js:597 + :622, js/shape_picker.js:934). Cluster C measured 12 sites with zero atomic and cured only js/modals.js; its guard test pins modals.js alone (test/unit/accessibility/live_regions.test.js:136-143). SC-J2 stays an honest 3 (0 grep hits for custom-CSS-injection feedback) and must not be lifted."
   }
 }
