@@ -12,10 +12,11 @@ makes this charter mandatory and counts it as one of the three attacks.
 
 ## Frames, and how they were measured
 
-`temp/scratch/capture_drop_targeting3.js` boots the real demo sheet with the unpacked MV3 extension
+`probes/capture_drop_targeting.js` (COMMITTED here — the run was executed from a
+`temp/scratch/` copy, which is why the record does not rest on that copy) boots the real demo sheet with the unpacked MV3 extension
 (the same `launchExtensionContext` / `bootPage` path the browser specs use), drives raw pointer
 sequences, and records the engine's measured state at capture time
-(`temp/scratch/droptargeting_frames3/measurements.json`):
+(`probes/visual_measurements.json`, committed):
 
 - valid frame — indicator class `be-drop-zone-valid`, fill `rgba(198,161,91,0.15)`, border
   `2px solid rgb(198,161,91)`, box 224x176 on the target section; ghost border `rgb(198,161,91)`
@@ -49,7 +50,8 @@ Reviewer's own pixel language, quoted so the verdict is checkable:
 
 ## The two FAILED captures before this one — recorded, because a gate is only honest if its misses count
 
-1. `temp/scratch/droptargeting_frames/collage.png` → **VISUAL CHARTER: FAIL**. The reviewer was right:
+1. The first collage (a `temp/scratch/` artifact, not retained — see `CITATION REPAIRED` below)
+   → **VISUAL CHARTER: FAIL**. The reviewer was right:
    the gold frame had been captured with the indicator below the viewport fold and the red frame with
    the pointer at (5200,5200) — 5000px off-screen. Nothing to see, so nothing to pass.
 2. A 1:1-crop retry still placed the invalid indicator off the right viewport edge (crop clipped to
@@ -64,3 +66,16 @@ records the boxes rather than trusting the screenshot.
 
 `provider=MiniMax-M3` (vision). The text charters ran on `muse`; the two-provider target is not
 satisfied and is recorded as a NAMED LIMITATION in `phase4_verification.md`.
+
+## CITATION REPAIRED
+
+The run itself was executed from a `temp/scratch/` working copy, which is deleted as soon as it has
+been used — so every artifact this record rests on has been copied into this track folder:
+
+- `probes/capture_drop_targeting.js` — the capture script (the only version whose measured boxes are
+  quoted above; the two FAILED attempts were earlier revisions of the same script, not retained)
+- `probes/visual_measurements.json` — the measured boxes/classes/colours at capture time
+- `probes/visual_brief_1_valid.md`, `…_2_invalid.md`, `…_3_cleanup.md` — the exact briefs the reviewer
+  answered
+- The reviewer's raw verdicts are NOT retained (they were scratch outputs); the verdicts quoted above
+  are the reviewer's own sentences, and the PASS/FAIL lines are the ones it emitted.

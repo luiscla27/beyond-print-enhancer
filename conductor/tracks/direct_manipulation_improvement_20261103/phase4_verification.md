@@ -9,8 +9,9 @@ conductor protocol says must run BEFORE any box flips `[x]`.
 
 ## GATE 3 — frontier execution review
 
-Brief: `temp/scratch/gate3_brief_directmanip.md` (written to the unversioned scratch area; the
-checkpoint commit captured the PRODUCT diff, never the track folder or the brief).
+Brief: `probes/gate3_brief.md` (committed here; it was authored in `temp/scratch/` for the run —
+see the `CITATION REPAIRED` note in `phase1_visual_charter.md`). The consultant charters are
+`probes/consultant{1,2,3}_*_brief.md`.
 Reviewer: `scripts/muse_gate.py file …` → **provider `muse`** (Muse Spark 1.2 contributor).
 Verdict file: `phase1_execution_review.md`.
 
@@ -67,12 +68,12 @@ test/unit/dnd_drop_targeting.test.js` (import paths re-pointed, 9 cases still pa
 ### The visual charter, and the two FAILED frames before it
 
 Recorded because the visual seat is only honest if its misses are countable. The first collage
-(`temp/scratch/droptargeting_frames/collage.png`) returned **VISUAL CHARTER: FAIL** — and it was
+(a scratch artifact, not retained) returned **VISUAL CHARTER: FAIL** — and it was
 RIGHT about the frames, not the feature: the gold frame had been captured with the indicator below the
 viewport fold, and the red one with the pointer at (5200,5200), i.e. 5000px off-screen. A second
 attempt produced 1:1 crops but still put the invalid frame off the right edge. Only the third capture
-put every asserted state ON SCREEN (`temp/scratch/capture_drop_targeting3.js`, measured boxes in
-`temp/scratch/droptargeting_frames3/measurements.json`), after which the frames passed on their own
+put every asserted state ON SCREEN (`probes/capture_drop_targeting.js`, measured boxes in
+`probes/visual_measurements.json`), after which the frames passed on their own
 pixels. The lesson is recorded in `phase1_visual_charter.md`: a captured frame is not evidence until
 the element under test is inside it.
 
