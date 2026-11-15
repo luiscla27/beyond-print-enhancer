@@ -74,6 +74,14 @@ optimistic ceiling = 88.67 < 90 with the −8 severity load still applied). A th
 clearing the 1-major + 2-minor severity load (or a matrix re-baseline) is required alongside
 Clusters B/C to close the gap. Phase 2/3 per `deliberation/decision_projection.md`.
 
+> **CORRECTION 2026-11-15 (Phase 4b)**: the "−8 severity load" asserted above was a **stale carry,
+> not a measured open defect** — all three findings behind the majors were closed by archived tracks
+> (`beyond09` SC-C2, `beyond10` SC-D2, `beyond12` SC-I2) and the 2 minors are named nowhere in the
+> repository. Re-derived to 0/0/0 the criterion measures **85.00**, still short of 90 because 85.00
+> is the ceiling of the cell grid. Derivation: `phase4b_severity_rederivation.md`. This note is
+> deliberately left in place rather than rewritten — a record that carried a wrong number should
+> show the correction beside it.
+
 ## Phase 2 — Cluster B: Focus Management (COMPLETE)
 
 - [x] Focus logic audit: `js/main.js` has single IIFE, no focus logic scattered (defer condition MET)
@@ -184,11 +192,26 @@ Phase 4's own measured record (the two disclosed findings, both cured and pinned
       `python vendor/housekeeping_guard.py seal --track accessibility_rescore_20261112`)
 - [x] GATE-4 verdict
 
+## Phase 4b — Severity Re-derivation (COMPLETE 2026-11-15)
+
+- [x] Audit every record carrying the `-8 severity load (1 major + 2 minor)` claim
+- [x] Trace each finding to its closing track: `beyond09_layer_three_state` (SC-C2, COMPLETE),
+      `beyond10_ai_border_refine_loop` (SC-D2, COMPLETE), `beyond12_settings_export` (SC-I2, archived)
+- [x] Establish that the 2 minors are named nowhere (22 hits for the number, 0 for a finding)
+- [x] Establish that nothing re-derives severity from the tree (`measure_zero_click.js:742` default,
+      `:746` copies forward, `run.py:80` reads a plain number; `temp/` is gitignored)
+- [x] Re-derive to 0/0/0 with the derivation recorded class by class, cells carried verbatim
+- [x] Re-score: accessibility **77.00 -> 85.00**, gates `1.0/true/true`, overall 8.5 (exit 0)
+- [x] Record the measured residual for a future lift work item (4 non-atomic live regions)
+- [x] Owner decision recorded; track CLOSED at the measured ceiling with AC-1 unmet-but-maximal
+
 ---
 
 **Checkpoint SHA**: recorded in `phase4_checkpoint.md` after the commit lands.
 
-**Current status**: Phase 1 delivered and verified; Phase 4 complete (frontier review +
-3-consultant verification unanimous PASS); Phase 5 **SEALED** — the criterion
-sits at 70.33, below the track's 90 target, so the track stays OPEN with Clusters B/C as the
-documented residual (Phase 2/3 of this track, not a Phase-1 failure).
+**Current status (2026-11-15)**: All phases complete. Clusters A/B/C delivered; criterion moved
+62.00 -> 70.33 -> 77.00 across them. The severity load turned out to be a stale carry, not an open
+defect; re-derived to 0/0/0 the criterion measures **85.00**, which is the **ceiling of the current
+cell grid**. **AC-1 (>= 90) remains NOT MET (unmet-but-maximal)** and is recorded as such, not
+re-baselined — 90 needs 3 cell lifts, which is a new work item whose path is measured in
+`phase4b_severity_rederivation.md` §5. Track CLOSED and archived.
