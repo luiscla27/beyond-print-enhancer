@@ -4,7 +4,12 @@ Question: which Direct Manipulation cluster (Initiation threshold vs Drop target
 
 **Basis:** the gap analysis from the UX scoring matrix (`vendor/.reasonix/skills/ux-scoring-matrix/matrix.json`): current 80, target 90+, weight 12% (highest among lower-rated). Existing certs: `test/unit/dnd.test.js` (33 cases), `test/unit/encapsulation_debt/controls_panel.test.js` (63 cases). Drag-and-reorder friction in initiation threshold, drop targeting, visual feedback, keyboard alternative.
 
-**Basis tie:** the track's acceptance criteria are the manifold this rubric judges against — [AC-1] (criterion ≥ 90 on matrix), [AC-2] (existing certs stay green), [AC-3] (no regressions in full suite), [AC-4] (guard disciplines green).
+**Basis tie:** the manifold this rubric judges against is the track's SEALED criteria baseline
+(`metadata.json` `acceptance_criteria`, sealed 2026-11-15T12:56:24Z): [AC-1] `#1`
+(`5bc8189d881a…` — criterion ≥ 90), [AC-2] `#2` (`c02c760a20c0…` — existing certs green),
+[AC-3] `#3` (`985cb91a0e29…` — no full-suite regressions + lint clean), [AC-4] `#4`
+(`e62e14d43861…` — the four guard disciplines green). Every verdict in this record is stated against
+those four labels/hashes, not against a reading of the tree.
 
 ## Comparison
 

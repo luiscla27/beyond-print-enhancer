@@ -194,11 +194,14 @@
 ### direct_manipulation_improvement_20261103 — Direct Manipulation improvement: raise criterion from 80 to 90+ (UX scoring matrix)
 
 - **Created**: 2026-11-03
-- **Status**: [ ] phase0-pending — Nomination via OSD required (initiation threshold, drop targeting, visual feedback, or keyboard alternative cluster)
-- **Owner**: agent session (to be assigned)
+- **Status**: [~] phases 0-4 complete, **Phase 5 partial** — Cluster B (Drop Targeting) delivered and sealed; **AC-1 UNMET** (criterion 83 → 85.71 raw / 77.71 penalized, needs ≥ 90). Track stays IN-FLIGHT: the OSD's Candidate-A recall lane is live for the remaining 1.5-cell deficit.
+- **Owner**: agent session (ceo-mission, 2026-11-15)
 - **Analysis**: `vendor/.reasonix/skills/ux-scoring-matrix/matrix.json`
-- **Track folder**: `conductor/tracks/direct_manipulation_improvement_20261103/` (metadata.json, spec.md, plan.md)
+- **Track folder**: `conductor/tracks/direct_manipulation_improvement_20261103/` (metadata.json, spec.md, plan.md, phase1_extraction.md, phase3_full_suite.md, phase1_execution_review.md, phase1_visual_charter.md, phase4_verification.md, phase1_consultant_verification_{intent-and-mission,preparation-for-further-phases,alignment-with-declared-patterns}.md)
 - **Target**: Direct Manipulation criterion ≥ 90; existing certs (dnd 33, controls_panel 63) stay green; no regressions.
+- **Delivered**: `js/dnd.js` drop-targeting layer — `#be-drop-zone-indicator` (gold solid = valid, red dashed = invalid), gold/red ghost border, 120ms snap-to-slot transition, removed on drop AND cancel. Found and fixed a NaN ghost-center defect that made the gold valid path dead code. Certs green (97 passing incl. 33 + 63), 9 new unit + 3 new browser cases (`test/unit/dnd_drop_targeting.test.js`, `test/browser_e2e/drop_targeting.spec.js`, `npm run test:e2e:droptargeting`), full suite 2430/30 vs baseline 2421/30 (identical failure set).
+- **AC state (sealed 2026-11-15T12:56:24Z)**: AC-1 **UNMET** · AC-2 MET · AC-3 MET · AC-4 MET. GATE 3 + 3 consultants + mandatory visual charter: unanimous PASS on what was built.
+- **Next**: recall Candidate A (initiation threshold) to close the deficit — see `deliberation/counterfactual_ledger.md` C1 recall condition (both conjuncts now hold).
 - **Execution protocol**: three-level default (MSF-318) — this track runs under the default three-level hierarchy (orchestrator → managers → coders); see `temp/issues/ISSUE_MSF318_three_level_orchestration_default_20261103.md` for the item that made it the default.
 
 ### sidebar_controls_improvement_20261103 — Sidebar Controls improvement: raise criterion from 82 to 90+ (UX scoring matrix)
