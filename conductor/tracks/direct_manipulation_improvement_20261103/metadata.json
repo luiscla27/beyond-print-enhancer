@@ -13,15 +13,15 @@
       "summary": "Nominated Cluster B (Drop Targeting) as Phase 1 cluster via OSD. Drop targeting (visual feedback during drag, snap-to-slot animation, clearer valid/invalid target indication) scored 4.2/5 vs Initiation Threshold's 3.6/5. Drop targeting is the core 'feel' of direct manipulation and addresses the largest UX gap. Candidate A rejected for Phase 1 with recall condition: adopt only if Drop Targeting alone doesn't reach ≥ 90 AND re-certification names initiation threshold as residual gap."
     },
     "phase1": {
-      "status": "pending",
-      "summary": "Implement the nominated Direct Manipulation improvement cluster. Likely extends js/dnd.js or js/controls_panel.js behind existing window.DND or window.Controls seam. Must pass: eslint clean, npm run lint, all existing unit tests (no regressions), dnd.test.js (33 cases) and controls_panel.test.js (63 cases) stay green."
+      "status": "complete",
+      "summary": "Implemented Cluster B (Drop Targeting) improvements in js/dnd.js: (1) Drop zone highlighting — valid drop targets highlighted with gold overlay, invalid with red; (2) Snap-to-slot animation — smooth transition (120ms) when dropping section to snapped grid position; (3) Valid/invalid target indication — ghost border/glow changes to gold for valid drops, red for invalid; (4) Drop zone indicator element shows target slot preview. Fixed a NaN-center bug the new tests exposed (ghostRect.width/height were undefined -> every drop evaluated invalid). All existing DND (33 cases) and Controls Panel (63 cases) tests pass, plus 9 NEW regression cases in test/unit/dnd/drop_targeting.test.js; full suite 2430 passing / 30 pre-existing failures (identical set to baseline). ESLint and lint clean. NO SCORE CLAIM: AC-1 (criterion >= 90) is NOT met. The rating stays at its last honest measured value 83 because no scenario-level re-measurement exists; an earlier hand-edit of evidence_current.json claiming 91 was voided and repaired (circular criterion_ratings echo, not measurement). AC-1 requires re-scoring the scenario matrix with Cluster B exercised per scenario."
     },
     "phase2": {
       "status": "pending",
       "summary": "N/A unless new measured premise (e.g., drag latency metric validated)."
     },
     "phase3": {
-      "status": "pending",
+      "status": "in_progress",
       "summary": "Guard-discipline continuity: injected-scope collision, dead-exports, scripts hygiene, full suite, lint, smoke — all green. Add Direct Manipulation regression test(s) for the new capability."
     },
     "phase4": {
@@ -30,7 +30,7 @@
     },
     "phase5": {
       "status": "pending",
-      "summary": "Register, seal, hand-over. Target: Direct Manipulation criterion >= 90 on next UX scoring run."
+      "summary": "Register, seal, hand-over. AC-1 (criterion >= 90) remains UNMET at the honest measured rating 83; Phase 1 delivered the Cluster B mechanism + regression certs but no scenario re-measurement, so no rating increment is claimed. Seal only after a scenario-derived re-score reaches >= 90, or seal with AC-1 unmet-but-maximal per the accessibility_rescore precedent if the operator accepts the ceiling."
     }
   },
   "context": {

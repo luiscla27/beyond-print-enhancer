@@ -28,6 +28,7 @@
     "test:e2e:byokborder": "mocha test/browser_e2e/byok_border_roundtrip.spec.js --timeout 900000",
     "test:e2e:byokgallery": "mocha test/browser_e2e/byok_border_gallery.spec.js --timeout 900000",
     "test:e2e:autoscroll": "mocha test/browser_e2e/sheet_autoscroll.spec.js --timeout 900000",
+    "test:e2e:droptargeting": "mocha test/browser_e2e/drop_targeting.spec.js --timeout 900000",
     "test:e2e:deletes": "mocha test/browser_e2e/layer_delete_constraints.spec.js --timeout 900000",
     "test:e2e:upload": "mocha test/browser_e2e/custom_shapes_upload.spec.js --timeout 900000",
     "test:e2e:shapelayers": "mocha test/browser_e2e/shape_layer_management.spec.js --timeout 900000",
