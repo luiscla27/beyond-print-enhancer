@@ -4,10 +4,12 @@
 
 ## Phase Checklist
 
-- [ ] **Phase 0** — Nomination (OSD)
-  - [ ] Run `subspace-deliberation` skill to nominate Phase 1 cluster
-  - [ ] Record decision in `phase0_nomination.md`
-  - [ ] Update `metadata.json` phase0.status = "complete"
+- [x] **Phase 0** — Nomination (OSD)
+  - [x] Run `subspace-deliberation` skill to nominate Phase 1 cluster
+  - [x] Record decision in `phase0_nomination.md`
+  - [x] Update `metadata.json` phase0.status = "complete"
+
+**Phase 0 Result (2026-11-15)**: Candidate A — **Control density / progressive disclosure cluster** adopted (4.0/5 weighted score). Collapse advanced controls behind "More" or accordion; reduce initial cognitive load; show primary actions by default. Candidate B (Logical grouping) rejected (3.2/5) — recall condition recorded in `counterfactual_ledger.md`.
 
 - [ ] **Phase 1** — Improvement Implementation
   - [ ] Implement nominated cluster (extend window.Controls and/or window.Properties)

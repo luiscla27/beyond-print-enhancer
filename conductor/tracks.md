@@ -206,10 +206,10 @@
 ### sidebar_controls_improvement_20261103 — Sidebar Controls improvement: raise criterion from 82 to 90+ (UX scoring matrix)
 
 - **Created**: 2026-11-03
-- **Status**: [ ] phase0-pending — Nomination via OSD required (density/disclosure, grouping, discoverability, or responsive behavior cluster)
-- **Owner**: agent session (to be assigned)
+- **Status**: [~] Phase 0 complete — **Candidate A (Density/Progressive Disclosure) adopted** (4.0/5); Candidate B (Logical Grouping) rejected (3.2/5) with recall condition. Phase 1 to implement progressive disclosure (accordion/More) extending window.Controls.
+- **Owner**: agent session (assigned 2026-11-15)
 - **Analysis**: `vendor/.reasonix/skills/ux-scoring-matrix/matrix.json`
-- **Track folder**: `conductor/tracks/sidebar_controls_improvement_20261103/` (metadata.json, spec.md, plan.md)
+- **Track folder**: `conductor/tracks/sidebar_controls_improvement_20261103/` (metadata.json, spec.md, plan.md, phase0_nomination.md, deliberation/)
 - **Target**: Sidebar Control Quality criterion ≥ 90; existing certs (controls_panel 63, properties_panel 38) stay green; no regressions.
 - **Execution protocol**: three-level default (MSF-318) — this track runs under the default three-level hierarchy (orchestrator → managers → coders); see `temp/issues/ISSUE_MSF318_three_level_orchestration_default_20261103.md` for the item that made it the default.
 
