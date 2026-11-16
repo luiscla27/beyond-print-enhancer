@@ -16,6 +16,11 @@ No score claim was manufactured to hide that. The one place a bigger claim exist
 **voided and reverted** this session, because it reached the scorer through `run.py`'s
 `criterion_ratings` echo fallback (`run.py:102-110`), which is a circular path and not a measurement.
 
+> **PHASE 1 BIS UPDATE (2026-11-15, post-seal)**: AC-1 is now **MET** — the recall lane executed
+> below. See the "Phase 1 bis — Candidate A recall (outcome)" section at the end of this report for
+> the bis delivery, the measured 91.43, and the corrected close-out verdict. The body above/below
+> records the pre-bis state as sealed and is kept verbatim as history.
+
 ## What was delivered
 
 `js/dnd.js` (+178 lines), inside the existing pointer drag engine, no new module:
@@ -111,3 +116,26 @@ says so.
 
 **AC-1 is UNMET. The mechanism, the certificates, the guards and the visual states are delivered and
 measured.**
+
+## Phase 1 bis — Candidate A recall (outcome)
+
+The recall condition recorded above failed on conjunct (a) and therefore fired. The lane executed
+as **Phase 1 bis** (see `phase1bis_initiation_threshold.md` and the plan's Phase 1 bis section for
+the full record). Outcome:
+
+- **Delivered** (`js/dnd.js`, commit `260938d`): `DRAG_THRESHOLD` 4 → 8 px; `.be-drag-armed`
+  cursor marker (grabbing) for the whole below-threshold press window, `body`-prefixed
+  `!important` rule that beats the over-broad lock rule at `js/print_styles.js:1070` (a measured
+  dead-affordance defect, found by the browser spec asserting the computed cursor); handover to
+  dragging at 8px; disarm on every exit path. 6 new unit + 3 new browser cases
+  (`test/browser_e2e/initiation_threshold.spec.js`, wired as `npm run test:e2e:initiation`).
+- **Measured**: `npm run test:e2e:initiation` **3/3** (click band never commits, 8px+ commits,
+  pointercancel disarms — on the real demo sheet); `npm test` 2436 / 31 (baseline 2430/30 + 6 new
+  cases, failing set byte-identical to the recorded flake band, zero DnD cases in it); Cluster B
+  e2e 3/3; lint clean; smoke 11/11; dead-exports 0/409.
+- **AC-1 re-measured MET**: `python vendor/.reasonix/skills/ux-scoring-matrix/run.py score
+  --evidence temp/ux_matrix/evidence_phase1bis_initiation.json` → **direct_manipulation 91.43 ≥ 90**
+  (raw = penalized, severity 0/0/0). Exactly the two declared cell lifts (SC-C1.reliability,
+  SC-C3.reliability 4 → 5), continuity-diffed against `evidence_phase1_droptargeting.json`.
+- **Close-out verdict (supersedes the headline above)**: **ALL FOUR ACs MET.** AC-2/3/4 as sealed
+  plus AC-1 via the bis. Registry row flipped to `[x] COMPLETE 2026-11-15` (commit `f1cbc6b`).
