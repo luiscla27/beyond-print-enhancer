@@ -40,14 +40,54 @@
   - [x] Seal criteria — `metadata.json` sealed 2026-11-15T12:56:24Z (#1 `5bc8189d881a`, #2 `c02c760a20c0`, #3 `985cb91a0e29`, #4 `e62e14d43861`)
   - [x] Write `final_report.md`
   - [x] Update `conductor/tracks.md`
-  - [ ] Hand-over to the Candidate-A recall lane for the remaining deficit — **NOT DONE BY THIS TRACK**; the track stays in-flight because AC-1 is unmet
-  - [ ] Run UX scoring matrix to confirm ≥ 90 — **BLOCKED on honest measurement**: the criterion's measured position is 85.71 raw / 77.71 penalized (30/35 mapped cells, one cell lifted with pixel evidence); 90 needs ≥ 31.5/35. Cluster B cannot reach it alone. AC-1 is UNMET.
+  - [x] Hand-over to the Candidate-A recall lane for the remaining deficit — **DONE 2026-11-15**: the lane executed as Phase 1 bis (see below); Candidate A delivered and measured
+  - [x] Run UX scoring matrix to confirm ≥ 90 — **DONE 2026-11-15**: pre-declared acceptance command run on the bis evidence → direct_manipulation **91.43** (raw = penalized, severity 0/0/0, no gate caps). AC-1 MET. See the Phase 1 bis section below.
 
 ## AC state at seal
 
 | AC | Verdict | Evidence |
 |---|---|---|
-| AC-1 — criterion ≥ 90 | **UNMET** | `temp/ux_matrix/evidence_phase1_droptargeting.json` → direct_manipulation 85.71 raw / 77.71 penalized |
+| AC-1 — criterion ≥ 90 | **MET (2026-11-15, Phase 1 bis)** | Candidate A recalled per the ledger's corrected condition; measured `temp/ux_matrix/evidence_phase1bis_initiation.json` → direct_manipulation **91.43 raw = 91.43 penalized** (32/35 mapped cells; severity adopted 0/0/0 from the standing phase4 re-derivation). Receipt: `temp/ux_matrix/result_phase1bis_initiation.json` via the pre-declared command. |
 | AC-2 — dnd 33 + controls 63 green | MET | 97 passing on the combined run |
-| AC-3 — no full-suite regressions + lint clean | MET | 2430 / 30 vs baseline 2421 / 30, identical failure set; lint clean |
-| AC-4 — four guard disciplines green | MET | injected-scope 5, dead-exports 0 violations, scripts-hygiene 31, lint clean, smoke 11/11 |
+| AC-3 — no full-suite regressions + lint clean | MET | 2436 passing / 31 failing (baseline 2430/30 + 6 new bis unit cases; failing set byte-identical to the recorded flake band, no DnD case in it); eslint + border-SVG 40/40 + scripts hygiene OK |
+| AC-4 — four guard disciplines green | MET | injected-scope 5 passing · dead-exports 409 checked / 0 violations · scripts-hygiene OK · smoke 11/11 |
+
+## Phase 1 bis — Candidate A recall (executed 2026-11-15, AFTER the Phase 5 seal above)
+
+The Phase 5 seal honestly carried AC-1 UNMET and registered the recall lane. The lane executed:
+
+- **Trigger (both corrected conditions hold)**: (a') Cluster B alone measured 85.71 raw / 77.71
+  penalized (30/35 mapped cells, `evidence_phase1_droptargeting.json`) — did NOT reach 90;
+  (b) initiation threshold remains a named residual gap in the original matrix gap analysis.
+- **Delivered**: `js/dnd.js` — `DRAG_THRESHOLD` 4→8 px (the ledger's Cluster A band, 5-8px, top of
+  band), a `.be-drag-armed` cursor marker (grabbing) shown for the whole below-threshold press
+  window so the armed state is OBSERVABLE, handover to the committed state at 8px, disarm on every
+  exit path (commit / release / cancel). 6 new unit cases + 3 new browser cases
+  (`test/browser_e2e/initiation_threshold.spec.js`, wired as `npm run test:e2e:initiation`).
+- **Measured** (pre-declared gates, all run as cited): unit 49/49 across both dnd suites;
+  `npm run test:e2e:droptargeting` 3/3 (Cluster B unchanged); `npm run test:e2e:initiation` 3/3
+  (the 1-7px click band NEVER commits on the real demo sheet — no ghost, wrapper left/top
+  byte-identical; 8px+ commits with armed→dragging handover; pointercancel disarms);
+  `npm test` 2436 passing / 31 failing (baseline 2430/30 + 6 new cases; failing set byte-identical
+  to the recorded flake band, zero DnD cases in it); lint chain clean; smoke 11/11; dead-exports
+  0/409; root housekeeping guard exit 0 (the vendor-half guard cannot run in this worktree —
+  `vendor/conductor` does not exist — and refuses honestly rather than false-passing).
+- **AC-1 measured MET**: `python vendor/.reasonix/skills/ux-scoring-matrix/run.py score --evidence
+  temp/ux_matrix/evidence_phase1bis_initiation.json` → **direct_manipulation 91.43 ≥ 90**.
+  Exactly the two declared cells lifted (SC-C1.reliability, SC-C3.reliability 4→5); continuity
+  diffed against the immediate predecessor `evidence_phase1_droptargeting.json` shows EXACTLY
+  those two diffs. Severity 0/0/0 adopted from the standing phase4 re-derivation (worth +8: the
+  stale {0,1,2} block would score 83.43 penalized on the same 32/35 cells — verified by
+  independent re-derivation, and the void condition is declared in advance in the evidence).
+- **Documentation defects found and corrected in-session** (recorded, not hidden):
+  (1) the plan's first draft cited `npx playwright test` as the browser gate — this repo's browser
+  e2e is MOCHA-based (`test/browser_e2e/_helpers.js` + npm scripts); corrected to
+  `npm run test:e2e:initiation` after the gate was actually run; (2) the evidence's `carried_from`
+  first cited `evidence_complete.json`, but the diff-audit predecessor is
+  `evidence_phase1_droptargeting.json` (Cluster B's SC-C3.visual_feedback=5 lift lives between
+  them) — citation repaired with the reason stated; (3) the severity re-verification text first
+  said "archived COMPLETE tracks" for all three majors — beyond12_settings_export's metadata
+  status is ACTIVE (integration-ready; mechanism present in the live tree regardless) — status
+  word corrected.
+
+**Track state**: ALL FOUR ACs MET. Awaiting close-out (guard seal + archive + registry row flip).
