@@ -30,6 +30,16 @@ Added CSS for progressive disclosure:
 - **Target**: ≥ 90 (remaining gap: 4 points)
 - **Recall condition for Candidate B** (Logical Grouping): Activate if Phase 1 reaches ≥ 90 without grouping AND re-certification names grouping as residual gap
 
+> **VOID 2026-11-16 (repair session)**: the "83 → 86" above was **never measured**. Its source
+> (`temp/ux_matrix/evidence_phase1_sidebar_controls.json`) is a `criterion_ratings` echo with NO
+> `scenario_scores` — the same circular path through `run.py`'s fallback that voided
+> `direct_manipulation`'s 91 on 2026-11-15. Honest re-derivation of the six cells the matrix maps
+> onto sidebar_control_quality, carried verbatim from the last complete 27-scenario grid:
+> **83.33, unchanged** — `conductor/tracks/sidebar_controls_improvement_20261103/evidence_sidebar_control_quality_unchanged.json`
+> (receipt in `final_report.md`). Progressive disclosure removes no click; it adds one for every
+> row it hides. The claim is kept here rather than rewritten because a record that carried a wrong
+> number should show the correction beside it (precedent: `accessibility_rescore_20261112` plan.md).
+
 ## Verification Results
 - **controls_panel.test.js**: 63/63 passing ✅
 - **properties_panel.test.js**: 38/38 passing ✅
