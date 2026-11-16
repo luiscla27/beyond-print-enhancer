@@ -9,8 +9,8 @@
   "analysis": "vendor/.reasonix/skills/ux-scoring-matrix/matrix.json",
   "phases": {
     "phase0": {
-      "status": "pending",
-      "summary": "Nominate the Sidebar Controls cluster(s) to improve. Candidates: (a) control density/progressive disclosure — collapse advanced controls behind 'More' or accordion, reduce initial cognitive load, (b) logical grouping — visually group related controls (layout, print, appearance, advanced) with clear section headers, (c) discoverability — tooltip onboarding, empty-state hints, keyboard shortcut hints, (d) responsive behavior — sidebar adapts to narrow viewports, controls reflow without horizontal scroll. Run OSD to pick one cluster for Phase 1."
+      "status": "complete",
+      "summary": "Nominated the Sidebar Controls cluster for improvement. Candidates from gap analysis: (a) control density/progressive disclosure — collapse advanced controls behind 'More' or accordion, reduce initial cognitive load, (b) logical grouping — visually group related controls (layout, print, appearance, advanced) with clear section headers, (c) discoverability — tooltip onboarding, empty-state hints, keyboard shortcut hints, (d) responsive behavior — sidebar adapts to narrow viewports, controls reflow without horizontal scroll. OSD run: Candidate A (Density/Progressive Disclosure) adopted with 4.0/5 weighted score; Candidate B (Logical Grouping) rejected with 3.2/5 and recall condition recorded. Phase 1 will implement progressive disclosure (accordion/More pattern) extending window.Controls."
     },
     "phase1": {
       "status": "pending",
