@@ -2,9 +2,12 @@
 
 Question: which mechanism set commits this track to reaching `sidebar_control_quality` ≥ 90 from the honest 83.33 baseline, with every cell movement carried by a falsifiable probe?
 
-**Basis:** the six mapped cells and their headroom (B1.click 4→5, B2.click 3→4/5, H1.click 4→5, I2.click 4→5; B1.visual and B3.time capped at 5); the verified arithmetic (baseline 25/30 = 83.33; 27/30 = 90.0 exactly; minimal paths: B2.click +1 AND one other click cell +1, or B2.click +2); the Astra consultation (`deliberation/astra_consultation_20261116.md`) with its preconditions and caveats; the predecessor's delivered seams in `js/controls.js`.
+**Basis:** the rubric is `vendor/.reasonix/skills/ux-scoring-matrix/matrix.json` (sha256:8784e0bd5e1f908723c47d2b995a287ddfe37a457690e0614ff85c93d0f9e55c) and the criterion under test is `sidebar_control_quality` (weight 8%; honest baseline 25/30 = 83.33, target ≥ 90 = 27/30 exactly) with its six mapped cells and their headroom (B1.click 4→5, B2.click 3→4/5, H1.click 4→5, I2.click 4→5; B1.visual and B3.time capped at 5); verified arithmetic: 27/30 = 90.0 exactly, minimal paths B2.click +1 AND one other click cell +1, or B2.click +2. **Basis tie:** sealed against this track's own lock — label `#1`/AC-1, baseline sha256:2c76cb40774ae8b3055ee6ee2ede8e7cac8afd3d0a9018c3efebd2204d0f5087 (metadata.json, key acceptance_criteria.criteria["AC-1"], sealed 2026-11-16T16:48:37Z); `#2` AC-2 (certs 64/38/8 green), `#3` AC-3 (suite failing set unchanged, lint clean), `#4` AC-4 (guard disciplines green) and `#5` AC-5 (every claimed movement carries a falsifiable probe record) are the constraints this decision must not break. [AC-1] is the criterion this decision serves; [AC-5] is the admissibility gate that removes a candidate regardless of its expected points.
 
-**Basis tie:** this track's sealed criteria baseline in `metadata.json` (sealed 2026-11-16): `#1` = AC-1 (probed `sidebar_control_quality` ≥ 90 over the unchanged scenario definitions, hash `b7aa3ed5582a…`), `#2` = AC-2 (certs 64/38/8 green), `#3` = AC-3 (suite failing set unchanged, lint clean), `#4` = AC-4 (guard disciplines green), `#5` = AC-5 (every claimed movement carries a falsifiable probe record). [AC-1] is the criterion this decision serves; [AC-5] is the admissibility gate that removes a candidate regardless of its expected points.
+**Sources (pinned for provenance — not part of the basis claim):**
+- Astra consultation `deliberation/astra_consultation_20261116.md` (sha256:cf7993b6df557f3a5ba496e531af75bac0fe53c1804134c43bf69e1f1569f069) — its preconditions and caveats bind the committed set.
+- Predecessor delivered seams `js/controls.js` (sha256:d57220f932f07e283ee3f02d0a9886d21de9e70c22399a3339218d40b2f1d185).
+- Predecessor honest close-out grid `conductor/tracks/sidebar_controls_improvement_20261103/evidence_sidebar_control_quality_unchanged.json` (run.py receipt: sidebar_control_quality 83.33).
 
 ## Comparison (admissible candidates only — no verdicts in this table)
 
@@ -47,6 +50,6 @@ The criterion needs exactly two cell points; building all three spends effort th
 
 ## Amendment (2026-11-16): the tie stated against the sealed lock
 
-**Appends to:** sha256:422e4388da03bd9d257229286d902a5519acb7025f1acd6dd88b8ea2feebb2fa
+**Appends to:** sha256:954520ce5fa0c674fafdf12d0819c8138f47c113d7de1e297f15ea6131c3690c
 
 The basis tie above names this track's own sealed labels (`#1`..`#5`) and the `#1` baseline hash. The predecessor's criteria are sealed elsewhere (`conductor/tracks/sidebar_controls_improvement_20261103/metadata.json`) and are NOT this track's invariant; [AC-1] explicitly requires the UNCHANGED scenario definitions, which is the guarantee that the predecessor's sealed AC-1 (≥ 90, measured NOT MET at 83.33) is pursued honestly here rather than redefined away. The verdict markers above are the record's own claims (not fenced examples), each sits under a heading naming its own candidate, and the basis precedes them — the guard's AC-2/AC-2b/AC-3 contract.
