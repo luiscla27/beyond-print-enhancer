@@ -34,7 +34,19 @@ const safeLog = (method, ...args) => {
   window.safeLog?.(method, ...args);
 };
 
-const DRAG_THRESHOLD = 4; // px of pointer travel before a drag commits (AC-2)
+// Candidate A (track direct_manipulation_improvement_20261103, Phase 1 bis —
+// initiation threshold cluster, RECALLED from the counterfactual ledger 2026-11-15
+// after Cluster B measured 30/35 = 85.71 raw and could not reach AC-1's 90).
+//
+// WHY 8: the ledger's Cluster A nomination band was "minimum distance threshold
+// (5-8px)"; the top of the band is chosen because the accidental-drag class this
+// constant exists for is a press that travels a few px while the user meant to
+// CLICK or SCROLL — a click's press-travel measured on the real sheet stays in
+// the 1-4px band (the pre-bis unit cases pin 3px as a no-commit and the e2e
+// gesture specs move 24-40px to commit), so 8px sits ABOVE every measured click
+// travel while still committing within the first frame of a deliberate drag.
+// The number is a DECLARED surface (pinned by dnd.test.js), not a hidden one.
+const DRAG_THRESHOLD = 8; // px of pointer travel before a drag commits (AC-2)
 const GRID_STEP = 16; // snap step (Phase 2: live snap — AC-4)
 const ALIGN_TOLERANCE = 4; // px within which a guide line is drawn (AC-4)
 
@@ -1208,6 +1220,17 @@ function handlePointerDown(e) {
 
   // Intentionally do NOT preventDefault here: below the movement threshold
   // the gesture stays a native click/selection (AC-2).
+
+  // Candidate A (Phase 1 bis — initiation threshold): mark the press as
+  // DRAG-ARMED for the whole below-threshold window. The press now travels up
+  // to DRAG_THRESHOLD (8px) before it commits, and a user who meant to click
+  // should see that their press is armed, not that the sheet ignored it. The
+  // class is removed by cleanupDrag on every exit path (commit, cancel, end),
+  // so a plain click shows `grabbing` for its duration and returns to the
+  // default cursor on release. Locked/interactive targets never reach this
+  // line (they returned above), so the armed state is never shown for a
+  // gesture that cannot become a drag.
+  wrapper.classList.add('be-drag-armed');
 }
 
 function commitDrag(e) {
@@ -1227,6 +1250,11 @@ function commitDrag(e) {
 
   wrapper.style.opacity = '0.4';
   wrapper.classList.add('dragging');
+  // Candidate A (Phase 1 bis): the armed marker hands over to the committed
+  // state here — a committed drag is no longer a MIGHT-become-one press, so
+  // `.be-drag-armed` must not ride along (the CSS gives the committed state its
+  // own affordances: dim + dashed gold origin outline).
+  wrapper.classList.remove('be-drag-armed');
   document.body.classList.add('be-dragging');
   document.body.style.userSelect = 'none';
   document.body.style.webkitUserSelect = 'none';
@@ -1319,6 +1347,9 @@ function cleanupDrag() {
     if (state.wrapper) {
       state.wrapper.style.opacity = '1';
       state.wrapper.classList.remove('dragging');
+      // Candidate A (Phase 1 bis): disarm the press-marker on EVERY exit path
+      // (commit, cancel, end) — the class must never outlive the gesture.
+      state.wrapper.classList.remove('be-drag-armed');
     }
     if (state.ghost && state.ghost.parentNode) {
       state.ghost.parentNode.removeChild(state.ghost);
@@ -1346,6 +1377,9 @@ async function handlePointerEnd(e) {
     // Below the threshold the gesture never became a drag: drop the candidate
     // state without touching the wrapper (click/selection already happened
     // natively). NOTHING is pushed — this is the no-op guard for the drag class.
+    // Candidate A (Phase 1 bis): the ONE thing this path must undo is the class
+    // the bis itself added — the armed marker must not outlive a plain click.
+    if (state.wrapper) state.wrapper.classList.remove('be-drag-armed');
     state = null;
     return;
   }
@@ -1456,6 +1490,36 @@ function injectDnDStyles() {
              (visual-gate Phase 1 finding). Dashed gold, never green. */
           outline: 2px dashed #C6A15B !important;
           outline-offset: 2px !important;
+      }
+      /* Candidate A (Phase 1 bis): a press that has NOT yet committed a drag
+         (travel < DRAG_THRESHOLD) is a gesture that MIGHT become one. Say so on
+         the cursor instead of leaving the press invisible: the wrapper is
+         .be-drag-armed from pointerdown to commit/cancel, and grabbing here
+         is the honest 'this press is drag-armed' state. It never appears for
+         locked or interactive targets (handlePointerDown returns before the
+         class is added), so the !important below can never override a lock
+         affordance on a wrapper that is actually locked. It is removed by
+         cleanupDrag on every exit path, so a plain click shows grabbing for its
+         duration and returns to the default cursor the instant it ends.
+
+         WHY !important — MEASURED DEFECT, fixed here rather than papered over:
+         the first version of this rule was a bare
+         .be-section-wrapper.be-drag-armed { cursor: grabbing } (specificity
+         0-2-0) and on the REAL demo sheet the computed cursor stayed
+         not-allowed through the whole armed window, so the observable half of
+         Candidate A was dead code. Cause: js/print_styles.js:1070 injects
+         body[class*="be-lock-"] .be-section-wrapper { cursor: not-allowed }
+         (specificity 0-2-1), and the live sheet's body carries
+         be-lock-shapes-default — so that over-broad rule matched EVERY
+         section wrapper and outranked the armed rule. Found by the browser
+         spec asserting the COMPUTED cursor (test/browser_e2e/
+         initiation_threshold.spec.js), not by the unit suite, which can only
+         see the class. NOTE: no backticks in this comment — it lives inside a
+         JS template literal, and the first draft's backticks terminated it and
+         broke boot with "Unexpected token '{'". */
+      body .be-section-wrapper.be-drag-armed,
+      body .be-shape-wrapper.be-drag-armed {
+          cursor: grabbing !important;
       }
       .be-drag-ghost {
           pointer-events: none !important;
