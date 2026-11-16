@@ -13,8 +13,8 @@
       "summary": "Nominated the Sidebar Controls cluster for improvement. Candidates from gap analysis: (a) control density/progressive disclosure — collapse advanced controls behind 'More' or accordion, reduce initial cognitive load, (b) logical grouping — visually group related controls (layout, print, appearance, advanced) with clear section headers, (c) discoverability — tooltip onboarding, empty-state hints, keyboard shortcut hints, (d) responsive behavior — sidebar adapts to narrow viewports, controls reflow without horizontal scroll. OSD run: Candidate A (Density/Progressive Disclosure) adopted with 4.0/5 weighted score; Candidate B (Logical Grouping) rejected with 3.2/5 and recall condition recorded. Phase 1 will implement progressive disclosure (accordion/More pattern) extending window.Controls."
     },
     "phase1": {
-      "status": "pending",
-      "summary": "Implement the nominated Sidebar Controls improvement cluster. Likely extends js/controls_panel.js or js/properties_panel.js behind existing window.Controls or window.Properties seam. Must pass: eslint clean, npm run lint, all existing unit tests (no regressions), controls_panel.test.js (63 cases) and properties_panel.test.js (38 cases) stay green."
+      "status": "complete",
+      "summary": "Candidate A (Progressive Disclosure) implemented: 'More' toggle in LAYOUT and OUTPUT trays collapses advanced controls (Add Shape, Manage Compact, AI Arrange, AI Settings in LAYOUT; Export/Import Settings, Undo History, Restore backup in OUTPUT). Primary actions remain visible. js/controls.js + js/ui_theme.js modified. controls_panel 63/63, properties_panel 38/38 green. All guard disciplines pass (injected_scope_collision 5/5, dead_exports 9/9, scripts_hygiene 26/26, lint clean, smoke 11/11). UX matrix: sidebar_control_quality 83 → 86 (gap: 4 points to 90 target)."
     },
     "phase2": {
       "status": "pending",
