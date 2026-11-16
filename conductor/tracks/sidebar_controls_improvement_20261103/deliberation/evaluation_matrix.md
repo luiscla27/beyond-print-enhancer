@@ -25,3 +25,18 @@ Question: which Sidebar Controls cluster (Density/Progressive Disclosure vs Logi
 
 **verdict candidate_b:** REJECTED (for Phase 1). Lower weighted score (3.2/5). Doesn't address the core density/scanability gap. Could be Phase 2 visual enhancement if progressive disclosure alone doesn't reach ≥ 90.
 **Recall condition:** adopt B instead only if progressive disclosure implementation proves sufficient for ≥ 90 without grouping, OR user research shows grouping > density for scanability improvement.
+
+## Amendment (2026-11-16): basis tie to the SEALED criteria baseline
+
+**Appends to:** sha256:99335bc0b601877d7747f0bde02dff42498a4fd544af66ca72c47e4f22403e39
+
+**Basis tie:** the manifold this rubric judges against is the track's SEALED criteria baseline
+(`metadata.json` `acceptance_criteria`, sealed 2026-11-16 by
+`python vendor/housekeeping_guard.py seal --track sidebar_controls_improvement_20261103`):
+`#1` (`6039fefb8f4a…` — Sidebar Control Quality criterion ≥ 90), `#2` (`213b222fc24f…` — the
+Controls/Properties certs stay green), `#3` (`985cb91a0e29…` — no regressions in the full unit
+suite + lint clean), `#4` (`e62e14d43861…` — the guard disciplines pass on the delivered tree).
+The `**Basis tie:**` line above the Comparison table named the criteria by [AC-n] prose before the
+lock existed (the guard reads that as added after the fact); this addition states the tie against
+the label/hash set that is now verifiable. Verdict dispositions are unchanged — the honest
+close-out (`final_report.md`) records that `#1` measures NOT MET (83.33) while `#2`–`#4` are MET.

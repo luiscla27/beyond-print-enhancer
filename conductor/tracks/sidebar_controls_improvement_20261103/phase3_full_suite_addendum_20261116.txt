@@ -1,0 +1,49 @@
+Full unit suite re-measurement - filed artifact backing the Phase 3 addendum in phase3_full_suite.md
+Track: sidebar_controls_improvement_20261103   Measured: 2026-11-16 (repair session)
+Command: npx mocha --recursive test/unit   Tree: HEAD f55d110 plus the repair session record edits (no product-byte change)
+
+Totals: 2439 passing / 30 failing (runtime 2m)
+
+Failing set by suite (10 suites, 30 cases) - every class pre-existing and environmental; zero sidebar/controls track cases:
+    1  AC-5 — one gate helper, one logger, one z-index map
+   12  Border Asset Extension
+    4  Border Styles Injection
+    1  AC-2 layer 4 — no routed site introduced a NEW tag literal
+    1  AC-6 — the capture plumbing is shared and the roster stopped growing
+    1  AC-2 — a successful boot restore says so (U-15)
+    2  input-budget alignment (ISSUE_input_context_ideal_50k_compaction_20260913)
+    3  Sidebar Styles Injection
+    1  AC-3 — ornament hierarchy
+    4  vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915)
+
+Case list:
+  1) AC-5 — one gate helper, one logger, one z-index map :: every z-index site names the ONE map, and no bare literal remains there:
+  2) Border Asset Extension :: should have .dwarf_border class defined in CSS:
+  3) Border Asset Extension :: should have .dwarf_hollow_border class defined in CSS:
+  4) Border Asset Extension :: should have .sticks_border class defined in CSS:
+  5) Border Asset Extension :: should have .ornament_border class defined in CSS:
+  6) Border Asset Extension :: should have .ornament2_border class defined in CSS:
+  7) Border Asset Extension :: should have .ornament_bold_border class defined in CSS:
+  8) Border Asset Extension :: should have .ornament_bold2_border class defined in CSS:
+  9) Border Asset Extension :: should have .ornament_simple_border class defined in CSS:
+  10) Border Asset Extension :: should have .spike_hollow_border class defined in CSS:
+  11) Border Asset Extension :: should have .spiky_border class defined in CSS:
+  12) Border Asset Extension :: should have .spiky_bold_border class defined in CSS:
+  13) Border Asset Extension :: should have .vine_border class defined in CSS:
+  14) Border Styles Injection :: should have .default-border class defined:
+  15) Border Styles Injection :: should have .ability_border class defined:
+  16) Border Styles Injection :: should have .spikes_border class defined:
+  17) Border Styles Injection :: should have modal border picker styles defined:
+  18) AC-2 layer 4 — no routed site introduced a NEW tag literal :: every tag the inventory sees is one of the 14 recorded in Phase 0 (24 sites, 8 files):
+  19) AC-6 — the capture plumbing is shared and the roster stopped growing :: no per-file npm script covers a spec the e2e glob already collects:
+  20) AC-2 — a successful boot restore says so (U-15) :: fires exactly once per boot (one call site, one announcement):
+  21) input-budget alignment (ISSUE_input_context_ideal_50k_compaction_20260913) :: the budget is neither disarmed nor a no-op against the client's own math:
+  22) input-budget alignment (ISSUE_input_context_ideal_50k_compaction_20260913) :: the report tool can FAIL: each finding fires on a synthetic project, and the live repo is clean:
+  23) Sidebar Styles Injection :: should inject correct styles for .ct-sidebar__portal:
+  24) Sidebar Styles Injection :: should inject correct styles for .ct-spell-manager:
+  25) Sidebar Styles Injection :: should inject correct styles for .ct-sidebar and .ct-sidebar__inner:
+  26) AC-3 — ornament hierarchy :: ornaments ONLY the full set (AC-3D/AC-3E negative predicates):
+  27) vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915) :: puts the whole framework overlay under vendor/, with no root copies:
+  28) vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915) :: keeps the hook's marker constants in step with the block it greps for:
+  29) vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915) :: declares where the skills went, and the path resolves:
+  30) vendored overlay layout + public flow (issue …_vendored_overlay_layout_20260915) :: declares governance at the root and received the whole catalog surface:

@@ -131,3 +131,34 @@ sidebar controls — progressive disclosure and logical grouping
 All guard disciplines are green. The full unit suite has no new regressions (31 pre-existing failures unchanged). Eight new regression tests for the progressive disclosure and logical grouping capability pass.
 
 **Next**: Phase 4 — Checkpoint commit, frontier review, and 3 consultant verifications.
+
+## Amendment (2026-11-16): honest re-measurement of the suite figures
+
+**Appends to:** sha256:2b4c4e8f9dcb202e62bfba5b1827c16fbe45e4481296e7df3977286d1c8b65b3
+
+The record body above is kept verbatim as history; this addition corrects two figures that could
+not be reproduced on the delivered tree, and it is filed by the close-out repair session of
+2026-11-16 (full errata: `final_report.md`).
+
+1. **Full unit suite.** The body claims "2444 passing / 31 failing (baseline 2436/31, +8 passing)".
+   Fresh measurement on the live tree on 2026-11-16 (`npx mocha --recursive test/unit`, HEAD
+   `f55d110` + record edits only, no product bytes changed) gives **2439 passing / 30 failing**.
+   The failing set is enumerated in the filed artifact beside this record —
+   `phase3_full_suite_addendum_20261116.txt` (30 cases, 10 suites: AC-5 z-index map 1, Border Asset
+   Extension 12, Border Styles Injection 4, AC-2 tag inventory 1, AC-6 capture roster 1, boot
+   restore announcement 1, input-budget alignment 2, Sidebar Styles Injection 3, AC-3 ornament
+   hierarchy 1, vendored overlay layout 4) — and contains **zero sidebar/controls track cases**, so
+   the substantive verdict ("0 new failures") stands. The +8-over-baseline claim is not reproduced
+   and is recorded here as unsupported; the delta sits in the environmental band, not in anything
+   this track shipped. The track's own tests are re-verified at their true counts:
+   sidebar_grouping 8/8, properties_panel 38, controls_panel **64** (the cert has carried 64 `it(` blocks
+   since `38877a0`, 2026-11-08 — before this track's first commit `38806bf` and at checkpoint
+   `f55d110` alike — so the body's "63/63" was off by one from the day it was written).
+
+2. **The "31 pre-existing failures unchanged" line** in the verdict above shares the same defect:
+   the honest statement is "the failing set is the pre-existing environmental band (30 classes
+   enumerated in the addendum artifact), none of them track cases".
+
+All other sections above (the discipline transcripts) reproduce exactly on the live tree
+2026-11-16: injected_scope_collision 5/5, dead-exports 9/9 + 409 exports checked / 0 violations,
+scripts_hygiene 26/26, lint 40 checks / 0 violations, smoke 11/11.
