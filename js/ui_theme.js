@@ -702,6 +702,44 @@ const THEME_CSS = `
 .be-ctl-folded > :not(.be-ctl-tray-head) {
   display: none !important;
 }
+
+/* Candidate A (Phase 1, sidebar_controls_improvement_20261103): Progressive disclosure "More" button */
+.be-ctl-tray-more {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid ${TOKENS.seamDeep} !important;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  margin-top: 4px; /* subtle separation from tray head */
+}
+.be-ctl-tray-more:hover {
+  color: ${TOKENS.bone} !important;
+}
+.be-ctl-tray-more:focus-visible {
+  outline: 2px solid ${TOKENS.focusRing} !important;
+  outline-offset: 2px;
+}
+
+/* Advanced controls container — hidden by default, revealed when tray has .be-ctl-advanced-visible */
+.be-ctl-advanced {
+  display: none !important;
+}
+.be-ctl-advanced-visible .be-ctl-advanced {
+  display: flex !important;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+  border-top: 1px solid ${TOKENS.hairBone};
+  margin-top: 4px;
+}
+
+/* The "More" button's caret rotates when advanced controls are visible */
+.be-ctl-tray-more[aria-expanded="true"] .be-ctl-fold-caret {
+  transform: rotate(180deg);
+}
+
 /* group-head nail dot (round 3) — gold-shadow square, no other row ornament */
 .be-ctl-tray-head::before {
   content: "";
@@ -710,6 +748,23 @@ const THEME_CSS = `
   height: 5px;
   background: ${TOKENS.goldShadow};
   border: 1px solid ${TOKENS.hairGold};
+}
+
+/* Candidate B (Phase 2, sidebar_controls_improvement_20261103): Logical grouping headers */
+.be-ctl-group-header {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  color: ${TOKENS.taupe} !important;
+  padding: 8px 0 4px !important;
+  border-top: 1px solid ${TOKENS.hairBone} !important;
+  margin-top: 4px !important;
+}
+.be-ctl-tray > .be-ctl-group-header:first-child {
+  border-top: none !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
 }
 .be-ctl-btn {
   display: flex;

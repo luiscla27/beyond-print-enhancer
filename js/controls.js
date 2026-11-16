@@ -133,20 +133,34 @@ function createControls() {
     container.style.transform = "scale(1)";
   });
 
+  // Candidate A (Phase 1, sidebar_controls_improvement_20261103): Progressive disclosure —
+  // collapse advanced controls behind "More" in each tray. Primary buttons stay visible,
+  // advanced controls are hidden until the user clicks "More". This directly addresses the
+  // "panel density vs. scanability" gap in the UX matrix (current 82 → target 90+).
+  // isAdvanced: true marks controls that are hidden by default. They remain in the DOM
+  // and are revealed by toggling .be-ctl-advanced-hidden on the tray.
+  //
+  // Candidate B (Phase 2, sidebar_controls_improvement_20261103): Logical grouping —
+  // visually group related controls with clear section headers/dividers. This addresses
+  // the "discoverability" and "cognitive load" gaps in the UX matrix. Groups are purely
+  // visual structure — no behavioral changes, no controls removed.
+  // group: string — group name for logical grouping within a tray. Controls with the same
+  // group are rendered together with a subtle group header above them.
   const buttons = [
-    { label: "Load", iconKey: "folderOpen", tray: "layout", action: () => window.handleLoadFile() },
-    { label: "Reset to Default", iconKey: "reset", tray: "layout", action: () => window.handleLoadDefault() },
-    { label: "Manage Clones", iconKey: "clone", tray: "layout", action: () => window.handleManageClones() },
+    // LAYOUT TRAY — Primary actions (always visible)
+    { label: "Load", iconKey: "folderOpen", tray: "layout", group: "document", action: () => window.handleLoadFile() },
+    { label: "Reset to Default", iconKey: "reset", tray: "layout", group: "document", action: () => window.handleLoadDefault() },
+    { label: "Manage Clones", iconKey: "clone", tray: "layout", group: "document", action: () => window.handleManageClones() },
+    // LAYOUT TRAY — Advanced (hidden behind "More")
     {
       label: "Add Shape",
       iconKey: "shape",
       tray: "layout",
+      group: "layout-tools",
+      isAdvanced: true,
       action: async () => {
         const result = await window.showShapePickerModal();
         if (result) {
-          // Phase 2f (track undo_stack_20260911): adding a shape is a STRUCTURAL layout
-          // mutation (scanLayout records the layer's elements), so the record is taken
-          // before the node exists — the inverse removes it.
           if (typeof window.captureUndo === "function") {
             await window.captureUndo("Add shape", window.MUTATION_CLASSES.STRUCTURAL);
           }
@@ -156,7 +170,7 @@ function createControls() {
       },
       id: "be-btn-add-shape",
     },
-    { label: "Manage Compact", iconKey: "compact", tray: "layout", action: () => window.handleManageCompact() },
+    { label: "Manage Compact", iconKey: "compact", tray: "layout", group: "layout-tools", isAdvanced: true, action: () => window.handleManageCompact() },
     {
       // AI arrange (track byok_ai_layout_20260915, Phase 4 / O-2). PRESENT AND DISABLED until a key
       // exists: the plan's answer to "should there be a control before consent" was yes, greyed,
@@ -172,12 +186,10 @@ function createControls() {
       title: "Ask your AI to arrange the sheet - needs your own API key",
       iconKey: "sparkle",
       tray: "layout",
+      group: "ai",
+      isAdvanced: true,
       id: "be-btn-ai-arrange",
       action: () => {
-        // ONE seam, ONE route: `js/ai_arrange.js` publishes `window.AiArrange` and nothing else, so
-        // the namespace lookup below is the only way in. A missing namespace means the module was
-        // not injected (a page booted before this file shipped, or a partial injection), and the
-        // refusal says so instead of throwing.
         const api = window.AiArrange;
         if (api && typeof api.showAiArrangeSurface === "function") {
           return api.showAiArrangeSurface();
@@ -196,6 +208,8 @@ function createControls() {
       title: "Choose your AI provider and store your key on this device",
       iconKey: "lock",
       tray: "layout",
+      group: "ai",
+      isAdvanced: true,
       id: "be-btn-ai-settings",
       action: () => {
         const api = window.AiSettings;
@@ -206,10 +220,12 @@ function createControls() {
         return undefined;
       },
     },
+    // OUTPUT TRAY — Primary actions (always visible)
     {
       label: "Print",
       iconKey: "printer",
       tray: "output",
+      group: "print",
       kind: "hero",
       // The id is not only for tests: the OUTPUT tray is the one place a user looks before
       // printing, and the AC-2 suite asserts that this control still calls window.print()
@@ -229,21 +245,11 @@ function createControls() {
       //      browser's print dialog (AC-2 of first_run_and_panel_20260911).
       id: "be-btn-print",
       action: () => {
-        // BEYOND-19 (track state-feedback-be19) AC-3: the print path was the one operation with
-        // NO lifecycle feedback at all — the judge named it verbatim ("No loading/transition state
-        // for printing", "No print success, completion, or error feedback"). It is still
-        // SYNCHRONOUS and still a bare `window.print()`: the marker is a plain DOM node raised
-        // immediately before the call, with no await, no dialog and no work in between — which is
-        // what AC-2 of first_run_and_panel_20260911 requires (nothing may sit in front of the
-        // print dialog). The marker is cleared on afterprint, the browser's own signal that the
-        // print surface closed — including on Cancel, so a cancelled print never leaves it behind.
         const marker = typeof window.showProgress === "function"
           ? window.showProgress("Preparing your sheet for print…")
           : null;
         let backstop = null;
         const done = (ev) => {
-          // The backstop is disarmed the instant the browser reports the surface closed: an armed timer
-          // is a second `done()` waiting to fire into a finished session.
           if (backstop !== null) clearTimeout(backstop);
           backstop = null;
           if (marker && typeof window.clearProgress === "function") window.clearProgress(marker);
@@ -252,20 +258,11 @@ function createControls() {
             window.showFeedback("Print session finished");
           }
         };
-        // Registered whether or not a marker exists: reporting the END of a print is not a by-product
-        // of having a progress surface to clear.
         window.addEventListener("afterprint", done);
-        // A belt-and-braces clear: some browsers never fire `afterprint` when the dialog is dismissed
-        // by the OS (measured: a headless Chromium run left the marker mounted). The timeout is longer
-        // than any human print dialog and shorter than "the marker became permanent furniture".
         backstop = setTimeout(done, 120000);
         try {
           window.print();
         } catch {
-          // The third state the judge named. `window.print()` has no error channel, so the only
-          // failure this path can SEE is a throw (sandboxed/embedded contexts); swallowing it would
-          // leave the marker to expire in silence, which is the original defect wearing a different
-          // hat. Nothing is printed from here — the marker is cleared and the failure is named.
           done();
           if (typeof window.showFeedback === "function") {
             window.showFeedback("Your browser did not open the print dialog", "error");
@@ -285,6 +282,7 @@ function createControls() {
       title: "What to set in the browser's print dialog",
       iconKey: "printer",
       tray: "output",
+      group: "print",
       id: "be-btn-print-settings",
       action: () => window.showPrintSettingsSurface(),
     },
@@ -305,11 +303,13 @@ function createControls() {
       title: "Raise text and icon contrast to WCAG AA across the panel and the print preview",
       iconKey: "eye",
       tray: "output",
+      group: "appearance",
       id: "be-btn-high-contrast",
       action: () => toggleHighContrast(),
     },
-    { label: "Save to Browser", iconKey: "download", tray: "output", action: () => window.handleSaveBrowser() },
-    { label: "Save to PC", iconKey: "savePc", tray: "output", action: () => window.handleSavePC() },
+    { label: "Save to Browser", iconKey: "download", tray: "output", group: "persistence", action: () => window.handleSaveBrowser() },
+    { label: "Save to PC", iconKey: "savePc", tray: "output", group: "persistence", action: () => window.handleSavePC() },
+    // OUTPUT TRAY — Advanced (hidden behind "More")
     {
       // AC-3 (track ux_quick_wins_20261025 Phase 6 / BEYOND-12): Export Settings
       // downloads a single JSON that bundles EVERY customization type — the
@@ -320,6 +320,8 @@ function createControls() {
       title: "Download all your customizations as one JSON file",
       iconKey: "savePc",
       tray: "output",
+      group: "advanced",
+      isAdvanced: true,
       id: "be-btn-export-settings",
       action: () => { if (window.Persistence && typeof window.Persistence.handleExportSettings === "function") return window.Persistence.handleExportSettings(); },
     },
@@ -332,6 +334,8 @@ function createControls() {
       title: "Load customizations from a JSON file (merges into current)",
       iconKey: "folderOpen",
       tray: "output",
+      group: "advanced",
+      isAdvanced: true,
       id: "be-btn-import-settings",
       action: () => { if (window.Persistence && typeof window.Persistence.handleImportSettings === "function") return window.Persistence.handleImportSettings(); },
     },
@@ -340,10 +344,18 @@ function createControls() {
       // a generic "Undo". The label is refreshed from the stack top — see
       // refreshUndoControl() below, which is driven by the `be-undo-stack-changed` event
       // `pushUndo` dispatches, so the control cannot go stale.
+      //
+      // GROUP: "persistence", NOT "advanced" (Candidate B, Phase 2). Undo is a PRIMARY control —
+      // it is not `isAdvanced` and the panel paints it above the "More" fold — so it belongs in a
+      // group whose every member is primary. A group is rendered whole into one container, so a
+      // mixed group would either drag the hidden rows into view or bury undo behind the fold.
+      // Its on-screen position is unchanged: Save to Browser, Save to PC, Undo, exactly the order
+      // the tray painted before this phase.
       label: "Undo",
       title: "Undo the last change",
       iconKey: "reset",
       tray: "output",
+      group: "persistence",
       id: "be-btn-undo",
       action: () => { if (window.applyUndo) window.applyUndo(); },
     },
@@ -364,6 +376,8 @@ function createControls() {
       title: "See every undoable step from this session, newest first",
       iconKey: "reset",
       tray: "output",
+      group: "advanced",
+      isAdvanced: true,
       id: "be-btn-undo-history",
       action: () => { if (window.showUndoHistory) window.showUndoHistory(); },
     },
@@ -381,6 +395,8 @@ function createControls() {
       title: "Restore an automatic backup taken before a destructive action",
       iconKey: "reset",
       tray: "output",
+      group: "advanced",
+      isAdvanced: true,
       action: () => window.showRestoreSurface(),
     },
     // NOTE (AC-3, first_run_and_panel_20260911): "Feedback" and "Contribute" were the last two rows
@@ -500,7 +516,36 @@ function createControls() {
     const tray = document.createElement("div");
     tray.className = `be-ctl-tray be-ctl-tray-${key}`;
     tray.id = `be-ctl-tray-${key}`;
+    // Add collapsible head
     tray.appendChild(makeCollapsibleHead(trayDefs[key], tray.id));
+    // Candidate A (Phase 1, sidebar_controls_improvement_20261103): Add "More" toggle for progressive disclosure
+    const moreBtn = document.createElement("button");
+    moreBtn.type = "button";
+    moreBtn.className = "be-ctl-tray-more be-ctl-fold";
+    moreBtn.setAttribute("aria-expanded", "false");
+    moreBtn.setAttribute("aria-controls", `${tray.id}-advanced`);
+    moreBtn.innerHTML = `<span class="be-ctl-fold-label">More</span><span class="be-ctl-fold-caret" aria-hidden="true"></span>`;
+    // a11y: an explicit accessible name, like every other panel button (the suite refuses a row
+    // whose visible text alone carries its name). `.be-ctl-fold` already supplies the rest/hover/
+    // focus-visible ink recipe pinned by .be-ctl-fold:hover and .be-ctl-fold:focus-visible, so no
+    // second hover ground is declared here — a duplicate rule with its own `color:` would be a
+    // hover state the contrast gate cannot resolve a ground for.
+    moreBtn.setAttribute("aria-label", "More controls");
+    moreBtn.addEventListener("click", () => {
+      const expanded = tray.classList.toggle("be-ctl-advanced-visible");
+      moreBtn.setAttribute("aria-expanded", String(expanded));
+      if (expanded && tray.contains(document.activeElement)) {
+        moreBtn.focus();
+      }
+    });
+    // Insert "More" button after the tray head
+    const head = tray.querySelector(".be-ctl-tray-head");
+    head.insertAdjacentElement("afterend", moreBtn);
+    // Advanced controls container (initially hidden)
+    const advancedContainer = document.createElement("div");
+    advancedContainer.id = `${tray.id}-advanced`;
+    advancedContainer.className = "be-ctl-advanced";
+    tray.appendChild(advancedContainer);
     scrollBody.appendChild(tray);
     trays[key] = tray;
   });
@@ -536,19 +581,76 @@ function createControls() {
     return btn;
   };
 
+  // Candidate B (Phase 2, sidebar_controls_improvement_20261103): Logical grouping —
+  // render buttons grouped by their `group` property with subtle visual separators.
+  // Group headers are purely visual (no DOM removal/rebuild on fold), so the AC-5
+  // reachability guarantee still holds: all controls stay in the DOM.
+  const groupOrder = {
+    layout: ["document", "layout-tools", "ai"],
+    output: ["print", "appearance", "persistence", "advanced"],
+  };
+  const groupLabels = {
+    document: "Document",
+    "layout-tools": "Layout Tools",
+    ai: "AI",
+    print: "Print",
+    appearance: "Appearance",
+    persistence: "Persistence",
+    advanced: "Advanced",
+  };
+
+  // Build groups: map group -> array of buttons in that group
+  const groups = { layout: {}, output: {} };
   buttons.forEach((btnInfo) => {
-    const btn = makeActionBtn(btnInfo);
-    const tray = trays[btnInfo.tray] || trays.layout;
-    if (btnInfo.kind === "hero") {
-      // 44px brass hero stays inside its tray with a charcoal surround
-      const heroWrap = document.createElement("div");
-      heroWrap.className = "be-ctl-hero-wrap";
-      btn.classList.add("be-ctl-hero");
-      heroWrap.appendChild(btn);
-      tray.appendChild(heroWrap);
-    } else {
-      tray.appendChild(btn);
-    }
+    const tray = btnInfo.tray || "layout";
+    const group = btnInfo.group || "default";
+    if (!groups[tray][group]) groups[tray][group] = [];
+    groups[tray][group].push(btnInfo);
+  });
+
+  // Render groups in order for each tray
+  Object.keys(trayDefs).forEach((trayKey) => {
+    const tray = trays[trayKey];
+    const order = groupOrder[trayKey] || Object.keys(groups[trayKey] || {});
+    order.forEach((groupName) => {
+      const groupButtons = groups[trayKey][groupName];
+      if (!groupButtons || groupButtons.length === 0) return;
+
+      // A group is advanced when every control in it is advanced. The header must live in the
+      // SAME container as its controls, or an advanced group's label would stay on screen while
+      // its rows sit hidden behind "More" — a header naming nothing.
+      const isAdvancedGroup = groupButtons.every((b) => b.isAdvanced === true);
+      const target = isAdvancedGroup ? tray.querySelector(".be-ctl-advanced") : tray;
+
+      // Add group header (visual only, not a fold target)
+      const groupHeader = document.createElement("div");
+      groupHeader.className = "be-ctl-group-header";
+      groupHeader.textContent = groupLabels[groupName] || groupName;
+      target.appendChild(groupHeader);
+
+      // Render buttons in this group
+      groupButtons.forEach((btnInfo) => {
+        const btn = makeActionBtn(btnInfo);
+        if (btnInfo.kind === "hero") {
+          // 44px brass hero stays inside its tray with a charcoal surround
+          const heroWrap = document.createElement("div");
+          heroWrap.className = "be-ctl-hero-wrap";
+          btn.classList.add("be-ctl-hero");
+          heroWrap.appendChild(btn);
+          target.appendChild(heroWrap);
+        } else {
+          target.appendChild(btn);
+        }
+      });
+    });
+  });
+
+  // The advanced container is created early (the render pass has to find it), so move it to the
+  // END of each tray now that the primary groups are in place: otherwise expanding "More" would
+  // open the advanced rows ABOVE the primary ones.
+  Object.keys(trayDefs).forEach((trayKey) => {
+    const advancedContainer = trays[trayKey].querySelector(".be-ctl-advanced");
+    if (advancedContainer) trays[trayKey].appendChild(advancedContainer);
   });
 
   // NOTE (AC-3, first_run_and_panel_20260911): the "Contribute" footer row was REMOVED from here and

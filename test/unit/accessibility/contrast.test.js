@@ -252,6 +252,7 @@ describe("contrast token invariant — every ink clears WCAG AA on every ground 
     const HOVER_GROUNDS = {
       ".be-ctl-templates:hover": [G.panel, "chip on the header tray; probe 11.05:1 on the tray-composite"],
       ".be-ctl-fold:hover": [G.tray, "fold row sits on the tray; probe 12.72 (bone on tray)"],
+      ".be-ctl-tray-more:hover": [G.tray, "\"More\" toggle sits on the tray; bone on tray clears AA"],
       "#be-btn-add-shape:hover": [G.panel, "ghost pill on the control panel; probe 13.14:1"],
       ".be-filters-container button:hover": [G.panel, "filter row on the control panel; probe 11.90:1"],
       ".be-layer-panel-header button:hover": [G.panel, "compressed-panel header on the panel; probe 12.72:1"],
