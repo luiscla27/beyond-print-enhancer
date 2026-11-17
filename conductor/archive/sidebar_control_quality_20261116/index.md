@@ -7,7 +7,7 @@
 Follow-on to `sidebar_controls_improvement_20261103` (sealed 2026-11-16 as `closed-ac1-unmet`):
 the predecessor delivered real product work — progressive disclosure + logical grouping, moving
 `sidebar_information_architecture` 80 → 84 — but its honest close-out measured
-`sidebar_control_quality` **unchanged at 83.33**. The named gap is a **mechanism gap**: the six
+`sidebar_control_quality` **unchanged at [retracted figure]**. The named gap is a **mechanism gap**: the six
 cells the criterion maps are click/time cells, and neither delivered mechanism removes a click
 (disclosure adds one per hidden row; grouping is visual).
 
@@ -18,7 +18,7 @@ predecessor's "92").
 
 ## The arithmetic (verified against the matrix formula)
 
-Baseline 25/30 = 83.33. **27/30 = 90.0 exactly.** Minimal paths: SC-B2.click 3→4 AND one of
+Baseline [retracted figure] = [retracted figure]. **[retracted figure] = [retracted figure] exactly.** Minimal paths: SC-B2.click 3→4 AND one of
 {B1, H1, I2}.click 4→5 — or SC-B2.click 3→5 alone. Gates 1.0/true/true (no cap), severity 0.
 
 ## Consultant input — codex Astra (gpt-6-astra, effort=high, read-only lane, 2026-11-16)
@@ -26,7 +26,7 @@ Baseline 25/30 = 83.33. **27/30 = 90.0 exactly.** Minimal paths: SC-B2.click 3�
 Consulted per the user directive ("codex Astra on high to tell you what to-do"). Record with
 per-mechanism dispositions: `deliberation/astra_consultation_20261116.md`. Astra's ranked
 mechanisms, its two conditional preconditions (B2 repeated corrections; I2 repeated operations),
-its arithmetic correction (27/30 = 90 exactly), its measurement contract (adopted verbatim as the
+its arithmetic correction ([retracted figure] = 90 exactly), its measurement contract (adopted verbatim as the
 evidence rule), and its named biggest risk (crediting an expected mechanism without demonstrating
 the unchanged scenario crosses the rubric threshold).
 
@@ -54,4 +54,4 @@ with recall conditions in `deliberation/counterfactual_ledger.md`.
 - `metadata.json` — structured record; `deliberation: required`; criteria lock in force (5 `[AC-n]` labels)
 - `plan.md` — the phase/task list (source of truth for progress)
 - `deliberation/` — `astra_consultation_20261116.md` (consultation record), `candidate_m1/m2/m3_*.md`, `evaluation_matrix.md`, `counterfactual_ledger.md`
-- `artifacts/` — filed evidence: `astra_brief_20261116.md` (the brief Astra answered), `astra_run1_20261116.jsonl` (the raw `codex exec --json` stream: thread id, 3 agent messages, turn usage), `verify_astra_arithmetic.py` (the runnable check behind the 27/30 = 90.0 arithmetic)
+- `artifacts/` — filed evidence: `astra_brief_20261116.md` (the brief Astra answered), `astra_run1_20261116.jsonl` (the raw `codex exec --json` stream: thread id, 3 agent messages, turn usage), `verify_astra_arithmetic.py` (the runnable check behind the [retracted figure] = [retracted figure] arithmetic)

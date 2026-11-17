@@ -2,34 +2,24 @@
   "track_id": "sidebar_control_quality_20261116",
   "created": "2026-11-16",
   "status": "in-flight",
-  "title": "Sidebar Control Quality: remove clicks from the five mapped flows (SC-B1/B2/B3/H1/I2) to reach criterion >= 90 from the honest 83.33 baseline",
+  "title": "Sidebar Control Quality: remove clicks from the five mapped flows (SC-B1/B2/B3/H1/I2) to reach criterion >= 90 \u2014 recorded arithmetic QUARANTINED, see SUPERSEDED_ARITHMETIC.md",
   "owner": "agent session (2026-11-16)",
   "deliberation": "required",
-  "deliberation_reason": "The mechanism-set commitment has more than one defensible answer: Astra's ranked mechanisms 1+2 (exact font entry + bulk visibility) versus 1+3 (exact font entry + direct section toggle) reach the same 27/30 arithmetic through different UI surfaces and different preconditions (B2 repeated-correction probe, I2 repeated-operations probe). The decision is committed through the OSD artifacts in deliberation/ at creation, per the fleet rule (declared with the record its decision needs, not retro-fitted).",
-  "analysis": "vendor/.reasonix/skills/ux-scoring-matrix/matrix.json (criterion sidebar_control_quality, six mapped pairs); predecessor honest close-out conductor/tracks/sidebar_controls_improvement_20261103/final_report.md (AC-1 NOT MET 83.33, errata E-1..E-4); Astra consultation deliberation/astra_consultation_20261116.md",
+  "deliberation_reason": "The mechanism-set commitment has more than one defensible answer: Astra's ranked mechanisms 1+2 (exact font entry + bulk visibility) versus 1+3 (exact font entry + direct section toggle) reach the same target arithmetic through different UI surfaces and different preconditions (B2 repeated-correction probe, I2 repeated-operations probe). The decision is committed through the OSD artifacts in deliberation/ at creation, per the fleet rule (declared with the record its decision needs, not retro-fitted). The figures that reasoning used are QUARANTINED \u2014 see SUPERSEDED_ARITHMETIC.md.",
+  "analysis": "vendor/.reasonix/skills/ux-scoring-matrix/matrix.json (criterion sidebar_control_quality, six mapped pairs); predecessor honest close-out conductor/tracks/sidebar_controls_improvement_20261103/final_report.md (AC-1 NOT MET at close-out, errata E-1..E-4; its recorded rating is RETRACTED here as unmeasured \u2014 see SUPERSEDED_ARITHMETIC.md); Astra consultation deliberation/astra_consultation_20261116.md",
   "predecessor": {
     "track": "sidebar_controls_improvement_20261103",
     "sealed_status": "closed-ac1-unmet",
-    "honest_baseline": 83.33,
+    "honest_baseline": "RETRACTED as a measurement \u2014 see SUPERSEDED_ARITHMETIC.md",
     "ia_movement": "sidebar_information_architecture 80 -> 84 (out of scope here)",
     "registry_keep_live": "its tracks.md entry names this follow-on as the unmet work item"
   },
   "target_arithmetic": {
     "formula": "criterion_rating = clamp(mean(mapped_dimension_scores) * 20 - gate_caps - severity_penalties, 0, 100)",
-    "baseline_cells": {
-      "SC-B1.click": 4,
-      "SC-B1.visual": 5,
-      "SC-B2.click": 3,
-      "SC-B3.time": 5,
-      "SC-H1.click": 4,
-      "SC-I2.click": 4
-    },
-    "baseline": 83.33,
+    "baseline_cells": "RETRACTED \u2014 see SUPERSEDED_ARITHMETIC.md",
+    "baseline": "RETRACTED as a measurement \u2014 see SUPERSEDED_ARITHMETIC.md",
     "target": 90,
-    "minimal_paths": [
-      "SC-B2.click 3->4 AND one of {B1,H1,I2}.click 4->5 (= 27/30 = 90.0)",
-      "SC-B2.click 3->5 alone (= 27/30 = 90.0)"
-    ],
+    "minimal_paths": "RETRACTED \u2014 see SUPERSEDED_ARITHMETIC.md",
     "verified_against": "temp/scratch/verify_astra_arithmetic.py (2026-11-16)"
   },
   "phases": {
@@ -60,7 +50,7 @@
   },
   "context": "Follow-on named by the sealed predecessor's registry keep-live entry. The user directive: leave the predecessor sealed (it delivered real IA improvements, not the control-quality target) and open this track for the remaining gap; codex Astra on high was consulted for the what-to-do (its record is in deliberation/). Codex lane facts: preflight verdict ok (codex-cli 0.166.0, chatgpt auth, gpt-6-astra in catalogue, identity nt authority\\system matches the pin); the consultation ran READ-ONLY (its own local file reads were blocked by execution policy, so its mechanism surfaces are proposed integration points \u2014 Phase 1 verifies them against the real js/controls.js).",
   "criteria_sealed": false,
-  "criteria_note": "SEALED AT CREATION 2026-11-16T16:48:37Z (5 criteria locked with their [AC-n] labels: [AC-1]=2c76cb40774a, [AC-2]=2227d05944a8, [AC-3]=231e854e9153, [AC-4]=3e7482441187, [AC-5]=9ebc1e690a24) via `python vendor/housekeeping_guard.py seal --track sidebar_control_quality_20261116`. The flags are STABLE LABELS, not positions, so a reorder cannot read as a change and the guard's unlabeled-by-position advisory does not apply. `criteria_sealed` stays false deliberately: it is the PHASE-5 close-out marker (the predecessor flipped it at seal-of-close-out, not at creation); the lock itself is already in force and the guard reports this track as locked. Re-seal ONLY if a criterion's wording genuinely changes — a CRITERION CHANGED finding is the intended signal, not an annoyance.",
+  "criteria_note": "SEALED AT CREATION 2026-11-16T16:48:37Z (5 criteria locked with their [AC-n] labels: [AC-1]=2c76cb40774a, [AC-2]=2227d05944a8, [AC-3]=231e854e9153, [AC-4]=3e7482441187, [AC-5]=9ebc1e690a24) via `python vendor/housekeeping_guard.py seal --track sidebar_control_quality_20261116`. The flags are STABLE LABELS, not positions, so a reorder cannot read as a change and the guard's unlabeled-by-position advisory does not apply. `criteria_sealed` stays false deliberately: it is the PHASE-5 close-out marker (the predecessor flipped it at seal-of-close-out, not at creation); the lock itself is already in force and the guard reports this track as locked. Re-seal ONLY if a criterion's wording genuinely changes \u2014 a CRITERION CHANGED finding is the intended signal, not an annoyance.",
   "acceptance_criteria": {
     "track": "sidebar_control_quality_20261116",
     "sealed_utc": "2026-11-16T16:48:37Z",
@@ -86,5 +76,13 @@
         "text": "[AC-5] Every claimed mechanism\u2192cell movement carries a falsifiable probe record (before/after action traces on identical fixtures, identical starting tray state) filed in this track folder; the evidence rule of `deliberation/astra_consultation_20261116.md` (Astra's measurement contract) is followed. Fail condition: a rating change asserted without a trace, or a scenario definition altered to favor the implementation."
       }
     }
+  },
+  "superseded_arithmetic": {
+    "dated": "2026-11-17",
+    "state": "QUARANTINED",
+    "authority": "final_report.md is the authoritative close and states NO criterion rating",
+    "effect": "VOID as a baseline, as a non-regression gate and as continuity evidence",
+    "no_figure_here": true,
+    "see": "SUPERSEDED_ARITHMETIC.md"
   }
 }
