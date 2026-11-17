@@ -4,7 +4,7 @@ Question: which AI Arrange cluster (User preview/override vs Undo granularity) r
 
 **Basis:** the gap analysis from the UX scoring matrix (`vendor/.reasonix/skills/ux-scoring-matrix/matrix.json`): current 78, target 90+, weight 8%. Existing certs: `test/unit/ai_layout_schema.test.js` (142 cases), `test/browser_e2e/byok_arrange_roundtrip.spec.js` (6 E2E). "Usefulness and user control" dimension rates lower.
 
-**Basis tie:** the track's acceptance criteria are the manifold this rubric judges against — [AC-1] (criterion ≥ 90 on matrix), [AC-2] (existing certs stay green), [AC-3] (no regressions in full suite), [AC-4] (guard disciplines green).
+**Basis tie:** the track's acceptance criteria are the manifold this rubric judges against — [AC-1] (criterion ≥ 90 on matrix, sha256:c33b504fc925), [AC-2] (existing certs stay green, sha256:13020056636e), [AC-3] (no regressions in full suite), [AC-4] (guard disciplines green). Sealed 2026-11-17 via `python vendor/housekeeping_guard.py seal --track ai_arrange_improvement_20261103`.
 
 ## Comparison
 
