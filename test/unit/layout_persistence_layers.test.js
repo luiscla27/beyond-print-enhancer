@@ -10,6 +10,8 @@ const domManagerPath = path.resolve(__dirname, '../../js/dom/dom_manager.js');
 const elementWrapperPath = path.resolve(__dirname, '../../js/dom/element_wrapper.js');
 
 const mainJsContent = fs.readFileSync(mainJsPath, 'utf8');
+const shapeOrchestrationPath = path.resolve(__dirname, '../../js/shape_orchestration.js');
+const shapeOrchestrationContent = fs.readFileSync(shapeOrchestrationPath, 'utf8');
 const layerManagerContent = fs.readFileSync(layerManagerPath, 'utf8');
 const domManagerContent = fs.readFileSync(domManagerPath, 'utf8');
 const contextMenuPath = path.resolve(__dirname, '../../js/context_menu.js');
@@ -113,6 +115,7 @@ describe('Layer Persistence', function() {
     window.eval(filtersContent);
     window.eval(layoutOpsContent);
     window.eval(sectionCloningContent);
+    window.eval(shapeOrchestrationContent);
     window.eval(mainJsContent);
         await window.Storage.init();
     });

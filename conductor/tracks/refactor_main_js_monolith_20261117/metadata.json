@@ -25,7 +25,7 @@
   "track_id": "refactor_main_js_monolith_20261117",
   "acceptance_criteria": {
     "track": "refactor_main_js_monolith_20261117",
-    "sealed_utc": "2026-11-17T16:43:29Z",
+    "sealed_utc": "2026-11-17T20:48:40Z",
     "criteria": {
       "#1": {
         "sha256": "c2bb5a9da26cb81944b99b8e72fe5401a880d89752e73d1f7cafc84bbc0a7b99",

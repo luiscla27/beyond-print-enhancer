@@ -7,6 +7,8 @@ require("fake-indexeddb/auto");
 // Read the main.js file content to evaluate in JSDOM context
 const mainJsPath = path.resolve(__dirname, '../../js/main.js');
 const mainJsContent = fs.readFileSync(mainJsPath, 'utf8');
+const shapeOrchestrationPath = path.resolve(__dirname, '../../js/shape_orchestration.js');
+const shapeOrchestrationContent = fs.readFileSync(shapeOrchestrationPath, 'utf8');
 
 const elementWrapperPath = path.resolve(__dirname, '../../js/dom/element_wrapper.js');
 const domManagerPath = path.resolve(__dirname, '../../js/dom/dom_manager.js');
@@ -166,6 +168,7 @@ window.eval(sectionUtilsContent);
     window.eval(filtersContent);
     window.eval(layoutOpsContent);
     window.eval(sectionCloningContent);
+    window.eval(shapeOrchestrationContent);
     window.eval(mainJsContent);
     window.CatalogService = {
         applyTemplate: async (id) => {
@@ -189,6 +192,7 @@ window.eval(sectionUtilsContent);
             return true;
         }
     };
+    window.eval(shapeOrchestrationContent);
     window.eval(mainJsContent);
     return window.Storage.init();
   });

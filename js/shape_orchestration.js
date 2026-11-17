@@ -434,10 +434,18 @@
           if (typeof window.scheduleAutosave === "function") window.scheduleAutosave();
 
           if (!rotateMut || typeof window.pushMutation !== "function") return;
+          // The reference is PLAIN (`window.MUTATION_CLASSES.ROTATE`), exactly as it was in
+          // js/main.js before the extraction: js/undo.js — the file that declares the frozen map —
+          // is injected BEFORE this module in the production list and in the shared harness boot,
+          // so the map is always defined at this call site. The `?.` shape would look defensive
+          // but it silently defeats scripts/inventory_mutation_tags.py's REFERENCE classifier
+          // (measured: the rotate tag dropped out of the inventory and capture_protocol_guard's
+          // vocabulary assertion failed with "a recorded class lost its last site"), and every
+          // other class-bearing site in the tree writes the plain form.
           window.pushMutation(
             rotateMut,
             'Rotate "' + wrapper.id + '"',
-            window.MUTATION_CLASSES?.ROTATE,
+            window.MUTATION_CLASSES.ROTATE,
             (layout, snap) => {
               // A capture that settled after the rotation wrote holds the NEW angle; the repair
               // puts the pre-gesture one back so the inverse restores the old orientation. It now

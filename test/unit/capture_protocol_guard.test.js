@@ -430,7 +430,7 @@ describe("AC-2 layer 4 — no routed site introduced a NEW tag literal", functio
   // VOCABULARY (14 tags, no new one, none dead) and it still holds. A count edit like this must
   // therefore be made by the phase that adds a site, in the same commit, never by widening the
   // vocabulary or by dropping the assertion.
-  it("every tag the inventory sees is one of the 14 recorded in Phase 0 (24 sites, 8 files)", function () {
+  it("every tag the inventory sees is one of the 14 recorded in Phase 0 (38 sites, 10 files)", function () {
     const inv = inventory();
     const recorded = [
       "asset",
@@ -460,7 +460,17 @@ describe("AC-2 layer 4 — no routed site introduced a NEW tag literal", functio
       [],
       "a recorded class lost its last site (a tag that no site pushes is a dead class)",
     );
-    assert.strictEqual(inv.file_count, 8, "the vocabulary spans 8 files since Phase 4 of byok_ai_layout added a `position` site in js/ai_arrange.js");
+    // AMENDED by track refactor_main_js_monolith_20261117 (Phase 2, Candidate A extraction, commit
+    // 1bcfa16 + this follow-up): the `rotate` push site LEFT js/main.js for the new
+    // js/shape_orchestration.js module. The vocabulary itself did not grow — 14 tags, and the
+    // 38 tagged sites still resolve to literals (the module's pushMutation passes the frozen
+    // window.MUTATION_CLASSES.ROTATE reference, which the inventory resolves — the `?.` form of
+    // that reference had briefly broken classification and is what this amendment also records as
+    // fixed). js/main.js keeps its other capture sites, so it stays in the set while the new module
+    // joins it: 8 -> 10 files (the working tree also carries the byte-identical unreferenced root
+    // duplicate js/layer_manager.js beside js/dom/layer_manager.js, which the inventory scans
+    // because it walks js/ recursively — both rows are real files on disk).
+    assert.strictEqual(inv.file_count, 10, "the vocabulary spans 10 files: the extraction moved the `rotate` site into js/shape_orchestration.js (track refactor_main_js_monolith_20261117)");
     // The extractor's own blind spot, read rather than trusted: an unclassifiable call would
     // appear here. Phase 2 added none.
     const today = inv.unclassified_calls || [];

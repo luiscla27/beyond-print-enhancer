@@ -50,6 +50,10 @@ describe('Spells Exclusion Logic', function() {
 
     // Inject main.js logic (it self-exposes window.extractAndWrapSections)
     let mainJs = fs.readFileSync(path.resolve(__dirname, '../../js/main.js'), 'utf8');
+    // js/shape_orchestration.js owns createDraggableContainer since track
+    // refactor_main_js_monolith_20261117; main.js resolves window.Shapes at CALL time, so this
+    // module must be booted immediately before main.js (js/background.js production order).
+    let shapeOrchestration = fs.readFileSync(path.resolve(__dirname, '../../js/shape_orchestration.js'), 'utf8');
     const sectionUtils = fs.readFileSync(path.resolve(__dirname, '../../js/section_utils.js'), 'utf8');
 const layoutOps = fs.readFileSync(path.resolve(__dirname, '../../js/layout_ops.js'), 'utf8');
 
@@ -59,7 +63,7 @@ const layoutOps = fs.readFileSync(path.resolve(__dirname, '../../js/layout_ops.j
     
     // Inject script
     const scriptEl = document.createElement('script');
-    scriptEl.textContent = printStyles + '\n' + sectionUtils + '\n' + elementWrapper + '\n' + domManager + '\n' + layoutOps + '\n' + mainJs;
+    scriptEl.textContent = printStyles + '\n' + sectionUtils + '\n' + elementWrapper + '\n' + domManager + '\n' + layoutOps + '\n' + shapeOrchestration + '\n' + mainJs;
     document.body.appendChild(scriptEl);
     await new Promise(r => setTimeout(r, 100));
   });

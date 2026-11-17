@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (2026-11-17, refactor_main_js_monolith_20261117 — Phase 2 Candidate A: the shape lifecycle leaves `js/main.js`)
+- **`js/shape_orchestration.js` (new, 514 lines) owns the shape lifecycle** — `createShape`,
+  `applyShapeAsset`, the two angle helpers and the shared `createDraggableContainer`, behind the
+  `window.Shapes` namespace plus the three pre-existing bare seams (`window.createShape`,
+  `window.applyShapeAsset`, `window.createDraggableContainer`) that its non-modular callers already
+  resolve at CALL time. `js/main.js` drops 441 lines and delegates; `js/background.js` and
+  `test/unit/encapsulation_debt/debt_harness.js` boot the module immediately before `js/main.js`.
+  New DOM-outcome substrate: `test/unit/encapsulation_debt/shape_orchestration.test.js` (9 cases).
+- **Follow-up in the same track: the harness and guard substrate that named the OLD production
+  order is corrected, not worked around.** All 62 bespoke unit harnesses that eval `js/main.js` now
+  boot `js/shape_orchestration.js` immediately before it (the production order), the mutation-tag
+  inventory's `rotate` classification is restored (the module passes the frozen
+  `window.MUTATION_CLASSES.ROTATE` by plain reference — the `?.` form had broken the tag
+  resolution the capture guard reads), and the three guards whose recorded tables described the
+  pre-extraction tree are updated in the same commit that moved the sites:
+  `boot_module.test.js` asserts the seam chain boot -> shapes -> main, `ac5_consolidation_guard.test.js`
+  records the post-extraction z-index reader set (six shape-lifecycle readers moved to the new
+  module and read `window.Z` with `?.`; its reader regex was widened so a `?.` read is still
+  gated, and the pre-existing root `js/layer_manager.js` duplicate rows are recorded as
+  exceptions WITH their reasons), and `capture_protocol_guard.test.js` records the honest inventory
+  counts (14 tags / 38 sites / 10 files — the `rotate` site changed files, the vocabulary did not
+  grow). Two of those guards had already drifted before the extraction (the root-copy rows and the
+  stale 8-file count fail at `8bf55cb` too); both truths are now in one table.
+- **Measured at close-out**: full unit suite **2450 passing / 28 failing** vs the pre-extraction
+  base `8bf55cb` **2387 / 31**, with every remaining failure pre-existing (stash-proven at HEAD
+  without these changes) and the three extraction-attributable failures closed. `npm run lint`
+  clean, `python vendor/housekeeping_guard.py check` OK, criteria re-sealed unchanged (5 digests
+  identical). Track record: `conductor/tracks/refactor_main_js_monolith_20261117/`, registry row in
+  `conductor/tracks.md`.
+
 ### Added (2026-11-03, accessibility_improvement_20261103 — Phase 1 ARIA remediation, Cluster A of the UX-scoring gap analysis)
 - **Explicit accessible names on the tool's own controls (`js/main.js`, `js/controls.js`,
   `js/context_menu.js`, `js/modals.js`)** — `aria-label` added so a screen reader's name is

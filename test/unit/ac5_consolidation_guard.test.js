@@ -98,31 +98,40 @@ describe("AC-5 — one gate helper, one logger, one z-index map", function () {
   });
 
   it("every z-index site names the ONE map, and no bare literal remains there", function () {
-    // The nine measured sites (F-6), by file and the value each carried.
+    // The measured sites, by file and the value each carried. AMENDED by track
+    // refactor_main_js_monolith_20261117 (Phase 2, Candidate A extraction, commit 1bcfa16): the
+    // six shape-lifecycle readers LEFT js/main.js for js/shape_orchestration.js — main.js keeps
+    // PANEL/CONTEXT_MENU/ACTIONS_BAR and exactly ONE SHAPE_DEFAULT (the click bring-to-front at
+    // line ~1777, deliberately NOT part of the extracted lifecycle). The module resolves its seams
+    // at CALL time with optional chaining (`window.Z?.SHAPE_DEFAULT ?? 110`), so the reader regex
+    // was widened to /window\.Z\.([A-Z_]+)/g — a `?.` read still names the ONE map, and a bare
+    // literal at any of these sites must still fail this guard. The root js/layer_manager.js rows
+    // stay: sources() walks js/ recursively and that byte-identical duplicate of js/dom/layer_manager.js
+    // (unreferenced by manifest.json/background.js) still carries the same two reads.
     const SITES = [
       ["js/controls.js", "PANEL"],
       ["js/controls.js", "PICKER"],
       ["js/main.js", "PANEL"],
       ["js/main.js", "CONTEXT_MENU"],
       ["js/main.js", "ACTIONS_BAR"],
-      ["js/main.js", "SECTION_DEFAULT"],
       ["js/main.js", "SHAPE_DEFAULT"],
-      ["js/main.js", "SHAPE_DEFAULT"],
-      ["js/main.js", "SHAPE_STEP"],
-      ["js/main.js", "SHAPE_STEP"],
-      ["js/main.js", "SHAPE_DEFAULT"],
-      ["js/main.js", "SHAPE_DEFAULT"],
-      ["js/main.js", "SHAPE_STEP"],
-      ["js/main.js", "SHAPE_STEP"],
+      ["js/shape_orchestration.js", "SHAPE_DEFAULT"],
+      ["js/shape_orchestration.js", "SHAPE_DEFAULT"],
+      ["js/shape_orchestration.js", "SECTION_DEFAULT"],
+      ["js/shape_orchestration.js", "SHAPE_STEP"],
+      ["js/shape_orchestration.js", "SHAPE_STEP"],
       ["js/dom/layer_manager.js", "SECTION_DEFAULT"],
       ["js/dom/layer_manager.js", "TOP"],
       ["js/dom/layer_manager.js", "TOP"],
+      ["js/layer_manager.js", "SECTION_DEFAULT"],
+      ["js/layer_manager.js", "TOP"],
+      ["js/layer_manager.js", "TOP"],
       ["js/spells_ui.js", "PANEL"],
     ];
     const found = [];
     for (const p of sources()) {
       const text = fs.readFileSync(p, "utf8");
-      for (const m of text.matchAll(/window\.Z\.([A-Z_]+)/g)) found.push([rel(p), m[1]]);
+      for (const m of text.matchAll(/window\.Z\??\.([A-Z_]+)/g)) found.push([rel(p), m[1]]);
     }
     const want = new Map();
     for (const [f, k] of SITES) want.set(f + "|" + k, (want.get(f + "|" + k) || 0) + 1);
@@ -133,14 +142,19 @@ describe("AC-5 — one gate helper, one logger, one z-index map", function () {
       [...got.keys()].sort(),
       "the map's readers are not the ten measured sites (AC-5's F-6 list)",
     );
-    // THE TWO RECORDED EXCEPTIONS (GATE 3 finding): two more bare stacking literals exist that the
-    // F-6 enumeration missed — the pointer-drag ghost and the layer-row ghost, both '100000'. They
-    // are deliberately NOT mapped, because js/dnd.js is booted ALONE by five unit harnesses that
-    // never evaluate the declaring module. Asserted WITH their reasons, so an exception cannot
-    // become an undocumented literal and a new one cannot hide among them.
+    // THE RECORDED EXCEPTIONS (GATE 3 finding, extended by track refactor_main_js_monolith_20261117):
+    // two more bare stacking literals exist that the F-6 enumeration missed — the pointer-drag ghost
+    // and the layer-row ghost, both '100000'. They are deliberately NOT mapped, because js/dnd.js is
+    // booted ALONE by five unit harnesses that never evaluate the declaring module. The layer-row
+    // ghost exists TWICE in the tree: js/dom/layer_manager.js (the production copy manifest.json and
+    // js/background.js inject) and its byte-identical, unreferenced root duplicate js/layer_manager.js
+    // (sha-verified identical; nothing in manifest/background requires it). sources() walks js/
+    // recursively, so BOTH rows are recorded here — an exception stays an exception with its reason,
+    // and a NEW bare literal anywhere else still fails this guard.
     const EXCEPTIONS = [
       ["js/dnd.js", "pointer-drag ghost"],
       ["js/dom/layer_manager.js", "layer-row ghost"],
+      ["js/layer_manager.js", "layer-row ghost (unreferenced byte-identical root duplicate of js/dom/layer_manager.js)"],
     ];
     for (const [file] of EXCEPTIONS) {
       const text = read(file);

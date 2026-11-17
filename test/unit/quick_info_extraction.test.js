@@ -64,6 +64,12 @@ describe('Quick Info Box Extraction', () => {
         const layoutApply = fs.readFileSync(path.resolve(__dirname, '../../js/layout_apply.js'), 'utf8');
         const persistence = fs.readFileSync(path.resolve(__dirname, '../../js/persistence.js'), 'utf8');
         const sectionCloning = fs.readFileSync(path.resolve(__dirname, '../../js/section_cloning.js'), 'utf8');
+        // js/shape_orchestration.js owns createShape / createDraggableContainer since track
+        // refactor_main_js_monolith_20261117 (Candidate A). main.js resolves window.Shapes at CALL
+        // time, so a harness that evals main.js without this module gets `undefined is not a
+        // function` from the very call sites it is testing. Boot it immediately before main.js,
+        // exactly as js/background.js does in production.
+        const shapeOrchestration = fs.readFileSync(path.resolve(__dirname, '../../js/shape_orchestration.js'), 'utf8');
 
         const script = document.createElement('script');
         script.textContent = `
@@ -82,6 +88,7 @@ describe('Quick Info Box Extraction', () => {
             ${layoutOps}
             ${sectionCloning}
             ${sectionUtils}
+            ${shapeOrchestration}
             ${mainCode}
         `;
         document.body.appendChild(script);

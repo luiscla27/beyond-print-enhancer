@@ -6,6 +6,8 @@ require("fake-indexeddb/auto");
 
 const mainJsPath = path.resolve(__dirname, '../../js/main.js');
 const mainJsContent = fs.readFileSync(mainJsPath, 'utf8');
+const shapeOrchestrationPath = path.resolve(__dirname, '../../js/shape_orchestration.js');
+const shapeOrchestrationContent = fs.readFileSync(shapeOrchestrationPath, 'utf8');
 
 const elementWrapperPath = path.resolve(__dirname, '../../js/dom/element_wrapper.js');
 const domManagerPath = path.resolve(__dirname, '../../js/dom/dom_manager.js');
@@ -123,6 +125,7 @@ window.eval(sectionUtilsContent);
     window.eval(filtersContent);
     window.eval(layoutOpsContent);
     window.eval(sectionCloningContent);
+    window.eval(shapeOrchestrationContent);
     window.eval(mainJsContent);
     Storage = window.Storage;
     await Storage.init();
