@@ -2,15 +2,15 @@
   "track_id": "ai_arrange_improvement_20261103",
   "created": "2026-11-03",
   "status": "draft",
-  "title": "AI Arrange improvement — raise criterion from 78 to 90+ (UX scoring matrix)",
+  "title": "AI Arrange improvement \u2014 raise criterion from 78 to 90+ (UX scoring matrix)",
   "owner": "agent session (to be assigned)",
   "deliberation": "required",
   "deliberation_reason": "New track created per UX scoring matrix gap analysis; multiple defensible approaches exist (user preview/override, undo granularity, AI decision explanation, confidence scoring). Must run OSD before committing to a cluster.",
   "analysis": "vendor/.reasonix/skills/ux-scoring-matrix/matrix.json",
   "phases": {
     "phase0": {
-      "status": "pending",
-      "summary": "Nominate the AI Arrange cluster(s) to improve. Candidates: (a) user preview/override before apply — show proposed arrangement, let user accept/reject/modify, (b) undo granularity — per-step undo vs all-or-nothing, (c) AI decision explanation — surface why sections were moved/grouped, (d) confidence scoring — show confidence per move, let user filter low-confidence suggestions. Run OSD to pick one cluster for Phase 1."
+      "status": "complete",
+      "summary": "Nominated Cluster A (User preview/override) as Phase 1 cluster via OSD. B (undo granularity) deferred on leverage grounds (addresses control not usefulness, 3.2/5 vs 4.0/5). C (AI decision explanation) and D (confidence scoring) deferred \u2014 both address transparency, not the primary usefulness gap. All three have stated defer conditions in phase0_nomination.md."
     },
     "phase1": {
       "status": "pending",
@@ -22,7 +22,7 @@
     },
     "phase3": {
       "status": "pending",
-      "summary": "Guard-discipline continuity: injected-scope collision, dead-exports, scripts hygiene, full suite, lint, smoke — all green. Add AI Arrange regression test(s) for the new capability."
+      "summary": "Guard-discipline continuity: injected-scope collision, dead-exports, scripts hygiene, full suite, lint, smoke \u2014 all green. Add AI Arrange regression test(s) for the new capability."
     },
     "phase4": {
       "status": "pending",
@@ -50,5 +50,27 @@
     "handoff_instructions": "Fresh session: read this spec + matrix.json + ai_layout_schema.test.js + byok_arrange_roundtrip.spec.js. Run OSD (subspace-deliberation skill) to nominate Phase 1 cluster. Then execute Phase 1 improvement per conductor-protocol."
   },
   "criteria_sealed": false,
-  "criteria_note": "Draft track: acceptance criteria live in spec.md as [AC-1]..[AC-4] and are NOT sealed. Seal at Phase 5 with `python housekeeping_guard.py seal --track ai_arrange_improvement_20261103`."
+  "criteria_note": "Draft track: acceptance criteria live in spec.md as [AC-1]..[AC-4] and are NOT sealed. Seal at Phase 5 with `python housekeeping_guard.py seal --track ai_arrange_improvement_20261103`.",
+  "acceptance_criteria": {
+    "track": "ai_arrange_improvement_20261103",
+    "sealed_utc": "2026-11-17T14:30:15Z",
+    "criteria": {
+      "#1": {
+        "sha256": "c33b504fc925923f489c5db45f7021281ebd8cacc2bf62689c3e9720670c24e8",
+        "text": "**AC-1**: AI Arrange criterion rating \u2265 90 on UX scoring matrix (`vendor/.reasonix/skills/ux-scoring-matrix/run.py score` with updated evidence JSON)."
+      },
+      "#2": {
+        "sha256": "13020056636ebd1f249a2b29d0f7997840c93a7ec1d47206a7c68eb4f5642ab0",
+        "text": "**AC-2**: Existing AI Arrange certificates stay green \u2014 `test/unit/ai_layout_schema.test.js` (142 cases) and `test/browser_e2e/byok_arrange_roundtrip.spec.js` (6 cases)."
+      },
+      "#3": {
+        "sha256": "985cb91a0e293fea04631b5db9c947ac6358874efd8b791889d483be71be7bc8",
+        "text": "**AC-3**: No regressions in full unit suite (\u2265 2229 passing, 0 new failures) and `npm run lint` clean."
+      },
+      "#4": {
+        "sha256": "e62e14d43861ce7028f964a961d916704b31496b8a58854af96186fa1a3a8998",
+        "text": "**AC-4**: Injected-scope collision guard, dead-exports tripod, scripts hygiene, lint, and smoke all pass on delivered tree."
+      }
+    }
+  }
 }
