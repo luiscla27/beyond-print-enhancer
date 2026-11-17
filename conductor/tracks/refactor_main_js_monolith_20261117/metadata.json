@@ -1,0 +1,52 @@
+{
+  "name": "refactor_main_js_monolith_20261117",
+  "id": "refactor_main_js_monolith_20261117",
+  "created": "2026-11-17",
+  "status": "in-flight",
+  "deliberation": "required",
+  "source_analysis": "conductor/refactor_analysis_20261101.md",
+  "range": "c5caf02..HEAD",
+  "owner": "agent session",
+  "goal": "Continue shrinking js/main.js by delegating dominants to standalone modules behind window.* seams, bootable via debt_harness.js, with concrete DOM-outcome unit tests",
+  "target_dominants": [
+    "boot/restore plumbing",
+    "modal orchestration",
+    "shape/persistence orchestration",
+    "DnD/surface coordination"
+  ],
+  "pattern": "border_refine.js / persistence.js / undo.js / recovery_ui.js / layer_manager.js style",
+  "test_substrate": "debt_harness.js + test/unit/encapsulation_debt/",
+  "guards": [
+    "injected_scope_collision.test.js",
+    "dead_exports.test.js + scripts/audit_dead_exports.js + scripts/check_dead_exports.js",
+    "scripts_hygiene arms 8/9",
+    "border_corpus_adjustability.test.js"
+  ],
+  "track_id": "refactor_main_js_monolith_20261117",
+  "acceptance_criteria": {
+    "track": "refactor_main_js_monolith_20261117",
+    "sealed_utc": "2026-11-17T16:43:29Z",
+    "criteria": {
+      "#1": {
+        "sha256": "c2bb5a9da26cb81944b99b8e72fe5401a880d89752e73d1f7cafc84bbc0a7b99",
+        "text": "**AC-1** \u2014 Extract at least one dominant cluster from `js/main.js` into a new standalone module behind a `window.*` seam, following the `border_refine.js` / `persistence.js` pattern (thin module, call-time seam resolution, used by at least one product caller in the same track)"
+      },
+      "#2": {
+        "sha256": "461a9331a3ea49bd22b5579828f8633adc208c3e839d82f1efa1497ffeaff902",
+        "text": "**AC-2** \u2014 Update `debt_harness.js` to boot the new module(s) in correct extension script order; add concrete DOM-outcome unit test(s) in `test/unit/encapsulation_debt/` that prove the module is isolable and testable"
+      },
+      "#3": {
+        "sha256": "73bc5f1b74087928165239db75614a7dd133b4e7fcbaa300ea7651f13b49c812",
+        "text": "**AC-3** \u2014 All existing guards remain green: `injected_scope_collision.test.js` (no new top-level binding collisions), `dead_exports.test.js` + audit tripod (zero violations), `scripts_hygiene` arms 8/9, `border_corpus_adjustability.test.js` (premise unchanged)"
+      },
+      "#4": {
+        "sha256": "7692b1081d992d25842173138185cb3ab48bf3383adc4d6010f9759b4a221f81",
+        "text": "**AC-4** \u2014 No file under `js/**` (other than the new module and `debt_harness.js` updates), no `manifest.json`, and no test file is modified except as required by AC-1/AC-2 (git status -- js/ shows only intended changes)"
+      },
+      "#5": {
+        "sha256": "c5fa17c493b10561426fa4e621d9165beade62150a5881e8cf72d766ae83f058",
+        "text": "**AC-5** \u2014 Criteria sealed at creation via `python vendor/housekeeping_guard.py seal --track refactor_main_js_monolith_20261117`"
+      }
+    }
+  }
+}

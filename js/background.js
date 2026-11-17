@@ -202,6 +202,13 @@ chrome.action.onClicked.addListener(function(tab) {
       // in this list is tidiness rather than a correctness constraint - which is exactly what
       // makes the extraction safe for the harness, whose boot order mirrors this one.
       'js/boot.js',
+      // Track refactor_main_js_monolith_20261117 (Candidate A): the shape lifecycle extracted
+      // out of js/main.js - createShape, applyShapeAsset, the angle helpers and the shared
+      // createDraggableContainer. It loads immediately before js/main.js, whose call-time reads
+      // resolve window.Shapes; js/layout_ops.js, js/section_cloning.js, js/spells_ui.js and
+      // js/layout_apply.js reach the same seam at CALL time, so this position mirrors the
+      // dependency graph rather than constraining it.
+      'js/shape_orchestration.js',
       'js/main.js'
     ]
   }).then(function () {

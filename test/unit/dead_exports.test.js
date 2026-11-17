@@ -225,7 +225,15 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // real page with 0 seams while the namespace WAS present: the step silently no-oped. Its
     // product reader is in the same commit (`js/boot.js`, immediately after `createControls`, the
     // step that creates BOTH panels), so the re-rot guard below has a real caller to find.
-    assert.strictEqual(SUMMARY.directExports, 177, "direct `window.*` assignments (+1 focusManagement from Cluster B)");
+    // +1 (176 -> 177): track refactor_main_js_monolith_20261117 adds `window.Shapes` — the shape
+    // lifecycle extracted out of js/main.js (createShape, applyShapeAsset, the two angle helpers
+    // and the shared createDraggableContainer). ONE namespace, the `window.AiBorder` shape, and
+    // its product readers are real: js/controls.js:167 and js/layout_apply.js:162,175 call
+    // `window.createShape`, js/layout_ops.js / js/section_cloning.js / js/spells_ui.js call
+    // `window.createDraggableContainer`, all resolved at CALL time. The three pre-existing BARE
+    // seams are kept beside the namespace for exactly those callers (the extraction must not turn
+    // a live call-time seam into a silent no-op), so the delta is +1 and not +1-minus-three.
+    assert.strictEqual(SUMMARY.directExports, 178, "direct `window.*` assignments (+1 focusManagement from Cluster B)");
     // 168 -> 169 with the same +1: `window.BorderRefine` is a module export (the module assigns
     // `window.BorderRefine = BorderRefine`, exactly like `window.AiBorder`), not a bare global.
     // 171 -> 172 by the same rule for `window.UiPreferences`: the module assigns the namespace
@@ -237,7 +245,9 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // surface, not a bare global.
     // directExports - hostProperties == moduleExports holds at 176 - 1 == 175, which is the
     // invariant `summarize()` computes (scripts/audit_dead_exports.js).
-    assert.strictEqual(SUMMARY.moduleExports, 176, "of which module exports (+1 focusManagement from Cluster B)");
+    // 176 -> 177 by the same rule for `window.Shapes`: the module assigns the identifier
+    // `Shapes` to the global, which is a module export on this audit's surface.
+    assert.strictEqual(SUMMARY.moduleExports, 177, "of which module exports (+1 focusManagement from Cluster B)");
     assert.strictEqual(SUMMARY.hostProperties, 1, "of which host-object properties");
     assert.ok(
       SUMMARY.namespaceMembers > 50,
