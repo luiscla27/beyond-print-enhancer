@@ -5,6 +5,8 @@ const path = require('path');
 
 const mainJsPath = path.resolve(__dirname, '../../js/main.js');
 const mainJsContent = fs.readFileSync(mainJsPath, 'utf8');
+const shapeOrchestrationPath = path.resolve(__dirname, '../../js/shape_orchestration.js');
+const shapeOrchestrationContent = fs.readFileSync(shapeOrchestrationPath, 'utf8');
 const sectionCloningPath = path.resolve(__dirname, '../../js/section_cloning.js');
 const sectionCloningContent = fs.readFileSync(sectionCloningPath, 'utf8');
 const layoutOpsPath = path.resolve(__dirname, '../../js/layout_ops.js');
@@ -101,6 +103,7 @@ describe('Custom Shapes UI', function() {
     window.eval(filtersContent);
     window.eval(layoutOpsContent);
     window.eval(sectionCloningContent);
+    window.eval(shapeOrchestrationContent);
     window.eval(mainJsContent);
     });
 

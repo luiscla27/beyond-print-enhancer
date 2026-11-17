@@ -50,9 +50,13 @@ describe('Rotation Persistence', function() {
         const layoutScan = fs.readFileSync(path.resolve(__dirname, '../../js/layout_scan.js'), 'utf8');
         const layoutApply = fs.readFileSync(path.resolve(__dirname, '../../js/layout_apply.js'), 'utf8');
         const persistence = fs.readFileSync(path.resolve(__dirname, '../../js/persistence.js'), 'utf8');
+        // js/shape_orchestration.js owns createShape / createDraggableContainer since track
+        // refactor_main_js_monolith_20261117; main.js resolves window.Shapes at CALL time, so it is
+        // concatenated immediately before main.js here, as js/background.js orders it in production.
+        const shapeOrchestration = fs.readFileSync(path.resolve(__dirname, '../../js/shape_orchestration.js'), 'utf8');
 
         // We need to make sure they are in the same scope
-        const combined = elementWrapper + '\n' + domManager + '\n' + storage + '\n' + sectionUtils + '\n' + printStyles + '\n' + imageProcessor + '\n' + assetCatalog + '\n' + contextMenu + '\n' + sectionCloning + '\n' + layoutOps + '\n' + filters + '\n' + spellsUi + '\n' + modals + '\n' + shapePicker + '\n' + propertiesPanel + '\n' + controls + '\n' + layoutScan + '\n' + layoutApply + '\n' + persistence + '\n' + mainJs;
+        const combined = elementWrapper + '\n' + domManager + '\n' + storage + '\n' + sectionUtils + '\n' + printStyles + '\n' + imageProcessor + '\n' + assetCatalog + '\n' + contextMenu + '\n' + sectionCloning + '\n' + layoutOps + '\n' + filters + '\n' + spellsUi + '\n' + modals + '\n' + shapePicker + '\n' + propertiesPanel + '\n' + controls + '\n' + layoutScan + '\n' + layoutApply + '\n' + persistence + '\n' + shapeOrchestration + '\n' + mainJs;
         window.eval(combined);
     });
 
