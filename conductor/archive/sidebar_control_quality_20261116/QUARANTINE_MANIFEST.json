@@ -1,0 +1,41 @@
+{
+  "track": "sidebar_control_quality_20261116",
+  "dated": "2026-11-17",
+  "purpose": "Declare, exhaustively and by name, every file in this archived track folder that still carries a retracted rating figure, so the quarantine is MACHINE-CHECKABLE rather than prose. Any file carrying such a figure while NOT in this list fails the check.",
+  "check_command": "python temp/mission/scq_20261116/quarantine_check.py",
+  "check_contract": "exit 0 = every figure-bearing file is declared here; exit 1 = an undeclared file carries a figure (violation)",
+  "declared_quarantined_set": {
+    "why_sealed": "These files are the track's provenance: the verbatim Astra consultation stream and the OSD deliberation record. The deliberation files' sha256 pins are part of this track's sealed criteria lock (evaluation_matrix.md amendment pins 954520ce5fa0 / 99335bc0b601), and vendor/housekeeping_guard.py verifies them (reports 'deliberation ADMITTED' + 'COMPLIANT BY AMENDMENT'). Editing them to remove figures would break a sealed requirement of the same track.",
+    "what_their_figures_are": "RETRACTED, NOT MEASUREMENTS: arithmetic replay over integers inherited from the predecessor's grid. VOID as a baseline, as a non-regression gate, and as continuity evidence.",
+    "authoritative_record": "final_report.md (states no rating at all) + SUPERSEDED_ARITHMETIC.md (the quarantine notice)",
+    "files": [
+      "artifacts/astra_brief_20261116.md",
+      "artifacts/astra_run1_20261116.jsonl",
+      "artifacts/verify_astra_arithmetic.py",
+      "deliberation/astra_consultation_20261116.md",
+      "deliberation/candidate_m1_exact_font_entry.md",
+      "deliberation/candidate_m2_bulk_visibility.md",
+      "deliberation/candidate_m3_direct_section_toggle.md",
+      "deliberation/counterfactual_ledger.md",
+      "deliberation/evaluation_matrix.md",
+      "quarantine_check.py"
+    ]
+  },
+  "figure_free_by_construction": [
+    "final_report.md",
+    "SUPERSEDED_ARITHMETIC.md",
+    "index.md",
+    "spec.md",
+    "plan.md",
+    "metadata.json",
+    "phase1_probes.md",
+    "phase2_implementation.md",
+    "phase3_verification.md"
+  ],
+  "outside_this_track_and_filed_forward": {
+    "issue": "The predecessor's baseline grid remains TRACKED at conductor/tracks/sidebar_controls_improvement_20261103/evidence_sidebar_control_quality_unchanged.json and the scorer still recomputes a rating from it (measured).",
+    "why_not_fixed_here": "That file is another sealed track's filed evidence; this track has no authority to amend it.",
+    "remedy": "an amendment in THAT track's record marking its grid uncertified-for-reuse",
+    "status": "OPEN — filed forward, not claimed as done"
+  }
+}
