@@ -240,10 +240,18 @@ describe("AC-2 — a successful boot restore says so (U-15)", function () {
   });
 
   it("fires exactly once per boot (one call site, one announcement)", function () {
-    const main = read("main.js");
-    const calls = main.match(/announceBootRestore\(/g) || [];
+    // The boot glue lived in js/main.js when this assertion was written; the
+    // Master Revamp (768a20b) extracted the boot sequence into js/boot.js, which
+    // resolves the seam through a local alias (`const announce =
+    // persistence.announceBootRestore`) and invokes THAT. So the count is taken
+    // over both spellings in the boot glue — still exactly one invocation: a
+    // second call site would double-fire on a restore followed by an autosave.
+    const boot = read("boot.js");
+    const direct = boot.match(/announceBootRestore\(/g) || [];
+    const aliased = boot.match(/\bannounce\(restoreResult\)/g) || [];
+    const calls = direct.length + aliased.length;
     assert.strictEqual(
-      calls.length,
+      calls,
       1,
       "the boot glue calls it once — a second call site would double-fire on a " +
         "restore followed by an autosave",

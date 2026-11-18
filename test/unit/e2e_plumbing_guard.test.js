@@ -219,7 +219,16 @@ describe("AC-6 — the capture plumbing is shared and the roster stopped growing
     // verification cites, and the alias keeps that citation stable and cheap to re-run. (NOT the
     // isolation reason: this spec mints its own persistent profile per launchExtensionContext()
     // call, so unlike the relay specs it would not corrupt another file's store in a shared run.)
-    const ROSTER_AFTER = 47;
+    // 47 -> 49, direct_manipulation_improvement_20261103 (2026-11-17, commits 260938d + 6e1f43c):
+    // `test:e2e:initiation` runs `initiation_threshold.spec.js` and `test:e2e:droptargeting`
+    // runs `drop_targeting.spec.js` — the BROWSER PROOFS of the two DND halves that track
+    // shipped (the armed-press threshold 4->8px with the press cursor, and the valid/invalid
+    // drop-zone targeting with snap-to-slot). The roster's existing shape applies unchanged: a
+    // curated run per topic. The NAME-not-grep reason is the DND family's own — both specs drive
+    // real pointer sequences and read page state through the isolated world (contentCall), so
+    // interleaving them with another file's sheet state in a shared recursive run would corrupt
+    // both sides' assertions.
+    const ROSTER_AFTER = 49;
     assert.strictEqual(
       perSpec.length,
       ROSTER_AFTER,

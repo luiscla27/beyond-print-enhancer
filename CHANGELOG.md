@@ -7,6 +7,76 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (2026-11-17, red-closure sweep — the unit suite's last 28 reds, each name-diffed against base `8bf55cb`)
+- **22 of the 28 were STALE TEST EXPECTATIONS, not product defects, and each was traced to the
+  commit that moved the thing it asserted.** `Border Asset Extension` (12 cases),
+  `Border Styles Injection` (4) and `Sidebar Styles Injection` (3) all read
+  `#ddb-print-enhance-style` right after evaluating `js/main.js`, on the belief — stated in their
+  own comment — that main.js's IIFE "triggers enforceFullHeight". The boot extraction (`768a20b`)
+  moved that call into `js/boot.js:108`'s `bootStep("enforceFullHeight")`, so the tag is never
+  created by evaluating main.js alone; the three harnesses now drive the same boot step the
+  product does (MEASURED: 19/19 green, was 0/19). `AC-2 — a successful boot restore says so`
+  counted `announceBootRestore(` in `js/main.js`, which the same extraction emptied; the boot glue
+  now resolves the seam through a local alias (`const announce = persistence.announceBootRestore`),
+  so the count covers both spellings and is still exactly 1. `AC-3 — ornament hierarchy` sized its
+  "ornament layer" region as banner→`Print reinforcement`, but BEYOND-11's `body.hc-mode` block was
+  later appended INSIDE that span and legitimately restyles the quiet/plain surfaces
+  (`body.hc-mode .be-context-menu`), so the region now ends at the `HIGH CONTRAST MODE` banner and
+  the negative predicates are judged against ornament rules alone. `AC-6 — the capture plumbing`
+  pinned the per-file e2e roster at 47 while `direct_manipulation_improvement_20261103`
+  (`260938d` + `6e1f43c`) had added `test:e2e:initiation` and `test:e2e:droptargeting`; the roster
+  is now 49, with both aliases' reasons recorded in the table.
+- **The vendored-overlay reds were a real half-migration, and the receive is what closed them.**
+  Four cases reported the overlay missing `vendor/AGENTS.md`, `vendor/docs/`, `vendor/conductor/`,
+  `vendor/hooks/`, `vendor/config.yaml|pipeline.yaml|registry.yaml|stack_adapter.py`,
+  `vendor/PROJECTS.fragment.json`, `vendor/ISSUE_template.md`, `vendor/.env.fragment`,
+  `vendor/scheduled-task.ps1.fragment` and the whole canonical skill set — the overlay on disk held
+  only the runtime unit. Re-received from the pin's OWN framework revision (`6558515c`, the
+  `framework_revision` recorded in `modelstack.lock`, whose unit is `52740cb0d6e0`): 93 files added,
+  `drift_check OK — modelstack.lock matches the vendored runtime (unit 52740cb0d6e0)`, and
+  `modelstack validate --all` errors fell **38 → 2** (the two survivors are pre-existing drift on
+  `tools/agy_oauth_bridge.py` and the framework's own `housekeeping_guard.py` copy, both older than
+  this sweep). Two files the adopt step would have written were deliberately NOT taken because they
+  already exist and are project-owned: `temp/secrets.env` and `tools/agy_oauth_bridge.py`.
+- **Two root-resident copies of now-received overlay members were removed, measured first.** The
+  root `.reasonix/skills/` tree was a stale (2026-09/10) duplicate of `vendor/.reasonix/skills/`:
+  it held no file the overlay lacked (44 files, delta compared by sha256 BOTH ways) and 7 files had
+  drifted OLDER, while the live client reads `[skills] paths = ["vendor/.reasonix/skills"]`. It is
+  preserved at `temp/scratch/root_skills_removed_20261117/` (44 files) before removal. The untracked
+  root `hooks/pre-commit` was the same file as `vendor/hooks/pre-commit` apart from CRLF line
+  endings, and `core.hooksPath` already points at `vendor/hooks`, so the root copy was inert; kept
+  at `temp/scratch/root_hooks_removed_20261117/`. The guard now records the ONE remaining
+  root-resident registry as a documented exception: this project's `conductor/tracks.md` is the live
+  registry (`vendor/housekeeping_guard.py check` prints `[tracks=<root>]`, 2,977 tracked files under
+  `conductor/`), while `vendor/conductor/tracks.md` is the inert 3-line `(seed — created by
+  modelstack init)` unit file — so the case asserts BYTE-IDENTITY (the root registry must not be a
+  copy of the seed) instead of demanding the root be empty.
+- **`governance.yaml`'s two `local:` skill declarations were both dead, and are now truthful.** One
+  body is RESTORED byte-exact from history (`a0c534e:.reasonix/skills/conductor-with-refactor/SKILL.md`,
+  252 lines) into the overlay where `[skills] paths` actually looks. The other had NO surviving copy
+  anywhere — `skill/e2e-feature-inventory-minimax` was authored into the gitignored `vendor/` tree on
+  2026-10-29 and the overlay re-receive deleted it — so that row is WITHDRAWN with the measurement
+  recorded and a pointer to where the procedure still lives, rather than left declaring a unit whose
+  body is gone.
+- **The input-budget red is a REAL finding (F8), and it is now recorded as one instead of asserted
+  green.** MEASURED 2026-11-17: the five-term fold floor is 136,856 — prefix 16,249 + digest 5,746
+  + kept user turns 8,192 + verbatim tail 32,768 + active turn 73,982 (p75 over 776 fold chains) —
+  against a 131,072 checkpoint ceiling (0.50 × window 262,144), so no automatic fold can land and
+  only forced/overflow folds apply. Neither knob clears it: the tail is already at its client CLAMP
+  floor (`TAIL_MIN = 32,768`) and the only other lever is a LARGER window, but 262,144 IS
+  `deepseek-v4-flash@bai`'s `context_limit` (`vendor/relay/catalog_facts.json`), so declaring more
+  would let the client build prompts the provider rejects. `input_budget_alignment.test.js` now
+  asserts the exception itself (F8 reported exactly once, floor still above ceiling, soft still
+  above the floor — the property the 2026-09-15 fix owns) and the live `--check` run is asserted to
+  fail on F8 and on NOTHING else, so a second finding cannot hide behind it.
+- **Result: the full unit suite is 2478 passing / 0 failing** (baseline `8bf55cb`: 2387 / 31 — the
+  set of failures that track inherited was name-diffed in both directions, and 10 of those 31 have
+  also gone green here). `npm run lint` clean (eslint, border-SVG 41/41, `SCRIPTS HYGIENE OK`) and
+  `python vendor/housekeeping_guard.py check` → `OK, no issues/tracks debt, exit 0`.
+  Tracked-excluded files changed by this sweep (their only durable record is this entry, per the
+  workspace rule): `test/unit/input_budget_alignment.test.js`, `governance.yaml`,
+  `test/unit/vendored_overlay.test.js`.
+
 ### Changed (2026-11-17, refactor_main_js_monolith_20261117 — Phase 2 Candidate A: the shape lifecycle leaves `js/main.js`)
 - **`js/shape_orchestration.js` (new, 514 lines) owns the shape lifecycle** — `createShape`,
   `applyShapeAsset`, the two angle helpers and the shared `createDraggableContainer`, behind the
