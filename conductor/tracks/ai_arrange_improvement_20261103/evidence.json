@@ -16,6 +16,7 @@
       "score_band": "Good",
       "note": "Live run from evidence_current.json against run.py."
     },
+    "correction_20261118": "MEASURED CORRECTION, filed by the Phase 0 addendum (phase0_addendum_premise_measured_20261118.md). (1) `live_recompute.final_score = 78` is the 2026-10-29 OVERALL synthetic proxy, never the ai_arrange criterion; spec.md's 'from 78' misread it. (2) The 89 below is NOT a scored rating: the seven mapped cells in the standing grid sum 31/35, mean 4.4286, x20 = 88.57, and 89 is that UN-PENALIZED raw rounded to a whole number — score the same cells with this store's own {critical 0, major 1, minor 2} carry and the runner prints 80.57. So the honest cell-level starting point is 88.57 and AC-1's real gap is 1.43, not 12. (3) `primary_evidence_file` carries NO scenario_scores, so `run.py score` over it takes run.py:104-112's fallback and echoes the hand-written number back — the exact vector behind the two voided fabrications this repo owns (direct_manipulation 91, sidebar_control_quality 92). AC-1 can only be argued from cells; the honest re-derivation is conductor/tracks/ai_arrange_improvement_20261103/evidence_ai_arrange_rescore_20261118.json (ai_arrange 91.43 under the repo's standing 0/0/0 severity re-derivation, 83.43 under this file's stale carry — the convention fork is an owner decision, recorded as F1 in metadata.json phases.phase0.addendum).",
     "current_rating_proof": {
       "criterion": "ai_arrange",
       "rating": 89,

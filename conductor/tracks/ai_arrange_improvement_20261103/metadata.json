@@ -9,8 +9,23 @@
   "analysis": "vendor/.reasonix/skills/ux-scoring-matrix/matrix.json",
   "phases": {
     "phase0": {
-      "status": "complete",
-      "summary": "Nominated Cluster A (User preview/override) as Phase 1 cluster via OSD. B (undo granularity) deferred on leverage grounds (addresses control not usefulness, 3.2/5 vs 4.0/5). C (AI decision explanation) and D (confidence scoring) deferred \u2014 both address transparency, not the primary usefulness gap. All three have stated defer conditions in phase0_nomination.md."
+      "status": "complete-with-correction",
+      "summary": "Nominated Cluster A (User preview/override) as Phase 1 cluster via OSD. B (undo granularity) deferred on leverage grounds (addresses control not usefulness, 3.2/5 vs 4.0/5). C (AI decision explanation) and D (confidence scoring) deferred \u2014 both address transparency, not the primary usefulness gap. All three have stated defer conditions in phase0_nomination.md.",
+      "addendum": {
+        "file": "phase0_addendum_premise_measured_20261118.md",
+        "date": "2026-11-18",
+        "what_it_corrects": "The nomination's STARTING POINT (78) and its core rationale sentence ('the user cannot see or approve the AI's proposed arrangement before it is applied'). Both are measured false on this tree; phase0_nomination.md now carries a correction banner pointing here. The OSD candidate set, evaluation matrix, counterfactual ledger and recall conditions are untouched.",
+        "measured_starting_point": "88.57 raw on the unchanged cell grid (31/35 cells x20); 80.57 under evidence_current.json's stale {0,1,2} severity carry; the file's hand-written 89 is that raw rounded with the severity block never applied. 78 was the 2026-10-29 OVERALL proxy (temp/ux_matrix/score_run_20261029.json synthetic_proxy.current), not the ai_arrange criterion.",
+        "cluster_a_disposition": "ALREADY IMPLEMENTED - no Phase 1 build owed. showPreviewDialog + createGhostLayer shipped in 1059ad3 (2026-09-21); renderBorderGhost shipped on the border branch at 55d4dc0 (2026-09-30) and is an ancestor of the grid-era ab340d8. Certificates re-run green 2026-11-18: byok_arrange_roundtrip 7/7, byok_border_roundtrip 7/7, ai_layout_schema 144/144, ai_arrange + 3 guards 94/94.",
+        "honest_grid_evidence": "evidence_ai_arrange_rescore_20261118.json \u2014 one cell lifted (SC-J2.visual_feedback 4->5, the 429 retry confirmation fixed and proven in e9b5410, 2026-11-08), receipts ai_network_retry + ai_network_retry_after 7/7 in real Chromium. run.py prints ai_arrange 91.43 under {0,0,0} and 83.43 under the stale {0,1,2} carry.",
+        "owner_forks_not_closed": [
+          "F1 severity convention (BLOCKING 2026-11-18, consultation_disposition_20261118.md Q2): evidence_current.json still carries {0,1,2} while every honest per-criterion grid since 2026-11-15 carries {0,0,0}; run.py applies the block globally, so AC-1 is convention-dependent (91.43 MET vs 83.43 UNMET). Until the store is made internally consistent, NO met-claim on ANY criterion in this matrix is admissible.",
+          "F2 what the number is evidence for: score_run_20261029.json records Muse's category-error finding accepted in full (x20 automated derivation is not a usability study). If AC-1 means 'the grid clears 90' it is met per F1; if it means '>= 90-good for humans' it closes unmet-but-maximal, the sidebar_controls precedent at 83.33.",
+          "F3 the instrument's scorer spread (added 2026-11-18 after the Muse review): two independent blind scorers over identical grid-era input produced 85.71 and 91.43 — a 5.7-point spread that crosses the AC-1 threshold itself, with the author-scored 88.57 baseline inside the band. A single-cell delta of +2.86 cannot be resolved against a noise floor of +/-5.7, so no cell-level argument can settle AC-1 on this grid.",
+          "D2 from HALT_premise_stale_20261117.md: Clusters B/C/D have NO mapped cell to move (the criterion's seven cells are error_resistance/visual_feedback/reliability on SC-D1/SC-D2/SC-J2); any of them would need a matrix change, not a track.",
+          "D3 branch base: the tree was dirty with refactor_main_js_monolith_20261117 work at halt time; that track has since landed (a599548)."
+        ]
+      }
     },
     "phase1": {
       "status": "pending",
@@ -36,6 +51,7 @@
   "context": {
     "ux_matrix_origin": "Codex-Sol consultation 2026-10-29 (gpt-5.6-sol)",
     "current_rating": 78,
+    "current_rating_correction_20261118": "MEASURED FALSE as the ai_arrange criterion. 78 is temp/ux_matrix/score_run_20261029.json's `synthetic_proxy.current` \u2014 the OVERALL 2026-10-29 proxy, not this criterion. temp/ux_matrix/evidence_current.json carries ai_arrange 89, and that 89 is the unchanged cell grid's UN-PENALIZED raw (31/35 cells x20 = 88.57) rounded to a whole number. The honest cell-level starting point is 88.57 (80.57 under the same file's stale {0,1,2} severity carry). See phases.phase0.addendum and evidence_ai_arrange_rescore_20261118.json. Kept above unmodified because spec.md's Goal text is part of the track record.",
     "target_rating": 90,
     "weight": 8,
     "gap_analysis": "Fleet certified ai_layout_schema.test.js (142 cases) and byok_arrange_roundtrip.spec.js (6 E2E), but the 'usefulness and user control' dimension rates lower. Likely gaps: user override/preview before apply, undo granularity, or explanation of AI decisions.",

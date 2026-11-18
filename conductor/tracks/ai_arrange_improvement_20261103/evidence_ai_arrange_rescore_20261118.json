@@ -1,0 +1,95 @@
+{
+  "_meta": {
+    "track": "ai_arrange_improvement_20261103",
+    "phase": "Phase 0 addendum — honest scenario-grid re-derivation of the ai_arrange criterion",
+    "produced_by": "agent session (external reasonix), 2026-11-18",
+    "scope": "AI_ARRANGE only. The seven cells the matrix maps onto it (vendor/.reasonix/skills/ux-scoring-matrix/matrix.json criteria[ai_arrange].mapped_pairs) are the only ones supplied: SC-D1.error_resistance, SC-D1.visual_feedback, SC-D1.reliability, SC-D2.reliability, SC-D2.visual_feedback, SC-J2.error_resistance, SC-J2.visual_feedback. run.py computes each criterion's mean over the pairs PRESENT in the file (run.py:36-46), so every other criterion has zero mapped pairs here and scores 0.0 — read criterion_ratings.ai_arrange, NOT overall_score. This is the same single-criterion shape the repo's two honest re-derivations use (conductor/tracks/sidebar_controls_improvement_20261103/evidence_sidebar_information_architecture.json, 5 scenarios; temp/ux_matrix/evidence_phase1bis_initiation.json, 3 scenarios).",
+    "collateral_criteria_warning": "Supplying three whole scenarios does NOT confine the file to one criterion: matrix.json also maps SC-J2/SC-D1 cells onto two other criteria, so `run.py score` over this file prints error_prevention_and_recovery 90.00 (its two mapped pairs SC-J2.error_resistance 5 + SC-J2.reliability 4 are BOTH present here, so it is computed over a PARTIAL 2-of-9-cell set) and accessibility 70.00 (2 of its 12 cells). Those two numbers are ARTEFACTS OF THIS FILE, not ratings, and must not be cited — the sidebar addendum has the same shape (its run prints 0.0 for six criteria). The only citable output is criterion_ratings.ai_arrange.",
+    "scenario_label_drift": "Found while justifying the lifted cell, and it is a repo-level defect, not a product one: matrix.json's `scenarios[].name` values have drifted from the grid's own source. matrix.json calls SC-J2 'Print with Custom CSS Injected'; the source matrix (temp/e2e_test_matrix_scored.md:434) calls SC-J2 'Handle Network Failure During AI Generation'. MEASURED: 26 of the 28 names differ; only SC-A1 and SC-H3 agree. The CELLS are keyed by ID and agree exactly (this file's three scenario rows reproduce the scored-md rows dimension-for-dimension: SC-D1 4,4,5,3,5,4,4 / SC-D2 4,4,4,4,4,3,4 / SC-J2 4,3,5,3,4,3,4 = the md table's rows verbatim, MEASURED 2026-11-18), so the arithmetic is unaffected — but any prose that reads a matrix.json name to decide what a cell means is describing a DIFFERENT scenario than the cells it scores. That is how accessibility_rescore_20261112 §5 came to write 'SC-J2 must stay 3 — grep for custom-CSS-injection feedback → 0 hits' about a cell whose grid row is the network-failure scenario. This addendum keys every claim to the ID plus the md row's acceptance text, and hands the label drift to the owner (see the handoff card).",
+    "why_a_grid_and_not_the_fallback": "temp/ux_matrix/evidence_current.json carries NO scenario_scores, so `run.py score` over it takes run.py:104-112's fallback and echoes the hand-written `criterion_ratings` number back, printing \"Used criterion_ratings directly from evidence\". That fallback is the exact vector behind the two fabrications this repo already owns and voided: the direct_manipulation 91 (evidence_current.json's own RESTORED note, 2026-11-15) and the sidebar_control_quality 92 seal (2026-11-16, voided in dec9fc7). This file supplies the CELLS and lets run.py do the arithmetic; the acceptance receipt is the command's own output over this file, not any number quoted here.",
+    "carried_from": "temp/ux_matrix/evidence_complete.json (the last complete 27-scenario grid with a provenance trail; its three ai_arrange scenarios are byte-identical in evidence_phase1_clusterA.json and evidence_phase2_clusterB.json — no later phase touched these cells). Every cell below is CARRIED VERBATIM EXCEPT the one named in cell_changes. Grid provenance: temp/e2e_test_matrix_scored.md:24 — \"Scored 2026-10-26 from live e2e runs + telemetry; re-verified + SC-C2 rescored 2026-10-27\".",
+    "starting_point_corrected": {
+      "what_the_premise_said": "spec.md:7 and metadata.json context.current_rating say the criterion is 78; phase0_nomination.md:14 asserts `evidence_current.json` holds 78 for AI Arrange. MEASURED: that file holds 89, and matrix.json:112 holds 89.",
+      "what_89_actually_is": "89 is NOT a scored rating of any grid in this repository. It is the UN-PENALIZED raw of the pre-existing cell grid, rounded to a whole number: cells 5,5,4,4,4,5,4 = 31/35, mean 4.428571, x20 = 88.57 -> 89. The track's own evidence.json `current_rating_proof.derived_from` names exactly these seven pairs, so the rounding is the file's own account of itself; the severity block was never applied to it. AC-1's real gap on the honest reading is 88.57 -> 90 = 1.43 points, and phase0_nomination.md's figure of 12 is wrong in the same direction as the 78.",
+      "the_two_conventions_reconciled": "On the SAME unchanged cells, `run.py score --evidence temp/ux_matrix/evidence_phase1_clusterA.json` prints ai_arrange 80.57 (MEASURED 2026-11-18) because that file carries severity {0,1,2} = -8. Under the repo's standing 0/0/0 re-derivation it is 88.57. Both are honest arithmetic on identical cells; the difference is ONLY the severity convention. This file adopts 0/0/0 and carries the alternative in severity_block.sensitivity."
+    },
+    "cell_changes": {
+      "SC-J2.visual_feedback": {
+        "from": 4,
+        "to": 5,
+        "justification": "MEASURED as a product delta that postdates the grid, and the grid-date claim it corrects was found to be partly FALSE. SC-J2 in the scored matrix (temp/e2e_test_matrix_scored.md:434) is 'Handle Network Failure During AI Generation', whose acceptance criteria are 'Error message user-friendly (not technical)', 'Retry works without re-navigating', 'No partial/corrupt state left'. The row was scored 2026-10-26 as \"VERIFIED 2026-10-26: network error -> retry -> recovery, clear msg\" with visual_feedback 4. WHAT WAS ACTUALLY SHIPPED THEN, read out of the grid-era branch (ab340d8, 2026-10-27 — `git show ab340d8:js/ai_layout.js`): the 429 arm called `fail(\"rate_limit\", detail, status, false, …)` — retryable FALSE — while the consumer renders its Retry control only `if (retryable && onRetry)` (`js/ai_arrange.js:1230`), so a real 429 offered the user NO Retry button at all; and `readRetryAfter` (ab340d8 js/ai_layout.js:1311-1319) opened with `if (!isPlainObject(headers)) return null` and then scanned `Object.keys(headers)`, while the worker hands it a real `Headers` instance (`js/background.js:576` `headers: response.headers`), so the scan was empty for EVERY real provider response and the 'Retry in <n>s' confirmation label was unreachable. THE FIX IS A LATER COMMIT, and it is the only functional delta on these seven cells that postdates the grid on this branch: e9b5410 (2026-11-08, BEYOND-13) — `git log --since=2026-10-27 -- js/ai_arrange.js js/ai_layout.js js/ai_border.js js/border_refine.js` returns only d99d16e (2026-11-04) and e9b5410, and d99d16e is the squash that merely DELIVERED work the 2026-10-26/27 scorer had already measured on the ux_quick_wins/border branch (see cells_not_lifted.SC-D2). PROOF RUN THIS SESSION, in real Chromium against the unpacked extension: `npx mocha test/browser_e2e/ai_network_retry.spec.js test/browser_e2e/ai_network_retry_after.spec.js --timeout 900000` -> 7 passing / 0 failing, exit 0. The seven cases name the cell directly: 'B-AC-4b: the retryable network refusal offers exactly ONE Retry control', 'B-AC-4c/4d: pressing Retry dials the provider a SECOND time with the same instruction, and the count stops at two', 'B-AC-2: a 429 carrying `Retry-After: 17` offers exactly ONE Retry, labelled `Retry in 17s`, and pressing it dials again', 'CONTROL: the SAME 429 WITHOUT a `Retry-After` header offers a bare `Retry`', plus two vacancy guards proving a non-retryable class (401 auth) shows NO Retry. 'Quality of live preview / confirmation' is matrix.json's own definition of visual_feedback, and the countdown label is the confirmation channel the scenario's 'Retry works without re-navigating' criterion turns on. WHY error_resistance STAYS 5: it was already at ceiling, so the defect could not show there — which is precisely why an unlabelled-broken retry hid behind a 5 for six weeks. WHY THIS IS ONE CELL AND NOT A SWEEP: the delta adds a confirmation channel to a refusal path; it changes no layout, no geometry, no apply path."
+      }
+    },
+    "cells_deliberately_not_lifted": {
+      "SC-D2.visual_feedback": "4 -> UNCHANGED, and this is the lift this session FIRST proposed and then falsified. The candidate rationale was 'the pre-apply border preview (renderBorderGhost, js/ai_arrange.js:495) postdates the grid: `git log -S renderBorderGhost -- js/ai_arrange.js` returns d99d16e (2026-11-04)'. The falsification: d99d16e is a squash. `git log --all -S renderBorderGhost` ALSO returns 55d4dc0 (2026-09-30) and 45be40d, and `git merge-base --is-ancestor 55d4dc0 ab340d8` = YES — the border preview was ALREADY IN THE BRANCH THE 2026-10-26/27 SCORER MEASURED (`git show ac3c72f:js/ai_arrange.js | grep -c renderBorderGhost` = 3; `git show ab340d8:test/browser_e2e/byok_border_roundtrip.spec.js | grep -c 'cancel on a valid border preview'` = 1). The cell's 4 therefore already priced it; lifting it now would re-score an unchanged thing and is the arithmetic-optimism mode accessibility_rescore_20261112/deliberation/decision_projection.md was re-based for. Recorded as a withdrawn lift rather than deleted, because the withdrawn rationale is the evidence that Cluster A shipped before the track was opened.",
+      "SC-D2.reliability": "4 -> unchanged. Same reason — the refinement loop the row note credits (ab340d8, 2026-10-27, 'weight 1.5x scales stroke-width, dashed cycle') IS the grid-date measurement, already inside the cell.",
+      "SC-D1.error_resistance": "5 -> unchanged. At ceiling.",
+      "SC-D1.visual_feedback": "5 -> unchanged. At ceiling (the move/hide ghost layer shipped in 1059ad3, 2026-09-21, five weeks before the grid).",
+      "SC-D1.reliability": "4 -> unchanged. `byok_arrange_roundtrip.spec.js` re-ran GREEN this session at 7/7 on the live extension (was 6 cases; the 7th is the AC-V1 before/preview/after frame capture), but the spec and the apply path it certifies both predate the 2026-10-26 grid, so there is no delta to price. Stated rather than used: a green re-run of an unchanged certificate is NOT an increment.",
+      "SC-J2.error_resistance": "5 -> unchanged. Already at ceiling — see cell_changes for why that ceiling concealed the defect.",
+      "every_other_criterion": "not supplied. The bytes behind this delta are js/ai_layout.js's 429 arm and readRetryAfter; nothing here moves print readiness/fidelity, sidebar IA/control quality, direct manipulation, layer visibility, feedback/state, accessibility, or error prevention/recovery."
+    },
+    "severity_block": {
+      "value": { "critical": 0, "major": 0, "minor": 0 },
+      "why": "Carried, not invented: the repo's standing severity re-derivation, conductor/archive/accessibility_rescore_20261112/phase4b_severity_rederivation.md (owner decision 2026-11-15). The {0,1,2} load was shown there to be a hand-written field in a gitignored file that NO instrument derives (`scripts/measure_zero_click.js:742` hardcodes it, :746 only copies it forward, `git ls-files temp/ux_matrix` is empty), with its three majors closed by archived tracks and its two minors named NOWHERE in the repository. That 0/0/0 was adopted by temp/ux_matrix/evidence_phase1bis_initiation.json (direct_manipulation, AC-1 MET at 91.43) and by the sidebar addendum. run.py:74-84 applies the block GLOBALLY, so a convention carried inconsistently across tracks makes the numbers non-comparable.",
+      "sensitivity": "With the stale {0,1,2} carry the SAME cells score 91.43 - 8 = 83.43, and AC-1 is unmet. Stated because the severity convention, not the cell grid, dominates the verdict — the conclusion Muse reached in temp/ux_matrix/score_run_20261029.json P5. THE CONVENTION FORK IS NOT CLOSED BY THIS FILE and is an owner decision: temp/ux_matrix/evidence_current.json still carries {0,1,2} while every honest per-criterion grid filed since 2026-11-15 carries {0,0,0}, and the same file's fallback echo is what produced 89."
+    },
+    "headline_verdict": "AC-1 IS NOT CLAIMED MET BY THIS FILE. Both conventions are printed and neither is presented as THE number: **91.43 under the re-derived {0,0,0} severity carry / 83.43 under the store's own {0,1,2} carry**. Since `run.py` applies `severity_issues` GLOBALLY (run.py:74-84) and the store's global block is unchanged, the instrument's output over this file is convention-dependent, and a convention-dependent number cannot settle a SEALED criterion. AC-1 is recorded as UNDECIDED pending owner fork F1. The reason this line exists: an earlier draft of this file said 'MET under the 0/0/0 convention' while leaving `temp/ux_matrix/evidence_current.json` carrying the opposite block — Muse (consultation_cumulative_20261118.md Q2) named that selectively reporting rather than neutrality, and the charge is correct: adopting a convention in the derived file while leaving it contradicted in the source of truth is not a neutral act.",
+    "arithmetic": "mapped cells SC-D1.error_resistance 5, SC-D1.visual_feedback 5, SC-D1.reliability 4, SC-D2.reliability 4, SC-D2.visual_feedback 4, SC-J2.error_resistance 5, SC-J2.visual_feedback 5 -> sum 32/35, mean 4.571428, x20 = 91.43 raw. Gate caps: zero_click_preview_success_rate 1.0 >= 0.95 (no cap), data_state_safety true (no cap), core_flow_accessibility true (no cap) -> 91.43. Severity 0/0/0 -> 91.43 penalized; severity {0,1,2} -> 83.43 penalized (run.py adds the SAME block to every criterion, run.py:74-84). Baseline over the SAME grid with SC-J2.visual_feedback at its carried 4 is 31/35 -> 88.57 (0/0/0) or 80.57 ({0,1,2}), so the measured delta of this addendum is +2.86 on ONE cell under either convention.",
+    "gate_fields_provenance": "carried verbatim from the 2026-11-05T09:09:06Z measured run of scripts/measure_zero_click.js over 10 representative sheets (rate 1.000), as recorded in temp/ux_matrix/evidence_current.json's evidence_summary. Unchanged by this addendum, which touches no print path.",
+    "certificates_re_run_this_session": {
+      "test/browser_e2e/ai_network_retry.spec.js + ai_network_retry_after.spec.js": "7 passing, 0 failing, exit 0 — the direct evidence for the lifted cell.",
+      "test/browser_e2e/byok_border_roundtrip.spec.js": "7 passing, 0 failing, exit 0 (the track's spec.md names this surface's cert family; it grew past the '6 E2E' figure).",
+      "test/browser_e2e/byok_arrange_roundtrip.spec.js": "7 passing, 0 failing, exit 0 (AC-2 names 6 cases; the file now carries 7 — the extra case is AC-V1's before/preview/after frame capture, and the count is reported as measured, not as claimed).",
+      "test/unit/ai_layout_schema.test.js": "144 passing, 0 failing (AC-2 names 142 cases; the suite grew by two, both green).",
+      "test/unit/ai_arrange.test.js + injected_scope_collision + dead_exports + mutation_class_guard": "94 passing, 0 failing.",
+      "full suite": "node scripts/smoke_low_risk.js && mocha --recursive test/unit test/e2e test/manifest.test.js -> 2484 passing, 0 failing, exit 0."
+    }
+  },
+  "scenario_scores": {
+    "SC-D1": {
+      "reliability": 4,
+      "time_efficiency": 4,
+      "visual_feedback": 5,
+      "cognitive_load": 3,
+      "accessibility": 4,
+      "click_interaction_count": 4,
+      "error_resistance": 5
+    },
+    "SC-D2": {
+      "reliability": 4,
+      "time_efficiency": 4,
+      "visual_feedback": 4,
+      "cognitive_load": 4,
+      "accessibility": 3,
+      "click_interaction_count": 4,
+      "error_resistance": 4
+    },
+    "SC-J2": {
+      "reliability": 4,
+      "time_efficiency": 4,
+      "visual_feedback": 5,
+      "cognitive_load": 3,
+      "accessibility": 3,
+      "click_interaction_count": 3,
+      "error_resistance": 5
+    }
+  },
+  "cell_rationale": {
+    "SC-D1": "All seven dimensions carried verbatim from temp/ux_matrix/evidence_complete.json. Nothing in the post-grid delta (the 429 retry-arm fix) lands on the one-click layout scenario.",
+    "SC-D2": "All seven dimensions carried VERBATIM — no cell lifted. See _meta.cells_deliberately_not_lifted.SC-D2.visual_feedback for the lift this session proposed and falsified with `git merge-base`.",
+    "SC-J2": "visual_feedback lifted 4 -> 5 — the only lifted cell in this file; see _meta.cell_changes.SC-J2.visual_feedback for the grid-era code, the fixing commit, and the seven browser cases. All six other dimensions carried verbatim."
+  },
+  "gate_results": {
+    "zero_click_preview_success_rate": 1.0,
+    "data_state_safety": true,
+    "core_flow_accessibility": true
+  },
+  "severity_issues": {
+    "critical": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "expected_ai_arrange_rating": 91.43,
+  "expected_arithmetic": "cells 5,5,4,4,4,5,5 -> sum 32/35, mean 4.571428, x20 = 91.43 raw; gates all pass (no cap); severity 0/0/0 -> 91.43 penalized. The acceptance receipt is the run.py score command's own output over THIS file, not this expected field."
+}

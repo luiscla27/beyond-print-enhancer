@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (2026-11-18, `test/e2e/extraction.test.js` — the suite's last red, and it was a harness roster, not a regression)
+- **The one failing case was three months old and was NOT caused by the Candidate A extraction it
+  looked like.** `npx mocha test/e2e/extraction.test.js` fails deterministically (3/3) with
+  `[DDB Print] js/boot.js did not load — startup sequence skipped`, and it fails identically in a
+  **clean worktree at `8bf55cb`**, which is what falsified the working hypothesis that
+  `refactor_main_js_monolith_20261117` had broken it. The real cause: the harness evals its own
+  module list (`const moduleSources = [...]`), and that list drifted from the product roster in
+  `js/background.js:204` by TWO extractions — `js/boot.js` (`refactor_surface_20261101` Phase 1) and
+  `js/shape_orchestration.js` (`refactor_main_js_monolith_20261117` Candidate A). `js/main.js:2864`
+  refuses to start without `window.Boot`, so the whole startup/extraction sequence was skipped and
+  the case timed out in its clone-poll. Adding `boot.js` ALONE swaps the failure for the next one —
+  `bootStep("injectClonesIntoSpellsView")` drives `window.createDraggableContainer`, which lives in
+  `shape_orchestration.js` — so both are required (MEASURED, three runs: 0 passing/1 failing before,
+  still failing with boot.js alone, **1 passing** with both). Full suite after the change:
+  **2484 passing / 0 failing**, exit 0 (was 2483/1); `npm run lint` clean. No product byte was
+  touched — the only edit is the harness's module list plus the header that names both missing
+  modules and the cost of each half-repair. Filed alongside
+  `conductor/tracks/ai_arrange_improvement_20261103/phase0_addendum_premise_measured_20261118.md`.
+
 ### Fixed (2026-11-17, red-closure sweep — the unit suite's last 28 reds, each name-diffed against base `8bf55cb`)
 - **22 of the 28 were STALE TEST EXPECTATIONS, not product defects, and each was traced to the
   commit that moved the thing it asserted.** `Border Asset Extension` (12 cases),
