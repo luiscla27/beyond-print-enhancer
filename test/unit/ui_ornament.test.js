@@ -16,14 +16,19 @@ const theme = require("../../js/ui_theme.js");
 const CSS = theme.css;
 const ORN = theme.ornament;
 
-/** The ornament layer only — everything between its banner and the print block
- *  that follows it, so the quiet/plain negative assertions cannot be satisfied
- *  or broken by unrelated rules elsewhere in the sheet. */
+/** The ornament layer only — from its banner to the next unrelated block (the
+ *  HIGH CONTRAST MODE banner that BEYOND-11 appended after it), so the
+ *  quiet/plain negative assertions cannot be satisfied or broken by unrelated
+ *  rules elsewhere in the sheet. The print-reinforcement block that used to
+ *  close the region now sits after the whole HC block, so the HC banner is the
+ *  region's real end: the HC rules legitimately restyle quiet/plain surfaces
+ *  (body.hc-mode .be-context-menu and friends) and must not count as ornament. */
 function ornamentRegion() {
   const start = CSS.indexOf("ORNAMENT LAYER");
   assert.ok(start > -1, "ornament layer banner present");
-  const end = CSS.indexOf("Print reinforcement", start);
-  assert.ok(end > start, "print reinforcement follows the ornament layer");
+  const hc = CSS.indexOf("HIGH CONTRAST MODE", start);
+  const end = hc > start ? hc : CSS.indexOf("Print reinforcement", start);
+  assert.ok(end > start, "a non-ornament block follows the ornament layer");
   return CSS.slice(start, end);
 }
 
