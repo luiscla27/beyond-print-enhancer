@@ -1,5 +1,12 @@
 # Spec — ai_arrange_improvement_20261103
 
+> **Premise pointer (2026-11-18)** — the Goal's "from **78**" and the Scope's preview/override
+> framing are measured stale and are corrected in
+> [`phase0_addendum_premise_measured_20261118.md`](./phase0_addendum_premise_measured_20261118.md)
+> (+ `evidence_ai_arrange_rescore_20261118.json`). 78 is the 2026-10-29 OVERALL synthetic proxy, not
+> this criterion; the cell-level starting point is 88.57 and Cluster A ships since `1059ad3`
+> (2026-09-21) / `55d4dc0` (2026-09-30). The four AC texts below are SEALED and are NOT reworded.
+
 **Track ID**: `ai_arrange_improvement_20261103` · **Created**: 2026-11-03 · **Owner**: agent session (to be assigned)
 
 ## Goal

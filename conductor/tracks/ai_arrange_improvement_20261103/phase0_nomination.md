@@ -1,5 +1,18 @@
 # Phase 0 Nomination — ai_arrange_improvement_20261103
 
+> **CORRECTION BANNER (2026-11-18)** - this file's `Starting point (stated explicitly)` and the
+> rationale sentence `A directly targets usefulness - the user cannot see or approve the AI's
+> proposed arrangement before it is applied` are **measured FALSE** and are superseded by
+> `phase0_addendum_premise_measured_20261118.md`. The OSD record itself (candidates, matrix,
+> counterfactual ledger, recall conditions) is untouched and still compliant. In short:
+> `evidence_current.json` carries ai_arrange **89**, not 78 (78 was the 2026-10-29 OVERALL
+> proxy), and the preview-before-apply Cluster A nominates shipped in `1059ad3` (2026-09-21)
+> for moves/hides and on the border branch at `55d4dc0` (2026-09-30) for borders - i.e. BEFORE
+> this track was created and before the 2026-10-26/27 grid that priced it. The cell-level
+> starting point is **88.57**, the AC-1 gap is **1.43**, and the one honest delta this addendum
+> can defend is `SC-J2.visual_feedback` (the 429 retry confirmation, fixed in `e9b5410`
+> 2026-11-08). Read the addendum before acting on anything below.
+
 **Track ID**: `ai_arrange_improvement_20261103` · **Date**: 2026-11-17 · **Phase**: 0 (Nomination)
 
 ## Decision

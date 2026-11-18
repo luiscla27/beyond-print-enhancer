@@ -4,12 +4,19 @@
 
 ## Phase Checklist
 
-- [ ] **Phase 0** — Nomination (OSD)
-  - [ ] Run `subspace-deliberation` skill to nominate Phase 1 cluster
-  - [ ] Record decision in `phase0_nomination.md`
-  - [ ] Update `metadata.json` phase0.status = "complete"
+- [x] **Phase 0** — Nomination (OSD) — **COMPLETE, then CORRECTED 2026-11-18**
+  - [x] Run `subspace-deliberation` skill to nominate Phase 1 cluster
+  - [x] Record decision in `phase0_nomination.md`
+  - [x] Update `metadata.json` phase0.status = "complete"
+  - [x] *(added by the correction)* `phase0_addendum_premise_measured_20261118.md` + `evidence_ai_arrange_rescore_20261118.json`, `phase0_nomination.md` carries its correction banner, `deliberation/evaluation_matrix.md` carries a dated amendment (hash-pinned, guard reports `COMPLIANT BY AMENDMENT`)
 
-- [ ] **Phase 1** — Improvement Implementation
+- [ ] **Phase 1** — Improvement Implementation — **NOT RUN: nothing to implement.**
+  The nominated cluster (preview/override before apply) is already in the product —
+  `showPreviewDialog`/`createGhostLayer` at `1059ad3` (2026-09-21), `renderBorderGhost` at
+  `55d4dc0` (2026-09-30, an ancestor of the grid-era `ab340d8`). Dispatching a builder here would
+  re-ship shipped code; that is what `HALT_premise_stale_20261117.md` stopped. Blocked on owner
+  decisions D1-D3 (the two owner forks in §3 of the addendum; and B/C/D have no mapped cell to move,
+  so promoting one is a matrix change, not a track phase).
   - [ ] Implement nominated cluster (extend window.AIArrange or new companion module)
   - [ ] Update `js/background.js` injection order if new module
   - [ ] Mirror in `test/unit/encapsulation_debt/debt_harness.js`
