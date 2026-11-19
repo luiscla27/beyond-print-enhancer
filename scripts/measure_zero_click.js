@@ -735,11 +735,22 @@ async function measureStructure(ctx, rasterPage, sheetId) {
  * The run.py-compatible shapes. Criterion ratings are carried over UNCHANGED from
  * `temp/ux_matrix/evidence_current.json` — this artifact measures the GATE, and silently restating
  * criterion ratings would credit work this track did not do.
+ *
+ * Severity is DERIVED FROM THE STORE, never hardcoded. The {critical:0, major:1, minor:2} default
+ * this line used to carry was the stale −8 block the 2026-11-15 re-derivation
+ * (conductor/archive/accessibility_rescore_20261112/phase4b_severity_rederivation.md) falsified —
+ * its 1 major was three findings all closed by archived tracks, its 2 minors were named nowhere —
+ * and the owner retired it from the store on 2026-11-19 (evidence_current.json
+ * severity_block_ruling_20261119). A hardcoded fallback here would silently RE-INTRODUCE the retired
+ * block into the next measurement artifact the moment the store file is moved or unreadable, which
+ * is exactly how the carry survived five weeks past its class-by-class refutation. If the store is
+ * unreadable the honest behavior is to FAIL (this artifact's own ratings guard does the same), not
+ * to default.
  */
 function buildGateEvidence(detailed) {
   const currentPath = path.join(EVIDENCE_DIR, "evidence_current.json");
   let ratings = null;
-  let severity = { critical: 0, major: 1, minor: 2 };
+  let severity = null;
   if (fs.existsSync(currentPath)) {
     const current = JSON.parse(fs.readFileSync(currentPath, "utf8"));
     ratings = current.criterion_ratings || null;
@@ -749,6 +760,15 @@ function buildGateEvidence(detailed) {
     throw new Error(
       "temp/ux_matrix/evidence_current.json is missing its criterion_ratings — this artifact " +
       "deliberately does not invent them. Restore that file (or pass a ratings source) first.",
+    );
+  }
+  if (!severity) {
+    throw new Error(
+      "temp/ux_matrix/evidence_current.json is missing its severity_issues — severity is DERIVED " +
+      "from the store, not defaulted (the {0,1,2} hardcode this guard replaced was the stale −8 " +
+      "carry falsified by conductor/archive/accessibility_rescore_20261112/" +
+      "phase4b_severity_rederivation.md; owner ruling 2026-11-19 retired it). Restore that file " +
+      "first.",
     );
   }
   const inv = detailed.defect_inventory;

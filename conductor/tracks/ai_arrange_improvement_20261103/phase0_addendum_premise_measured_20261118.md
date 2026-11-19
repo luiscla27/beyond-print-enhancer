@@ -86,6 +86,22 @@ grid) and `SC-D2.reliability`.
   The file now prints both numbers and claims neither. Until the store is made internally
   consistent, **no met-claim on any criterion in this matrix is admissible**, because every
   criterion's verdict depends on which block the reader happens to apply.
+  **RULED 2026-11-19 — the owner adopted `{0,0,0}`, closing this fork.** The ruling landed in one
+  commit, in three parts: (a) `temp/ux_matrix/evidence_current.json` now carries
+  `severity_issues {0,0,0}` plus a `severity_block_ruling_20261119` block citing the phase4b proof
+  and naming what the retired `{0,1,2}` carry was (its 1 major = three findings all closed by
+  archived tracks; its 2 minors named nowhere — a finding with no record cannot honestly be carried
+  either); (b) `scripts/measure_zero_click.js`'s hardcoded `{0,1,2}` default (the copy-forward
+  mechanism that had kept the stale block alive past its refutation) was replaced with a
+  store-derived read that FAILS LOUDLY if the store is unreadable, so the retired convention cannot
+  silently return in a future measurement artifact; (c) this addendum, the rescore grid's `_meta`,
+  `metadata.json`, `plan.md` and the registry row are amended — not rewritten — to close the fork.
+  The store-internal inconsistency F1 named is gone; a met-claim is no longer blocked on
+  convention. What F1's closure does NOT do: it does not touch F3 (the blind scorer spread
+  85.71–94.29 crosses the threshold by itself, so no cell-level argument settles AC-1 on this grid),
+  F2 (what the number is evidence for), or D2 (clusters B/C/D have no mapped cell). AC-1 remains
+  **not claimed met**; the close-out verdict prepared in `consultation_disposition_20261118.md` Q3
+  stands, awaiting the owner's F2/F3 word.
 - **F3 — the instrument's own scorer spread (measured, 2026-11-18).** The independent re-score
   Muse's Q1 demanded (`consultation_disposition_20261118.md`) produced, on IDENTICAL grid-era input,
   **85.71** (deepseek pass A) and **91.43** (openrouter pass A) — a 5.7-point spread on a threshold

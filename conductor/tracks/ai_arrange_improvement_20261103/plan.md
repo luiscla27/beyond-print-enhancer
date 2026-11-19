@@ -16,7 +16,11 @@
   `55d4dc0` (2026-09-30, an ancestor of the grid-era `ab340d8`). Dispatching a builder here would
   re-ship shipped code; that is what `HALT_premise_stale_20261117.md` stopped. Blocked on owner
   decisions D1-D3 (the two owner forks in §3 of the addendum; and B/C/D have no mapped cell to move,
-  so promoting one is a matrix change, not a track phase).
+  so promoting one is a matrix change, not a track phase). **F1/severity fork CLOSED by the owner
+  2026-11-19 (adopt {0,0,0}) — the store now carries it, and measure_zero_click.js's stale hardcode
+  was repaired in the same commit.** What still blocks close-out: F2 (what the number is evidence
+  for) and F3 (the instrument's scorer spread) — both owner forks; the prepared verdict
+  (unmet-but-maximal, the sidebar 83.33 precedent) is filed in `consultation_disposition_20261118.md` Q3.
   - [ ] Implement nominated cluster (extend window.AIArrange or new companion module)
   - [ ] Update `js/background.js` injection order if new module
   - [ ] Mirror in `test/unit/encapsulation_debt/debt_harness.js`
