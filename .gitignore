@@ -259,3 +259,7 @@ __pycache__/
 # <<< modelstack vendor overlay (generated) <<<
 /conductor/tracks/ux_feature_fleet_20261029/fleet/runtime
 /conductor/tracks/ux_feature_fleet_20261029/fleet/logs
+
+# The orchestrator instrument terms its own track tree "UNVERSIONED working state"
+# (vendor/tools/orchestrator/__init__.py:144): event JSONL, ledger, state lock, handoffs.
+/conductor/tracks/*/orchestrator/
