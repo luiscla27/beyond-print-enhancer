@@ -5,15 +5,6 @@
 
 ## Active
 
-### closeout_sweep_20261119 — Close-out sweep: ai_arrange closure package, accessibility + beyond11 archive hygiene, 11 triage cards
-
-- **Created**: 2026-11-19
-- **Status**: [ ] in-progress — the sweep the operator ordered on 2026-11-19 ("Proceed with the close-out sweep … use the ceo-mission skill to delegate the work"). Executed as a ceo-mission supervision chain: this session orchestrates and does not code; each phase runs as a spawned phase session, monitored from its events JSONL. **BOOT is complete and carries one capability RED** (`temp/mission/closeout_sweep_20261119/BOOT.md`): the framework-owned instrument's production launch path (`CREATE_NEW_PROCESS_GROUP | DETACHED_PROCESS`, `vendor/tools/orchestrator/__init__.py:397-409`, pinned to a 2026-11-05 measurement) is dead on this box's 2026-11-18 `reasonix.exe` — MEASURED 4 ways: two instrument spawns (pid 48336, pid 32180) and an exact reproduction all died before their first turn with 0 bytes of telemetry, while the SAME argv run foreground completes `run_done ok:true`. The mission therefore runs through the instrument's own designed `process_launcher` injection seam (probe 9b: 1159 events, `run_done ok`, 310,507 input tokens, 123.7 s — a full live turn) with `keeper.py` (harness, gitignored `temp/`) as the process that outlives individual tool calls. The detached-launch defect is filed upstream, NOT patched here (`vendor/` is framework-owned).
-- **Owner**: operator (sweep ordered 2026-11-19); orchestration session `2026-11-19`
-- **Analysis**: `temp/issues/INDEX.md` (the guard-generated debt index) + `conductor/tracks.md`
-- **Track folder**: `conductor/tracks/closeout_sweep_20261119/` (metadata.json, spec.md, plan.md)
-- **Target**: every triage card carries a classification and a named closing condition; `accessibility_improvement_20261103` + `beyond11_high_contrast_a11y` archived (or a written keep-live exception); `ai_arrange_improvement_20261103` carries a closure PACKAGE whose verdict is unmet-but-maximal with AC-1 explicitly NOT claimed met (its F2/F3 owner forks were not ruled, so no seal is taken); guard exit 0, local commits only.
-
 ### beyond11_high_contrast_a11y — SC-H3: high-contrast accessibility mode (BEYOND-11)
 
 - **Created**: 2026-11-01
@@ -166,9 +157,23 @@
 - **Execution protocol**: external Reasonix Manager → external Builders per per-AC unit; inherits orchestrator deliberation B; worktree isolated off master_nov04.
 - **Integration**: merged into `master_nov04` as `125d0b6` on 2026-11-08 (Phase 5.2, batched). Local commit only — nothing pushed. Phases 5.4-5.6 closed 2026-11-10: ACs re-measured on the integrated tree `3d232ec`, the worktree removed after a lossless harvest, and this track archived.
 
-### orchestrator_backlog_sweep_20261101 — ...
+### orchestrator_backlog_sweep_20261101 — Sequential external-session execution of the YouTrack (BEYOND) backlog
 
-### ux_feature_fleet_20261029 — ...
+- **Created**: 2026-11-01
+- **Status**: [ ] in-progress — a fleet DECK, not a work track. Registered properly on 2026-11-19 by `closeout_sweep_20261119` Phase 1: the row was a literal `— ...` placeholder with no status, no owner and no closing condition, which is what the debt index reported as `unregistered … (no closing condition)` for 17 days.
+- **Type**: deck (no `plan.md`, no `spec.md` — its `README.md` declares the deck's contents as `TRACE.md` (running ledger), `prompts/` (per-card task text), `handoffs/` (budget handoffs), `reports/` (session reports). Nothing in the folder could be ticked, so no completion is claimed.)
+- **Owner**: operator (the deck is operator-spawned; one external `reasonix run` session per card, sequential by mandate)
+- **Track folder**: `conductor/tracks/orchestrator_backlog_sweep_20261101/` (README.md, TRACE.md, prompts/, reports/, handoffs/ if produced, logs/, steer/, runtime/, scripts/)
+- **Closes on**: every BEYOND card the deck was built to burn down is closed in YouTrack, OR the deck is retired — receipt = the terminal entry in `TRACE.md` saying so (all deck phases landed, or a dated `RETIRED` line naming why the remainder was dropped). Recorded here because a deck that ends without saying it ended is indistinguishable from a deck nobody is running.
+
+### ux_feature_fleet_20261029 — UX feature fleet deck (2026-10-29)
+
+- **Created**: 2026-10-29
+- **Status**: [ ] in-progress — registered properly on 2026-11-19 by `closeout_sweep_20261119` Phase 1; the row was a literal `— ...` placeholder with no status, no owner and no closing condition (debt index: `unregistered, no unticked box … (no closing condition)`, 20 days).
+- **Type**: fleet deck — `units.json` (the unit roster) + `FINAL_CHECKPOINT.md` (a checkpoint, NOT a close-out verdict) + `fleet/`. No `plan.md`, no `spec.md`, no `metadata.json` phases, so there are no plan boxes to tick and no AC to seal.
+- **Owner**: operator (fleet decks are operator-spawned; units were dispatched as external sessions)
+- **Track folder**: `conductor/tracks/ux_feature_fleet_20261029/` (units.json, FINAL_CHECKPOINT.md, fleet/)
+- **Closes on**: every unit in `units.json` carries a terminal disposition AND `FINAL_CHECKPOINT.md` records the fleet's close, OR the deck is retired with a dated entry naming what was dropped — receipt = `units.json` with zero non-terminal units plus the checkpoint/retirement entry. Until then this deck is live, and this row is the statement of that.
 
 ### zero_click_preview_improvement_20261103 — Zero-click preview gate improvement: raise preview success rate from 94% to 95%+ (UX scoring matrix)
 
