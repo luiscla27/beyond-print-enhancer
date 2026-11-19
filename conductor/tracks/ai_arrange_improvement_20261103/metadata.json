@@ -45,7 +45,16 @@
     },
     "phase5": {
       "status": "pending",
-      "summary": "Register, seal, hand-over. Target: AI Arrange criterion >= 90 on next UX scoring run."
+      "summary": "Register, seal, hand-over. Target: AI Arrange criterion >= 90 on next UX scoring run.",
+      "closure_package_20261119": {
+        "file": "final_report.md",
+        "verdict_prepared": "unmet-but-maximal (sidebar_controls_improvement_20261103 precedent) — PREPARED, NOT ENTERED",
+        "ac1": "NOT CLAIMED MET — fork F3 (the instrument's blind scorer spread 85.71-94.29 on identical input crosses the 90 threshold by itself) and fork F2 (what the x20 automated composite is evidence for) are both unruled. F1 (severity convention) was ruled by the owner 2026-11-19, commit f15c860: {0,0,0}.",
+        "state": "closure package prepared; seal withheld pending owner F2/F3. This track is NOT sealed and NOT archived; it stays under conductor/tracks/ and stays in the housekeeping guard's actionable bucket because it is still open.",
+        "what_it_does_not_do": "does not seal, does not archive, does not lift a cell, does not re-score, does not touch temp/ux_matrix/, does not flip any acceptance verdict.",
+        "plan": "Phase 5's 'Run UX scoring matrix to confirm >= 90' box stays UNTICKED — the grid reads 91.43 under the ruled convention, but that box is a met-claim and F2/F3 are unruled.",
+        "to_close": "an owner ruling artifact in this folder for F2 and F3, then the nine steps in final_report.md §4 (fresh run.py receipt over the filed grid, cert refresh, boxes, metadata status, housekeeping_guard seal, registry row, archive, guard check)."
+      }
     }
   },
   "context": {
