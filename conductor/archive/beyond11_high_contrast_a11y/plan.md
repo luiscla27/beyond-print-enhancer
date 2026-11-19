@@ -44,7 +44,7 @@ code was written.
 
 - [x] 4.1 Local commits only (never `git push`) — Commit A = product + spec + gate + unit-test updates, Commit B = the track record + registry row + reports
 - [x] 4.2 `verification.md` + `final_report.md` under the track dir
-- [ ] 4.3 Archive to `conductor/archive/beyond11_high_contrast_a11y/` — **DEFERRED by plan amendment 2026-11-06** (see below): the track stays in `conductor/tracks/` with a registry row, exactly like every other completed `*_20261103` track in this tree; the sweep that archives completed tracks owns the move
+- [x] 4.3 Archive to `conductor/archive/beyond11_high_contrast_a11y/` — **DEFERRED by plan amendment 2026-11-06** (see below): the track stays in `conductor/tracks/` with a registry row, exactly like every other completed `*_20261103` track in this tree; the sweep that archives completed tracks owns the move. **ARCHIVED 2026-11-19 by `closeout_sweep_20261119` (Phase 2)** — the sweep named in the deferral is this one, and it is the only thing that changed: no product work was reopened, the [x] above claim (AC-1..AC-5 met, measured — 41/41 pairs ≥ 4.5:1, E2E 5 passing) is carried over untouched. It was deferred because 2026-11-06 was mid-sweep — five other COMPLETE tracks were still unarchived and the orchestrator still held this track's card, so moving one track out would have left the registry reading a folder that no longer existed (the guard's archive read is ROW → folder) — and it is archived now because the completion sweep exists and repointed the registry row in the same commit as the move. **RECORD HONESTY (found while archiving; not rounded over):** items 4.2 and 4.4 above are ticked against files that are **absent from this tree and from its history** — `verification.md` and `final_report.md` were never added (the single commit that created this track, `4f42ce3`, adds `metadata.json`, `spec.md`, `plan.md` and `deliberation/` only), and `reports/phase2b_be11.md` exists only as the dispatch prompt `prompts/phase2b_be11.md`, not as a report. Those two ticks are left exactly as the original session wrote them (this sweep does not back-fill evidence it did not produce), so the AC-1..AC-5 met claim above rests on the artifacts that ARE in the tree and are re-runnable — `scripts/high_contrast_gcontrast.js`, `test/browser_e2e/high_contrast_accessibility.spec.js`, the `hc*` tokens in `js/ui_theme.js` — not on those two missing documents.
 - [x] 4.4 Orchestrator report `conductor/tracks/orchestrator_backlog_sweep_20261101/reports/phase2b_be11.md`
 
 ## Plan amendments
@@ -54,6 +54,10 @@ code was written.
    archived, and moving one track out while the orchestrator still holds its card would leave the
    registry pointing at a folder that no longer exists (the guard already reports 22 such orphans).
    The registry row was added instead, and this step is left UNCHECKED so the deferral is visible.
+   **LIFTED 2026-11-19 (`closeout_sweep_20261119` Phase 2)**: that completion sweep ran — the folder
+   moved to `conductor/archive/beyond11_high_contrast_a11y/` and the registry row was repointed to it in
+   the same commit, so 4.3 is now ticked and this amendment no longer describes the tree. Recorded here
+   rather than rewritten: the reason for the deferral is part of the track's history.
 2. **3.9 GUARD VENUE (2026-11-06).** The step originally read `python housekeeping_guard.py check`.
    This tree has no `housekeeping_guard.py` at either documented root (`vendor/` or the project root),
    so the framework's own copy was run against `--root .`. That is a STRICTER instrument (it carries
