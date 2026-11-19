@@ -5,6 +5,15 @@
 
 ## Active
 
+### closeout_sweep_20261119 — Close-out sweep: ai_arrange closure package, accessibility + beyond11 archive hygiene, 11 triage cards
+
+- **Created**: 2026-11-19
+- **Status**: [ ] in-progress — the sweep the operator ordered on 2026-11-19 ("Proceed with the close-out sweep … use the ceo-mission skill to delegate the work"). Executed as a ceo-mission supervision chain: this session orchestrates and does not code; each phase runs as a spawned phase session, monitored from its events JSONL. **BOOT is complete and carries one capability RED** (`temp/mission/closeout_sweep_20261119/BOOT.md`): the framework-owned instrument's production launch path (`CREATE_NEW_PROCESS_GROUP | DETACHED_PROCESS`, `vendor/tools/orchestrator/__init__.py:397-409`, pinned to a 2026-11-05 measurement) is dead on this box's 2026-11-18 `reasonix.exe` — MEASURED 4 ways: two instrument spawns (pid 48336, pid 32180) and an exact reproduction all died before their first turn with 0 bytes of telemetry, while the SAME argv run foreground completes `run_done ok:true`. The mission therefore runs through the instrument's own designed `process_launcher` injection seam (probe 9b: 1159 events, `run_done ok`, 310,507 input tokens, 123.7 s — a full live turn) with `keeper.py` (harness, gitignored `temp/`) as the process that outlives individual tool calls. The detached-launch defect is filed upstream, NOT patched here (`vendor/` is framework-owned).
+- **Owner**: operator (sweep ordered 2026-11-19); orchestration session `2026-11-19`
+- **Analysis**: `temp/issues/INDEX.md` (the guard-generated debt index) + `conductor/tracks.md`
+- **Track folder**: `conductor/tracks/closeout_sweep_20261119/` (metadata.json, spec.md, plan.md)
+- **Target**: every triage card carries a classification and a named closing condition; `accessibility_improvement_20261103` + `beyond11_high_contrast_a11y` archived (or a written keep-live exception); `ai_arrange_improvement_20261103` carries a closure PACKAGE whose verdict is unmet-but-maximal with AC-1 explicitly NOT claimed met (its F2/F3 owner forks were not ruled, so no seal is taken); guard exit 0, local commits only.
+
 ### beyond11_high_contrast_a11y — SC-H3: high-contrast accessibility mode (BEYOND-11)
 
 - **Created**: 2026-11-01
