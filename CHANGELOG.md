@@ -7,6 +7,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Conductor (2026-11-21 — codex Astra escalation on `ai_arrange_improvement_20261103` AC-1: filed, not started; the owner's forks stand)
+- **The owner's "ask codex Astra on high how to achieve AC-1" directive ran and is filed.** Instrument:
+  the escalation seat (`gpt-6-astra`, effort `high`, read-only lane — same configuration as the
+  sidebar track's 2026-11-16 consultation). Brief `temp/scratch/astra_ac1_brief.md`, raw stream
+  `temp/scratch/astra_ask.events.jsonl` (thread `01a1fec9-e04a-7ca2-be5b-20898483047a`, 44 events,
+  exit 0; Astra's own `powershell`/`rg` probes failed in the read-only sandbox and it fell back to
+  `cmd /c type`, as the sidebar run also recorded), answer `temp/scratch/astra_ac1_answer.md`.
+  Durable record: `conductor/tracks/ai_arrange_improvement_20261103/deliberation/astra_consultation_20261121.md`
+  (lane receipt + per-finding dispositions, per the Muse-First cumulative-approach protocol).
+- **Astra's three answers.** Q1 (reading): the sealed AC-1 sentence names its own operational test
+  (`run.py score` with updated evidence JSON), so the defensible reading is the **automated composite
+  criterion** — 91.43 establishes the numerical predicate for the filed grid, NOT that independent
+  evaluators would derive that grid (`run.py` does arithmetic over supplied ratings; it does not
+  derive them from receipts). Q2 (sequence): *"a calculation receipt can establish the literal
+  numerical condition now; a met-claim that survives blind re-score needs an instrument change
+  first"* — four commits (A interpretation+measurement protocol; B repair the evidence-to-cell
+  instrument with explicit per-cell assignment rules, label reconciliation, and input checks that
+  reject missing cells/gates/fallback-only inputs; C calibration corpus + blinded independent
+  validation with held-out cases around the 90 boundary; D acceptance receipt + disposition), and
+  *"this sequence makes an honest decision possible; it cannot promise a pass … the rubric must not
+  be adjusted to recover 91.43."* Q3 (F3 fork): **(b) calibrate the instrument's assignment layer**
+  (the arithmetic is already deterministic); no human usability study is required for this composite,
+  but anchors, a calibration corpus, blinded evaluators and held-out boundary cases are.
+- **One record correction adopted, and verified against the source.** Astra corrected the spread's
+  provenance: the 2026-11-18 re-score table is **two providers / three pass columns** — 94.29 is
+  openrouter on the FIXED input (pass B = pass A + the `e9b5410` delta), not a third identical-input
+  blind scorer. The truly identical-input spread is pass A only (deepseek 85.71 vs openrouter 91.43),
+  which still straddles 90, so F3 stands but the ±5.7 noise-floor figure should be re-derived with
+  N≥3 cold scorers before being quoted as the instrument's discriminant bound again. Astra's Commit-B
+  premise about the runner was also verified against source here: `run.py:41-47` silently averages
+  only the PRESENT mapped pairs, `:56,63,69` default absent gate results to passing, `:100-110` is
+  the direct-`criterion_ratings` fallback.
+- **Disposition: filed, NOT started; nothing ruled.** Commits A–D are the owner's options, not a track
+  plan — Commit B touches a governed skill (`vendor/.reasonix/skills/ux-scoring-matrix/`), whose
+  delivery route is the framework's stamp/sync process, not a hand edit. Track state unchanged:
+  **LIVE, unsealed, unarchived; AC-1 NOT CLAIMED MET; F2/F3 remain owner forks (D1 open); the Phase 5
+  box stays UNTICKED.** What the consultation adds: F2's strongest textual reading is now tabled for
+  the owner's ruling (composite, citing the sealed sentence's own instrument), F3's recommended
+  mechanism is named and priced, and the runner's silent-averaging/gate-default behaviours are
+  documented as Commit-B defects. Local commit only; nothing pushed.
+
 ### Conductor (2026-11-19/20, `closeout_sweep_20261119` — the close-out sweep: 13 UNDECLARED items to zero, two tracks archived, one closure package prepared)
 - **The triage bucket is empty.** The guard's `UNDECLARED (no closing condition — the triage bucket)`
   count went **13 → 0**, measured: 6 of the 2026-11-12 accessibility-gap cards (`canvas_capture`,
