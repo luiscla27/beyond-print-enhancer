@@ -148,10 +148,13 @@ post-freeze edit to any scored material.
 
 **The decomposition matters for what happens next.** Three independent arms say this is not a broken
 rubric: anchored vignette scoring is perfect (C), anchored grid assembly is perfect and stable at the
-cut (E), and the instrument is *sensitive* to real evidence change (B — the post-delta fixture moves
-exactly the cells the delta touches, in 3 of 4 scorers). The failure is isolated to one step: **the
-evidence-to-cell assignment layer**, which is precisely the layer the owner ruling's F3 option (b)
-commissioned. It failed on its own terms.
+cut (E), and the instrument is *sensitive* to real evidence change (B). The failure is isolated to one
+step: **the evidence-to-cell assignment layer**, which is precisely the layer the owner ruling's F3
+option (b) commissioned. It failed on its own terms — and Arm B shows the layer is not even surgically
+sensitive: the post-delta fixture is filed as moving **one** cell, while the panel moved **three**
+(`SC-J2.visual_feedback`, `SC-J2.error_resistance`, `SC-D2.visual_feedback`). Added executed-case
+receipts raise adjacent cells too, which is an over-detection mode that a met-claim would have to
+survive and does not.
 
 **Corroboration that this is not panel-specific:** the `or-gpt4o-mini` continuity leg — the model
 family whose 2026-11-18 pass-A run *produced* the 91.43 figure — re-reads the same fixture at
@@ -169,7 +172,8 @@ scorers also refused, which identifies the reliability anchor's evidence bar as 
   agreement on 22 constructed packets, including 7/7 refusals and the 4-vs-3 grid-era discriminator.
 - The grid-assembly and boundary-classification step is stable: zero spread across four cold scorers
   on three packets straddling the 90 cut.
-- The instrument is evidence-sensitive: a real product delta moves the cells it should and only those.
+- The instrument is evidence-sensitive but **not surgically so**: a real product delta moves the cells
+  it should, and also two adjacent cells it was not filed against (Arm B over-detection).
 - The 2026-11-18 91.43 figure is **not** reproducible on re-ask — not even by the channel that
   produced it (88.57). It should be treated as one draw, not a measurement.
 

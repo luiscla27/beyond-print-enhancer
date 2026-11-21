@@ -124,16 +124,24 @@ Fixture B adds only the `e9b5410` delta (429 marked retryable; `readRetryAfter` 
 | SC-J2.error_resistance | 4→**5** | 4→4 | 4→**5** | 4→**5** |
 | SC-J2.visual_feedback | 4→**5** | 4→4 | 3→**5** | 4→**5** |
 
-- **The delta is detected where it was designed to land.** 3 of 4 scorers move the two SC-J2 cells up,
-  and the movement is *specific* — the SC-D1 cells that the delta does not touch do not move. This is
-  the one place the instrument behaves as designed: it is **sensitive to real evidence change**.
+- **The delta is detected, and it is detected MORE BROADLY than the delta's own filing.** 3 of 4 scorers
+  move both SC-J2 cells up by at least a point. But the honest reading includes the spillover: the
+  fixture-B delta (the seven Chromium receipts + 429-retryable/`readRetryAfter` fix) is filed as
+  changing **one** cell (`SC-J2.visual_feedback`), and the panel ALSO moved
+  **`SC-D2.visual_feedback`** 4→5 (mistral, llama) and **`SC-J2.error_resistance`** 4→5 (gemini,
+  mistral, llama). So **2 of the 3 moved cells are not the cell the delta was filed for** — the
+  instrument is sensitive to real evidence, but not surgically so: added executed-case receipts raise
+  adjacent cells even where the underlying behaviour did not change. All four SC-D1 cells are unmoved
+  by every scorer, which bounds the spillover.
 - **Composites (post-delta):** mistral **94.29**, llama **88.57**; gemini and minimax remain
   incomplete (2 refusals each). Post-delta spread on complete legs: **5.72**.
 - **Kendall τ-b on SC-J2.visual_feedback (paired A→B, n=4): −0.25** (0 concordant, 1 discordant, 3
   tied pairs). With n=4 and 3 of 4 pairs tied this statistic is uninformative — reported for
   completeness, **not** used as evidence either way.
 - **Reading:** sensitivity is not the problem. *Calibration level* is: the same panel that detects the
-  delta still lands 8.6–11.4 points below the filed value on the grid-era input (Arm A).
+  delta still lands 8.6–11.4 points below the filed value on the grid-era input (Arm A) — and the
+  over-detection above is a second, independent reason not to read the instrument as a precise
+  measurement.
 
 ---
 
