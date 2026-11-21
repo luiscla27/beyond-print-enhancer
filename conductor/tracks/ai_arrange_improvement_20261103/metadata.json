@@ -2,7 +2,7 @@
   "track_id": "ai_arrange_improvement_20261103",
   "created": "2026-11-03",
   "status": "draft",
-  "title": "AI Arrange improvement \u2014 raise criterion from 78 to 90+ (UX scoring matrix)",
+  "title": "AI Arrange improvement — raise criterion from 78 to 90+ (UX scoring matrix)",
   "owner": "agent session (to be assigned)",
   "deliberation": "required",
   "deliberation_reason": "New track created per UX scoring matrix gap analysis; multiple defensible approaches exist (user preview/override, undo granularity, AI decision explanation, confidence scoring). Must run OSD before committing to a cluster.",
@@ -10,14 +10,14 @@
   "phases": {
     "phase0": {
       "status": "complete-with-correction",
-      "summary": "Nominated Cluster A (User preview/override) as Phase 1 cluster via OSD. B (undo granularity) deferred on leverage grounds (addresses control not usefulness, 3.2/5 vs 4.0/5). C (AI decision explanation) and D (confidence scoring) deferred \u2014 both address transparency, not the primary usefulness gap. All three have stated defer conditions in phase0_nomination.md.",
+      "summary": "Nominated Cluster A (User preview/override) as Phase 1 cluster via OSD. B (undo granularity) deferred on leverage grounds (addresses control not usefulness, 3.2/5 vs 4.0/5). C (AI decision explanation) and D (confidence scoring) deferred — both address transparency, not the primary usefulness gap. All three have stated defer conditions in phase0_nomination.md.",
       "addendum": {
         "file": "phase0_addendum_premise_measured_20261118.md",
         "date": "2026-11-18",
         "what_it_corrects": "The nomination's STARTING POINT (78) and its core rationale sentence ('the user cannot see or approve the AI's proposed arrangement before it is applied'). Both are measured false on this tree; phase0_nomination.md now carries a correction banner pointing here. The OSD candidate set, evaluation matrix, counterfactual ledger and recall conditions are untouched.",
         "measured_starting_point": "88.57 raw on the unchanged cell grid (31/35 cells x20); 80.57 under evidence_current.json's stale {0,1,2} severity carry; the file's hand-written 89 is that raw rounded with the severity block never applied. 78 was the 2026-10-29 OVERALL proxy (temp/ux_matrix/score_run_20261029.json synthetic_proxy.current), not the ai_arrange criterion.",
         "cluster_a_disposition": "ALREADY IMPLEMENTED - no Phase 1 build owed. showPreviewDialog + createGhostLayer shipped in 1059ad3 (2026-09-21); renderBorderGhost shipped on the border branch at 55d4dc0 (2026-09-30) and is an ancestor of the grid-era ab340d8. Certificates re-run green 2026-11-18: byok_arrange_roundtrip 7/7, byok_border_roundtrip 7/7, ai_layout_schema 144/144, ai_arrange + 3 guards 94/94.",
-        "honest_grid_evidence": "evidence_ai_arrange_rescore_20261118.json \u2014 one cell lifted (SC-J2.visual_feedback 4->5, the 429 retry confirmation fixed and proven in e9b5410, 2026-11-08), receipts ai_network_retry + ai_network_retry_after 7/7 in real Chromium. run.py prints ai_arrange 91.43 under {0,0,0} and 83.43 under the stale {0,1,2} carry.",
+        "honest_grid_evidence": "evidence_ai_arrange_rescore_20261118.json — one cell lifted (SC-J2.visual_feedback 4->5, the 429 retry confirmation fixed and proven in e9b5410, 2026-11-08), receipts ai_network_retry + ai_network_retry_after 7/7 in real Chromium. run.py prints ai_arrange 91.43 under {0,0,0} and 83.43 under the stale {0,1,2} carry.",
         "owner_forks_not_closed": [
           "F1 severity convention (RULED 2026-11-19, CLOSED: owner adopted {0,0,0} — the convention phase4b_severity_rederivation.md re-derived on 2026-11-15 and every honest grid since carried). The store's global block in temp/ux_matrix/evidence_current.json was replaced with {0,0,0} plus a severity_block_ruling_20261119 provenance block; scripts/measure_zero_click.js's hardcoded {0,1,2} default (the copy-forward mechanism that kept the stale block alive) was replaced with a store-derived read that fails loudly if the store is unreadable. A met-claim is no longer blocked on convention. The addendum's both-conventions text and this fork's BLOCKING status (raised 2026-11-18 after consultation_disposition_20261118.md Q2) stand as the record of the closed fork. AC-1 remains NOT CLAIMED MET on the surviving forks F3 (blind scorer spread 85.71-94.29 crosses the threshold) and F2 (what the x20 number is evidence for) — both still owner forks.",
           "F2 what the number is evidence for: score_run_20261029.json records Muse's category-error finding accepted in full (x20 automated derivation is not a usability study). If AC-1 means 'the grid clears 90' it is met per F1; if it means '>= 90-good for humans' it closes unmet-but-maximal, the sidebar_controls precedent at 83.33.",
@@ -37,7 +37,7 @@
     },
     "phase3": {
       "status": "pending",
-      "summary": "Guard-discipline continuity: injected-scope collision, dead-exports, scripts hygiene, full suite, lint, smoke \u2014 all green. Add AI Arrange regression test(s) for the new capability."
+      "summary": "Guard-discipline continuity: injected-scope collision, dead-exports, scripts hygiene, full suite, lint, smoke — all green. Add AI Arrange regression test(s) for the new capability."
     },
     "phase4": {
       "status": "pending",
@@ -54,13 +54,26 @@
         "what_it_does_not_do": "does not seal, does not archive, does not lift a cell, does not re-score, does not touch temp/ux_matrix/, does not flip any acceptance verdict.",
         "plan": "Phase 5's 'Run UX scoring matrix to confirm >= 90' box stays UNTICKED — the grid reads 91.43 under the ruled convention, but that box is a met-claim and F2/F3 are unruled.",
         "to_close": "an owner ruling artifact in this folder for F2 and F3, then the nine steps in final_report.md §4 (fresh run.py receipt over the filed grid, cert refresh, boxes, metadata status, housekeeping_guard seal, registry row, archive, guard check)."
+      },
+      "council_delegation_20261121": {
+        "file": "council_delegation_F2_F3_20261121.md",
+        "instruction": "owner: 'Delegate the decisions to the council'",
+        "instrument": "skill/council - 15 rounds (cap reached), closed unresolved: transcript temp/council/, cumulative record temp/council/state.json, divergence ledger temp/council/divergence_ledger.md",
+        "outcome": "UNRESOLVED - no side picked, nothing extended (the loop's own cap rule). F2 and F3 remain UNRULED.",
+        "F2": "no decision, actively contested: consultant rejected every round on the category-error ground; analyst asked every round for the governing acceptance text.",
+        "F3": "no formal unanimity, but 15/15 rounds of the identical convergent finding (an instrument whose spread straddles the cut-score has zero discriminant validity there). Recorded as a finding, NOT written up as a unanimous vote.",
+        "breaker": "woken 4x (rounds 3/6/9/12), cumulative record only; same diagnosis each time - 'admissibility comes before utility'.",
+        "ac1": "NOT CLAIMED MET, unchanged. Disposition remains the owner's (D1, HALT_premise_stale_20261117.md).",
+        "plan_effect": "Phase 5's 'Run UX scoring matrix to confirm >= 90' box STAYS UNTICKED - the delegation produced no decision, so a tick would be a met-claim nothing supports.",
+        "status_unchanged": "track stays LIVE, unsealed, unarchived, in the guard's actionable bucket because it is still open. No cell lifted, nothing re-scored, temp/ux_matrix/ untouched.",
+        "back_to_owner": "2 questions, each with its one closing artifact: (F2) does AC-1 mean the automated composite grid or >=90-good-for-humans? (F3) may the grid carry a verdict at 90 given its own +/-5.7 spread - move the threshold, tighten the instrument, or rewrite AC-1 to acknowledge the uncertainty."
       }
     }
   },
   "context": {
     "ux_matrix_origin": "Codex-Sol consultation 2026-10-29 (gpt-5.6-sol)",
     "current_rating": 78,
-    "current_rating_correction_20261118": "MEASURED FALSE as the ai_arrange criterion. 78 is temp/ux_matrix/score_run_20261029.json's `synthetic_proxy.current` \u2014 the OVERALL 2026-10-29 proxy, not this criterion. temp/ux_matrix/evidence_current.json carries ai_arrange 89, and that 89 is the unchanged cell grid's UN-PENALIZED raw (31/35 cells x20 = 88.57) rounded to a whole number. The honest cell-level starting point is 88.57 (80.57 under the same file's stale {0,1,2} severity carry). See phases.phase0.addendum and evidence_ai_arrange_rescore_20261118.json. Kept above unmodified because spec.md's Goal text is part of the track record.",
+    "current_rating_correction_20261118": "MEASURED FALSE as the ai_arrange criterion. 78 is temp/ux_matrix/score_run_20261029.json's `synthetic_proxy.current` — the OVERALL 2026-10-29 proxy, not this criterion. temp/ux_matrix/evidence_current.json carries ai_arrange 89, and that 89 is the unchanged cell grid's UN-PENALIZED raw (31/35 cells x20 = 88.57) rounded to a whole number. The honest cell-level starting point is 88.57 (80.57 under the same file's stale {0,1,2} severity carry). See phases.phase0.addendum and evidence_ai_arrange_rescore_20261118.json. Kept above unmodified because spec.md's Goal text is part of the track record.",
     "target_rating": 90,
     "weight": 8,
     "gap_analysis": "Fleet certified ai_layout_schema.test.js (142 cases) and byok_arrange_roundtrip.spec.js (6 E2E), but the 'usefulness and user control' dimension rates lower. Likely gaps: user override/preview before apply, undo granularity, or explanation of AI decisions.",
@@ -82,15 +95,15 @@
     "criteria": {
       "#1": {
         "sha256": "c33b504fc925923f489c5db45f7021281ebd8cacc2bf62689c3e9720670c24e8",
-        "text": "**AC-1**: AI Arrange criterion rating \u2265 90 on UX scoring matrix (`vendor/.reasonix/skills/ux-scoring-matrix/run.py score` with updated evidence JSON)."
+        "text": "**AC-1**: AI Arrange criterion rating ≥ 90 on UX scoring matrix (`vendor/.reasonix/skills/ux-scoring-matrix/run.py score` with updated evidence JSON)."
       },
       "#2": {
         "sha256": "13020056636ebd1f249a2b29d0f7997840c93a7ec1d47206a7c68eb4f5642ab0",
-        "text": "**AC-2**: Existing AI Arrange certificates stay green \u2014 `test/unit/ai_layout_schema.test.js` (142 cases) and `test/browser_e2e/byok_arrange_roundtrip.spec.js` (6 cases)."
+        "text": "**AC-2**: Existing AI Arrange certificates stay green — `test/unit/ai_layout_schema.test.js` (142 cases) and `test/browser_e2e/byok_arrange_roundtrip.spec.js` (6 cases)."
       },
       "#3": {
         "sha256": "985cb91a0e293fea04631b5db9c947ac6358874efd8b791889d483be71be7bc8",
-        "text": "**AC-3**: No regressions in full unit suite (\u2265 2229 passing, 0 new failures) and `npm run lint` clean."
+        "text": "**AC-3**: No regressions in full unit suite (≥ 2229 passing, 0 new failures) and `npm run lint` clean."
       },
       "#4": {
         "sha256": "e62e14d43861ce7028f964a961d916704b31496b8a58854af96186fa1a3a8998",

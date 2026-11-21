@@ -126,49 +126,196 @@ function refineAnnounce(message, level) {
 }
 
 /**
- * Apply an absolute refinement to a section: paint it, then ask for the save that persists it.
+ * BEYOND-30 repair — the refinement run, made observable and cancelable.
  *
- * Returns the seam's own result plus `persisted` (whether the debounced save was available), so a
- * caller (and the contract) can tell "the write happened" from "there was nothing to write with".
+ * WHY THIS IS ASYNC (the council's measured record, temp/scratch/council_beyond30/):
+ * the pre-repair shape was fully synchronous — the marker was raised and cleared inside ONE
+ * task, so its DOM lifetime was zero rendered frames (M1: paintedFramesWithMarker=0) and the
+ * committed e2e polling probes could never sample it (measured RED). The repair shape, changed
+ * by three rounds of council measurements:
+ *
+ *   1. YIELD-1 = double-rAF (M1: the only scheduler arm that crosses paint — single-rAF and
+ *      setTimeout(0) both measured painted=0). Raced against a 50ms fallback so a suspended or
+ *      hidden-tab rAF cannot leave the run pending forever (M6: hidden-tab behavior UNMEASURED —
+ *      the guard rests on principle + the settle-the-wait demand, stated honestly).
+ *   2. GENERATION SEMANTICS: one monotonic counter; EVERY surface transition that invalidates a
+ *      pending refinement (close, revert, variant select, weight/style change) bumps it. A stale
+ *      generation at any post-yield check refuses without mutation.
+ *   3. THE COMPUTE IS PURE and the WRITE IS SEPARATE: `AiBorder.computeAdjustBorderSvg` derives
+ *      the bytes without touching the section; the write (`applyComputedBorderSvg`) happens only
+ *      after a bounded macrotask drain that lets a close queued DURING the compute deliver
+ *      (M5/M15: the fused shape applied and persisted despite a mid-compute close — the fused
+ *      continuation drains before the close task; the split + drain shape refuses, mutated=0).
+ *   4. THE WRITE IS GUARDED AGAINST CONCURRENT WINS: a queued variant paint can land between the
+ *      compute and this run's write; the guard re-checks the section's design so the run can only
+ *      ever apply bytes derived from the design that is current AT WRITE TIME.
+ *   5. FAULT BOUNDARY (M8): only a throw from the PURE compute normalizes to a refusal
+ *      (its contract is derive-or-refuse — nothing mutated). Persist/readState failures after a
+ *      successful paint keep ok:true with the accurate `persisted` flag — a blanket catch would
+ *      conceal a successful mutation as changed:false.
+ *   6. THE MARKER IS RUN-OWNED: one node per run (registry `refineLiveMarkers`), cleared exactly
+ *      once by the run that raised it — never guarded on the generation, so an overlapping second
+ *      run cannot strand the first node — and cleared immediately by an invalidating transition
+ *      (`clearProgress` is idempotent, js/modals.js:874-876).
+ *
+ * THE HONEST CANCEL WORDING (M4): the compute is synchronous and uninterruptible; cancel means
+ * "the write never happens and the marker is torn down at once", never "mid-compute work stops".
  *
  * @param {Element} section
  * @param {{weight?: number, styleIndex?: number}} params
- * @returns {{ok: boolean, reason: string|null, weight: number, styleIndex: number, changed: boolean, persisted: boolean}}
+ * @returns {Promise<{ok: boolean, reason: string|null, weight: number, styleIndex: number, changed: boolean, persisted: boolean}>}
  */
 function refineApplyAdjust(section, params) {
   const api = refineAiBorder();
   if (!api) {
-    return { ok: false, reason: "unavailable", weight: 1, styleIndex: 0, changed: false, persisted: false };
+    return Promise.resolve({ ok: false, reason: "unavailable", weight: 1, styleIndex: 0, changed: false, persisted: false });
   }
-  const res = api.adjustBorderSvg(section, params || {});
-  if (!res.ok) {
-    if (res.reason === "not_adjustable") refineAnnounce(REFINE_NOT_ADJUSTABLE_REASON, "error");
-    return {
-      ok: false,
-      reason: res.reason,
-      weight: res.weight !== undefined ? res.weight : 1,
-      styleIndex: res.styleIndex !== undefined ? res.styleIndex : 0,
-      changed: false,
-      persisted: false,
-    };
+  if (!section || !section.dataset) {
+    return Promise.resolve({ ok: false, reason: "no_section", weight: 1, styleIndex: 0, changed: false, persisted: false });
   }
-  const persisted = refineRequestPersist();
-  const live = refineReadState(section);
-  if (refineSurfaceState.section === section) {
-    refineSurfaceState.weight = live.weight;
-    refineSurfaceState.styleIndex = live.styleIndex;
-    refineSurfaceState.compared = null;
-    refineSync();
-  }
-  return {
-    ok: true,
-    reason: res.reason,
-    weight: live.weight,
-    styleIndex: live.styleIndex,
-    changed: !!res.changed,
-    persisted,
-  };
+
+  // Progress marker for the refinement operation (BEYOND-30 / BEYOND-19 state feedback).
+  // ONE node per run, held by this run's closure AND tracked in `refineLiveMarkers`: a second,
+  // overlapping run raises its own marker and must never inherit the teardown duty of the first
+  // (measured on the pre-fix shape — two Regenerate clicks with no intervening selection left the
+  // FIRST node mounted forever, a ghost marker, because the teardown was guarded on
+  // `gen === refineGeneration` and only the newest generation passes that test). The registry is
+  // what an invalidating transition tears down, so a close removes EXACTLY this module's nodes and
+  // never a print/save marker that shares the `.be-progress` class (js/controls.js:249,
+  // js/persistence.js:18).
+  const marker = typeof window.showProgress === "function" ? window.showProgress("Refining border…") : null;
+  if (marker) refineLiveMarkers.add(marker);
+
+  const gen = ++refineGeneration; // own the run
+  const raf = () =>
+    new Promise((resolve) => {
+      if (typeof window.requestAnimationFrame === "function") window.requestAnimationFrame(() => resolve());
+      else setTimeout(resolve, 16);
+    });
+  const macrotask = () => new Promise((resolve) => setTimeout(resolve, 0));
+  // yield-1: double-rAF (the only paint-crossing scheduler, M1) raced against a 50ms fallback
+  // (the analyst's settle-the-wait demand; hidden-tab rAF suspension is UNMEASURED, M6).
+  const yield1 = Promise.race([raf().then(raf), new Promise((r) => setTimeout(() => r("timeout"), 50))]);
+
+  return yield1
+    .then(() => {
+      if (gen !== refineGeneration) return { stale: true };
+      // COMPUTE — pure, no mutation (derive-or-refuse).
+      const computed = api.computeAdjustBorderSvg(section, params || {});
+      if (!computed.ok) {
+        if (computed.reason === "not_adjustable") refineAnnounce(REFINE_NOT_ADJUSTABLE_REASON, "error");
+        return { refused: computed };
+      }
+      return { computed };
+    })
+    .then((step1) => {
+      if (step1.stale) {
+        return { ok: false, reason: "canceled", weight: 1, styleIndex: 0, changed: false, persisted: false };
+      }
+      if (step1.refused) {
+        const c = step1.refused;
+        return { ok: false, reason: c.reason, weight: 1, styleIndex: 0, changed: false, persisted: false };
+      }
+      // yield-2: the bounded macrotask drain — a close queued DURING the compute delivers here
+      // (M5: the fused shape could never observe it; the drain shape refuses, mutated=0).
+      let drains = 0;
+      const drainLoop = () =>
+        macrotask().then(() => {
+          drains += 1;
+          return gen === refineGeneration || drains >= REFINE_DRAIN_MAX ? undefined : drainLoop();
+        });
+      return macrotask().then(drainLoop).then(() => {
+        if (gen !== refineGeneration) {
+          return { ok: false, reason: "canceled", weight: 1, styleIndex: 0, changed: false, persisted: false };
+        }
+        // THE WRITE — guarded against a concurrent paint that landed during the drain.
+        const computed = step1.computed;
+        const liveBase = typeof api.readBorderSvg === "function" ? api.readBorderSvg(section) : null;
+        const currentBase = api.readBorderAdjust(section).base || liveBase;
+        if (currentBase && computed.original && currentBase !== computed.original) {
+          // The design moved underneath this run (a variant paint, an undo, a restore).
+          // Re-applying THIS run's bytes would overwrite the newer design.
+          return { ok: false, reason: "canceled", weight: 1, styleIndex: 0, changed: false, persisted: false };
+        }
+        const res = api.applyComputedBorderSvg(section, computed);
+        if (!res.ok) {
+          // renderBorderSvg's trust root refused bytes it had accepted moments ago — an
+          // invariant breach; report the refusal honestly (nothing was painted).
+          return { ok: false, reason: res.reason || "rejected", weight: computed.weight, styleIndex: computed.styleIndex, changed: false, persisted: false };
+        }
+        const persisted = refineRequestPersist();
+        const live = refineReadState(section);
+        if (refineSurfaceState.section === section) {
+          refineSurfaceState.weight = live.weight;
+          refineSurfaceState.styleIndex = live.styleIndex;
+          refineSurfaceState.compared = null;
+          refineSync();
+        }
+        return {
+          ok: true,
+          reason: res.reason,
+          weight: live.weight,
+          styleIndex: live.styleIndex,
+          changed: !!res.changed,
+          persisted,
+        };
+      });
+    })
+    .catch((err) => {
+      // Only the PURE compute's throw can reach here as a derivation failure (its contract is
+      // derive-or-refuse; nothing has mutated). Persist/readState failures after a successful
+      // paint never reach this normalization (M8) — they keep ok:true with the accurate flag.
+      refineAnnounce("Border refinement failed: " + (err && err.message ? err.message : "unknown error"), "error");
+      return { ok: false, reason: "error", weight: 1, styleIndex: 0, changed: false, persisted: false };
+    })
+    .then((result) => {
+      // Teardown is owned by the RUN, not by the generation: every run clears the marker IT raised,
+      // even after a newer run has bumped `refineGeneration`. Guarding this on the generation (the
+      // pre-fix shape) left the first node of an overlapping pair mounted for ever. `clearProgress`
+      // is idempotent (js/modals.js:874-876), so a node an invalidate already removed is a no-op.
+      if (marker) {
+        refineLiveMarkers.delete(marker);
+        if (typeof window.clearProgress === "function") window.clearProgress(marker);
+      }
+      return result;
+    });
 }
+
+/**
+ * BEYOND-30 repair — refinement generation semantics.
+ *
+ * `refineGeneration` is ONE monotonic counter owned by this module. EVERY surface transition that
+ * can invalidate a pending refinement run bumps it (close, revert, variant select, weight/style
+ * change), and a run whose generation has gone stale at any post-yield check refuses without
+ * mutation — that is the whole cancellation model (the compute is synchronous and uninterruptible;
+ * cancel means "the write never happens and the marker is torn down at once").
+ *
+ * `refineLiveMarkers` is the registry of markers THIS module currently has mounted. It exists for
+ * two reasons: a run always knows its own node (so overlapping runs each tear their own down), and
+ * an invalidating transition can remove exactly the refinement's markers without touching a
+ * print/save `.be-progress` raised by another operation.
+ */
+let refineGeneration = 0;
+const refineLiveMarkers = new Set();
+
+/**
+ * Bump the generation and tear down any in-flight run's marker immediately.
+ *
+ * Called by every invalidating transition (refineClose, revert, variant select, weight/style
+ * change). The immediate teardown is the specialist's Synchronous-Teardown point: the user closed
+ * the surface, so the in-flight run's marker must not outlive their intent by even one frame.
+ */
+function refineInvalidate() {
+  refineGeneration += 1;
+  if (typeof window.clearProgress !== "function") return;
+  for (const node of Array.from(refineLiveMarkers)) {
+    refineLiveMarkers.delete(node);
+    window.clearProgress(node);
+  }
+}
+
+/** The bounded macrotask drain cap (yield-2). Measured: a close delivers within 2 drains; 8 is headroom. */
+const REFINE_DRAIN_MAX = 8;
 
 /**
  * Compare the DESIGN against the artwork the current parameters derive from it (AC-2's last step).
@@ -203,6 +350,7 @@ function refineCompare(section) {
 
 /** Return the artwork to the design (weight 1, solid) — the loop's other direction. */
 function refineRevert(section) {
+  refineInvalidate(); // a pending run's parameters are no longer the user's intent
   return refineApplyAdjust(section, { weight: 1, styleIndex: 0 });
 }
 
@@ -288,7 +436,9 @@ function refineRenderVariants(root, section) {
         const chosen = list.__variants ? list.__variants.find((v) => v && v.id === id) : null;
         if (!chosen || typeof chosen.svg !== "string") return;
         // A new design resets the refinement (renderBorderSvg does that) — the parameters belonged
-        // to the old artwork.
+        // to the old artwork. It also invalidates any pending refinement run: its bytes derive
+        // from the OLD design, and the write-guard refuses them against the new one anyway.
+        refineInvalidate();
         if (api && typeof api.renderBorderSvg === "function") {
           api.renderBorderSvg(section, chosen.svg);
           refineRequestPersist();
@@ -377,6 +527,9 @@ function refineOpen(section, opts) {
           // ADJUST — the first half of the loop's middle step: the selection changes, the artwork
           // does not. Regenerate is what paints. (Writing on every click would make a user sliding
           // through five weights ask for five saves and paint five intermediates.)
+          // BEYOND-30: the selection change also invalidates any pending run — its parameters
+          // are no longer what the user asked for.
+          refineInvalidate();
           refineSurfaceState.weight = step;
           refineSurfaceState.compared = null;
           refineSync();
@@ -404,6 +557,8 @@ function refineOpen(section, opts) {
         step.name,
         () => {
           if (refineSurfaceState.section !== section) return;
+          // BEYOND-30: same invalidation as the weight row — a pending run's style is stale.
+          refineInvalidate();
           refineSurfaceState.styleIndex = step.index;
           refineSurfaceState.compared = null;
           refineSync();
@@ -478,6 +633,9 @@ function refineClose() {
   refineSurfaceState.root = null;
   refineSurfaceState.section = null;
   refineSurfaceState.compared = null;
+  // BEYOND-30: a close is the user-reachable CANCEL — the in-flight run must not mutate or
+  // persist, and its marker is torn down immediately (no ghost marker).
+  refineInvalidate();
 }
 
 /** The surface's live state — what the contract and the e2e probe read instead of scraping badges. */

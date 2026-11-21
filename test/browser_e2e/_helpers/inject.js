@@ -1323,6 +1323,17 @@ async function contentCall(ctx, name, args = []) {
               };
             }
             if (o.op === "state") return Object.assign({ ok: !!api }, facts());
+            if (o.op === "applyAdjust") {
+              // The refinement SEAM, driven in the isolated world where it lives (a page.evaluate read
+              // of window.BorderRefine is undefined — main-world vs isolated-world). The refusal case
+              // uses this because the surface DISABLES its controls on a fill-only border (AC-1): the
+              // user cannot click their way to a refusal, so the "cleared on failure" contract is
+              // exercised through the exported seam — the only honest path to it.
+              if (!section) return { ok: false, reason: "no_section", id: sid };
+              if (!api || typeof api.applyAdjust !== "function") return { ok: false, reason: "no_BorderRefine" };
+              const res = await api.applyAdjust(section, o.params || {});
+              return Object.assign({ ok: res.ok, reason: res.reason, changed: res.changed }, facts());
+            }
             if (o.op === "click") {
               const root = surface();
               if (!root) return { ok: false, reason: "no_surface" };
