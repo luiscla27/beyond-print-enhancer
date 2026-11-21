@@ -17,7 +17,7 @@ Both candidates were drafted from `spec.md` alone, before either was compared wi
 
 ## Verdict for Candidate A — single session, sequential
 
-**Verdict (for: candidate_a_single_session_sequential.md):** ADMISSIBLE on all six sealed
+**Verdict (for: candidate_a_single_session_sequential.md):** admitted on all six sealed
 criteria — it is the only candidate that satisfies [AC-6] (one MiniMax seat, singular and
 contiguous with the capture) and [AC-2] (one agent owns the whole per-feature video bundle)
 without a new coordination artifact. **Verdict (for: candidate_a_single_session_sequential.md):**

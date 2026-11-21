@@ -233,6 +233,21 @@
 
 ## Archived
 
+### closeout_sweep_20261119 — Close-out sweep: ai_arrange closure package, accessibility_improvement + beyond11 archive hygiene, triage-card dispositions
+
+- **Created**: 2026-11-19
+- **Status**: [x] ARCHIVED (2026-11-20, by its own Phase 4) — complete; AC-1..AC-4 met. AC-1: every one of the 11 UNDECLARED cards now carries a classification and a named closing condition — 6 class-(a) cards archived with receipts (defect measurably absent or covered by an archived track's proof), 4 class-(b) cards kept OPEN with `closes on:` + owner + measured proof, 1 class-(c) card (`accessibility_gate_unlock`) WAITING on the operator because its ≥90 clause is priced at the measured 85.00 ceiling. Guard UNDECLARED bucket **13 → 0** (measured). The two no-box deck tracks (`orchestrator_backlog_sweep_20261101`, `ux_feature_fleet_20261029`) were literal `— ...` placeholders and now declare status, owner, type and closing condition; neither has a `plan.md`, so no completion is invented. AC-2: `accessibility_improvement_20261103` (deferred Phase-5 box resolved UNMET-BY-CEILING at 85.00 under the owner's `{0,0,0}` ruling `f15c860`, then ticked) and `beyond11_high_contrast_a11y` (whose 2026-11-06 deferral named "the completion sweep" — this one) are both `git mv`'d to `conductor/archive/` with their registry rows repointed in the SAME commit as the move (`cb48dbc`). AC-3: `conductor/tracks/ai_arrange_improvement_20261103/final_report.md` authored — verdict **unmet-but-maximal**, AC-1 **NOT CLAIMED MET**, F1 (`f15c860`) cited closed, **F2/F3 left as the owner's open forks**; the track stays LIVE and unarchived because no owner word on F2/F3 exists, and this sweep did not convert an owner fork into its own decision. AC-4: `check --root vendor` exit 0; `check --root .` exit 1 with **19 findings, ALL pre-existing** — the archived `feature_01..18_*` + `e2e_feature_inventory_minimax_20261029` AC-6 verdict-wording class authored in `d99d16e`; a worktree of the pre-mission baseline `f15c860` scored by the same guard reports the same class (18 of its 26 findings) and the HEAD-vs-baseline item diff lists **zero new** items. Met on its no-new-debt clause; the exit-1 cause is named in `final_report.md` §Guard exit code rather than green-washed (archived records are immutable, so the sweep did not edit them). Local commits only, nothing pushed.
+- **Owner**: agent session (ceo-mission chain, ordered by the operator 2026-11-19)
+- **Analysis**: `temp/issues/` (guard debt index) + `conductor/tracks.md`
+- **Track folder**: `conductor/archive/closeout_sweep_20261119/` (metadata.json, spec.md, plan.md, triage.md — Phase 1 classification table + apply manifest, final_report.md, orchestrator/)
+- **Target**: zero cards in the UNDECLARED triage bucket; the two named tracks archived or carrying a written exception; a prepared-but-unsealed ai_arrange package; no new debt; local commits.
+- **Deliberation**: declared `not-required` — a bookkeeping/hygiene sweep with no candidate set to deliberate; every substantive decision it touches is already ruled elsewhere (`f15c860`, the archived rescore track, the cards' own findings).
+- **Execution protocol**: ceo-mission chain through the modelstack orchestrator seam — see `temp/mission/closeout_sweep_20261119/BOOT.md`. Phase 0 measured the instrument's production DETACHED launch path RED on the 2026-11-18 binary (4 observations, 0-byte telemetry; same argv foreground completes `ok:true`) — that finding is FRAMEWORK-owned and filed upstream, not patched in `vendor/` here; the mission ran through the instrument's own `process_launcher` seam.
+- **Follow-on (not owned by this track)**: rule ai_arrange **F2/F3** (the single blocking item — that track's `final_report.md` §4 carries the nine steps for either ruling); close the 4 OPEN cards against their own `closes on:` lines; optionally file the 19-finding AC-6 verdict-wording class upstream as a framework instrument question.
+
+**Landed as:** `39f648f` (register + BOOT), `0e5c183` (Phase 1 triage + decks), `3d1a8e1` (Phase 1b apply), `cb48dbc` (Phase 2 archives), `e3b1d89` (Phase 3 package), plus this Phase 4 close-out commit.
+
+
 ### sidebar_control_quality_20261116 — Sidebar Control Quality: remove clicks from the five mapped flows (target ≥ 90; CLOSED, AC-1 unmet)
 
 - **Created**: 2026-11-16

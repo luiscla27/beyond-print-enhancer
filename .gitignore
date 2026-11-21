@@ -263,3 +263,13 @@ __pycache__/
 # The orchestrator instrument terms its own track tree "UNVERSIONED working state"
 # (vendor/tools/orchestrator/__init__.py:144): event JSONL, ledger, state lock, handoffs.
 /conductor/tracks/*/orchestrator/
+# Same rule once the track is archived (closeout_sweep_20261119 Phase 4, 2026-11-20): the
+# events JSONL are raw transcripts (~800 KB) and the ledger/state.json lock is machine-local,
+# so an archive move must not smuggle working state into history. Named per artifact, NOT the
+# whole orchestrator dir, because `reports/` holds the phase briefs and completion reports a
+# sealed track must keep. The 2026-11-14 accessibility_rescore archive pre-dates this rule and
+# carries its ledger; not retro-removed (tracked files are unaffected by ignore anyway).
+/conductor/archive/*/orchestrator/events/
+/conductor/archive/*/orchestrator/ledger.jsonl
+/conductor/archive/*/orchestrator/state.json
+/conductor/archive/*/orchestrator/handoffs/
