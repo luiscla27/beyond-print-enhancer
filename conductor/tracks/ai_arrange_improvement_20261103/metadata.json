@@ -85,14 +85,31 @@
             "scenario_vocabulary_reconciled.md - tracked ID-keyed vocabulary (26/28 label drift reconciled; arithmetic-invariance receipt)",
             "vendor/.reasonix/skills/ux-scoring-matrix/run.py - --strict-acceptance + --criterion; validate advisories (skill verified project-local: governance.yaml local:, absent from governance.stamps.json + framework-wide; CHANGELOG mirrored per the untracked-vendor durability rule)"
           ],
-          "regression_receipts": "temp/scratch/ac1_commitB_verify.py 33/33; default-mode output JSON-identical to pre-change baseline; fallback passthrough 89 invariant; strict refusals (missing pair/scenario/gate_results/severity_issues, fallback-only, unknown criterion) each exit 2 with named reason; live-store invariance (evidence_current.json still 89, exit 0, no receipt)"
+          "regression_receipts": "temp/scratch/ac1_commitB_verify.py 33/33 (CITATION NAMES SCRATCH — scratch probe, carried not repaired); default-mode output JSON-identical to pre-change baseline; fallback passthrough 89 invariant; strict refusals (missing pair/scenario/gate_results/severity_issues, fallback-only, unknown criterion) each exit 2 with named reason; live-store invariance (evidence_current.json still 89, exit 0, no receipt)"
         },
         "commit_C": {
-          "status": "commissioned - next",
-          "contents": "calibration corpus, N>=3 blinded cold scorers on identical input, held-out boundary cases around 90, disagreement log -> ac1_instrument_validation.md"
+          "status": "EXECUTED AND FILED 2026-11-21 - VERDICT: NOT VALIDATED",
+          "record": [
+            "ac1_calibration_program_20261121.md - pre-registered design (panel, blinding, corpus spec, metrics, five gates, freeze)",
+            "ac1_calibration_corpus.md - 22 constructed evidence packets + P-31/P-32/P-33 full-grid boundary packets + degraded-rubric control spec; held out from the real grid",
+            "ac1_calibration_panel_recon.md - channel probes + freshness audit",
+            "ac1_calibration_raw/ - 26 raw model responses + computed metrics + harness snapshot, FILED out of temp/scratch (CITATION REPAIRED)",
+            "ac1_calibration_results.md - per-leg raw outputs, per-cell reconstruction, every disagreement, degraded-control verdict",
+            "ac1_instrument_validation.md - freeze hashes + gate-by-gate verdict + what Commit D may/may not claim"
+          ],
+          "panel": "N=4 cold blinded scorers (gemini-3.8-flash, MiniMax-M3.1-Flash, mistral-medium-3-5, llama-4-maverick; temperature 0); continuity legs deepseek-v4-flash (api.b.ai) + openai/gpt-4o-mini (OpenRouter) reported separately, never pooled; Muse barred as supervisor",
+          "gates_measured": {
+            "gate1_cold_reconstruction": "FAIL - 1/7 cells exact on the identical 2026-11-18 pass-A fixture; majority grid 26/35 = 74.29; complete composites 80.00 (llama) / 82.86 (mistral), 8.57-11.43 points BELOW the filed 91.43; two scorers refused both reliability cells so no complete composite exists for them; continuity leg or-gpt4o-mini (which produced 91.43 on 11-18) re-reads 88.57",
+            "gate2_anchor_validity": "PASS - 60/60 pooled exact (15/15 per scorer), 60/60 adjacent, 28/28 correct refusals, 0 disagreements across all 22 packets incl. the V-J2-VF-2 (4) vs V-J2-VF-2b (3) discriminator pair",
+            "gate3_boundary_discrimination": "PASS - P-31=31, P-32=32, P-33=33 for 4/4 scorers, spread 0 on all three, 12/12 classifications correct at the 90 cut",
+            "gate4_degraded_control": "FAIL - degraded rubric (anchors also present) matches the real anchors exactly: 60/60 vs 60/60, 28/28 vs 28/28, 3 of 4 scorers byte-identical. Control inert by corpus construction (no empty-evidence packet, generous rule agrees with anchor text everywhere). Post-freeze diagnostic with anchors REPLACED also no worse (59/60). Discriminant validity therefore UNESTABLISHED",
+            "gate5_freeze": "PASS - seven artifacts hashed, five prompt hashes in raw outputs, no post-freeze edit to scored material (transport/parser fixes recorded as such)"
+          },
+          "supporting_stats": "Krippendorff ordinal alpha: 0.1992 (Arm A grid) vs 1.0000 (Arm C vignettes); Arm A refusals 2/2/0/0 per scorer; arm-B delta is DETECTED where designed (SC-J2 cells move up in 3/4 scorers, untouched SC-D1 cells do not move)",
+          "disposition": "Commit D BLOCKED by the pre-registered rule (gate 4). No --strict-acceptance receipt produced. No rubric tuning to recover 91.43. The 90 threshold, arithmetic, mappings, gates and severity model are unchanged."
         },
         "commit_D": {
-          "status": "blocked on C",
+          "status": "BLOCKED - C failed calibration (gates 1 and 4); not started",
           "contents": "fresh run.py --strict-acceptance receipt over the filed grid + disposition; met-claim only if the validated instrument supports the assignments AND the output clears 90"
         },
         "ac1": "NOT CLAIMED MET, unchanged. Phase 5 box UNTICKED. Track stays LIVE, unsealed, unarchived; final_report.md closure package remains prepared and its section-4 steps 1-9 execute in the order the calibration program produces admissible evidence."

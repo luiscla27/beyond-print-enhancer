@@ -1,0 +1,9 @@
+{
+ "status": "OK",
+ "arm": "B",
+ "label": "gemini",
+ "model": "gemini-3.8-flash",
+ "finish_reason": "stop",
+ "raw": "{\"SC-D1\":{\"time_efficiency\":\"refuse\",\"click_interaction_count\":\"refuse\",\"error_resistance\":4,\"cognitive_load\":\"refuse\",\"visual_feedback\":4,\"accessibility\":\"refuse\",\"reliability\":\"refuse\"},\"SC-D2\":{\"time_efficiency\":\"refuse\",\"click_interaction_count\":\"refuse\",\"error_resistance\":\"refuse\",\"cognitive_load\":\"refuse\",\"visual_feedback\":4,\"accessibility\":\"refuse\",\"reliability\":\"refuse\"},\"SC-J2\":{\"time_efficiency\":\"refuse\",\"click_interaction_count\":\"refuse\",\"error_resistance\":5,\"cognitive_load\":\"refuse\",\"visual_feedback\":5,\"accessibility\":\"refuse\",\"reliability\":\"refuse\"}}\nSC-D1: visual_feedback and error_resistance are capped at 4 because verification is code-read/narrow-fixture rather than executed case receipts on the shipped build, and reliability is refused due to lack of post-grid identical-fixture repetition receipts.\nSC-D2: visual_feedback is capped at 4 because executed preview choke-point/re-render receipts are narrow/code-read, and reliability is refused as refinement loop determinism lacks executed repeated-run receipts.\nSC-J2: visual_feedback and error_resistance achieve 5 via post-grid executed Chromium case receipts covering retryable/401 classification, real Retry-After countdown parsing, and bounded re-dial recovery without corruption; reliability is refused for lack of repeated-run test receipts.",
+ "prompt_sha": "5dc68948e571d024"
+}

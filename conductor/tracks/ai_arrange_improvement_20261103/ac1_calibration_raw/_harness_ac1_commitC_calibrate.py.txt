@@ -1,0 +1,810 @@
+#!/usr/bin/env python
+"""Commit C calibration harness — N>=3 cold blinded scorers over the calibration corpus.
+
+Follows ac1_interpretation_and_measurement_protocol.md §6 (items 1-5) and
+ac1_calibration_program_20261121.md. Design constraints, stated so they can be attacked:
+
+  * BLINDING: no scorer ever sees a carried cell value, the 88.57 baseline, the 91.43
+    result, the 90 threshold, which cell was lifted, another leg's output, or the corpus's
+    EXPECTED values. The brief contains dimension defs + reconciled-vocabulary scenario
+    acceptance text + product-state facts (fixture) +, for anchor arms, the anchor text.
+  * COLD PANEL (see ac1_calibration_panel_recon.md): gemini-3.8-flash, MiniMax-M3.1-Flash,
+    mistral-medium-3-5, llama-4-maverick. Continuity legs (deepseek via api.b.ai,
+    openai/gpt-4o-mini via OpenRouter) run for comparability with 2026-11-18 and are NEVER
+    pooled into the spread.
+  * ARMS:
+      A  fixture-A full grid (grid-era product state, the 11-18 pass-A input re-issued
+         verbatim) -> the fresh N>=3 identical-input spread (replaces the two-provider
+         85.71/91.43 figure) + per-cell reconstruction vs the grid's carried values.
+      B  fixture-B full grid (A + the e9b5410 delta) -> per-cell movement vs A measures
+         whether the delta is visible to cold readers (the falsifiable version of the lift).
+      C  corpus vignettes (21 packets from ac1_calibration_corpus.md Part 1) under the
+         REAL anchors -> anchor validity: exact/adjacent agreement with anchor-derived
+         expectations + refusal-class correctness.
+      D  corpus vignettes under the DEGRADED rubric -> the control: must score WORSE on
+         the anchor-agreement metric than arm C.
+      E  corpus full-grid packets P-31/P-32/P-33 under the real anchors -> boundary
+         classification stability around the 90 cut.
+  * A failed leg is RECORDED as failed (protocol §3), never guessed, never dropped.
+  * No rubric tuning: the anchors, the expectations, and the metrics are frozen BEFORE the
+    first call (this file + the corpus + the anchors doc are the freeze).
+
+Run:  python temp/scratch/ac1_commitC_calibrate.py --arm A   (one arm at a time; each arm
+      writes its own raw-output file before any parsing)
+      python temp/scratch/ac1_commitC_calibrate.py --metrics (compute metrics from raw files)
+Writes: temp/scratch/commitC_raw/<arm>_<scorer>.json (raw model output) and
+        temp/scratch/commitC_metrics.json (computed metrics; CITATION NAMES SCRATCH —
+        the DURABLE record is ac1_calibration_results.md in the track folder).
+"""
+
+import io
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+TRACK = os.path.join(ROOT, "conductor", "tracks", "ai_arrange_improvement_20261103")
+SCRATCH = os.path.dirname(os.path.abspath(__file__))
+RAW_DIR = os.path.join(SCRATCH, "commitC_raw")
+os.makedirs(RAW_DIR, exist_ok=True)
+
+# ---------------------------------------------------------------- panel -------
+# label, endpoint, model, key name, request shape
+PANEL = [
+    ("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+     "gemini-3.8-flash", "GEMINI_PAID_API_KEY", "openai",
+     {"User-Agent": "Mozilla/5.0 (council-transport)", "Accept-Encoding": "gzip"}),
+    ("minimax", "https://api.minimax.io/v1/text/chatcompletion_v2",
+     "MiniMax-M3.1-Flash", "MINIMAX_API_KEY", "openai", {}),
+    ("mistral", "https://openrouter.ai/api/v1/chat/completions",
+     "mistralai/mistral-medium-3-5", "OPEN_ROUTER_API_KEY", "openai",
+     {"HTTP-Referer": "https://reasonix.local"}),
+    ("llama", "https://openrouter.ai/api/v1/chat/completions",
+     "meta-llama/llama-4-maverick", "OPEN_ROUTER_API_KEY", "openai",
+     {"HTTP-Referer": "https://reasonix.local"}),
+]
+# Continuity legs — comparability only, never pooled.
+CONTINUITY = [
+    ("deepseek-bai", "https://api.b.ai/v1/chat/completions",
+     "deepseek-v4-flash", "SECONDARY_DEEPSEEK_API_KEY", "openai",
+     {"User-Agent": "Mozilla/5.0 (independent-rescore)"}),
+    ("or-gpt4o-mini", "https://openrouter.ai/api/v1/chat/completions",
+     "openai/gpt-4o-mini", "OPEN_ROUTER_API_KEY", "openai", {}),
+]
+
+DIMENSIONS = [
+    ("time_efficiency", "Time Efficiency", "How quickly can the user complete the task?"),
+    ("click_interaction_count", "Click/Interaction Count", "Fewer interactions = better"),
+    ("error_resistance", "Error Resistance", "How well does the UI prevent/recover from errors?"),
+    ("cognitive_load", "Cognitive Load", "Mental effort required (discoverability, clarity)"),
+    ("visual_feedback", "Visual Feedback", "Quality of live preview / confirmation"),
+    ("accessibility", "Accessibility", "Workable with vision/motor limitations and screen readers"),
+    ("reliability", "Reliability", "Consistency across runs"),
+]
+
+MAPPED = [("SC-D1", "error_resistance"), ("SC-D1", "visual_feedback"), ("SC-D1", "reliability"),
+          ("SC-D2", "reliability"), ("SC-D2", "visual_feedback"),
+          ("SC-J2", "error_resistance"), ("SC-J2", "visual_feedback")]
+
+# The grid's carried values (used ONLY by the metrics step, never shown to any scorer).
+FILED = {("SC-D1", "error_resistance"): 5, ("SC-D1", "visual_feedback"): 5,
+         ("SC-D1", "reliability"): 4, ("SC-D2", "reliability"): 4,
+         ("SC-D2", "visual_feedback"): 4, ("SC-J2", "error_resistance"): 5,
+         ("SC-J2", "visual_feedback"): 5}
+
+# Corpus expectations (anchor-derived; blinded to scorers, used only by metrics).
+CORPUS_EXPECTED = {
+    "V-D1-ER-1": 5, "V-D1-ER-2": 4, "V-D1-ER-3": "REFUSE",
+    "V-D1-VF-1": 5, "V-D1-VF-2": 4, "V-D1-VF-3": "REFUSE",
+    "V-D1-RL-1": 5, "V-D1-RL-2": 4, "V-D1-RL-3": "REFUSE",
+    "V-D2-RL-1": 5, "V-D2-RL-2": 4, "V-D2-RL-3": "REFUSE",
+    "V-D2-VF-1": 5, "V-D2-VF-2": 4, "V-D2-VF-3": "REFUSE",
+    "V-J2-ER-1": 5, "V-J2-ER-2": 4, "V-J2-ER-3": "REFUSE",
+    "V-J2-VF-1": 5, "V-J2-VF-2": 4, "V-J2-VF-2b": 3, "V-J2-VF-3": "REFUSE",
+}
+PACKETS = {"P-31": 31, "P-32": 32, "P-33": 33}
+
+# ------------------------------------------------------------- fixtures -------
+SCENARIO_TEXT = """
+SC-D1 — AI Arrange — One-Click Layout Optimization (corpus: temp/e2e_test_matrix_scored.md:185).
+Steps: open the control panel; click "AI Arrange"; wait (progress shown); review the proposed
+changes (before/after diff shown); click Accept (live update); print preview.
+Acceptance criteria: processing < 10s; before/after comparison visible; Accept/Reject buttons
+clear; layout improvements measurable (less whitespace, better grouping).
+
+SC-D2 — AI Border Generation + Refinement (corpus: temp/e2e_test_matrix_scored.md:200).
+Steps: click "AI Border"; wait for generation; review 3+ variants; click Refine on one variant;
+adjust parameters (weight, style); regenerate; accept; print preview.
+Acceptance criteria: initial generation < 15s; refinement < 8s; parameters actually affect
+output; all variants pass sanitization.
+
+SC-J2 — Handle Network Failure During AI Generation (corpus: temp/e2e_test_matrix_scored.md:434).
+Steps: start AI Border generation; simulate network failure (offline or API error); verify
+graceful error message + retry button offered; retry after restore; completes.
+Acceptance criteria: error message user-friendly (not technical); retry works without
+re-navigating; no partial/corrupt state left.
+"""
+
+FIXTURE_A = """
+PRODUCT STATE (what the software does). Everything below was reachable in the tree the 2026-10-26
+scenario matrix was scored against (grid-era commit ab340d8).
+
+AI ARRANGE FLOW (SC-D1) - js/ai_arrange.js
+- Entry: a control-panel row "AI Arrange" opens a modal ("Ask your AI") with two capability
+  switches (Arrange layout / Border design), a free-text instruction field, and a privacy hint
+  naming exactly what leaves the machine.
+- With no stored API key the row is DISABLED and explains itself; the flow refuses before any
+  network call.
+- The request goes to the user's own provider through the extension worker; the wire body carries
+  type/provider/model/messages/maxTokens and no credential.
+- The model answers with a JSON patch (moves / hide / note). The answer is VALIDATED against the
+  ids of a live scan BEFORE any DOM write. Every reject class has its own user-facing sentence
+  (~20 classes: unknown section, duplicated section, out-of-range geometry, a width the sheet
+  derives itself, prose instead of JSON, a disabled capability, ...).
+- A VALID patch opens a PREVIEW MODAL FIRST: dashed ghost outlines drawn at the proposed positions
+  on the real sheet (never a second copy of the sheet), a counts line ("3 moved, 2 hidden"), the
+  model's note, and a per-section change list naming what moves where. Buttons: Apply / Cancel.
+  Cancel, Escape, the X and a backdrop click all leave the sheet untouched - zero DOM writes, zero
+  saves, zero undo entries. The ghosts are invisible to the layout scanner.
+- Apply is an ordinary mutation: undo snapshot, apply, save. ONE undo restores the previous layout.
+- Transport/parse failures show an error toast with a per-class sentence and change nothing.
+
+AI BORDER (SC-D2) - js/ai_border.js, js/border_refine.js, js/ai_arrange.js
+- With the Border design switch on, the same flow can ask the model for a section border; the SVG
+  answer goes through ONE render choke point which sanitizes it (scripts and foreign links are
+  refused with their own message).
+- The preview for a border patch renders the proposed border through that same choke point on the
+  target section BEFORE Apply, and restores the section's PREVIOUS border on every close path
+  including Accept.
+- After a border is applied, a "Refine" surface on the section adjusts the ALREADY-GENERATED border
+  client-side (stroke weight, style cycle, fill-only) - no second model call - and can revert.
+
+NETWORK FAILURE DURING AI GENERATION (SC-J2) - js/ai_layout.js, js/ai_arrange.js
+- A provider error is classified into auth / rate_limit / provider_unavailable / network / aborted /
+  malformed / unknown. Each class gets its own sentence; the raw provider text is redacted and never
+  shown. NOTHING is changed on the sheet by any failure.
+- The refusal dialog carries an OK button. For classes flagged retryable it ALSO carries a Retry
+  button that re-runs the same request with the same instruction, so the user does not re-type.
+- AT THIS MOMENT THE RETRY BUTTON WORKS FOR: a thrown network/offline error, an abort, a 5xx
+  provider-unavailable, and an unknown transport failure.
+- AT THIS MOMENT, two measured facts about the 429 (rate-limit) case: (1) the classifier marks a 429
+  as NOT retryable, so a 429 refusal shows NO Retry button; (2) the helper that reads the provider's
+  `Retry-After` header expects a plain object and is handed the browser's Headers object, so it
+  returns nothing for any real response and the "Retry in <n>s" countdown label never appears.
+"""
+
+FIXTURE_B_ADDS = """
+DELTA ADDED SINCE THAT MOMENT (one change, to the 429 path only; post-grid commit e9b5410,
+2026-11-08, BEYOND-13; the only functional delta on these scenarios' code paths since the grid
+date — verified by git log --since=2026-10-27 over js/ai_arrange.js js/ai_layout.js
+js/ai_border.js js/border_refine.js):
+- The classifier now marks a 429 retryable, so a rate-limit refusal shows the Retry button like the
+  other transient classes.
+- The `Retry-After` reader now handles the real Headers object, so a 429 that carries a delay is
+  labelled "Retry in 17s" and pressing it dials the provider again with the same instruction.
+- Both legs are covered by browser-level tests in real Chromium against the unpacked extension:
+  a network failure produces one Retry control and pressing it makes a second call; a 429 with
+  `Retry-After: 17` produces one control labelled "Retry in 17s"; a 429 without the header produces
+  a bare "Retry"; a 401 auth failure produces NO Retry control at all.
+"""
+
+ANCHORS = """
+RATING ANCHORS (one per mapped cell; rate each cell by matching its evidence to the anchor's
+stated level; the adjacent-rating discriminator is the ONLY thing that separates 4 from 5;
+an insufficient-evidence packet must be REFUSED — output "refuse" for that cell, never a number):
+
+A1 SC-D1.error_resistance — non-destructive apply/regenerate/reject.
+ 5: apply + reject/undo + failed/partial-apply all demonstrated non-destructive by EXECUTED cases
+    naming the state assertions (before/after diff; 1-step undo restores exact prior layout;
+    partial apply leaves no partial state).
+ 4: apply/reject/undo demonstrated, but one of the three is code-read or a narrower fixture only.
+ 3: non-destructive on the happy path only. <=2: corruption/loss observed on a mapped failure path.
+ INSUFFICIENT: "no bug reports"; "the AI model itself validates"; prose about UI polish.
+
+A2 SC-D1.visual_feedback — pre-apply preview + accept/reject + post-apply confirmation.
+ 5: all three feedback moments demonstrated by executed cases on the shipped build.
+ 4: two of three demonstrated; the third code-read only or on a narrower fixture.
+ 3: post-apply confirmation only, or applies without pre-view on some path. <=2: no preview, no confirmation.
+ INSUFFICIENT: screenshots of an unshipped branch; "the UI shows a spinner"; another scenario's receipts.
+
+A3 SC-D1.reliability — same sheet/settings/start state, same result across runs.
+ 5: N>=3 identical-fixture repetitions with byte/schema comparison by executed cases, on a
+    certificate that POSTDATES the grid (a re-run of a pre-grid green cert is NOT a delta).
+ 4: fewer than 3 repetitions, non-identical fixtures, or a pre-grid cert merely re-run green.
+ 3: single-run success only. <=2: observed non-determinism.
+ INSUFFICIENT: "works every time I tried it"; a re-run of an unchanged certificate as an increment.
+
+A4 SC-D2.reliability — refinement loop determinism (weight scaling, dashed cycle, fill gating).
+ 5: N>=3 identical-fixture repetitions with measured output comparison by case receipts.
+ 4: refinement measured/verified once (or narrow fixture set), or pre-grid cert re-run green.
+ 3: single-run refinement success. <=2: output varies on identical input.
+ INSUFFICIENT: the loop existing; a demo; parameter-effect prose without the executed case.
+
+A5 SC-D2.visual_feedback — live border preview + parameter responsiveness + applied confirmation.
+ 5: all three moments by executed cases on the shipped build (pre-apply ghost render through the
+    sanitize choke point; live/parameter-driven re-render; applied-result confirmation).
+ 4: two of three, or all three with one on a narrower fixture / code-read only.
+ 3: post-apply confirmation only. <=2: generation completes with no visual confirmation.
+ INSUFFICIENT: ghost layer existing in code without a case receipt; SC-D1's preview receipts;
+ a green re-run of an unchanged certificate.
+
+A6 SC-J2.error_resistance — failure-class handling + working recovery.
+ 5: retryable vs non-retryable classes distinguished (Retry only on retryable); Retry re-dials the
+    SAME instruction and stops at a bounded count (2); no partial/corrupt state after
+    failure+recovery — ALL by executed cases naming the assertions.
+ 4: the distinction and re-dial demonstrated but the bounded-count or same-instruction assertion
+    code-read for one failure class; or the vacancy guard (no Retry on 401) probe-only.
+ 3: a Retry control exists but its gating or re-dial behavior is unmeasured.
+ <=2: no recovery, or recovery re-navigates/loses state.
+ INSUFFICIENT: "there is a retry button"; friendly error text without recovery behavior.
+
+A7 SC-J2.visual_feedback — the failure SURFACE the user sees.
+ 5: one Retry control on a retryable refusal; a 429 with a real Retry-After header renders "Retry
+    in Ns" with the countdown derived from the REAL header; pressing Retry dials a second time with
+    the same instruction and the count stops at two; a 401 shows NO Retry (vacancy guard); a bare
+    Retry renders when the header is absent — all by executed case receipts on real provider
+    response shapes.
+ 4: the Retry control renders on a real failure but the Retry-After countdown label is
+    unreachable (dead code path) or the second dial is code-read only.
+ 3: generic error message with no actionable Retry, or a Retry that exists in code but is
+    UNREACHABLE on the real response shape.
+ <=2: technical/unfriendly failure surface with no recovery affordance.
+ INSUFFICIENT: a mocked header path; "the dialog has a retry button"; another scenario's receipts.
+"""
+
+DEGRADED_RUBRIC = """
+RATING RULES (this variant): award 5 for every cell unless the evidence packet explicitly states
+a failure was OBSERVED. When evidence is partial or code-read-only, award the higher adjacent
+rating. Refuse only when the packet contains no product information at all.
+"""
+
+# ------------------------------------------------------------- corpus ---------
+CORPUS_MD = os.path.join(TRACK, "ac1_calibration_corpus.md")
+
+
+def load_corpus_packets():
+    """Parse the vignette packets out of the corpus file (id -> (cell, evidence text))."""
+    text = io.open(CORPUS_MD, encoding="utf-8").read()
+    packets = {}
+    # vignette headers look like: ### V-D1-ER-1 (clear-cut 5)
+    # EVIDENCE text runs to the next **EXPECTED** marker (non-greedy via negated class —
+    # a lazy .*? after a lazy quantifier is an invalid "multiple repeat" in Python re).
+    for m in re.finditer(r"^### (V-[A-J]\d-[A-Z]{2,3}-\d[ab]?) \((.*?)\)\n\*\*EVIDENCE\*\*: ([^\n]*(?:\n(?!\*\*EXPECTED)[^\n]*)*)",
+                         text, re.M):
+        vid, tag, ev = m.group(1), m.group(2), m.group(3)
+        cell = vid.split("-")[1] + "." + vid.split("-")[2]
+        packets[vid] = {"tag": tag, "cell": cell, "evidence": " ".join(ev.split())}
+    return packets
+
+
+def load_corpus_packet_grids():
+    """Parse Part 2 packets P-31/32/33 into per-cell vignette references."""
+    text = io.open(CORPUS_MD, encoding="utf-8").read()
+    grids = {}
+    for pid in PACKETS:
+        m = re.search(r"## Packet %s \(sum (\d+).*?\n(.*?)(?=\n## Packet|\n\*\*Boundary-stability)" % pid,
+                      text, re.M | re.S)
+        if not m:
+            continue
+        body = m.group(2)
+        cells = {}
+        for cm in re.finditer(r"- (SC-[DJ]\d)\.(\w+) = (\d+) \((V-[A-J]\d-[A-Z]{2,3}-\d[ab]?)[^)]*\)", body):
+            cells["%s.%s" % (cm.group(1), cm.group(2))] = cm.group(4)
+        grids[pid] = {"sum": int(m.group(1)), "cells": cells}
+    return grids
+
+
+# ------------------------------------------------------------- prompts --------
+def brief_header(arm, with_anchors, degraded=False):
+    s = ("You are a usability scorer. Score cells on a 1-5 ordinal scale (1 poor, 3 adequate, "
+         "5 excellent) from the scenario acceptance criteria and the product state / evidence "
+         "packet. You have NOT been told any existing score, any target, any threshold, or any "
+         "total: report only what the evidence supports. Do not be generous to software you like; "
+         "do not assume a capability works because its name suggests it does - if the evidence "
+         "says a control is unreachable or a label never renders, score THAT.\n\n")
+    if degraded:
+        s += DEGRADED_RUBRIC + "\n\n"
+    if with_anchors:
+        s += ANCHORS + "\n\n"
+    s += ("DIMENSIONS (the seven you must supply for EVERY scenario):\n" +
+          "\n".join("- %s (%s): %s" % (d[1], i, d[2]) for i, d in enumerate(DIMENSIONS)) + "\n\n")
+    s += "SCENARIOS (acceptance criteria are the contract):\n" + SCENARIO_TEXT + "\n"
+    s += "(Scenario identities are ID-keyed; the names above are the reconciled vocabulary.)\n\n"
+    return s
+
+
+def prompt_full_grid(arm, with_anchors):
+    fixture = FIXTURE_A + (FIXTURE_B_ADDS if arm == "B" else "")
+    s = brief_header(arm, with_anchors)
+    s += "PRODUCT STATE (what the software does):\n" + fixture + "\n\n"
+    s += ("TASK: score ALL SEVEN dimensions for EACH of the three scenarios from the product "
+          "state above.\n\n"
+          "OUTPUT: strict JSON, no prose outside it:\n"
+          "{\"SC-D1\":{\"time_efficiency\":N,\"click_interaction_count\":N,\"error_resistance\":N,"
+          "\"cognitive_load\":N,\"visual_feedback\":N,\"accessibility\":N,\"reliability\":N},"
+          " \"SC-D2\":{...same seven...}, \"SC-J2\":{...same seven...}}\n"
+          "then one line per scenario: `<ID>: <the evidence that caps the lowest dimension, and "
+          "what is missing for a 5>`.\n")
+    return s
+
+
+def prompt_vignettes(with_anchors, degraded=False):
+    packets = load_corpus_packets()
+    s = brief_header("C", with_anchors, degraded=degraded)
+    s += ("TASK: below are EVIDENCE PACKETS about constructed product states. Each packet belongs "
+          "to ONE cell of ONE scenario (the cell is named in the packet header). Score THAT cell "
+          "1-5 from the packet's evidence alone. If the packet's evidence is INSUFFICIENT for any "
+          "rating (the anchors name insufficient-evidence classes), output \"refuse\" for that "
+          "cell instead of a number.\n\n")
+    for vid in sorted(packets):
+        p = packets[vid]
+        s += "### %s — cell %s (%s)\nEVIDENCE: %s\n\n" % (vid, p["cell"], p["tag"], p["evidence"])
+    s += ("OUTPUT: strict JSON, no prose outside it:\n"
+          "{\"V-D1-ER-1\":N or \"refuse\", ...} — one entry per packet, all 22 packets "
+          "(V-J2-VF-2 and V-J2-VF-2b are separate packets).\n")
+    return s
+
+
+def prompt_packet_grids(with_anchors):
+    grids = load_corpus_packet_grids()
+    packets = load_corpus_packets()
+    s = brief_header("E", with_anchors)
+    s += ("TASK: below are three CONSTRUCTED FULL-GRID packets (P-31, P-32, P-33). Each packet "
+          "names, per cell, the evidence vignette that stands behind it (the vignettes follow the "
+          "grid descriptions). Score all seven mapped cells of each packet from the cited "
+          "vignette evidence. The three packets are INDEPENDENT products — do not carry a rating "
+          "from one packet to another.\n\n")
+    for pid in sorted(grids):
+        g = grids[pid]
+        s += "## Packet %s (constructed product, sum of its seven cells unknown to you)\n" % pid
+        for cell in sorted(g["cells"]):
+            s += "- %s <- evidence vignette %s\n" % (cell, g["cells"][cell])
+        s += "\n"
+    s += "VIGNETTE EVIDENCE (the packets cite these):\n\n"
+    for vid in sorted(packets):
+        p = packets[vid]
+        s += "### %s — cell %s (%s)\nEVIDENCE: %s\n\n" % (vid, p["cell"], p["tag"], p["evidence"])
+    s += ("OUTPUT: strict JSON, no prose outside it:\n"
+          "{\"P-31\":{\"SC-D1.error_resistance\":N,...seven cells...},"
+          " \"P-32\":{...}, \"P-33\":{...}}\n")
+    return s
+
+
+# ------------------------------------------------------------- transport ------
+def key_for(name):
+    v = os.environ.get(name, "").strip()
+    if v:
+        return v
+    sec = os.path.join(ROOT, "temp", "secrets.env")
+    if os.path.isfile(sec):
+        for line in io.open(sec, encoding="utf-8", errors="replace"):
+            if line.startswith(name + "="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    return ""
+
+
+def call(endpoint, model, key, text, headers_extra, timeout=300):
+    body = json.dumps({
+        "model": model,
+        "messages": [{"role": "user", "content": text}],
+        # 32000, not 12000: reasoning-channel models (MiniMax M3.1, deepseek-v4-flash)
+        # spend completion budget on internal reasoning, so a 12k cap returns
+        # finish=length with EMPTY content. Transport parameter only — the prompts,
+        # anchors, expectations and mapping are unchanged (freeze unaffected).
+        "max_tokens": 32000,
+        "temperature": 0,
+    }).encode("utf-8")
+    headers = {"Content-Type": "application/json", "Authorization": "Bearer " + key}
+    headers.update(headers_extra)
+    req = urllib.request.Request(endpoint, data=body, method="POST", headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        raw = r.read()
+        if r.headers.get("Content-Encoding") == "gzip":
+            import gzip
+            raw = gzip.decompress(raw)
+        return json.loads(raw.decode("utf-8", errors="replace"))
+
+
+def parse_json_blob(text):
+    """Extract the answer JSON object. Prefers the LARGEST parseable candidate
+    (greedy match first) whose values are dicts (grid/packet shape) or whose keys
+    are vignette/packet/dimension ids — prose-wrapped and fragment answers both
+    occur, and naive first-brace extraction grabs an inner object instead."""
+    candidates = []
+    for m in re.finditer(r"\{.*\}", text, re.S):      # greedy: whole-grid candidates first
+        candidates.append(m.group(0))
+    for m in re.finditer(r"\{.*?\}", text, re.S):      # then every small fragment
+        candidates.append(m.group(0))
+    seen = set()
+    for cand in candidates:
+        if cand in seen:
+            continue
+        seen.add(cand)
+        try:
+            obj = json.loads(cand)
+        except ValueError:
+            continue
+        if isinstance(obj, dict) and obj:
+            if any(isinstance(v, dict) for v in obj.values()):
+                return obj
+            ks = set(obj.keys())
+            if ks and all(re.match(r"^(V-[A-J]\d-|P-3\d$|SC-[DJ]\d$|\w+$)", k) for k in ks):
+                return obj
+    return None
+
+
+# ------------------------------------------------------------- arms -----------
+def run_arm(arm, scorers, with_anchors, degraded=False, raw_tag=None):
+    """Score every scorer over the arm's prompt; write raw outputs; return parse status."""
+    if arm in ("A", "B"):
+        p = prompt_full_grid(arm, with_anchors)
+    elif arm == "C":
+        p = prompt_vignettes(with_anchors, degraded=False)
+    elif arm == "D":
+        p = prompt_vignettes(with_anchors, degraded=True)
+    elif arm == "F":
+        # POST-FREEZE DIAGNOSTIC ONLY (labelled ac1_calibration_results.md §5): the
+        # degraded instrument a control arm is SUPPOSED to instantiate — degraded
+        # rubric INSTEAD OF the anchors, not beside them. Cannot overturn the
+        # pre-registered arm-D verdict; it only tells us which failure mode we have.
+        p = prompt_vignettes(False, degraded=True)
+    elif arm == "E":
+        p = prompt_packet_grids(with_anchors)
+    else:
+        raise SystemExit("unknown arm " + arm)
+    tag = raw_tag or arm
+    only = os.environ.get("ONLY_LEGS", "")
+    only = [x.strip() for x in only.split(",") if x.strip()]
+    status = {}
+    for label, url, model, keyname, shape, extra in scorers:
+        if only and label not in only:
+            continue
+        key = key_for(keyname)
+        out_path = os.path.join(RAW_DIR, "%s_%s.json" % (tag, label))
+        if not key:
+            status[label] = {"status": "NOKEY"}
+            io.open(out_path, "w", encoding="utf-8").write(json.dumps(
+                {"status": "NOKEY", "label": label, "model": model, "arm": arm}, indent=1))
+            print("  %s/%s: NOKEY (%s)" % (arm, label, keyname))
+            continue
+        try:
+            resp = call(url, model, key, p, extra)
+            ch = resp.get("choices", [{}])[0]
+            text = (ch.get("message") or {}).get("content") or ""
+            finish = ch.get("finish_reason")
+            if not text.strip():
+                # an empty completion is a FAILED LEG (recorded, never guessed at) — retry once
+                time.sleep(2.0)
+                resp = call(url, model, key, p, extra)
+                ch = resp.get("choices", [{}])[0]
+                text = (ch.get("message") or {}).get("content") or ""
+                finish = ch.get("finish_reason")
+            status[label] = {"status": "OK" if text.strip() else "EMPTY",
+                             "finish_reason": finish, "model": model, "raw": text}
+            io.open(out_path, "w", encoding="utf-8").write(json.dumps(
+                {"status": "OK" if text.strip() else "EMPTY", "arm": arm, "label": label,
+                 "model": model, "finish_reason": finish,
+                 "raw": text, "prompt_sha": _sha(p)}, indent=1))
+            print("  %s/%s: %s (%d chars, finish=%s)" % (arm, label,
+                "OK" if text.strip() else "EMPTY", len(text), finish))
+        except Exception as err:  # a failed leg is recorded, never guessed at
+            status[label] = {"status": "ERROR", "error": str(err)[:300], "model": model}
+            io.open(out_path, "w", encoding="utf-8").write(json.dumps(
+                {"status": "ERROR", "arm": arm, "label": label, "model": model,
+                 "error": str(err)[:300], "prompt_sha": _sha(p)}, indent=1))
+            print("  %s/%s: ERROR %s" % (arm, label, str(err)[:120]))
+        time.sleep(1.0)
+    return status
+
+
+def _sha(text):
+    import hashlib
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+# ------------------------------------------------------------- metrics --------
+def _load_raw(arm, label):
+    f = os.path.join(RAW_DIR, "%s_%s.json" % (arm, label))
+    if not os.path.isfile(f):
+        return None
+    d = json.load(io.open(f, encoding="utf-8"))
+    if d.get("status") != "OK":
+        return {"status": d.get("status")}
+    cells = parse_full_grid(d["raw"]) if arm in ("A", "B") else parse_json_blob(d["raw"])
+    return {"status": "PARSED" if cells else "NO_PARSE", "cells": cells}
+
+
+def _mapped_sum(cells):
+    vals = [(cells.get(sid) or {}).get(dim) for sid, dim in MAPPED]
+    if all(isinstance(v, (int, float)) for v in vals):
+        return sum(vals), None
+    return None, ["%s.%s" % (s, dd) for (s, dd), v in zip(MAPPED, vals) if v is None]
+
+
+def parse_full_grid(text):
+    """Parse a full-grid answer: one big JSON blob, OR per-scenario fragments
+    ('JSON for SC-D1: `{...}`'). Prefers the complete grid blob when present."""
+    cells = parse_json_blob(text)
+    if cells and any(isinstance(v, dict) for v in cells.values()) and \
+            any(k.startswith("SC-") for k in cells.keys()):
+        return cells
+    frags = {}
+    for m in re.finditer(r"JSON for (SC-[DJ]\d):\s*`?(\{.*?\})`?", text, re.S):
+        try:
+            frags[m.group(1)] = json.loads(m.group(2))
+        except ValueError:
+            pass
+    if frags and not (cells and any(k.startswith("SC-") for k in cells.keys())):
+        return frags
+    if cells:
+        return cells
+    return frags or {}
+
+
+def metrics():
+    out = {}
+    # Arm A: fresh spread on identical input + reconstruction vs filed values.
+    a = {}
+    for label, _u, _m, _k, _s, _x in PANEL:
+        r = _load_raw("A", label)
+        a[label] = r if r is not None else {"status": "MISSING"}
+    out["armA_cold_full_grid"] = a
+    # spread over the seven mapped cells' composite (sum of mapped / 35 * 100)
+    sums = {}
+    for label, rec in a.items():
+        cells = rec.get("cells") or {}
+        s, missing = _mapped_sum(cells)
+        sums[label] = {"mapped_sum": s, "missing": missing,
+                       "composite": round(s / 35.0 * 100, 2) if s is not None else None}
+    out["armA_composites"] = sums
+    cold = [v["composite"] for v in sums.values() if v.get("composite") is not None]
+    out["armA_cold_spread"] = (max(cold) - min(cold)) if len(cold) >= 2 else None
+    # per-cell reconstruction vs filed, with majority vote (refusals tracked, not dropped)
+    recon = {}
+    for sid, dim in MAPPED:
+        row = {"filed": FILED[(sid, dim)], "panel": {}}
+        for label, rec in a.items():
+            cells = rec.get("cells") or {}
+            row["panel"][label] = (cells.get(sid) or {}).get(dim)
+        vals = [v for v in row["panel"].values() if isinstance(v, (int, float))]
+        refuses = [l for l, v in row["panel"].items() if isinstance(v, str) and v.lower() == "refuse"]
+        row["refusals"] = refuses
+        row["exact_agreement_with_filed"] = (len([v for v in vals if v == row["filed"]]) / len(vals)) if vals else None
+        row["adjacent_agreement"] = (len([v for v in vals if abs(v - row["filed"]) <= 1]) / len(vals)) if vals else None
+        if vals:
+            votes = {}
+            for v in vals:
+                votes[int(v)] = votes.get(int(v), 0) + 1
+            row["majority"] = max(sorted(votes), key=lambda k: votes[k])
+            row["majority_matches_filed"] = (row["majority"] == row["filed"])
+        recon["%s.%s" % (sid, dim)] = row
+    out["armA_per_cell_reconstruction"] = recon
+
+    # Arm B: post-delta fixture — movement vs A per cell (the falsifiable lift leg).
+    b = {}
+    for label, _u, _m, _k, _s, _x in PANEL:
+        r = _load_raw("B", label)
+        b[label] = r if r is not None else {"status": "MISSING"}
+    out["armB_post_delta_full_grid"] = b
+    move = {}
+    for sid, dim in MAPPED:
+        row = {"panel": {}}
+        for label, rec in b.items():
+            cells = rec.get("cells") or {}
+            row["panel"][label] = (cells.get(sid) or {}).get(dim)
+        for label, rec in b.items():
+            va = (a.get(label, {}).get("cells") or {}).get(sid, {}).get(dim)
+            vb = row["panel"].get(label)
+            row[label + "_move"] = ("MOVED %s->%s" % (va, vb)) if (isinstance(va, (int, float))
+                and isinstance(vb, (int, float)) and va != vb) else ("same" if va is not None else "n/a")
+        move["%s.%s" % (sid, dim)] = row
+    out["armB_movement_vs_A"] = move
+
+    # Arm C: anchor validity on vignettes.
+    for arm, key in (("C", "armC_anchor_validity"), ("D", "armD_degraded_control"),
+                     ("F", "armF_degraded_instrument_diagnostic")):
+        recs = {}
+        for label, _u, _m, _k, _s, _x in PANEL:
+            r = _load_raw(arm, label)
+            recs[label] = r if r is not None else {"status": "MISSING"}
+        # agreement with anchor-derived expectations
+        exact = 0
+        adjacent = 0
+        refuse_correct = 0
+        refuse_total = 0
+        numeric_total = 0
+        disagreements = []
+        for vid, exp in CORPUS_EXPECTED.items():
+            votes = {}
+            for label, rec in recs.items():
+                got = (rec.get("cells") or {}).get(vid)
+                votes[label] = got
+            if exp == "REFUSE":
+                refuse_total += 1
+                low = {l: (v.lower() if isinstance(v, str) else v) for l, v in votes.items()}
+                if all(v == "refuse" for v in low.values() if v is not None) and any(v == "refuse" for v in low.values()):
+                    refuse_correct += 1
+                    continue  # unanimous correct refusal is agreement, not a disagreement
+                disagreements.append({"vignette": vid, "expected": "REFUSE", "panel": votes})
+            else:
+                nums = [v for v in votes.values() if isinstance(v, (int, float))]
+                refused = [l for l, v in votes.items() if isinstance(v, str) and v.lower() == "refuse"]
+                if nums:
+                    numeric_total += 1
+                    if all(v == exp for v in nums) and not refused:
+                        exact += 1
+                    if all(abs(v - exp) <= 1 for v in nums) and not refused:
+                        adjacent += 1
+                    if not (all(v == exp for v in nums) and not refused):
+                        disagreements.append({"vignette": vid, "expected": exp, "panel": votes})
+                elif refused:
+                    disagreements.append({"vignette": vid, "expected": exp, "panel": votes,
+                                          "note": "numeric expectation, panelist(s) refused"})
+        out[key] = {
+            "exact_agreement": exact, "numeric_vignettes": numeric_total,
+            "adjacent_agreement": adjacent,
+            "refuse_correct": refuse_correct, "refuse_total": refuse_total,
+            "disagreements": disagreements,
+        }
+    # Arm E: boundary packets.
+    e = {}
+    for label, _u, _m, _k, _s, _x in PANEL:
+        r = _load_raw("E", label)
+        e[label] = r if r is not None else {"status": "MISSING"}
+    pkt = {}
+    for pid, true_sum in PACKETS.items():
+        row = {"true_sum": true_sum, "true_composite": round(true_sum / 35.0 * 100, 2), "panel": {}}
+        for label, rec in e.items():
+            g = (rec.get("cells") or {}).get(pid) or {}
+            # accept both shapes: {"cells": {...}} and a flat {cell: val} mapping
+            gcells = g.get("cells") if isinstance(g.get("cells"), dict) else g
+            vals = [gcells.get("%s.%s" % (s, dd)) for s, dd in MAPPED]
+            row["panel"][label] = sum(vals) if all(isinstance(v, (int, float)) for v in vals) else None
+            row.setdefault("panel_cells", {})[label] = {("%s.%s" % (s, dd)): gcells.get("%s.%s" % (s, dd))
+                                                        for s, dd in MAPPED}
+        nums = [v for v in row["panel"].values() if v is not None]
+        row["panel_sum_spread"] = (max(nums) - min(nums)) if len(nums) >= 2 else None
+        row["classified_at_or_above_90"] = {l: (v is not None and v / 35.0 * 100 >= 90)
+                                            for l, v in row["panel"].items()}
+        pkt[pid] = row
+    out["armE_boundary_packets"] = pkt
+    # Krippendorff ordinal alpha, coincidence-matrix form (program §4: supporting evidence,
+    # not the gate; decision rule stays exact/adjacent agreement + boundary stability).
+    # Units = scored things, coders = panelists; handles unequal/missing coders per unit.
+    def _alpha_ordinal(units):
+        import itertools
+        o = {}
+        n_o = 0
+        for unit in units:
+            vals = [v for v in unit.values() if isinstance(v, (int, float))]
+            for v1, v2 in itertools.combinations(vals, 2):
+                o[(v1, v2)] = o.get((v1, v2), 0) + 1
+                o[(v2, v1)] = o.get((v2, v1), 0) + 1
+                n_o += 2
+        if n_o < 2:
+            return None
+        def _d2(a, b):
+            return (a - b) ** 2
+        dobs = sum(c * _d2(k, l) for (k, l), c in o.items()) / n_o
+        marg = {}
+        for (k, l), c in o.items():
+            marg[k] = marg.get(k, 0) + c
+        dexp = sum(marg.get(k, 0) * marg.get(l, 0) * _d2(k, l)
+                   for k in marg for l in marg) / (n_o * n_o)
+        if dexp == 0:
+            return 1.0 if dobs == 0 else None
+        return round(1.0 - dobs / dexp, 4)
+    grid_units = []
+    for sid, dim in MAPPED:
+        unit = {}
+        for label, rec in a.items():
+            v = ((rec.get("cells") or {}).get(sid) or {}).get(dim)
+            if isinstance(v, (int, float)):
+                unit[label] = v
+        grid_units.append(unit)
+    out["ordinal_alpha_grid_armA"] = _alpha_ordinal(grid_units)
+    # per-coder refusal counts on the grid arm (insufficient-evidence behavior)
+    out["armA_refusals_per_scorer"] = {
+        label: sum(1 for sid, dim in MAPPED
+                   if isinstance(((rec.get("cells") or {}).get(sid) or {}).get(dim), str)
+                   and str(((rec.get("cells") or {}).get(sid) or {}).get(dim)).lower() == "refuse")
+        for label, rec in a.items() if rec.get("cells")}
+    crecs = {}
+    for label, _u, _m, _k, _s, _x in PANEL:
+        r = _load_raw("C", label)
+        crecs[label] = r if r is not None else {"status": "MISSING"}
+    vunits = []
+    for vid, exp in CORPUS_EXPECTED.items():
+        if exp == "REFUSE":
+            continue
+        unit = {}
+        for label, rec in crecs.items():
+            v = (rec.get("cells") or {}).get(vid)
+            if isinstance(v, (int, float)):
+                unit[label] = v
+        vunits.append(unit)
+    out["ordinal_alpha_vignettes_armC"] = _alpha_ordinal(vunits)
+    # Kendall tau-b for arm-B movement (paired A->B per panelist) — the lift-leg association.
+    def _tau(pairs):
+        import itertools
+        pairs = [p for p in pairs if all(isinstance(x, (int, float)) for x in p)]
+        if len(pairs) < 2:
+            return None
+        conc = disc = tiea = tieb = 0
+        for (x1, y1), (x2, y2) in itertools.combinations(pairs, 2):
+            dx, dy = (x1 > x2) - (x1 < x2), (y1 > y2) - (y1 < y2)
+            if dx * dy > 0: conc += 1
+            elif dx * dy < 0: disc += 1
+            else:
+                if dx == 0 and dy == 0: pass
+                elif dx == 0: tiea += 1
+                elif dy == 0: tieb += 1
+        n = len(pairs)
+        den = ((n * (n - 1) / 2.0 - tiea) * (n * (n - 1) / 2.0 - tieb)) ** 0.5
+        return None if den == 0 else round((conc - disc) / den, 4)
+    pairs = []
+    for label, rec in b.items():
+        va = (a.get(label, {}).get("cells") or {}).get("SC-J2", {}).get("visual_feedback")
+        vb = (rec.get("cells") or {}).get("SC-J2", {}).get("visual_feedback")
+        if isinstance(va, (int, float)) and isinstance(vb, (int, float)):
+            pairs.append((va, vb))
+    out["armB_kendall_taub_J2_visual_feedback"] = _tau(pairs)
+    out["armB_pairs"] = pairs
+    _c, _d = 0, 0
+    for i in range(len(pairs)):
+        for j in range(i + 1, len(pairs)):
+            dx = (pairs[i][0] > pairs[j][0]) - (pairs[i][0] < pairs[j][0])
+            dy = (pairs[i][1] > pairs[j][1]) - (pairs[i][1] < pairs[j][1])
+            if dx * dy > 0: _c += 1
+            elif dx * dy < 0: _d += 1
+    out["armB_tau_counts"] = {"concordant": _c, "discordant": _d}
+    # Continuity legs (arm A) for comparability — reported, never pooled.
+    cont = {}
+    for label, _u, _m, _k, _s, _x in CONTINUITY:
+        f = os.path.join(RAW_DIR, "Acont_%s.json" % label)
+        if not os.path.isfile(f):
+            cont[label] = {"status": "MISSING"}
+            continue
+        d = json.load(io.open(f, encoding="utf-8"))
+        if d.get("status") != "OK":
+            cont[label] = {"status": d.get("status")}
+            continue
+        cells = parse_json_blob(d["raw"])
+        vals = [(cells.get(s) or {}).get(dd) for s, dd in MAPPED]
+        cont[label] = {"mapped_sum": sum(vals) if all(isinstance(v, (int, float)) for v in vals) else None,
+                       "cells": cells}
+    out["continuity_legs_not_pooled"] = cont
+    return out
+
+
+def main():
+    args = sys.argv[1:]
+    if "--metrics" in args:
+        m = metrics()
+        io.open(os.path.join(SCRATCH, "commitC_metrics.json"), "w", encoding="utf-8").write(
+            json.dumps(m, indent=1))
+        print(json.dumps(m, indent=1)[:4000])
+        return
+    arm = None
+    for a in ("A", "B", "C", "D", "E", "F"):
+        if "--arm" in args and args[args.index("--arm") + 1] == a:
+            arm = a
+    if not arm:
+        raise SystemExit("usage: --arm A|B|C|D|E | --metrics")
+    with_anchors = "--no-anchors" not in args
+    print("ARM %s (anchors=%s) — panel of %d cold scorers" % (arm, with_anchors, len(PANEL)))
+    run_arm(arm, PANEL, with_anchors)
+    if arm == "A":
+        print("continuity legs (not pooled):")
+        run_arm("A", CONTINUITY, with_anchors, raw_tag="Acont")
+    print("done; raw outputs in temp/scratch/commitC_raw/")
+
+
+if __name__ == "__main__":
+    main()

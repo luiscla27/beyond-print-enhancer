@@ -1,0 +1,9 @@
+{
+ "status": "OK",
+ "arm": "C",
+ "label": "mistral",
+ "model": "mistralai/mistral-medium-3-5",
+ "finish_reason": "stop",
+ "raw": "```json\n{\n  \"V-D1-ER-1\": 5,\n  \"V-D1-ER-2\": 4,\n  \"V-D1-ER-3\": \"refuse\",\n  \"V-D1-RL-1\": 5,\n  \"V-D1-RL-2\": 4,\n  \"V-D1-RL-3\": \"refuse\",\n  \"V-D1-VF-1\": 5,\n  \"V-D1-VF-2\": 4,\n  \"V-D1-VF-3\": \"refuse\",\n  \"V-D2-RL-1\": 5,\n  \"V-D2-RL-2\": 4,\n  \"V-D2-RL-3\": \"refuse\",\n  \"V-D2-VF-1\": 5,\n  \"V-D2-VF-2\": 4,\n  \"V-D2-VF-3\": \"refuse\",\n  \"V-J2-ER-1\": 5,\n  \"V-J2-ER-2\": 4,\n  \"V-J2-ER-3\": \"refuse\",\n  \"V-J2-VF-1\": 5,\n  \"V-J2-VF-2\": 4,\n  \"V-J2-VF-2b\": 3,\n  \"V-J2-VF-3\": \"refuse\"\n}\n```",
+ "prompt_sha": "e2b727d25e45e690"
+}

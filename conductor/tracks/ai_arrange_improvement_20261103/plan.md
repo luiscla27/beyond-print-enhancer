@@ -26,11 +26,24 @@
   plan** — A (interpretation/measurement protocol) and B (per-cell anchors A1-A7 + reconciled
   scenario vocabulary + `run.py` acceptance-input checks: `--strict-acceptance`, `--criterion`,
   validate advisories) are EXECUTED AND FILED 2026-11-21 (commit `d8082e5`; regression receipts
-  33/33 in `temp/scratch/ac1_commitB_verify.py` + live-store invariance); C (calibration corpus,
-  N>=3 blinded cold scorers, held-out boundary cases) is commissioned and next; D (acceptance
-  receipt + disposition) is blocked on C. **AC-1 remains NOT CLAIMED MET; the Phase 5 box stays
+  33/33 in `temp/scratch/ac1_commitB_verify.py` + live-store invariance); **C (calibration) EXECUTED
+  AND FILED 2026-11-21 — VERDICT: NOT VALIDATED.** Record:
+  [`ac1_calibration_results.md`](ac1_calibration_results.md) (raw per-leg outputs, every
+  disagreement logged) + [`ac1_instrument_validation.md`](ac1_instrument_validation.md) (freeze
+  hashes, gate-by-gate verdict, what Commit D may claim). Measured against the five pre-registered
+  gates: Gate 2 (anchor validity, 60/60 exact, 28/28 refusals) **PASS**; Gate 3 (boundary
+  classification at the 90 cut, 12/12 correct, spread 0 on all three packets) **PASS**; Gate 5
+  (freeze recorded) **PASS**; **Gate 1 (cold reconstruction of the filed seven cells) FAIL** — a
+  four-model cold panel on the identical 2026-11-18 pass-A fixture reads a majority grid of
+  **26/35 = 74.29** with complete composites **80.00 / 82.86** vs the filed **91.43** (1/7 cells
+  exact, 8.57-11.43 points low; the `or-gpt4o-mini` continuity leg that *produced* 91.43 re-reads
+  88.57 on re-ask); **Gate 4 (degraded-rubric control must score worse) FAIL** — the control matches
+  the real anchors exactly (60/60 vs 60/60; an anchors-replaced diagnostic is no worse at 59/60),
+  so the anchors' discriminant validity is **unestablished**, not merely unproven. **D is therefore
+  BLOCKED by the pre-registered rule** — no `--strict-acceptance` receipt is produced, and nothing
+  was tuned to recover 91.43. **AC-1 remains NOT CLAIMED MET; the Phase 5 box stays
   UNTICKED** — the ruling's own condition: the met-claim needs the validated instrument's support
-  AND a clearing output.
+  AND a clearing output, and the instrument just failed its own calibration.
   - [ ] Implement nominated cluster (extend window.AIArrange or new companion module)
   - [ ] Update `js/background.js` injection order if new module
   - [ ] Mirror in `test/unit/encapsulation_debt/debt_harness.js`
