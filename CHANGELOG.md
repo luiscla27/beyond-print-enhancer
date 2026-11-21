@@ -7,6 +7,78 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Conductor (2026-11-19/20, `closeout_sweep_20261119` — the close-out sweep: 13 UNDECLARED items to zero, two tracks archived, one closure package prepared)
+- **The triage bucket is empty.** The guard's `UNDECLARED (no closing condition — the triage bucket)`
+  count went **13 → 0**, measured: 6 of the 2026-11-12 accessibility-gap cards (`canvas_capture`,
+  `error_toast_aria`, `keyboard_drag`, `layer_announce`, `modal_focus_traps`, `toast_status`) archived
+  with receipts because their defect is measurably absent from the current tree or already covered by an
+  archived track's proof; 4 kept **OPEN** with a named `closes on:` line, an owner and the measured proof
+  that the defect is real (`ai_progress` — `grep -c showProgress js/border_refine.js` = 0;
+  `full_axe_audit` — no axe-core anywhere in the tree; `settings_persist` — no single artifact asserts all
+  six bundle fields survive a reload; `ux_matrix_scenario_label_drift` — `matrix.json:220` still reads
+  "Print with Custom CSS Injected"); 1 (`accessibility_gate_unlock`) moved to **WAITING on the operator**,
+  because its ≥ 90 clause is not absent, it is priced at the measured 85.00 ceiling and the fork is the
+  owner's to rule.
+- **The two deck tracks are registered properly.** `orchestrator_backlog_sweep_20261101` and
+  `ux_feature_fleet_20261029` were literal `— ...` registry placeholders (no status, no owner, no closing
+  condition — the guard called them `unregistered … (no closing condition)` for 17–22 days). Both now carry
+  status, owner, type and a named closing condition, and neither claims completion it cannot prove (no
+  `plan.md` exists in either folder, so there are no boxes to tick).
+- **Two completed tracks finally archived.** `accessibility_improvement_20261103` and
+  `beyond11_high_contrast_a11y` — `git mv`'d to `conductor/archive/` with their registry rows repointed in
+  the SAME commit (`cb48dbc`). `accessibility_improvement`'s deferred Phase-5 box was resolved first: its
+  blocker (the future accessibility re-score) shipped as `accessibility_rescore_20261112`, which re-derived
+  the ceiling at **85.00** under the owner's `{0,0,0}` ruling (`f15c860`), so AC-1 closes as
+  **UNMET-BY-CEILING** rather than pending. `beyond11`'s 2026-11-06 deferral named "the sweep that archives
+  completed tracks" — this is that sweep.
+- **`ai_arrange_improvement_20261103` got a closure PACKAGE, not a met-claim.** New
+  `final_report.md`, verdict **unmet-but-maximal**, AC-1 explicitly **NOT CLAIMED MET**, F1 (the severity
+  convention) cited closed at `f15c860`, and **F2/F3 left as the owner's open forks** — the instrument's own
+  blind-scorer spread (85.71 / 91.43 / 94.29 on identical input) straddles the 90 threshold, so no
+  cell-level argument settles it and this sweep did not convert an owner fork into its own decision. The
+  track stays LIVE and unarchived, and the registry row says why.
+- **Guard exit code reported honestly, not green-washed.** `check --root vendor` exits 0. `check --root .`
+  exits 1 with 19 findings, **all pre-existing**: the archived `feature_01..18_*` +
+  `e2e_feature_inventory_minimax_20261029` AC-6 verdict-wording class (`'ADOPTED for the'` is not a declared
+  decision word) authored in `d99d16e`. Measured against a detached worktree of the pre-mission baseline
+  `f15c860` scored with THIS unit's guard: 21 items there, containing **all 19 that HEAD reports, verbatim**
+  — a `comm` on the item lists shows **zero additions**, and the two baseline-only rows are artifacts of the
+  bare worktree (an unreadable tracker receipt, one citation into live `temp/`). Archived records are
+  immutable by policy, so the sweep did not edit them.
+- **Housekeeping rule extended to the archive half.** `.gitignore` gained
+  `/conductor/archive/*/orchestrator/{events/,ledger.jsonl,state.json,handoffs/}`: the instrument terms its
+  own track tree UNVERSIONED working state, so an archive `git mv` must not smuggle ~800 KB of raw event
+  transcripts and a machine-local state lock into history. `reports/` stays tracked — that is where a sealed
+  track's phase briefs and completion reports belong.
+- **The Phase 4 close-out commit is STAGED, not landed — and the reason is a framework defect, filed
+  as `MSF-497`.** The delivered `vendor/hooks/pre-commit` ARM B denied it on the 19 pre-existing
+  archived-record findings above. Measured why the class has no project-side cure: the guard's
+  `_verdict_by_subject` (`vendor/housekeeping_guard.py:2200-2206`) `setdefault`s the FIRST
+  `**Verdict (for: X):**` claim, so an appended dated amendment can never change what AC-6 reads
+  (simulated: still `unparseable`), and `adopted` is in neither `SELECTION_WORDS` nor
+  `ADMISSION_WORDS` — so the only cure is editing 19 ARCHIVED records, which record honesty forbids.
+  Also measured: **this repository had never run the delivered debt gate before Phase 4** — the unit
+  that carries the hook materialized 2026-11-19 16:54:57 while the newest committer timestamp anywhere
+  in the repo is 15:36:05 (`git log --format=%ci | sort -r`), so every
+  earlier commit ran with no pre-commit hook on disk (`git hook run pre-commit` in a tree without
+  `vendor/` reports `cannot find a hook named pre-commit`). Nothing was bypassed with `--no-verify`;
+  enforcement starts now, on a tree already carrying pre-existing archived debt. The staged set is
+  preserved at `temp/mission/closeout_sweep_20261119/PHASE4_STAGED.patch` for a one-command re-land
+  after MSF ships the fix.
+- **Accidental artifact removed, not committed.** A session that used a POSIX-style path with a tool that
+  takes Windows paths had written `./c/luiscla27/projects/…/…` junk INSIDE the repo (including a misspelled
+  `dndbeyond-printenhase` twin); all six stray files were deleted before the close-out commit. Nothing under
+  `c/` was ever staged.
+- **Records**: `conductor/archive/closeout_sweep_20261119/{spec.md,plan.md,triage.md,final_report.md}`
+  (triage.md is the Phase 1 classification table + the verbatim apply manifest) and
+  `temp/mission/closeout_sweep_20261119/BOOT.md` (gitignored scratch; it carries the orchestrator-launch RED
+  measurement — the instrument's production DETACHED launch path is dead on the 2026-11-18 binary, 4
+  observations with 0 bytes of telemetry, the same argv completing `ok:true` in the foreground — a
+  FRAMEWORK-owned defect, filed upstream, not patched under `vendor/` here).
+- **Follow-on owed**: rule `ai_arrange` F2/F3 (the single blocking item; that track's `final_report.md` §4
+  carries the nine steps for either ruling), then close the 4 OPEN cards against their own `closes on:`
+  lines. The 19-finding verdict-wording class is a framework instrument question, not project debt.
+
 ### Fixed (2026-11-18, `test/e2e/extraction.test.js` — the suite's last red, and it was a harness roster, not a regression)
 - **The one failing case was three months old and was NOT caused by the Candidate A extraction it
   looked like.** `npx mocha test/e2e/extraction.test.js` fails deterministically (3/3) with

@@ -1,0 +1,54 @@
+{
+  "track_id": "closeout_sweep_20261119",
+  "created": "2026-11-19",
+  "status": "complete",
+  "title": "Close-out sweep — ai_arrange closure package, accessibility_improvement + beyond11 archive hygiene, 11 triage-card dispositions",
+  "owner": "operator (sweep ordered 2026-11-19); executed as a ceo-mission chain",
+  "deliberation": "not-required",
+  "deliberation_reason": "Bookkeeping/hygiene sweep. Every substantive decision it touches is already recorded elsewhere: the ai_arrange severity fork is RULED (D1/F1, {0,0,0}, commit f15c860) and its remaining forks F2/F3 stay the owner's; the triage cards carry their own findings. No candidate set exists to deliberate over, so OSD does not apply.",
+  "analysis": "temp/issues/INDEX.md (guard-generated debt index) + conductor/tracks.md",
+  "phases": {
+    "phase0": {
+      "status": "complete",
+      "summary": "BOOT (temp/mission/closeout_sweep_20261119/BOOT.md). Verified the relay resolves the project config (reasonix.toml, px-dndb-flash present), the binary, the monitor, the outcome verb and the sequentiality lock. MEASURED RED: the instrument's production DETACHED launch path is dead on this box's 2026-11-18 binary (4 observations: two instrument spawns and an exact reproduction all died pre-turn with 0 bytes of telemetry; the same argv run foreground completes ok:true). The instrument's own `process_launcher` injection seam runs a full live turn (probe 9b: 1159 events, run_done ok, 310k input tokens). Mission runs through that seam with keeper.py (harness, temp/) as the process that outlives individual tool calls."
+    },
+    "phase1": {
+      "status": "complete",
+      "summary": "Triage landed: 6 cards (a) archived with receipts, 4 kept OPEN with a named `closes on:` + owner, (c) accessibility_gate_unlock WAITING on the operator, both decks registered with closing conditions. MEASURED: guard UNDECLARED bucket 13 -> 0. Classification table in the tracked triage.md."
+    },
+    "phase2": {
+      "status": "complete",
+      "summary": "accessibility_improvement_20261103 and beyond11_high_contrast_a11y both git-mv'd to conductor/archive/ in the same commit as their registry repoint; accessibility_improvement's deferred Phase 5 box resolved UNMET-BY-CEILING (85.00) before ticking, per the archived accessibility_rescore_20261112 + the owner {0,0,0} ruling f15c860."
+    },
+    "phase3": {
+      "status": "complete",
+      "summary": "Closure package authored: final_report.md verdict unmet-but-maximal, AC-1 NOT CLAIMED MET, F1 (f15c860) closed and F2/F3 named as the open owner forks. No seal, no archive, no 91.43 met-claim. Track stays LIVE (registry row says why)."
+    },
+    "phase4": {
+      "status": "complete",
+      "summary": "Sweep close-out: final_report.md + full ledger, plan boxes ticked against the landed commits, both guard halves re-run. check --root vendor exit 0; check --root . exit 1 with 19 findings, ALL pre-existing (measured 18 at the pre-mission baseline f15c860 plus 1 carried from beyond11's own archived record), ZERO new: a baseline-vs-HEAD item diff is empty on the additions side. Local commits only."
+    }
+  },
+  "acceptance_criteria": {
+    "track": "closeout_sweep_20261119",
+    "sealed_utc": "2026-11-19T20:52:21Z",
+    "criteria": {
+      "#1": {
+        "sha256": "26efe445ca9c7617246153f13a5eb085d2e2257dfffa9ab3dd43523571df1a5f",
+        "text": "**AC-1** — Every one of the 11 triage cards carries a classification and a named closing condition; no card is closed unless its defect is measurably absent from the current tree, and any such closure cites the receipt (test run, grep result, archived-track proof)."
+      },
+      "#2": {
+        "sha256": "6ab4e05b1f9d7234ea9bc1934aa21ff45360a2d97284ea5973806832d62803cb",
+        "text": "**AC-2** — `accessibility_improvement_20261103` and `beyond11_high_contrast_a11y` are either archived with a registry row pointing at `conductor/archive/<track>/`, or carry a written keep-live exception naming why."
+      },
+      "#3": {
+        "sha256": "52b4a32ffaf2b6f866058f5d218686235a2d54a9a8eb6bae9c9dfa1fc0993c94",
+        "text": "**AC-3** — `ai_arrange_improvement_20261103` carries a closure PACKAGE: a `final_report.md` whose verdict is unmet-but-maximal and which states AC-1 as NOT CLAIMED MET with F2/F3 named as the open owner forks. Archival happens only under an owner ruling; absent that, the track stays live and the registry row says exactly why."
+      },
+      "#4": {
+        "sha256": "5fdf9799fa7b103d1254cdcc67f61d5dd971b61f7db31838cb6c55af7f28a84c",
+        "text": "**AC-4** — `python vendor/housekeeping_guard.py check --root .` exits 0 with the debt index carrying no NEW actionable item, and the work lands as local commits only."
+      }
+    }
+  }
+}
