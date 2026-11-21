@@ -1,6 +1,8 @@
 # Commit C — AC-1 instrument calibration: corpus, harness design, and freeze record
 
-**Status**: EXECUTING (2026-11-21). Commissioned by `owner_ruling_F2_F3_20261121.md` (F3 =
+**Status**: EXECUTED 2026-11-21 — outcome recorded in `ac1_calibration_results.md` +
+`ac1_instrument_validation.md` (**NOT VALIDATED**; Commit D blocked). Commissioned by
+`owner_ruling_F2_F3_20261121.md` (F3 =
 option (b), calibrate the assignment layer); the procedure this file follows is
 `ac1_interpretation_and_measurement_protocol.md` §6 items 1–5, in order.
 **Author**: agent session (this track's executing session), 2026-11-21.
