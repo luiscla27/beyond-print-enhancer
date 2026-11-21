@@ -1,0 +1,9 @@
+{
+ "status": "OK",
+ "arm": "E",
+ "label": "minimax",
+ "model": "MiniMax-M3.1-Flash",
+ "finish_reason": "stop",
+ "raw": "{\"P-31\":{\"SC-D1.error_resistance\":5,\"SC-D1.reliability\":4,\"SC-D1.visual_feedback\":5,\"SC-D2.reliability\":4,\"SC-D2.visual_feedback\":4,\"SC-J2.error_resistance\":5,\"SC-J2.visual_feedback\":4},\"P-32\":{\"SC-D1.error_resistance\":5,\"SC-D1.reliability\":4,\"SC-D1.visual_feedback\":5,\"SC-D2.reliability\":4,\"SC-D2.visual_feedback\":4,\"SC-J2.error_resistance\":5,\"SC-J2.visual_feedback\":5},\"P-33\":{\"SC-D1.error_resistance\":5,\"SC-D1.reliability\":5,\"SC-D1.visual_feedback\":5,\"SC-D2.reliability\":4,\"SC-D2.visual_feedback\":4,\"SC-J2.error_resistance\":5,\"SC-J2.visual_feedback\":5}}",
+ "prompt_sha": "3568909c42cdad48"
+}

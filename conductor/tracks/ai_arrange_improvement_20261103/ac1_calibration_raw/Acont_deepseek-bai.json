@@ -1,0 +1,9 @@
+{
+ "status": "OK",
+ "arm": "A",
+ "label": "deepseek-bai",
+ "model": "deepseek-v4-flash",
+ "finish_reason": "stop",
+ "raw": "{\"SC-D1\":{\"time_efficiency\":\"refuse\",\"click_interaction_count\":3,\"error_resistance\":4,\"cognitive_load\":4,\"visual_feedback\":4,\"accessibility\":\"refuse\",\"reliability\":\"refuse\"},\"SC-D2\":{\"time_efficiency\":\"refuse\",\"click_interaction_count\":2,\"error_resistance\":4,\"cognitive_load\":3,\"visual_feedback\":4,\"accessibility\":\"refuse\",\"reliability\":\"refuse\"},\"SC-J2\":{\"time_efficiency\":\"refuse\",\"click_interaction_count\":4,\"error_resistance\":4,\"cognitive_load\":4,\"visual_feedback\":4,\"accessibility\":\"refuse\",\"reliability\":\"refuse\"}}\nSC-D1: click/interaction count is capped at 3 because the \"one-click\" flow actually opens a modal with capability switches and an instruction field; a true one-click path with fewer steps is missing for a 5.\nSC-D2: click/interaction count is capped at 2 because the flow requires reviewing variants, refining, adjusting weight/style, regenerating, accepting, and print preview; a streamlined fewer-step flow is missing for a 5.\nSC-J2: visual feedback is capped at 4 because the 429 Retry-After countdown label is unreachable and a 429 shows no Retry; a real-header-derived \"Retry in Ns\" countdown with correct retry gating is missing for a 5.",
+ "prompt_sha": "1f65707dddb8e8e6"
+}

@@ -76,6 +76,63 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   scorers, held-out boundary cases) is commissioned and next; Commit D (acceptance receipt +
   disposition) stays blocked on C. AC-1 remains NOT CLAIMED MET; the Phase 5 box stays UNTICKED.**
 
+### Conductor (2026-11-21 — `ai_arrange_improvement_20261103` Commit C: calibration run, VERDICT **NOT VALIDATED**; Commit D blocked)
+- **Commit C ran end-to-end and its verdict is a FAIL against its own pre-registration.** Four cold
+  blinded scorers (`gemini-3.8-flash`, `MiniMax-M3.1-Flash`, `mistral-medium-3-5`,
+  `llama-4-maverick`; temperature 0) answered the frozen corpus; continuity legs (`deepseek-v4-flash`
+  via api.b.ai, `openai/gpt-4o-mini` via OpenRouter) were reported separately and **never pooled**
+  (Muse barred as supervisor). Files: pre-registration `ac1_calibration_program_20261121.md`,
+  corpus `ac1_calibration_corpus.md` (22 constructed evidence packets + full-grid packets
+  P-31/P-32/P-33, all held out from the real grid), `ac1_calibration_panel_recon.md`,
+  `ac1_calibration_results.md` (per-leg outputs + every disagreement), `ac1_instrument_validation.md`
+  (freeze hashes + gate-by-gate verdict), and `ac1_calibration_raw/` (26 raw responses + computed
+  metrics + harness snapshot, **filed out of `temp/scratch/`** so the citation outlives the scratch —
+  `CITATION REPAIRED`).
+- **PASS — anchor validity:** 60/60 pooled exact (15/15 per scorer), 60/60 within ±1, **28/28**
+  correct refusals, **0 disagreements** across all 22 packets, including the `V-J2-VF-2` (4) vs
+  `V-J2-VF-2b` (3) grid-era discriminator pair. **PASS — boundary discrimination:** P-31=31,
+  P-32=32, P-33=33 for 4/4 scorers, **spread 0** on all three, 12/12 classifications correct at the
+  90 cut. **PASS — freeze:** seven artifacts hashed, five prompt hashes recorded in the raw outputs,
+  no post-freeze edit to scored material.
+- **FAIL — cold reconstruction (gate 1):** on the IDENTICAL 2026-11-18 pass-A fixture the panel
+  reads **1 of 7** cells at the filed value with every scorer, **6 of 7** within ±1, majority grid
+  **26/35 = 74.29**, complete composites **80.00** (llama) / **82.86** (mistral) — **8.57–11.43
+  points BELOW the filed 91.43**, i.e. below the 90 cut. Two scorers (`gemini`, `minimax`) refused
+  both `reliability` cells (4 refusals pooled), so only half the panel produced a complete composite.
+  The `or-gpt4o-mini` continuity leg — the channel whose 2026-11-18 run *produced* 91.43 — re-reads
+  the same fixture at **88.57** (`SC-J2.visual_feedback` 3→2). The identical-input spread is
+  therefore **2.86 on n=2 complete legs**, reported as a lower bound, not a result.
+- **FAIL — degraded-rubric control (gate 4), and it is the gate that blocks D:** the control matches
+  the real anchors **exactly** (60/60 vs 60/60, 28/28 vs 28/28; three of four scorers returned
+  byte-identical answers under both prompts). An anchors-*replaced* diagnostic run afterwards scores
+  **59/60** — no worse either (its one disagreement is `llama` reading `V-J2-VF-2b` as 1, harsher).
+  The control is **inert by corpus construction**: no insufficient-evidence packet is empty (each
+  describes a product surface in prose, so the degraded "refuse only when there is no product
+  information at all" clause never binds), and the generous rule agrees with the anchor text on every
+  packet in the corpus. **A control that cannot fail is not a control**, so the anchors' *discriminant
+  validity* is **UNESTABLISHED**, not merely unproven.
+- **Where the failure is localised (this is the useful part):** the panel agrees **perfectly** about
+  anchored vignettes (Krippendorff ordinal α **1.0000**) and only weakly about the real grid
+  (α **0.1992**), the grid-assembly step is stable at the cut, and the instrument **is**
+  evidence-sensitive (the `e9b5410` delta moves exactly the SC-J2 cells it should in 3/4 scorers and
+  leaves untouched cells unmoved). The break is confined to the **evidence-to-cell assignment layer**
+  — exactly the layer the owner ruling's F3 option (b) commissioned — and the systematic driver is
+  the `reliability` anchor's evidence bar (2 of 4 scorers plus the deepseek continuity leg read it as
+  insufficient where the grid carries a 4).
+- **Disposition: Commit D does NOT proceed** (pre-registered rule, program §3 Part 3 / §0.4). No
+  `run.py score --strict-acceptance` receipt was produced, **no rubric was tuned to recover 91.43**,
+  and the 90 threshold, arithmetic, mappings, gates and severity model are unchanged. **AC-1
+  remains NOT CLAIMED MET; the Phase 5 box stays UNTICKED; the track stays LIVE, unsealed,
+  unarchived.** Failed legs are filed, not dropped: two empty-completion legs (`finish=length`, from
+  a 12k completion cap that reasoning-channel models exhaust before answering) were re-issued once
+  with a 32k cap and both succeeded — recorded in results §8, alongside the harness transport/parser
+  fixes made between arms (the freeze covered the scored material, and that caveat is stated in the
+  validation record rather than glossed).
+- **Next-step options are the owner's, and they are now specific:** (i) rebuild the control corpus
+  with packets where the generous and strict rubrics genuinely disagree (empty-evidence refusals,
+  harsh-anchor cells) so the control can fail; and (ii) give the assignment layer its own per-cell
+  anchor discipline — gate 1 is the measurement of that absence. Neither is started here.
+
 ### Conductor (2026-11-19/20, `closeout_sweep_20261119` — the close-out sweep: 13 UNDECLARED items to zero, two tracks archived, one closure package prepared)
 - **The triage bucket is empty.** The guard's `UNDECLARED (no closing condition — the triage bucket)`
   count went **13 → 0**, measured: 6 of the 2026-11-12 accessibility-gap cards (`canvas_capture`,
