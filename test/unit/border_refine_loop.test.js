@@ -234,13 +234,15 @@ describe("BEYOND-10 — AI border refinement loop", function () {
       assert.strictEqual(w.BorderRefine.getState().variantId, "lib-variant-1");
     });
 
-    it("regenerate paints the design derived from the chosen weight and style, and says so", function () {
+    it("regenerate paints the design derived from the chosen weight and style, and says so", async function () {
       paint(b, DESIGN_SVG);
       const root = w.BorderRefine.open(section(b));
 
       root.querySelector('[data-be-refine-weight="1.5"]').click();
       root.querySelector('[data-be-refine-style="dashed"]').click();
       root.querySelector("[data-be-refine-regenerate]").click();
+      // BEYOND-30: the run is now async (double-rAF yield before the paint) — wait for it.
+      await waitFor(() => firstStrokeWidth(w.AiBorder.readBorderSvg(section(b))) === 3);
 
       const painted = w.AiBorder.readBorderSvg(section(b));
       assert.strictEqual(firstStrokeWidth(painted), 3, "2 * 1.5 = 3: " + painted.slice(0, 120));
@@ -262,17 +264,17 @@ describe("BEYOND-10 — AI border refinement loop", function () {
       assert.strictEqual(state.adjustable, true);
     });
 
-    it("the parameters are ABSOLUTE: asking for 1.5x twice paints 1.5x, not 2.25x", function () {
+    it("the parameters are ABSOLUTE: asking for 1.5x twice paints 1.5x, not 2.25x", async function () {
       paint(b, DESIGN_SVG);
       const el = section(b);
       // The DESIGN as the trust root serialized it (it adds `preserveAspectRatio`, so compare against
       // what was actually painted, not against the input string).
       const design = w.AiBorder.readBorderSvg(el);
 
-      w.BorderRefine.applyAdjust(el, { weight: 1.5, styleIndex: 0 });
+      await w.BorderRefine.applyAdjust(el, { weight: 1.5, styleIndex: 0 });
       assert.strictEqual(firstStrokeWidth(w.AiBorder.readBorderSvg(el)), 3);
 
-      w.BorderRefine.applyAdjust(el, { weight: 1.5, styleIndex: 0 });
+      await w.BorderRefine.applyAdjust(el, { weight: 1.5, styleIndex: 0 });
       assert.strictEqual(
         firstStrokeWidth(w.AiBorder.readBorderSvg(el)),
         3,
@@ -287,11 +289,11 @@ describe("BEYOND-10 — AI border refinement loop", function () {
       );
     });
 
-    it("compare reports the design against the refined bytes, and whether they differ", function () {
+    it("compare reports the design against the refined bytes, and whether they differ", async function () {
       paint(b, DESIGN_SVG);
       const el = section(b);
       const design = w.AiBorder.readBorderSvg(el);
-      w.BorderRefine.applyAdjust(el, { weight: 1.5, styleIndex: 2 });
+      await w.BorderRefine.applyAdjust(el, { weight: 1.5, styleIndex: 2 });
 
       const cmp = w.BorderRefine.compare(el);
       assert.strictEqual(cmp.ok, true, JSON.stringify(cmp));
@@ -308,14 +310,16 @@ describe("BEYOND-10 — AI border refinement loop", function () {
       assert.match(diff, /dotted|1 3/, "the diff names the style: " + diff);
     });
 
-    it("revert returns the artwork to the design bytes and the controls to 1x solid", function () {
+    it("revert returns the artwork to the design bytes and the controls to 1x solid", async function () {
       paint(b, DESIGN_SVG);
       const el = section(b);
-      w.BorderRefine.applyAdjust(el, { weight: 1.5, styleIndex: 1 });
+      await w.BorderRefine.applyAdjust(el, { weight: 1.5, styleIndex: 1 });
       assert.strictEqual(firstStrokeWidth(w.AiBorder.readBorderSvg(el)), 3);
 
       const root = w.BorderRefine.open(el);
       root.querySelector("[data-be-refine-revert]").click();
+      // BEYOND-30: the revert run is async too — wait for the design's own weight to return.
+      await waitFor(() => firstStrokeWidth(w.AiBorder.readBorderSvg(el)) === 2);
 
       const back = w.AiBorder.readBorderSvg(el);
       assert.strictEqual(firstStrokeWidth(back), 2, "the design's own weight is back");
@@ -330,24 +334,26 @@ describe("BEYOND-10 — AI border refinement loop", function () {
   // AC-3 — session and settings
   // ---------------------------------------------------------------------------------------------
   describe("AC-3 — the adjustment persists in session and in settings", function () {
-    it("every refine write asks the product's own debounced save seam", function () {
+    it("every refine write asks the product's own debounced save seam", async function () {
       paint(b, DESIGN_SVG);
       const el = section(b);
 
       assert.strictEqual(saves, 0, "painting a design is not a refinement write");
-      w.BorderRefine.applyAdjust(el, { weight: 1.25, styleIndex: 0 });
+      await w.BorderRefine.applyAdjust(el, { weight: 1.25, styleIndex: 0 });
       assert.strictEqual(saves, 1, "the refinement writer asks for a save (asked " + saves + ")");
 
       const root = w.BorderRefine.open(el);
       root.querySelector('[data-be-refine-weight="1.5"]').click();
       root.querySelector("[data-be-refine-regenerate]").click();
+      // BEYOND-30: the regenerate run is async — wait for its save ask, then assert once.
+      await waitFor(() => saves >= 2);
       assert.strictEqual(saves, 2, "the surface's regenerate asks too (asked " + saves + ")");
     });
 
     it("the section record carries the adjustment, so a reload has something to restore", async function () {
       paint(b, DESIGN_SVG);
       const design = w.AiBorder.readBorderSvg(section(b));
-      w.BorderRefine.applyAdjust(section(b), { weight: 1.5, styleIndex: 1 });
+      await w.BorderRefine.applyAdjust(section(b), { weight: 1.5, styleIndex: 1 });
 
       const layout = await w.scanLayout();
       const rec = layout.sections["section-main"];
@@ -372,7 +378,7 @@ describe("BEYOND-10 — AI border refinement loop", function () {
     it("a record's adjustment rehydrates: the refined bytes AND the parameters come back", async function () {
       paint(b, DESIGN_SVG);
       const design = w.AiBorder.readBorderSvg(section(b));
-      w.BorderRefine.applyAdjust(section(b), { weight: 1.5, styleIndex: 2 });
+      await w.BorderRefine.applyAdjust(section(b), { weight: 1.5, styleIndex: 2 });
       const layout = await w.scanLayout();
       const rec = layout.sections["section-main"];
 
@@ -391,12 +397,12 @@ describe("BEYOND-10 — AI border refinement loop", function () {
       assert.strictEqual(adj.base, design, "the design is restored");
     });
 
-    it("an undo snapshot carries the parameters, so undo restores artwork AND position", function () {
+    it("an undo snapshot carries the parameters, so undo restores artwork AND position", async function () {
       // The undo path's own seam, driven directly: `snapshotSectionFlags` → `repairSectionFlags` is
       // what the product runs around a border mutation (js/ai_arrange.js), and a repair that forgot
       // the parameters would leave the surface claiming a weight the artwork no longer has.
       paint(b, DESIGN_SVG);
-      w.BorderRefine.applyAdjust(section(b), { weight: 1.25, styleIndex: 1 });
+      await w.BorderRefine.applyAdjust(section(b), { weight: 1.25, styleIndex: 1 });
 
       const snap = w.snapshotSectionFlags();
       assert.ok(snap["section-main"], "the snapshot covers the section");
@@ -404,7 +410,7 @@ describe("BEYOND-10 — AI border refinement loop", function () {
       assert.strictEqual(snap["section-main"].borderAdjust.weight, 1.25);
 
       // The user refines further, then undoes: the record must go back to the SNAPSHOT's state.
-      w.BorderRefine.applyAdjust(section(b), { weight: 0.5, styleIndex: 2 });
+      await w.BorderRefine.applyAdjust(section(b), { weight: 0.5, styleIndex: 2 });
       const layout = { sections: { "section-main": { borderSvg: "x", borderAdjust: null } } };
       w.repairSectionFlags(layout, snap);
       assert.strictEqual(firstStrokeWidth(layout.sections["section-main"].borderSvg), 2.5, "the artwork is the snapshot's");
@@ -419,7 +425,7 @@ describe("BEYOND-10 — AI border refinement loop", function () {
       // product's real collector, and the case above proves the RESTORE half against the product's
       // real restore loop: between them, an exported settings file round-trips a refinement.
       paint(b, DESIGN_SVG);
-      w.BorderRefine.applyAdjust(section(b), { weight: 0.75, styleIndex: 2 });
+      await w.BorderRefine.applyAdjust(section(b), { weight: 0.75, styleIndex: 2 });
       assert.ok(w.Persistence && typeof w.Persistence.collectSettingsBundle === "function");
 
       const bundle = await w.Persistence.collectSettingsBundle();
@@ -431,10 +437,10 @@ describe("BEYOND-10 — AI border refinement loop", function () {
       assert.strictEqual(firstStrokeWidth(rec.borderSvg), 2 * 0.75, "…and the refined artwork beside it");
     });
 
-    it("closing and reopening the surface shows the adjustment still in force (session)", function () {
+    it("closing and reopening the surface shows the adjustment still in force (session)", async function () {
       paint(b, DESIGN_SVG);
       const el = section(b);
-      w.BorderRefine.applyAdjust(el, { weight: 1.25, styleIndex: 2 });
+      await w.BorderRefine.applyAdjust(el, { weight: 1.25, styleIndex: 2 });
 
       const first = w.BorderRefine.open(el);
       assert.strictEqual(
@@ -477,23 +483,23 @@ describe("BEYOND-10 — AI border refinement loop", function () {
       assert.strictEqual(w.AiBorder.readBorderAdjust(el).weight, 1, "no parameter was recorded");
     });
 
-    it("a weight that cannot be honoured is refused rather than approximating", function () {
+    it("a weight that cannot be honoured is refused rather than approximating", async function () {
       paint(b, DESIGN_SVG);
       const el = section(b);
       const before = w.AiBorder.readBorderSvg(el);
 
-      const res = w.BorderRefine.applyAdjust(el, { weight: 0, styleIndex: 0 });
+      const res = await w.BorderRefine.applyAdjust(el, { weight: 0, styleIndex: 0 });
       assert.strictEqual(res.ok, false, "weight 0 would delete the art: " + JSON.stringify(res));
       assert.strictEqual(res.reason, "invalid_weight");
       assert.strictEqual(w.AiBorder.readBorderSvg(el), before, "the artwork is untouched");
 
-      const nan = w.BorderRefine.applyAdjust(el, { weight: "heavier", styleIndex: 0 });
+      const nan = await w.BorderRefine.applyAdjust(el, { weight: "heavier", styleIndex: 0 });
       assert.strictEqual(nan.ok, false);
       assert.strictEqual(nan.reason, "invalid_weight");
       assert.strictEqual(w.AiBorder.readBorderSvg(el), before);
     });
 
-    it("refining a fill-only border through the seam refuses AND tells the user why", function () {
+    it("refining a fill-only border through the seam refuses AND tells the user why", async function () {
       // The surface disables its controls on a fill-only border (AC-1), so this is the defensive path
       // a future caller could still reach. It must refuse rather than paint, and it must SAY something:
       // a silent no-op is the failure mode the card complains about.
@@ -503,13 +509,41 @@ describe("BEYOND-10 — AI border refinement loop", function () {
       const el = section(b);
       const before = w.AiBorder.readBorderSvg(el);
 
-      const res = w.BorderRefine.applyAdjust(el, { weight: 1.5, styleIndex: 1 });
+      const res = await w.BorderRefine.applyAdjust(el, { weight: 1.5, styleIndex: 1 });
       assert.strictEqual(res.ok, false);
       assert.strictEqual(res.reason, "not_adjustable");
       assert.strictEqual(w.AiBorder.readBorderSvg(el), before, "the fill-only artwork is untouched");
       assert.strictEqual(said.length, 1, "the refusal is announced once: " + JSON.stringify(said));
       assert.match(said[0].msg, /stroke/i, "the message names the reason: " + said[0].msg);
       assert.strictEqual(said[0].level, "error");
+    });
+
+    it("clears the progress marker on the error path (BEYOND-30)", async function () {
+      // The progress marker must be raised at start and cleared on success/failure/cancel.
+      // This case asserts the error path: a fill-only border refuses, and the marker is cleared.
+      const progressNodes = [];
+      const origShowProgress = w.showProgress;
+      const origClearProgress = w.clearProgress;
+      w.showProgress = (msg) => {
+        const node = origShowProgress(msg);
+        progressNodes.push(node);
+        return node;
+      };
+      w.clearProgress = (node) => {
+        origClearProgress(node);
+      };
+
+      paint(b, FILL_SVG);
+      const el = section(b);
+      const res = await w.BorderRefine.applyAdjust(el, { weight: 1.5, styleIndex: 1 });
+      assert.strictEqual(res.ok, false);
+      assert.strictEqual(res.reason, "not_adjustable");
+
+      // The marker must have been raised and then cleared (idempotently)
+      assert.ok(progressNodes.length === 1, "exactly one progress marker was raised");
+      const node = progressNodes[0];
+      assert.ok(node, "the marker node exists");
+      assert.strictEqual(node.parentNode, null, "the marker was cleared from the DOM on the error path");
     });
   });
 });

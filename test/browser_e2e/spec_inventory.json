@@ -3,14 +3,14 @@
   "provenance": {
     "produced_by": "node scripts/gen_spec_inventory.js",
     "collects_with": "mocha test/browser_e2e --recursive --dry-run --reporter json",
-    "measured_at": "2026-11-09",
+    "measured_at": "2026-11-21",
     "tracked_by": "vendor/conductor/tracks/gate_coverage_20260912 (Phase 0 deliverable; asserted by AC-3)",
     "pending_is_runtime": "A dry run CANNOT see the pending set: the flag-gated capture/probe specs skip at RUNTIME (this.skip() inside the test body), so `stats.pending` is 0 here — MEASURED. The pending expectation lives beside this file in spec_pending.json, read from a REAL run."
   },
   "expected": {
-    "loaded_js_files": 106,
-    "spec_files": 100,
-    "tests_collected": 491
+    "loaded_js_files": 108,
+    "spec_files": 102,
+    "tests_collected": 501
   },
   "spec_files": [
     {
@@ -142,6 +142,10 @@
       "tests": 10
     },
     {
+      "file": "drop_targeting.spec.js",
+      "tests": 3
+    },
+    {
       "file": "encoding_classify.spec.js",
       "tests": 3
     },
@@ -167,6 +171,10 @@
     },
     {
       "file": "icons_privacy_surface.spec.js",
+      "tests": 3
+    },
+    {
+      "file": "initiation_threshold.spec.js",
       "tests": 3
     },
     {
@@ -371,7 +379,7 @@
     },
     {
       "file": "state_feedback_ai_borders.spec.js",
-      "tests": 1
+      "tests": 5
     },
     {
       "file": "state_feedback_save_to_browser.spec.js",
