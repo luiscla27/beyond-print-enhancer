@@ -114,8 +114,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Where the failure is localised (this is the useful part):** the panel agrees **perfectly** about
   anchored vignettes (Krippendorff ordinal α **1.0000**) and only weakly about the real grid
   (α **0.1992**), the grid-assembly step is stable at the cut, and the instrument **is**
-  evidence-sensitive (the `e9b5410` delta moves exactly the SC-J2 cells it should in 3/4 scorers and
-  leaves untouched cells unmoved). The break is confined to the **evidence-to-cell assignment layer**
+  evidence-sensitive but **not surgically so** (the `e9b5410` delta is filed as moving one cell;
+  3/4 scorers move both SC-J2 cells up **and** `SC-D2.visual_feedback` 4→5, which the delta does not
+  touch, while all four SC-D1 cells stay unmoved). The break is confined to the **evidence-to-cell
+  assignment layer**
   — exactly the layer the owner ruling's F3 option (b) commissioned — and the systematic driver is
   the `reliability` anchor's evidence bar (2 of 4 scorers plus the deepseek continuity leg read it as
   insufficient where the grid carries a 4).

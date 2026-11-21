@@ -105,7 +105,7 @@
             "gate4_degraded_control": "FAIL - degraded rubric (anchors also present) matches the real anchors exactly: 60/60 vs 60/60, 28/28 vs 28/28, 3 of 4 scorers byte-identical. Control inert by corpus construction (no empty-evidence packet, generous rule agrees with anchor text everywhere). Post-freeze diagnostic with anchors REPLACED also no worse (59/60). Discriminant validity therefore UNESTABLISHED",
             "gate5_freeze": "PASS - seven artifacts hashed, five prompt hashes in raw outputs, no post-freeze edit to scored material (transport/parser fixes recorded as such)"
           },
-          "supporting_stats": "Krippendorff ordinal alpha: 0.1992 (Arm A grid) vs 1.0000 (Arm C vignettes); Arm A refusals 2/2/0/0 per scorer; arm-B delta is DETECTED where designed (SC-J2 cells move up in 3/4 scorers, untouched SC-D1 cells do not move)",
+          "supporting_stats": "Krippendorff ordinal alpha: 0.1992 (Arm A grid) vs 1.0000 (Arm C vignettes); Arm A refusals 2/2/0/0 per scorer; arm-B delta is DETECTED but NOT surgically (both SC-J2 cells move up in 3/4 scorers AND SC-D2.visual_feedback moves 4->5, a cell the one-cell delta does not touch; all four SC-D1 cells stay unmoved) - over-detection is a second reason the instrument is not a precise measurement",
           "disposition": "Commit D BLOCKED by the pre-registered rule (gate 4). No --strict-acceptance receipt produced. No rubric tuning to recover 91.43. The 90 threshold, arithmetic, mappings, gates and severity model are unchanged."
         },
         "commit_D": {
