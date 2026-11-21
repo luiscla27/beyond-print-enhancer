@@ -17,10 +17,20 @@
   re-ship shipped code; that is what `HALT_premise_stale_20261117.md` stopped. Blocked on owner
   decisions D1-D3 (the two owner forks in §3 of the addendum; and B/C/D have no mapped cell to move,
   so promoting one is a matrix change, not a track phase). **F1/severity fork CLOSED by the owner
-  2026-11-19 (adopt {0,0,0}) — the store now carries it, and measure_zero_click.js's stale hardcode
-  was repaired in the same commit.** What still blocks close-out: F2 (what the number is evidence
-  for) and F3 (the instrument's scorer spread) — both owner forks; the prepared verdict
-  (unmet-but-maximal, the sidebar 83.33 precedent) is filed in `consultation_disposition_20261118.md` Q3.
+  2026-11-19 (adopt {0,0,0})** — the store now carries it, and measure_zero_click.js's stale hardcode
+  was repaired in the same commit. **F2/F3 RULED BY THE OWNER 2026-11-21** (`owner_ruling_F2_F3_20261121.md`):
+  F2 = the automated composite reading (AC-1 is `run.py score`'s arithmetic predicate over a filed
+  grid, NOT a human-usability claim; Muse's category-error finding stands as a limit, not a veto);
+  F3 = Astra's option (b), calibrate the evidence-to-cell assignment layer (arithmetic, threshold,
+  mappings, gates, severity all unchanged). **Astra's Commits A-D are the track's commissioned work
+  plan** — A (interpretation/measurement protocol) and B (per-cell anchors A1-A7 + reconciled
+  scenario vocabulary + `run.py` acceptance-input checks: `--strict-acceptance`, `--criterion`,
+  validate advisories) are EXECUTED AND FILED 2026-11-21 (commit `d8082e5`; regression receipts
+  33/33 in `temp/scratch/ac1_commitB_verify.py` + live-store invariance); C (calibration corpus,
+  N>=3 blinded cold scorers, held-out boundary cases) is commissioned and next; D (acceptance
+  receipt + disposition) is blocked on C. **AC-1 remains NOT CLAIMED MET; the Phase 5 box stays
+  UNTICKED** — the ruling's own condition: the met-claim needs the validated instrument's support
+  AND a clearing output.
   - [ ] Implement nominated cluster (extend window.AIArrange or new companion module)
   - [ ] Update `js/background.js` injection order if new module
   - [ ] Mirror in `test/unit/encapsulation_debt/debt_harness.js`
