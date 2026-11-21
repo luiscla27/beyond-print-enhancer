@@ -67,6 +67,35 @@
         "plan_effect": "Phase 5's 'Run UX scoring matrix to confirm >= 90' box STAYS UNTICKED - the delegation produced no decision, so a tick would be a met-claim nothing supports.",
         "status_unchanged": "track stays LIVE, unsealed, unarchived, in the guard's actionable bucket because it is still open. No cell lifted, nothing re-scored, temp/ux_matrix/ untouched.",
         "back_to_owner": "2 questions, each with its one closing artifact: (F2) does AC-1 mean the automated composite grid or >=90-good-for-humans? (F3) may the grid carry a verdict at 90 given its own +/-5.7 spread - move the threshold, tighten the instrument, or rewrite AC-1 to acknowledge the uncertainty."
+      },
+      "owner_ruling_and_astra_program_20261121": {
+        "file": "owner_ruling_F2_F3_20261121.md",
+        "instruction": "owner directive (earlier session): 'Ask codex Astra on high how to achieve ac1'; owner then ruled both forks from the escalation's options",
+        "F2_ruled": "automated composite reading - AC-1 is run.py score's arithmetic predicate over a filed grid (>= 90 under {0,0,0} after gates/severity), NOT a human-usability claim; Muse's category-error finding stands as limit, not veto",
+        "F3_ruled": "Astra option (b) - calibrate the evidence-to-cell assignment layer (explicit per-cell anchors, label reconciliation, runner acceptance-input checks); arithmetic/threshold 90/mappings/gates/severity unchanged; +/-5.7 spread re-derived with N>=3 cold scorers before reuse",
+        "program": "Astra Commits A-D commissioned as the track work plan",
+        "commit_A": {
+          "status": "FILED 2026-11-21",
+          "file": "ac1_interpretation_and_measurement_protocol.md"
+        },
+        "commit_B": {
+          "status": "FILED 2026-11-21 (commit d8082e5)",
+          "parts": [
+            "ac1_cell_anchors_20261121.md - assignment rules A1-A7 for the seven mapped cells",
+            "scenario_vocabulary_reconciled.md - tracked ID-keyed vocabulary (26/28 label drift reconciled; arithmetic-invariance receipt)",
+            "vendor/.reasonix/skills/ux-scoring-matrix/run.py - --strict-acceptance + --criterion; validate advisories (skill verified project-local: governance.yaml local:, absent from governance.stamps.json + framework-wide; CHANGELOG mirrored per the untracked-vendor durability rule)"
+          ],
+          "regression_receipts": "temp/scratch/ac1_commitB_verify.py 33/33; default-mode output JSON-identical to pre-change baseline; fallback passthrough 89 invariant; strict refusals (missing pair/scenario/gate_results/severity_issues, fallback-only, unknown criterion) each exit 2 with named reason; live-store invariance (evidence_current.json still 89, exit 0, no receipt)"
+        },
+        "commit_C": {
+          "status": "commissioned - next",
+          "contents": "calibration corpus, N>=3 blinded cold scorers on identical input, held-out boundary cases around 90, disagreement log -> ac1_instrument_validation.md"
+        },
+        "commit_D": {
+          "status": "blocked on C",
+          "contents": "fresh run.py --strict-acceptance receipt over the filed grid + disposition; met-claim only if the validated instrument supports the assignments AND the output clears 90"
+        },
+        "ac1": "NOT CLAIMED MET, unchanged. Phase 5 box UNTICKED. Track stays LIVE, unsealed, unarchived; final_report.md closure package remains prepared and its section-4 steps 1-9 execute in the order the calibration program produces admissible evidence."
       }
     }
   },
