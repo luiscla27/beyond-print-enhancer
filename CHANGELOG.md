@@ -47,6 +47,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the owner's ruling (composite, citing the sealed sentence's own instrument), F3's recommended
   mechanism is named and priced, and the runner's silent-averaging/gate-default behaviours are
   documented as Commit-B defects. Local commit only; nothing pushed.
+- **UPDATE (same session, later): the owner RULED both forks and commissioned A–D as the track's work
+  plan.** `owner_ruling_F2_F3_20261121.md`: F2 = the automated composite reading (AC-1 is the
+  `run.py score` arithmetic predicate over a filed grid, NOT a human-usability claim; Muse's
+  category-error finding stands as a limit, not a veto); F3 = Astra's option (b), calibrate the
+  evidence-to-cell assignment layer (arithmetic, threshold 90, mappings, gates, severity penalties
+  all unchanged; "this sequence makes an honest decision possible; it cannot promise a pass").
+  **Commit A executed and filed:** `ac1_interpretation_and_measurement_protocol.md` (the instrument's
+  five structural defects + the measurement contract). **Commit B executed and filed:**
+  `ac1_cell_anchors_20261121.md` (explicit assignment rules A1–A7 for the seven mapped cells, each
+  with distinguishing evidence, insufficient-evidence lists and adjacent-rating boundaries),
+  `scenario_vocabulary_reconciled.md` (the 26/28 label drift reconciled as a TRACKED ID-keyed
+  artifact — `matrix.json` is vendored and the corpus is gitignored `temp/`, so the reconciliation
+  lives in the track folder; arithmetic-invariance receipt included), and the `run.py` runner
+  contract: `--strict-acceptance` (all mapped pairs present, explicit gate values, fallback-only
+  input refused, explicit severity block) + `--criterion <id>`, with `validate` upgraded from
+  all-10-criteria hard error to per-criterion advisory on single-criterion grids. Delivery route
+  verified before the edit: `governance.stamps.json` (27 units) contains NO ux-scoring entry and the
+  unit is absent framework-wide — the skill is project-local per `governance.yaml`'s `local:` block,
+  so the commission is not a framework-unit hand edit; the durability mirror is this CHANGELOG entry
+  plus the track artifacts (`vendor/` is untracked in this public repo by design). **Regression
+  receipts:** 33/33 checks in `temp/scratch/ac1_commitB_verify.py` (invariance: default-mode output
+  JSON-identical to the pre-change baseline, fallback path passthrough 89 unchanged, sidebar grids
+  83.33/84.00 unchanged; strict refusals: missing pair, missing scenario, missing gate_results,
+  missing severity_issues, fallback-only input, unknown criterion id — each exit 2 with a NAMED
+  reason). Live-store invariance: `evidence_current.json` still scores `ai_arrange` 89 via the
+  fallback passthrough, exit 0, no receipt minted. **Commit C (calibration corpus, N>=3 blinded cold
+  scorers, held-out boundary cases) is commissioned and next; Commit D (acceptance receipt +
+  disposition) stays blocked on C. AC-1 remains NOT CLAIMED MET; the Phase 5 box stays UNTICKED.**
 
 ### Conductor (2026-11-19/20, `closeout_sweep_20261119` — the close-out sweep: 13 UNDECLARED items to zero, two tracks archived, one closure package prepared)
 - **The triage bucket is empty.** The guard's `UNDECLARED (no closing condition — the triage bucket)`
