@@ -16,7 +16,7 @@ depends on is hashed here; any post-freeze edit to any of them voids the calibra
 | `ac1_cell_anchors_20261121.md` | `2b085c02b9c7272d` | 15,913 | Anchors A1–A7 (the rating contract) |
 | `scenario_vocabulary_reconciled.md` | `5561ab841c21dadf` | 13,798 | Reconciled scenario names/IDs |
 | `ac1_interpretation_and_measurement_protocol.md` | `1ca3fc99ad4ce853` | 11,020 | Interpretation protocol (Commit A) |
-| `ac1_calibration_program_20261121.md` | `0e08bb2a73fe8895` | 11,664 | Pre-registered design, metrics, gates |
+| `ac1_calibration_program_20261121.md` | `0e08bb2a73fe8895` **at run time** → `abdf15e8e96d97e5` at close-out (doc-only edits; see the note below) | 11,664 → 12,244 | Pre-registered design, metrics, gates |
 | `ac1_calibration_corpus.md` | `441678e42c265176` | 19,914 | 22 vignette packets + P-31/32/33 + degraded rubric spec |
 | `ac1_calibration_raw/_harness_ac1_commitC_calibrate.py.txt` (filed snapshot of the scratch harness) | `327907e2209c8065` | 43,831 | The harness: prompts, endpoints, mapping, metrics |
 | `vendor/.reasonix/skills/ux-scoring-matrix/run.py` | `743e35d0d5599f9b` | 16,764 | `--strict-acceptance` / `--criterion` runner checks (Commit B) |
@@ -32,12 +32,16 @@ Prompt hashes actually sent (recorded in each raw output as `prompt_sha`, first 
 | E | Packet grids P-31/32/33 + vignettes + real anchors | recorded per raw file | 17,333 |
 | F | Vignette corpus + degraded rubric **instead of** anchors (post-freeze diagnostic only) | `ddfe3876a1fe4d06` | 11,656 |
 
-**Freeze integrity: INTACT.** The hashes above are the artifacts as they were when the scorers
-answered; no post-freeze edit was made to the anchors, the vocabulary, the protocol, or any
-vignette text or expected value. Two pre-freeze amendments (recorded in program §7 and results §0)
-were parser/format only — `V-J2-VF-2b` promoted from inline prose to its own packet header, and
-P-32/P-33 grid bodies normalized to P-31's one-cell-per-line format. Neither changed a vignette,
-an expected value, or evidence text.
+**Freeze integrity: INTACT for every SCORED artifact; the program file's own hash moved after the run
+by documentation-only amendments, and that is stated rather than hidden.** The anchors, the vocabulary,
+the interpretation protocol and the corpus are byte-identical to their pre-run hashes. The program file
+was `0e08bb2a73fe8895` when the scorers ran and is `abdf15e8e96d97e5` at close-out: the post-run edits
+are its `Status:` line (EXECUTING → EXECUTED), the §6 artifact map (the raw-output files added) and the
+§7 citation repair — **no design, panel, metric, gate or expectation text changed**, and no prompt is
+generated from it. Two pre-freeze amendments (recorded in program §7 and results §0) were parser/format
+only — `V-J2-VF-2b` promoted from inline prose to its own packet header, and P-32/P-33 grid bodies
+normalized to P-31's one-cell-per-line format. Neither changed a vignette, an expected value, or
+evidence text.
 
 **Freeze caveat that must be stated:** the harness was edited **between** arms, for transport and
 parse defects (`max_tokens` 12,000 → 32,000; JSON extraction rewritten; per-scorer missing
