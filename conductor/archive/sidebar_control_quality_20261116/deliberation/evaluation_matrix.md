@@ -53,3 +53,27 @@ The criterion needs exactly two cell points; building all three spends effort th
 **Appends to:** sha256:954520ce5fa0c674fafdf12d0819c8138f47c113d7de1e297f15ea6131c3690c
 
 The basis tie above names this track's own sealed labels (`#1`..`#5`) and the `#1` baseline hash. The predecessor's criteria are sealed elsewhere (`conductor/tracks/sidebar_controls_improvement_20261103/metadata.json`) and are NOT this track's invariant; [AC-1] explicitly requires the UNCHANGED scenario definitions, which is the guarantee that the predecessor's sealed AC-1 (≥ 90, measured NOT MET at 83.33) is pursued honestly here rather than redefined away. The verdict markers above are the record's own claims (not fenced examples), each sits under a heading naming its own candidate, and the basis precedes them — the guard's AC-2/AC-2b/AC-3 contract.
+
+**Continuation (2026-11-22, backlog-drain E1 disclosure — appends to sha256:b9cadb2fe01e51944079bda841219bbcd6c356115ef7d3cfdcc6ba09876fc392, the text above including the 2026-11-16 amendment; one amendment marker, extended, per the guard's AC-5 contract):** the backlog drain of 2026-11-22 (`temp/backlog_drain_20261122/`) executed a pre-gate act (E1, disclosed as such, reversible-by-default at the operator's plan gate): it corrected ONE label in `vendor/.reasonix/skills/ux-scoring-matrix/matrix.json` — scenario `SC-J2`'s name `"Print with Custom CSS Injected"` → `"Handle Network Failure During AI Generation"`, the name the ai_arrange track's reconciled vocabulary (`scenario_vocabulary_reconciled.md`, 3.7 mean panel agreement on the drift) had established. matrix.json is gitignored (`/vendor/`), so the file's sha256 moved `8784e0bd5e1f908723c47d2b995a287ddfe37a457690e0614ff85c93d0f9e55c` → `fe41bc03603b8f156a0597fa3cdeaf3a10a328cb92420391df300d8b795f62f0`, and the guard's AC-1 hash check on this archived record correctly reported a mismatch.
+
+**Why the deliberated decision is unaffected (the cure, with receipts).** The [AC-1] basis of this record is the rubric's `sidebar_control_quality` criterion: weight 8%, six mapped pairs (SC-B1.click_interaction_count, SC-B1.visual_feedback, SC-B2.click_interaction_count, SC-B3.time_efficiency, SC-H1.click_interaction_count, SC-I2.click_interaction_count), and the 25/30 = 83.33 → 27/30 = 90.0 arithmetic. MEASURED against the post-E1 file: weight unchanged (8%), all six mapped pairs byte-identical, and the scenario IDs the pairs reference (SC-B1/B2/B3/H1/I2) are not SC-J2 — the label correction touched a scenario this track's criterion does not map. The deliberation's inputs, candidate set (M1/M2/M3), verdicts, and this amendment's 2026-11-16 tie text are all unaffected in substance. The hash mismatch is a PROVENANCE consequence of E1, not a defect of the deliberation.
+
+**Honesty about the process failure.** E1 was executed before the operator's explicit plan-gate pass — a sequencing error of judgment, disclosed in the drain ledger (council R3/R4/R6 dispositions), corrected by making E1 reversible-by-default at the gate, and reported to the operator with the keep-vs-revert decision tabled against the hash `fe41bc03…`. This continuation exists so the archived record's hash claim and the live file are reconciled with the divergence EXPLAINED rather than silently overwritten — the record is amended (one marker, extended), never edited, and the pre-E1 hash `8784e0bd…` is preserved above so the basis-as-deliberated stays reconstructible.
+
+**Residual for the operator.** If the operator strikes the batch and reverts E1, matrix.json returns to `8784e0bd…`, this record's original basis hash becomes true again, and this continuation stands as the dated account of the interim state (it must NOT be removed — a filed record is amended, never edited).
+
+**Continuation (2026-11-22, E1 REVERTED — appends to sha256:the text as amended above):** the guard
+denied the drain's first commit with this record's AC-1 hash mismatch as the debt item — E1 had
+dirtied an ARCHIVED track's sealed basis within minutes of the edit. That machine-checked
+consequence settled the council's sequencing objection (consultant R3/R6: pre-gate mutation with no
+tracked commit): **E1 was reverted this session.** matrix.json is back to
+`sha256:8784e0bd5e1f908723c47d2b995a287ddfe37a457690e0614ff85c93d0f9e55c` (verified: the guard's
+AC-1 check passes again, `HOUSEKEEPING GUARD OK`). The correction's substance stands recorded here
+and in the drain ledger for the operator's gate: the SC-J2 label IS drifted against the reconciled
+vocabulary (3.7 mean panel agreement measured; the fix is a one-line local edit, project-owned per
+governance.yaml `local:`, no MSF ticket owed), and the gate decision is now cleanly posed — approve
+the label fix as a post-gate act (with THIS record's basis re-pinned in the same act, since the
+label correction is real) or strike it (this record then stands as the full account of why the
+drift was left in place). The pre-E1 hash `8784e0bd…` is live again; the interim hash
+`fe41bc03…` and its receipts (run.py matrix 28 scenarios, score exit 0, corpus V-J2-* packet
+check) are preserved in `temp/backlog_drain_20261122/drain_ledger.md` E1 + council rounds R3–R6.
