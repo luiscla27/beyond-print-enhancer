@@ -172,6 +172,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   gate as an ordinary post-gate act: approve → apply + re-pin the archived basis in the same act;
   strike → drift stands, accounted for. **Tracker close of BEYOND-51 (Batch B item 6) waits with
   everything else.**
+- **BEYOND-51 label fix: APPROVED AT THE GATE AND EXECUTED POST-GATE (2026-11-22, same session)**:
+  the operator's gate ruling — "Yeah, applied post gate" — authorized the pre-committed APPROVE
+  branch. Execution receipts: (1) matrix.json SC-J2 name corrected to "Handle Network Failure
+  During AI Generation"; post-fix sha256 `fe41bc03603b8f156a0597fa3cdeaf3a10a328cb92420391df300d8b795f62f0`
+  (identical to the pre-gate attempt's hash — the revert had restored `8784e0bd…`, this act
+  restores `fe41bc03…` under authorization); (2) the archived deliberation record's basis re-pinned
+  in the SAME act (`conductor/archive/sidebar_control_quality_20261116/deliberation/
+  evaluation_matrix.md`) — the basis line's LIVE claim now states the post-fix hash with the
+  deliberated `8784e0bd…` hash preserved inline beside it (basis-as-deliberated stays
+  reconstructible), the divergence is explained (only the SC-J2 name string differs; the
+  criterion block, its six mapped cells, weights and arithmetic are byte-identical between the
+  two hashes), the 2026-11-16 amendment's stale Appends-to pin is restated with the original
+  preserved, and the record's full hash arc is documented in dated continuations; the guard now
+  reads the record **COMPLIANT BY AMENDMENT** (AC-1 basis claim matches the live file; AC-5a pin
+  verified against the preamble); (3) `run.py matrix` loads 28 scenarios with the corrected name
+  and `run.py score` exits 0 on the rescore evidence. The tracker close-chain (Batch B item 6:
+  comment citing the amendment + hash + gate date → readback verify → compensated registry
+  mirror) proceeds under the batch's own protocol; it had NOT yet run when this entry was
+  written.
 - **Audit self-corrections (append-only log in the report)**: C1 — the BEYOND-29 row's "filed as
   MSF-482" was a mis-citation (MSF-482's real subject is `skill/ceo-mission` attestation; the
   accessibility fork was an owner decision, never an upstream filing). C2 — BEYOND-5/46 rows now
