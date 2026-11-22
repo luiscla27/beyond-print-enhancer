@@ -50,6 +50,17 @@ label drift:
 
 ## 2. The reconciled vocabulary (canonical, ID-keyed)
 
+**Continuation (2026-11-22, post-gate):** the drift this record measured is REPAIRED at the source —
+the operator approved at the drain's plan gate ("Yeah, applied post gate") and matrix.json:220 now
+reads SC-J2 "Handle Network Failure During AI Generation" (post-fix sha256 `fe41bc03…`; receipts:
+archived record's third continuation, CHANGELOG, drain ledger). One prose correction, append-only:
+this record's freeze claim was wrong — the repair corpus freeze pins NO matrix.json hash (its six
+pinned artifacts are the corpus, anchors, degraded rubric, verify script and harness regex); the
+frozen instrument was unaffected because the freeze does not cover the rubric file, not because a
+pin matched. This record's remaining role is historical: the dated measurement of the drift
+(1/28 exact agreement) and the ID-keyed-arithmetic analysis that kept the rescore honest while the
+label was wrong.
+
 For each ID: the CORPUS name (the flow the grid's cells were actually scored on — this is the
 identity a cell means), the matrix.json name (drifted, kept for the before/after receipt), and the
 corpus acceptance text anchor for the three ai_arrange scenarios (full acceptance criteria for
