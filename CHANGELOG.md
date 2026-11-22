@@ -203,6 +203,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   named. BEYOND-51 — no MSF ticket, local fix (executed above). **The plan gate itself (approve /
   amend / strike Batches A–D) is still open** — nothing in A/B/C/D has executed.
 
+### Backlog drain (2026-11-22, POST-GATE EXECUTION `temp/backlog_drain_20261122/`) — 18 tracker cards moved; the mirror of a gitignored record
+- **Everything below happened in `temp/`** (gitignored — `.gitignore:137`), which is why this entry
+  exists: the durable record of the drain's execution is the drain ledger
+  (`temp/backlog_drain_20261122/drain_ledger.md`) plus this mirror.
+- **Batch B — four closes RE-VERIFIED by readback, not by receipt**: `BEYOND-11`, `-18`, `-19`, `-30`
+  all read back from the LIVE tracker as `Done/Fixed` with their `Closure Evidence Ref` present (revs
+  5/5/5/4). The interrupted session's work survived the interruption; nothing was re-issued.
+- **Batch B item 7 — four duplicate transitions** (`BEYOND-40→34`, `-41→35`, `-42→36`, `-44→39`, all
+  `Closed/Duplicate` rev 4; receipts `20261122T2005{54}Z`, `2006{25,32,40}Z`). The batch text's
+  "Duplicate-of their primaries (38, 33, 29)" was **wrong on measurement** — those are the class-(b)
+  ORIGINALS, not the twins; the measured primaries are the class-(a) archived twins, exactly as the
+  audit's own DUPLICATE_OF row tabulates. Correction adopted at execution and recorded.
+- **Batch B item 8 — `BEYOND-29` Closed/`No Action`, NOT Done/Fixed** (receipt `20261122T201529Z`).
+  The plan said "close as Fixed with the '85 is okay' ruling"; the policy refused it twice: `Open →
+  Done` is not an edge (`transitions.Open = [In Progress, Waiting, Closed]`), and `Done` additionally
+  requires a **VERIFIED code landing** (`evidence.completion_refusal`) — there is none, the remaining
+  clause was a DECISION. `No Action` is the policy's shape for *"the reason block citing the failed
+  invariant or the operator's directive"*; the citation carries the verbatim ruling and the recorded
+  85.00 ceiling (`phase4b_severity_rederivation.md @ sha256:6a821f3b…`).
+- **Batch B item 6d — `BEYOND-51` gets an AMENDMENT COMMENT, stays Open** (eventId `7-110`,
+  priorRevision 2). The authorized SC-J2 correction is landed and hash-pinned (`fe41bc03…`,
+  matrix.json is under gitignored `/vendor/` so the hash is the pin), but the card's AC-1 asks for
+  **all 28** scenario names to match the source grid and the drain MEASURED **1 of 27** agreeing
+  (`be51_label_concordance.py`; SC-J2 only; 26 differ; SC-F3 unscored). Closing would assert a
+  condition the tree does not meet, so the evidence is filed as a comment stating AC-1 is NOT met and
+  AC-2 unattempted. **Item 6e (registry mirror) therefore does NOT run** — the R5/R6 compensated
+  sequence forbids flipping ahead of a verified close.
+- **Batch C — settings persistence MEASURED, verdict PERSISTENT** (`batch_c_measurement_record.md`,
+  instrument + raw output beside it). The audit could not read the verdict off the record, so it was
+  measured the way the record's own words require: a **full browser restart of one user-data dir**
+  (`launchProfileAgain`), not a `page.reload()`. Three categories seeded through the product's own
+  writers, context closed, same profile relaunched, every value read back by value from the STORE
+  (`be.ai`/`be.ui` keys present in both boots; product seams) AND the painted UI; post-restart bundle
+  carries all six customisation types. `npx mocha … 1 passing (1m), exit 0`. Pre-registered branch
+  taken as written: `BEYOND-38 → Closed/No Action` (invariant failed to reproduce; nothing fixed, so
+  `No Action` not `Fixed`) and `BEYOND-43 → Closed/Duplicate` of it. Runs in `temp/` — no product or
+  `test/` file was shipped.
+- **Batch D — NOMINATION ONLY** (`batch_d_nomination_axe_audit.md`): `npm view axe-core version` →
+  `4.14.1` exit 0 (registry reachable, nothing installed), the harness context that would carry
+  `axe.run()`, five named surfaces, the WCAG tag set, a devDependency recommendation with its
+  counter-argument, four proposed ACs. The **≥90 clause is explicitly excluded** — it is priced at the
+  85.00 ceiling and closed by the operator's ruling this session. No install, no `package.json` edit,
+  no gate script: `BEYOND-33` stays Open until commissioned.
+- **Tracker state, measured from the live tracker** (`reader.py read` → revision `c7b39782b988`):
+  `Done/Fixed` 18 · `Closed` 18 (Duplicate 10, Archived 6, No Action 2) · unresolved 15 (13 Open + 2
+  In Progress) — from the drain's starting 14 Done / 11 Closed / 26 open-ish, i.e. **18 cards moved**.
+  The remaining 15 are not drain-executable: 9 framework-owned/superseded premises awaiting a ruling
+  or an MSF filing (1/2/3/4/6/7/8/37/45), 2 operator acts with upstream ticket MSF-246 already open
+  (5/46), 2 stale-text premises whose fixes are on disk (16/17), plus BEYOND-33 (nomination) and
+  BEYOND-51 (partially landed, AC-1/AC-2 owed to the matrix's owner track).
+
 ### Conductor (2026-11-19/20, `closeout_sweep_20261119` — the close-out sweep: 13 UNDECLARED items to zero, two tracks archived, one closure package prepared)
 - **The triage bucket is empty.** The guard's `UNDECLARED (no closing condition — the triage bucket)`
   count went **13 → 0**, measured: 6 of the 2026-11-12 accessibility-gap cards (`canvas_capture`,
