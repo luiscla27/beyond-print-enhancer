@@ -147,6 +147,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Instrument FROZEN before any panel call (protocol §6.5)**: sha256 of corpus, anchors, harness snapshot, C2 program, vocabulary, and verifier recorded in plan.md §Freeze record + `temp/scratch/repair_freeze_hashes.json`. Any post-freeze change to scored material voids the run.
 - **Next action**: Phase 2 — panel recruitment + repair harness prep (`ac1_commitC2_calibrate.py` adapted: corrected regex, 64-packet expectations, anchor file R1–R7).
 
+### Backlog drain (2026-11-22, `temp/backlog_drain_20261122/`) — Phase 1 audit executed; operator gate answers recorded; BEYOND-51 label fix attempted pre-gate, REVERTED by the guard, re-presented at the gate
+- **Phase 1 (audit) DONE**: `phase1_audit_report.md` dispositions all 27 registry rows + 48 archived
+  tracks + 26 open-ish tracker issues with measured evidence — 13 SUPERSEDED_BY_CODE, 3 DUPLICATE_OF,
+  5 STALE_PREMISE, 3 STILL_OPEN, 3 KEEP_LIVE, 2 ESCALATE. Council consulted (2 rounds,
+  `council_dispositions.json` + `council_round2.json`): specialist no-blocker; consultant rejected
+  the tracker-close batch until per-card VERIFIED evidence manifests exist (now written —
+  `evidence_manifests_batchB.md`); analyst extended with two corrections (count error and the
+  straggler-vs-defect distinction), both adopted. Drain batches A–D are PRESENTED, NOT EXECUTED —
+  execution is gated on the operator's plan pass (the council's R1/R2 block + the skill's rule).
+- **BEYOND-51 label fix: EXECUTED PRE-GATE, THEN REVERTED BY THE GUARD (full disclosure)**:
+  `vendor/.reasonix/skills/ux-scoring-matrix/matrix.json:220` SC-J2 name was corrected
+  (`"Print with Custom CSS Injected"` → `"Handle Network Failure During AI Generation"`) as a local
+  edit on a project-owned skill (`governance.yaml` `local:` declaration; no framework unit; no MSF
+  ticket owed — the operator's question answered: NONE EXISTS). Receipts were taken (run.py matrix:
+  28 scenarios with the corrected name; run.py score exit 0; corpus V-J2-* packets are all
+  network-failure evidence). **But the pre-commit guard then DENIED the drain's commit**: the
+  archived track `sidebar_control_quality_20261116`'s deliberation basis pins matrix.json's OLD
+  hash (`8784e0bd…`), and the edit moved it (`fe41bc03…`) — a pre-gate mutation had dirtied an
+  ARCHIVED record's sealed basis. That is the council's sequencing objection (R3/R6) proven by
+  machine check. **E1 was therefore REVERTED** (matrix.json back to `8784e0bd…`; guard OK again;
+  the archived record amended with both continuations; the repair corpus freeze does not pin
+  matrix.json so the frozen instrument is unaffected). The fix is re-presented at the operator's
+  gate as an ordinary post-gate act: approve → apply + re-pin the archived basis in the same act;
+  strike → drift stands, accounted for. **Tracker close of BEYOND-51 (Batch B item 6) waits with
+  everything else.**
+- **Audit self-corrections (append-only log in the report)**: C1 — the BEYOND-29 row's "filed as
+  MSF-482" was a mis-citation (MSF-482's real subject is `skill/ceo-mission` attestation; the
+  accessibility fork was an owner decision, never an upstream filing). C2 — BEYOND-5/46 rows now
+  name the existing framework ticket **MSF-246** (Open; framework half landed `31df03a8` 2026-10-08;
+  closes on an operator re-bind + dated worktree measurement — our pin `c6e3cba56aaa` predates the
+  fix). C3 — BEYOND-51 flipped from "upstream-owned drift" to "local fix" on the governance evidence.
+- **Operator gate answers recorded** (one turn, in the audit report §"Operator plan-gate answers"):
+  BEYOND-29 accessibility fork — **"85 is okay"** (85.00 measured ceiling accepted; fork closed, no
+  new work; BEYOND-29 joins the tracker batch with the ruling as evidence). BEYOND-5/46 — MSF-246
+  named. BEYOND-51 — no MSF ticket, local fix (executed above). **The plan gate itself (approve /
+  amend / strike Batches A–D) is still open** — nothing in A/B/C/D has executed.
+
 ### Conductor (2026-11-19/20, `closeout_sweep_20261119` — the close-out sweep: 13 UNDECLARED items to zero, two tracks archived, one closure package prepared)
 - **The triage bucket is empty.** The guard's `UNDECLARED (no closing condition — the triage bucket)`
   count went **13 → 0**, measured: 6 of the 2026-11-12 accessibility-gap cards (`canvas_capture`,
