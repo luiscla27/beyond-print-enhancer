@@ -5,6 +5,17 @@
 
 ## Active
 
+### ai_arrange_repair_20261121 — Repair calibration instrument for ai_arrange_improvement_20261103 Commit C
+
+- **Created**: 2026-11-21
+- **Status**: IN_PROGRESS — Phase 0 (spec freeze) + Phase 1 (corpus rebuild, instrument FROZEN 2026-11-22) DONE; Phases 2–5 pending (panel recruitment → blind run → metrics → filing)
+- **Parent track**: `ai_arrange_improvement_20261103`
+- **Owner**: agent session (this session)
+- **Analysis**: First calibration run artifacts in `conductor/tracks/ai_arrange_improvement_20261103/ac1_calibration_*`
+- **Track folder**: `conductor/tracks/ai_arrange_repair_20261121/` (spec.md, plan.md, metadata.json, ac1_repair_cell_anchors.md, ac1_repair_corpus.md)
+- **Target**: Produce a validated calibration instrument whose cold reconstruction gate PASSes on the filed grid values (91.43, majority composite ≥ 90.00, each mapped cell majority matches filed) AND whose degraded-rubric control can FAIL (genuine disagreements vs real anchors). Five pre-registered ACs: AC-1 cold reconstruction, AC-2 control can fail, AC-3 identical-input spread n≥3, AC-4 boundary discrimination (no regression from PASS), AC-5 anchor validity (no regression from PASS). No rubric tuning to recover 91.43; 90 threshold/arithmetic/mappings/gates/severity unchanged.
+- **Phase 1 delivered (2026-11-22)**: 64-packet repair corpus (22 carried + 42 repair) + repair anchors R1–R7 with per-cell decision tables; integrity verifier PASS (64/64 parsed, 0 empty evidence, taxonomy measured); C2 injection defect root-caused (regex `[A-Z0-9-]` parsed 21/64) and the corrected contract written into the corpus's Part 4; freeze hashes recorded BEFORE any panel call (mirror: `temp/scratch/repair_freeze_hashes.json`).
+
 ### beyond11_high_contrast_a11y — SC-H3: high-contrast accessibility mode (BEYOND-11)
 
 - **Created**: 2026-11-01
