@@ -1,0 +1,84 @@
+{
+  "track_id": "ai_arrange_repair_20261121",
+  "parent_track": "ai_arrange_improvement_20261103",
+  "type": "repair",
+  "status": "IN_PROGRESS",
+  "created": "2026-11-21",
+  "owner_ruling": "B",
+  "description": "Repair Commit C calibration instrument: assignment layer per-cell anchors + control corpus where degraded rubric can fail",
+  "spec_freeze_hash": "corpus 3649c66a8faf18b5 + anchors aa21bba52949af66 (see phases.1_corpus_rebuild; mirror temp/scratch/repair_freeze_hashes.json)",
+  "phases": {
+    "0_spec_freeze": {
+      "status": "DONE",
+      "completed": "2026-11-21"
+    },
+    "1_corpus_rebuild": {
+      "status": "DONE",
+      "completed": "2026-11-22",
+      "deliverables": [
+        "ac1_repair_cell_anchors.md",
+        "ac1_repair_corpus.md",
+        "temp/scratch/verify_repair_corpus.py (PASS)"
+      ],
+      "packet_count": 64,
+      "carried": 22,
+      "repair": 42,
+      "corpus_sha256": "3649c66a8faf18b5b8c0ee6fffa970fe952ba730313a14d2976be08f85a929a0",
+      "anchors_sha256": "aa21bba52949af6699e231c60ca131b829542984a317dc4cd9f268b909dfff9a",
+      "frozen_before_panel_call": true
+    },
+    "2_panel_recruitment": {
+      "status": "PENDING"
+    },
+    "3_panel_run": {
+      "status": "PENDING"
+    },
+    "4_metrics_validation": {
+      "status": "PENDING"
+    },
+    "5_filing_registry": {
+      "status": "PENDING"
+    }
+  },
+  "acceptance_criteria": {
+    "track": "ai_arrange_repair_20261121",
+    "sealed_utc": "2026-11-22T08:13:28Z",
+    "criteria": {
+      "#1": {
+        "sha256": "5c006000382f5aac7724a343883c71c907013e1ccfd22b006839df78e1cedccf",
+        "text": "**AC-1 (cold reconstruction gate):** On the IDENTICAL 2026-11-18 pass-A fixture (grid-era input), a panel of \u22653 cold independent scorers reconstructs the filed seven-cell grid (SC-D1: ER=5, VF=5, RL=4; SC-D2: RL=4, VF=4; SC-J2: ER=5, VF=5) with **majority grid composite \u2265 90.00** AND each mapped cell's majority vote matching the filed value. (The first run: 74.29 / 80\u201382.86, 1 of 7 cells at filed value with every scorer, 6 of 7 within \u00b11.)"
+      },
+      "#2": {
+        "sha256": "0ce49f9b24463322e2541fb25f76b5f7c4691c582347f68b9f6868fda8688a47",
+        "text": "**AC-2 (control can fail):** A degraded-rubric control arm on the repair corpus produces at least one disagreement vs the real anchors (i.e., the generous and strict rubrics genuinely disagree on \u22651 packet), so the control is not inert by corpus construction."
+      },
+      "#3": {
+        "sha256": "c93d56d88dfdb2b2468b820ffb06a060826dcb6af41a82af7d2f90a65e0aaad7",
+        "text": "**AC-3 (identical-input spread):** \u22653 complete cold legs on the identical pass-A fixture; spread measured and reported. (First run: only 2 complete legs, spread 2.86 on n=2.)"
+      },
+      "#4": {
+        "sha256": "a4f7a69d18e05f0c80bc24dccc42f609714ebd17c5440fb678e418578275ce0c",
+        "text": "**AC-4 (blind boundary discrimination):** P-31/P-32/P-33 boundary packets maintain spread 0 at the 90 cut (already PASS in first run; must not regress)."
+      },
+      "#5": {
+        "sha256": "6753484e30d3873cb9b77ce99e11f6ac1f1901680cf35276ce4e1389c0bb0e25",
+        "text": "**AC-5 (anchor validity):** 100% exact agreement on anchored vignettes and correct refusals (already PASS; must not regress)."
+      }
+    }
+  },
+  "inputs": {
+    "parent_program": "conductor/tracks/ai_arrange_improvement_20261103/ac1_calibration_program_20261121.md",
+    "parent_anchors": "conductor/tracks/ai_arrange_improvement_20261103/ac1_cell_anchors_20261121.md",
+    "parent_vocabulary": "conductor/tracks/ai_arrange_improvement_20261103/scenario_vocabulary_reconciled.md",
+    "parent_protocol": "conductor/tracks/ai_arrange_improvement_20261103/ac1_interpretation_and_measurement_protocol.md",
+    "parent_raw": "conductor/tracks/ai_arrange_improvement_20261103/ac1_calibration_raw/"
+  },
+  "outputs": {
+    "repair_program": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_program_YYYYMMDD.md",
+    "repair_corpus": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_corpus.md",
+    "repair_panel_recon": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_panel_recon.md",
+    "repair_results": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_results.md",
+    "repair_validation": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_instrument_validation.md",
+    "repair_raw": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_raw/"
+  }
+}

@@ -100,11 +100,16 @@ settings, same starting state, same result.
   green certificate whose cases predate the grid counts only as a re-run, NOT as a delta.
 - **4** — consistency demonstrated on fewer than 3 repetitions, or across non-identical fixtures
   (different sheets), or by a certificate that predates the grid and was merely re-run green.
-- **3** — single-run success only; cross-run behavior unmeasured.
-- **<=2** — observed non-determinism (different layouts on identical input).
+- **3** — executed evidence explicitly demonstrates INCONSISTENCY: N>=3 identical-fixture
+  repetitions where outputs DIFFER across runs (byte/schema diff asserted by named cases).
+- **<=2** — observed non-determinism (different layouts on identical input) with corruption or
+  loss of user state.
 
 **Adjacent-rating discriminator (4 vs 5)**: N>=3 identical-fixture repetitions with byte/schema
 comparison (5) versus a pre-grid green cert re-run, or a smaller N (4).
+
+**Adjacent-rating discriminator (3 vs 4)**: executed cases showing outputs DIFFER across
+identical-fixture repetitions (3) versus fewer-than-3 repetitions or re-run-only evidence (4).
 
 **Insufficient evidence**: "works every time I tried it"; a re-run of an unchanged certificate
 presented as an increment (explicitly forbidden — see `evidence_ai_arrange_rescore_20261118.json`
@@ -128,11 +133,15 @@ same input.
   determinism demonstrated by case receipts (e.g. gallery re-generation diffing).
 - **4** — refinement behavior measured/verified once (or on a narrow fixture set), or consistency
   asserted from a pre-grid certificate re-run green.
-- **3** — single-run refinement success; repetition unmeasured.
-- **<=2** — refinement output varies on identical input.
+- **3** — executed evidence explicitly demonstrates INCONSISTENCY: N>=3 identical-fixture
+  repetitions where refined outputs DIFFER across runs (canonical diff asserted by named cases).
+- **<=2** — refinement output varies on identical input with corruption or loss of user state.
 
 **Adjacent-rating discriminator (4 vs 5)**: as A3 — repetitions with comparison (5) versus
 single/verified-once or re-run-only (4).
+
+**Adjacent-rating discriminator (3 vs 4)**: executed cases showing refined outputs DIFFER across
+identical-fixture repetitions (3) versus fewer-than-3 repetitions or re-run-only evidence (4).
 
 **Insufficient evidence**: the refinement loop existing; a demo; "weight 1.5x scales stroke-width"
 without the executed case that shows it (note: the scored-md's SC-D2 row note records exactly such

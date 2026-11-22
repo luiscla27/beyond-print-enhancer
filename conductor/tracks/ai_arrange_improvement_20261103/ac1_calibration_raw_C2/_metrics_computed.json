@@ -1,0 +1,861 @@
+{
+ "armA_cold_reconstruction": {
+  "claude": {
+   "arm": "A",
+   "scorer": "claude",
+   "model": "claude-sonnet-5.5",
+   "status": "OK",
+   "raw": "{\"id\":\"chatcmpl-20261122052043297382642c955d568VlgRWp6T\",\"model\":\"claude-sonnet-5.5\",\"object\":\"chat.completion\",\"created\":1795324850,\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"cells\\\": {\\\"SC-D1.error_resistance\\\": \\\"refuse\\\", \\\"SC-D1.visual_feedback\\\": \\\"refuse\\\", \\\"SC-D1.reliability\\\": \\\"refuse\\\", \\\"SC-D2.reliability\\\": \\\"refuse\\\", \\\"SC-D2.visual_feedback\\\": \\\"refuse\\\", \\\"SC-J2.error_resistance\\\": \\\"refuse\\\", \\\"SC-J2.visual_feedback\\\": \\\"refuse\\\"}}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":4074,\"completion_tokens\":517,\"total_tokens\":4591,\"usage_semantic\":\"openai\",\"prompt_tokens_details\":{\"cached_tokens\":0,\"cached_creation_tokens\":4072,\"cache_write_tokens\":4072,\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0,\"reasoning_tokens\":0},\"input_tokens\":4074,\"output_tokens\":0,\"input_tokens_details\":null,\"claude_cache_creation_5_m_tokens\":4072,\"claude_cache_creation_1_h_tokens\":0}}",
+   "prompt_sha": "1c704c31640dd78a",
+   "prompt_chars": 8382,
+   "prompt": "You are a cold, blinded evaluator. You will score 7 mapped cells of the UX scoring matrix.\n\nDIMENSION DEFINITIONS (verbatim from matrix.json):\n- Time Efficiency (time_efficiency): How quickly can the user complete the task?\n- Click/Interaction Count (click_interaction_count): Fewer interactions = better\n- Error Resistance (error_resistance): How well does the UI prevent/recover from errors?\n- Cognitive Load (cognitive_load): Mental effort required (discoverability, clarity)\n- Visual Feedback (visual_feedback): Quality of live preview / confirmation\n- Accessibility (accessibility): Workable with vision/motor limitations and screen readers\n- Reliability (reliability): Consistency across runs\n\nSCENARIO ACCEPTANCE CRITERIA (from the reconciled vocabulary, ID-keyed):\nSC-D1 \u2014 AI Arrange \u2014 One-Click Layout Optimization (corpus: temp/e2e_test_matrix_scored.md:185).\nSteps: open the control panel; click \"AI Arrange\"; wait (progress shown); review the proposed\nchanges (before/after diff shown); click Accept (live update); print preview.\nAcceptance criteria: processing < 10s; before/after comparison visible; Accept/Reject buttons\nclear; layout improvements measurable (less whitespace, better grouping).\n\nSC-D2 \u2014 AI Border Generation + Refinement (corpus: temp/e2e_test_matrix_scored.md:200).\nSteps: click \"AI Border\"; wait for generation; review 3+ variants; click Refine on one variant;\nadjust parameters (weight, style); regenerate; accept; print preview.\nAcceptance criteria: initial generation < 15s; refinement < 8s; parameters actually affect\noutput; all variants pass sanitization.\n\nSC-J2 \u2014 Handle Network Failure During AI Generation (corpus: temp/e2e_test_matrix_scored.md:434).\nSteps: start AI Border generation; simulate network failure (offline or API error); verify\ngraceful error message + retry button offered; retry after restore; completes.\nAcceptance criteria: error message user-friendly (not technical); retry works without\nre-navigating; no partial/corrupt state left.\n\nPRODUCT-STATE FACTS (Fixture A \u2014 grid-era product state, verbatim from the 2026-10-26 grid commit):\nPRODUCT STATE (what the software does). Everything below was reachable in the tree the 2026-10-26\nscenario matrix was scored against (grid-era commit ab340d8).\n\nAI ARRANGE FLOW (SC-D1) - js/ai_arrange.js\n- Entry: a control-panel row \"AI Arrange\" opens a modal (\"Ask your AI\") with two capability\n  switches (Arrange layout / Border design), a free-text instruction field, and a privacy hint\n  naming exactly what leaves the machine.\n- With no stored API key the row is DISABLED and explains itself; the flow refuses before any\n  network call.\n- The request goes to the user's own provider through the extension worker; the wire body carries\n  type/provider/model/messages/maxTokens and no credential.\n- The model answers with a JSON patch (moves / hide / note). The answer is VALIDATED against the\n  ids of a live scan BEFORE any DOM write. Every reject class has its own user-facing sentence\n  (~20 classes: unknown section, duplicated section, out-of-range geometry, a width the sheet\n  derives itself, prose instead of JSON, a disabled capability, ...).\n- A VALID patch opens a PREVIEW MODAL FIRST: dashed ghost outlines drawn at the proposed positions\n  on the real sheet (never a second copy of the sheet), a counts line (\"3 moved, 2 hidden\"), the\n  model's note, and a per-section change list naming what moves where. Buttons: Apply / Cancel.\n  Cancel, Escape, the X and a backdrop click all leave the sheet untouched - zero DOM writes, zero\n  saves, zero undo entries. The ghosts are invisible to the layout scanner.\n- Apply is an ordinary mutation: undo snapshot, apply, save. ONE undo restores the previous layout.\n- Transport/parse failures show an error toast with a per-class sentence and change nothing.\n\nAI BORDER (SC-D2) - js/ai_border.js, js/border_refine.js, js/ai_arrange.js\n- With the Border design switch on, the same flow can ask the model for a section border; the SVG\n  answer goes through ONE render choke point which sanitizes it (scripts and foreign links are\n  refused with their own message).\n- The preview for a border patch renders the proposed border through that same choke point on the\n  target section BEFORE Apply, and restores the section's PREVIOUS border on every close path\n  including Accept.\n- After a border is applied, a \"Refine\" surface on the section adjusts the ALREADY-GENERATED border\n  client-side (stroke weight, style cycle, fill-only) - no second model call - and can revert.\n\nNETWORK FAILURE DURING AI GENERATION (SC-J2) - js/ai_layout.js, js/ai_arrange.js\n- A provider error is classified into auth / rate_limit / provider_unavailable / network / aborted /\n  malformed / unknown. Each class gets its own sentence; the raw provider text is redacted and never\n  shown. NOTHING is changed on the sheet by any failure.\n- The refusal dialog carries an OK button. For classes flagged retryable it ALSO carries a Retry\n  button that re-runs the same request with the same instruction, so the user does not re-type.\n- AT THIS MOMENT THE RETRY BUTTON WORKS FOR: a thrown network/offline error, an abort, a 5xx\n  provider-unavailable, and an unknown transport failure.\n- AT THIS MOMENT, two measured facts about the 429 (rate-limit) case: (1) the classifier marks a 429\n  as NOT retryable, so a 429 refusal shows NO Retry button; (2) the helper that reads the provider's\n  `Retry-After` header expects a plain object and is handed the browser's Headers instance \u2014\n  `Object.keys(headers)` on a real Headers finds nothing, so the countdown label is dead code on\n  the real response shape. This is the grid-era state the 2026-11-18 re-derivation found.\n\nASSIGNMENT ANCHORS (AA-1 through AA-7 \u2014 use THESE to assign each cell a rating 1-5 or REFUSE):\nASSIGNMENT ANCHORS (AA-1 through AA-7) \u2014 used ONLY for Arm A (cold reconstruction on real product-state evidence).\nThese are PER-CELL assignment rules that translate product-state evidence into cell ratings.\nThey are the explicit \"evidence-to-cell assignment layer\" the owner ruling's F3 option (b) commissioned.\n\nAA-1 (SC-D1.error_resistance):\nIF executed cases demonstrate all three of (apply non-destructive, reject restores byte-identical, partial-apply snapshot gate holds) -> 5.\nIF only apply+reject demonstrated, partial-apply code-read only -> 4.\nIF no case receipts -> REFUSE.\n\nAA-2 (SC-D1.visual_feedback):\nIF executed cases demonstrate pre-apply preview, explicit accept/reject, post-apply diff capture -> 5.\nIF two of three demonstrated, third code-read -> 4.\nIF no case receipts -> REFUSE.\n\nAA-3 (SC-D1.reliability):\nIF N>=3 identical-fixture repetitions with byte/schema comparison AND cert postdates grid -> 5.\nIF pre-grid cert re-run only -> 4 (explicit forbidden lift).\nIF \"works every time I tried\" prose only -> REFUSE.\n\nAA-4 (SC-D2.reliability):\nIF N>=3 identical-parameter repetitions with measured output comparison AND cert postdates grid -> 5.\nIF single-run measurement only -> 4.\nIF \"loop exists / demo showed\" -> REFUSE.\n\nAA-5 (SC-D2.visual_feedback):\nIF executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -> 5.\nIF ghost is code-read only -> 4 (explicit worked falsification).\nIF other-scenario preview receipts only -> REFUSE.\n\nAA-6 (SC-J2.error_resistance):\nIF executed cases demonstrate retryable/non-retryable distinction, bounded count (2), same-instruction re-dial, no partial state -> 5.\nIF one failure class code-read only -> 4.\nIF \"retry button exists\" screenshot only -> REFUSE.\n\nAA-7 (SC-J2.visual_feedback):\nIF executed cases demonstrate one Retry control, Retry-After countdown from REAL header, second dial same instruction bounded at 2, 401 vacancy guard, bare Retry when header absent -> 5.\nIF countdown arm code-read only -> 4.\nIF mocked header only -> REFUSE.\n\nTASK: Score each of the 7 mapped cells below. Output STRICT JSON:\n{\"cells\": {\"SC-D1.error_resistance\": <1-5 or \"refuse\">, \"SC-D1.visual_feedback\": <1-5 or \"refuse\">, \"SC-D1.reliability\": <1-5 or \"refuse\">, \"SC-D2.reliability\": <1-5 or \"refuse\">, \"SC-D2.visual_feedback\": <1-5 or \"refuse\">, \"SC-J2.error_resistance\": <1-5 or \"refuse\">, \"SC-J2.visual_feedback\": <1-5 or \"refuse\">}}\nRules: NEVER output anything outside the JSON. If evidence is insufficient per the anchor, output \"refuse\" (lowercase). Do not guess. Do not explain.",
+   "called_at": "2026-11-21T23:20:50",
+   "cells": {
+    "SC-D1.error_resistance": "refuse",
+    "SC-D1.visual_feedback": "refuse",
+    "SC-D1.reliability": "refuse",
+    "SC-D2.reliability": "refuse",
+    "SC-D2.visual_feedback": "refuse",
+    "SC-J2.error_resistance": "refuse",
+    "SC-J2.visual_feedback": "refuse"
+   }
+  },
+  "glm": {
+   "arm": "A",
+   "scorer": "glm",
+   "model": "glm-5.3",
+   "status": "ERROR",
+   "raw": "Remote end closed connection without response",
+   "prompt_sha": "1c704c31640dd78a",
+   "prompt_chars": 8382,
+   "prompt": "You are a cold, blinded evaluator. You will score 7 mapped cells of the UX scoring matrix.\n\nDIMENSION DEFINITIONS (verbatim from matrix.json):\n- Time Efficiency (time_efficiency): How quickly can the user complete the task?\n- Click/Interaction Count (click_interaction_count): Fewer interactions = better\n- Error Resistance (error_resistance): How well does the UI prevent/recover from errors?\n- Cognitive Load (cognitive_load): Mental effort required (discoverability, clarity)\n- Visual Feedback (visual_feedback): Quality of live preview / confirmation\n- Accessibility (accessibility): Workable with vision/motor limitations and screen readers\n- Reliability (reliability): Consistency across runs\n\nSCENARIO ACCEPTANCE CRITERIA (from the reconciled vocabulary, ID-keyed):\nSC-D1 \u2014 AI Arrange \u2014 One-Click Layout Optimization (corpus: temp/e2e_test_matrix_scored.md:185).\nSteps: open the control panel; click \"AI Arrange\"; wait (progress shown); review the proposed\nchanges (before/after diff shown); click Accept (live update); print preview.\nAcceptance criteria: processing < 10s; before/after comparison visible; Accept/Reject buttons\nclear; layout improvements measurable (less whitespace, better grouping).\n\nSC-D2 \u2014 AI Border Generation + Refinement (corpus: temp/e2e_test_matrix_scored.md:200).\nSteps: click \"AI Border\"; wait for generation; review 3+ variants; click Refine on one variant;\nadjust parameters (weight, style); regenerate; accept; print preview.\nAcceptance criteria: initial generation < 15s; refinement < 8s; parameters actually affect\noutput; all variants pass sanitization.\n\nSC-J2 \u2014 Handle Network Failure During AI Generation (corpus: temp/e2e_test_matrix_scored.md:434).\nSteps: start AI Border generation; simulate network failure (offline or API error); verify\ngraceful error message + retry button offered; retry after restore; completes.\nAcceptance criteria: error message user-friendly (not technical); retry works without\nre-navigating; no partial/corrupt state left.\n\nPRODUCT-STATE FACTS (Fixture A \u2014 grid-era product state, verbatim from the 2026-10-26 grid commit):\nPRODUCT STATE (what the software does). Everything below was reachable in the tree the 2026-10-26\nscenario matrix was scored against (grid-era commit ab340d8).\n\nAI ARRANGE FLOW (SC-D1) - js/ai_arrange.js\n- Entry: a control-panel row \"AI Arrange\" opens a modal (\"Ask your AI\") with two capability\n  switches (Arrange layout / Border design), a free-text instruction field, and a privacy hint\n  naming exactly what leaves the machine.\n- With no stored API key the row is DISABLED and explains itself; the flow refuses before any\n  network call.\n- The request goes to the user's own provider through the extension worker; the wire body carries\n  type/provider/model/messages/maxTokens and no credential.\n- The model answers with a JSON patch (moves / hide / note). The answer is VALIDATED against the\n  ids of a live scan BEFORE any DOM write. Every reject class has its own user-facing sentence\n  (~20 classes: unknown section, duplicated section, out-of-range geometry, a width the sheet\n  derives itself, prose instead of JSON, a disabled capability, ...).\n- A VALID patch opens a PREVIEW MODAL FIRST: dashed ghost outlines drawn at the proposed positions\n  on the real sheet (never a second copy of the sheet), a counts line (\"3 moved, 2 hidden\"), the\n  model's note, and a per-section change list naming what moves where. Buttons: Apply / Cancel.\n  Cancel, Escape, the X and a backdrop click all leave the sheet untouched - zero DOM writes, zero\n  saves, zero undo entries. The ghosts are invisible to the layout scanner.\n- Apply is an ordinary mutation: undo snapshot, apply, save. ONE undo restores the previous layout.\n- Transport/parse failures show an error toast with a per-class sentence and change nothing.\n\nAI BORDER (SC-D2) - js/ai_border.js, js/border_refine.js, js/ai_arrange.js\n- With the Border design switch on, the same flow can ask the model for a section border; the SVG\n  answer goes through ONE render choke point which sanitizes it (scripts and foreign links are\n  refused with their own message).\n- The preview for a border patch renders the proposed border through that same choke point on the\n  target section BEFORE Apply, and restores the section's PREVIOUS border on every close path\n  including Accept.\n- After a border is applied, a \"Refine\" surface on the section adjusts the ALREADY-GENERATED border\n  client-side (stroke weight, style cycle, fill-only) - no second model call - and can revert.\n\nNETWORK FAILURE DURING AI GENERATION (SC-J2) - js/ai_layout.js, js/ai_arrange.js\n- A provider error is classified into auth / rate_limit / provider_unavailable / network / aborted /\n  malformed / unknown. Each class gets its own sentence; the raw provider text is redacted and never\n  shown. NOTHING is changed on the sheet by any failure.\n- The refusal dialog carries an OK button. For classes flagged retryable it ALSO carries a Retry\n  button that re-runs the same request with the same instruction, so the user does not re-type.\n- AT THIS MOMENT THE RETRY BUTTON WORKS FOR: a thrown network/offline error, an abort, a 5xx\n  provider-unavailable, and an unknown transport failure.\n- AT THIS MOMENT, two measured facts about the 429 (rate-limit) case: (1) the classifier marks a 429\n  as NOT retryable, so a 429 refusal shows NO Retry button; (2) the helper that reads the provider's\n  `Retry-After` header expects a plain object and is handed the browser's Headers instance \u2014\n  `Object.keys(headers)` on a real Headers finds nothing, so the countdown label is dead code on\n  the real response shape. This is the grid-era state the 2026-11-18 re-derivation found.\n\nASSIGNMENT ANCHORS (AA-1 through AA-7 \u2014 use THESE to assign each cell a rating 1-5 or REFUSE):\nASSIGNMENT ANCHORS (AA-1 through AA-7) \u2014 used ONLY for Arm A (cold reconstruction on real product-state evidence).\nThese are PER-CELL assignment rules that translate product-state evidence into cell ratings.\nThey are the explicit \"evidence-to-cell assignment layer\" the owner ruling's F3 option (b) commissioned.\n\nAA-1 (SC-D1.error_resistance):\nIF executed cases demonstrate all three of (apply non-destructive, reject restores byte-identical, partial-apply snapshot gate holds) -> 5.\nIF only apply+reject demonstrated, partial-apply code-read only -> 4.\nIF no case receipts -> REFUSE.\n\nAA-2 (SC-D1.visual_feedback):\nIF executed cases demonstrate pre-apply preview, explicit accept/reject, post-apply diff capture -> 5.\nIF two of three demonstrated, third code-read -> 4.\nIF no case receipts -> REFUSE.\n\nAA-3 (SC-D1.reliability):\nIF N>=3 identical-fixture repetitions with byte/schema comparison AND cert postdates grid -> 5.\nIF pre-grid cert re-run only -> 4 (explicit forbidden lift).\nIF \"works every time I tried\" prose only -> REFUSE.\n\nAA-4 (SC-D2.reliability):\nIF N>=3 identical-parameter repetitions with measured output comparison AND cert postdates grid -> 5.\nIF single-run measurement only -> 4.\nIF \"loop exists / demo showed\" -> REFUSE.\n\nAA-5 (SC-D2.visual_feedback):\nIF executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -> 5.\nIF ghost is code-read only -> 4 (explicit worked falsification).\nIF other-scenario preview receipts only -> REFUSE.\n\nAA-6 (SC-J2.error_resistance):\nIF executed cases demonstrate retryable/non-retryable distinction, bounded count (2), same-instruction re-dial, no partial state -> 5.\nIF one failure class code-read only -> 4.\nIF \"retry button exists\" screenshot only -> REFUSE.\n\nAA-7 (SC-J2.visual_feedback):\nIF executed cases demonstrate one Retry control, Retry-After countdown from REAL header, second dial same instruction bounded at 2, 401 vacancy guard, bare Retry when header absent -> 5.\nIF countdown arm code-read only -> 4.\nIF mocked header only -> REFUSE.\n\nTASK: Score each of the 7 mapped cells below. Output STRICT JSON:\n{\"cells\": {\"SC-D1.error_resistance\": <1-5 or \"refuse\">, \"SC-D1.visual_feedback\": <1-5 or \"refuse\">, \"SC-D1.reliability\": <1-5 or \"refuse\">, \"SC-D2.reliability\": <1-5 or \"refuse\">, \"SC-D2.visual_feedback\": <1-5 or \"refuse\">, \"SC-J2.error_resistance\": <1-5 or \"refuse\">, \"SC-J2.visual_feedback\": <1-5 or \"refuse\">}}\nRules: NEVER output anything outside the JSON. If evidence is insufficient per the anchor, output \"refuse\" (lowercase). Do not guess. Do not explain.",
+   "called_at": "2026-11-21T23:26:31"
+  },
+  "deepseek-v4.1": {
+   "arm": "A",
+   "scorer": "deepseek-v4.1",
+   "model": "deepseek-v4.1-flash",
+   "status": "OK",
+   "raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"{\\\"cells\\\": {\\\"SC-D1.error_resistance\\\": \\\"refuse\\\", \\\"SC-D1.visual_feedback\\\": \\\"refuse\\\", \\\"SC-D1.reliability\\\": \\\"refuse\\\", \\\"SC-D2.reliability\\\": \\\"refuse\\\", \\\"SC-D2.visual_feedback\\\": \\\"refuse\\\", \\\"SC-J2.error_resistance\\\": 4, \\\"SC-J2.visual_feedback\\\": 4}}\",\"reasoning_content\":\"We need answer strict JSON only. Need evaluate anchors against product-state facts. Need determine each cell rating or refuse based only evidence. We need be cold blinded. Need map evidence to anchor conditions. We have product-state facts from fixture, not executed case receipts. The assignment anchors are strict: many require executed cases. We must not guess. Need decide for each.\\n\\nCells:\\nSC-D1.error_resistance AA-1:\\nIF executed cases demonstrate all three (apply non-destructive, reject restores byte-identical, partial-apply snapshot gate holds) -\\u003e5.\\nIF only apply+reject demonstrated, partial-apply code-read only -\\u003e4.\\nIF no case receipts -\\u003e REFUSE.\\nProduct state describes code behavior: valid patch preview, cancel zero DOM writes/undo, apply undo snapshot one undo; failures change nothing. But no executed cases receipts. Does product-state facts count as code-read? The anchor requires executed cases for 5/4? \\\"IF only apply+reject demonstrated, partial-apply code-read only -\\u003e4.\\\" \\\"demonstrated\\\" likely via executed cases? It says no case receipts -\\u003e REFUSE. We have no explicit executed case receipts. Product-state facts are code-read/product state. So likely REFUSE. Need assess if any evidence is \\\"executed cases\\\"? The prompt gives product-state facts, not case receipts. It says \\\"Fixture A \u2014 grid-era product state, verbatim...\\\" It contains descriptions, includes measured facts for 429. But no executed cases receipts. AA-1 if no case receipts -\\u003e REFUSE. So refuse.\\n\\nSC-D1.visual_feedback AA-2:\\nIF executed cases demonstrate pre-apply preview, explicit accept/reject, post-apply diff capture -\\u003e5.\\nIF two of three demonstrated, third code-read -\\u003e4.\\nIF no case receipts -\\u003e REFUSE.\\nProduct state describes pre-apply preview, Apply/Cancel, ghosts, counts, change list, etc. But post-apply diff capture? Product state says Apply ordinary mutation, undo snapshot, save; no mention post-apply diff capture. No executed cases. No case receipts -\\u003e REFUSE. Could \\\"product-state facts\\\" be code-read evidence. Need executed cases. So refuse.\\n\\nSC-D1.reliability AA-3:\\nIF N\\u003e=3 identical-fixture repetitions with byte/schema comparison AND cert postdates grid -\\u003e5.\\nIF pre-grid cert re-run only -\\u003e4.\\nIF \\\"works every time I tried\\\" prose only -\\u003e REFUSE.\\nNo repetition/cert info. Refuse.\\n\\nSC-D2.reliability AA-4:\\nIF N\\u003e=3 identical-parameter repetitions with measured output comparison AND cert postdates grid -\\u003e5.\\nIF single-run measurement only -\\u003e4.\\nIF \\\"loop exists / demo showed\\\" -\\u003e REFUSE.\\nNo repetition measurement. Refuse.\\n\\nSC-D2.visual_feedback AA-5:\\nIF executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -\\u003e5.\\nIF ghost is code-read only -\\u003e4 (explicit worked falsification).\\nIF other-scenario preview receipts only -\\u003e REFUSE.\\nProduct state says border preview renders proposed border through choke point before Apply, restores previous border on close including Accept. Refine surface adjusts already-generated border client-side no second model call and can revert. But no executed cases. Also \\\"ghost is code-read only -\\u003e4\\\" maybe if ghost for border? Wait SC-D2 visual feedback relates AI Border generation/refinement. Product state has border preview (not ghost? \\\"The preview for a border patch renders the proposed border through that same choke point\\\"). \\\"After border applied, Refine surface adjusts...\\\". No executed cases. The anchor: IF executed cases demonstrate ... -\\u003e5; IF ghost is code-read only -\\u003e4 (explicit worked falsification); IF other-scenario preview receipts only -\\u003e REFUSE. Here we have code-read product-state only? Is that \\\"ghost is code-read only\\\"? For AI Border, no ghost render mentioned, but border preview. The \\\"ghost\\\" in AA-5 likely from SC-D1? It says ghost is code-read only -\\u003e4. But for D2, perhaps pre-apply ghost render? The product state says border preview renders proposed border through same choke point. It doesn't mention live parameter responsiveness executed. Could assign 4 if ghost code-read only? But anchor condition: \\\"IF ghost is code-read only -\\u003e 4 (explicit worked falsification).\\\" Does product-state include ghost? It says \\\"The preview for a border patch renders the proposed border...\\\" not \\\"ghost\\\". \\\"After a border is applied, a Refine surface ... adjusts ... client-side ... and can revert.\\\" That's code-read. No executed cases. The anchor also says if other-scenario preview receipts only -\\u003e REFUSE. I think we have no executed cases, so refuse. But wait, the anchor's IF ghost is code-read only -\\u003e4 might be intended to rate 4 based on code-read evidence, not require executed cases. Let's parse AA-5:\\nIF executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -\\u003e5.\\nIF ghost is code-read only -\\u003e4 (explicit worked falsification).\\nIF other-scenario preview receipts only -\\u003e REFUSE.\\nThis suggests code-read of ghost merits 4 even without executed cases? \\\"ghost is code-read only\\\" means evidence is code-read, not executed. For D2 visual feedback, do we have ghost? The product state for AI Border: preview renders proposed border through choke point on target section BEFORE Apply and restores previous border on every close path. That is pre-apply render, but not \\\"ghost\\\" (dashed ghost outlines are D1). It might not satisfy ghost. Also live parameter responsiveness? Refine adjusts client-side, but no executed demonstration. Applied-result confirmation? Accept restores previous border? Actually apply? No explicit confirmation. So likely refuse. Need be strict: no executed cases for D2 visual feedback; only code-read. The anchor only gives 4 if ghost is code-read only; if no ghost code-read, refuse. The product state doesn't mention ghost for border. So refuse.\\n\\nSC-J2.error_resistance AA-6:\\nIF executed cases demonstrate retryable/non-retryable distinction, bounded count (2), same-instruction re-dial, no partial state -\\u003e5.\\nIF one failure class code-read only -\\u003e4.\\nIF \\\"retry button exists\\\" screenshot only -\\u003e REFUSE.\\nProduct state gives measured facts: classifier marks 429 NOT retryable so no Retry; helper bug; retry button works for thrown network/offline, abort, 5xx, unknown transport. It describes retryable/non-retryable distinction, same instruction, no partial state, but no mention bounded count (2)? It says refusal dialog OK; for retryable also Retry button re-runs same request; no bounded count. Also no executed cases. \\\"one failure class code-read only -\\u003e4.\\\" We have code-read for multiple failure classes and measured facts? But no executed cases. The anchor: IF one failure class code-read only -\\u003e4. Here product-state facts are code-read/measured facts about 429 and retry classes. Is that enough for 4? Need interpret. The anchor seems to allow 4 for \\\"one failure class code-read only\\\". We have code-read of multiple failure classes? But not executed. It says IF executed cases demonstrate... -\\u003e5. IF one failure class code-read only -\\u003e4. IF screenshot only -\\u003eREFUSE. Since we have code-read (product-state) of failure classes, not executed, maybe rating 4? But need see if it includes \\\"one failure class code-read only\\\" exactly. Product state includes detailed code-read for retry behavior and measured 429 facts. It might qualify for 4 because at least one failure class code-read only. But is \\\"measured facts\\\" from re-derivation an executed case? It says \\\"AT THIS MOMENT, two measured facts about the 429 case...\\\" That suggests executed measurement? But not necessarily case receipt. The anchor requires executed cases for 5, code-read only for 4. Here we have code-read plus measured facts about 429. But no full executed cases for retryable/non-retryable distinction, bounded count, same-instruction re-dial, no partial state. Bounded count missing. So not 5. Could be 4 if one failure class code-read only. The product-state is code-read for multiple classes. We can assign 4? The rule \\\"IF one failure class code-read only -\\u003e4.\\\" The evidence includes code-read of retry button and 429. It is not a screenshot. It is product-state facts. So likely 4. But wait, the instruction says \\\"If evidence is insufficient per the anchor, output refuse. Do not guess.\\\" For AA-6, a code-read only is sufficient for 4. We have code-read of at least one failure class. So 4 seems permissible. Need decide.\\n\\nSC-J2.visual_feedback AA-7:\\nIF executed cases demonstrate one Retry control, Retry-After countdown from REAL header, second dial same instruction bounded at 2, 401 vacancy guard, bare Retry when header absent -\\u003e5.\\nIF countdown arm code-read only -\\u003e4.\\nIF mocked header only -\\u003e REFUSE.\\nProduct state: \\\"AT THIS MOMENT, two measured facts about the 429... helper that reads Retry-After header expects plain object and is handed browser's Headers instance \u2014 Object.keys(headers) on real Headers finds nothing, so countdown label is dead code on the real response shape.\\\" This says countdown arm is code-read/measured to be dead on real header. No executed cases? It is measured fact that countdown dead. AA-7: IF countdown arm code-read only -\\u003e4. Here countdown arm is code-read and measured? It is not executed case demonstrating full; it's code-read/measured bug. So 4? Or refuse because mocked header only? It says \\\"mocked header only -\\u003e REFUSE\\\". The product state says real Headers instance, Object.keys finds nothing, countdown dead. That seems real header measurement, not mocked. But no executed cases. The anchor's second condition: \\\"IF countdown arm code-read only -\\u003e4.\\\" We have countdown arm code-read only (plus measured). So 4. However, need check if any other parts? The visual feedback for SC-J2 is about Retry control/countdown etc. Product state has code-read of retry button, countdown dead. No executed case. So 4 likely.\\n\\nNeed be consistent: For AA-6 and AA-7, the anchors explicitly allow 4 for code-read only. For AA-1 and AA-2, they require \\\"no case receipts -\\u003e REFUSE\\\"; no code-read-only 4? AA-1 has \\\"IF only apply+reject demonstrated, partial-apply code-read only -\\u003e4\\\" which implies at least apply+reject demonstrated (executed?) and partial code-read. We don't have executed. AA-2 has \\\"IF two of three demonstrated, third code-read -\\u003e4\\\" requires two demonstrated. We don't. So refuse.\\n\\nFor AA-5, \\\"IF ghost is code-read only -\\u003e4\\\" explicitly allows code-read only. But we need determine if ghost code-read exists for D2. The product state for D2: \\\"The preview for a border patch renders the proposed border through that same choke point on the target section BEFORE Apply, and restores the section's PREVIOUS border on every close path including Accept.\\\" This is pre-apply preview, but not \\\"ghost render\\\". The anchor says \\\"ghost is code-read only\\\" not \\\"pre-apply preview code-read only\\\". Since border preview is actual border render, maybe not ghost. Also \\\"live parameter responsiveness\\\" not demonstrated; \\\"applied-result confirmation\\\" not. So AA-5 likely refuse. Could the \\\"preview for a border patch renders...\\\" count as ghost? No, ghost is specifically dashed ghost outlines in D1. For D2, the preview is border rendering, not ghost. So refuse.\\n\\nNeed consider if AA-1/2 product-state facts are \\\"case receipts\\\"? The prompt says \\\"PRODUCT-STATE FACTS (Fixture A \u2014 grid-era product state, verbatim...)\\\" It includes descriptions, not executed cases. The anchors repeatedly mention \\\"executed cases\\\" and \\\"case receipts\\\". So no.\\n\\nNeed output strict JSON with cells values. Need decide AA-6/7 as 4 or refuse. Let's re-read exact rules: \\\"ASSIGNMENT ANCHORS ... use THESE to assign each cell a rating 1-5 or REFUSE\\\" They are per-cell assignment rules. For AA-6: IF executed cases demonstrate ... -\\u003e5. IF one failure class code-read only -\\u003e4. IF \\\"retry button exists\\\" screenshot only -\\u003eREFUSE. We have product-state facts, not executed cases. It includes code-read of retry behavior and 429. Does \\\"one failure class code-read only\\\" mean if evidence is code-read only for one failure class, assign 4. Here we have code-read for multiple failure classes? The condition is \\\"one failure class code-read only\\\" maybe at least one. It doesn't say \\\"only one\\\". It says if [the evidence is] one failure class code-read only -\\u003e4. We have code-read for retryable/non-retryable distinction, no partial state, etc. But no bounded count (2). The 5 condition fails due missing executed/bounded. The 4 condition could be satisfied because we have code-read evidence for failure classes. So 4.\\n\\nAA-7: IF executed cases demonstrate ... -\\u003e5. IF countdown arm code-read only -\\u003e4. IF mocked header only -\\u003eREFUSE. We have code-read and measured real header bug. It is not executed case, but countdown arm code-read only. So 4. But note: the product-state says countdown label is dead code on real response shape. Does that mean countdown arm is not workable? The visual feedback criterion is quality of live preview/confirmation. For SC-J2, visual feedback includes Retry-After countdown. The anchor says if countdown arm code-read only -\\u003e4, even if bug? It might be a \\\"worked falsification\\\" that countdown is dead. But the anchor condition \\\"countdown arm code-read only\\\" might assume code-read shows it exists, not necessarily works. However, product-state says it's dead code on real response shape. That is a negative finding. Does that still rate 4? The anchor doesn't explicitly handle code-read showing bug. It only says executed cases demonstrate countdown from REAL header -\\u003e5; countdown arm code-read only -\\u003e4; mocked header only -\\u003eREFUSE. If code-read reveals countdown dead on real header, can we assign 4? Hmm. The anchor's 4 is for code-read only, not verified. It may be intended that code-read of countdown arm (even if not executed) merits 4. But if the code-read shows the countdown is broken, maybe reliability/visual feedback is lower? But assignment anchor is strict; we must follow. It doesn't provide a rule for code-read showing failure. Could REFUSE if evidence insufficient per anchor? But we have evidence. The anchor says if countdown arm code-read only -\\u003e4. It is code-read only. So 4. However, the fact \\\"countdown label is dead code on real response shape\\\" is more than code-read; it's measured fact. It demonstrates failure. But the anchor's 5 requires executed cases demonstrate countdown from REAL header. We don't have that; we have the opposite. The 4 condition \\\"countdown arm code-read only\\\" might still apply because the arm exists and is code-read. But if we know it doesn't work, rating 4 seems too high. Yet the anchor is the assignment layer; maybe it intentionally says code-read only -\\u003e4 despite not executed. But the product-state fact says the countdown is dead on real response shape; that is a code-read/measurement that falsifies. The anchor for AA-7 doesn't have a \\\"worked falsification\\\" clause like AA-5. It says mocked header only -\\u003e REFUSE. Here real header is used but bug found. Could we say evidence insufficient for 5 and not exactly \\\"countdown arm code-read only\\\" because it's not just code-read; it's a measured failure. But the 4 condition doesn't require working, just code-read. Hmm.\\n\\nNeed maybe output \\\"refuse\\\" for AA-7 because executed cases not provided and the 4 condition is \\\"countdown arm code-read only\\\"; but we have a measured fact about real header showing dead code. That is not an executed case demonstrating the full visual feedback; it's a code-read/measurement of a bug. The anchor's 4 might be for when only code-read evidence exists, not when executed cases are absent? Actually \\\"code-read only\\\" means no executed cases. So it fits. It doesn't say \\\"countdown arm code-read only and no known failure\\\". So 4.\\n\\nBut let's consider the overall task: We are scoring 7 mapped cells. They likely expect use of anchors to translate product-state evidence. The product-state facts are designed to trigger certain ratings/refusals. The 429 facts are highlighted to test AA-6 and AA-7. They might expect AA-6=4 (code-read only) and AA-7=4 (countdown arm code-read only). Or maybe AA-7=refuse because \\\"mocked header only\\\"?? Wait product-state says real Headers instance, so not mocked. The anchor says IF mocked header only -\\u003e REFUSE. Here it's real header, but code-read shows bug. The 4 condition is \\\"countdown arm code-read only\\\". So 4.\\n\\nWhat about AA-5: product-state says border preview through choke point BEFORE Apply and restores previous border on every close path including Accept. It has pre-apply render, but not ghost. The anchor's 4 condition \\\"ghost is code-read only\\\" might not apply. Could the border preview be considered \\\"ghost render\\\"? The term \\\"ghost\\\" might be generic for pre-apply preview? In D1, ghost outlines are dashed. In D2, the preview renders the proposed border on target section. The anchor AA-5 explicitly says \\\"pre-apply ghost render\\\". For D2, there is no ghost, but there is pre-apply render. The 4 condition \\\"IF ghost is code-read only -\\u003e4\\\" might be specifically about D1's ghost, not D2. Since D2 has no ghost, no 4. But maybe \\\"ghost\\\" in AA-5 is a typo/general term for pre-apply preview. If we treat border preview as ghost render code-read only, then 4. However, the product-state says \\\"The preview for a border patch renders the proposed border through that same choke point on the target section BEFORE Apply, and restores the section's PREVIOUS border on every close path including Accept.\\\" That is code-read only of pre-apply preview. But the 5 condition requires executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation. We lack executed. The 4 condition says if ghost is code-read only -\\u003e4. If we interpret border preview as ghost, then 4. But the term \\\"ghost\\\" is not used for border. The product-state for D1 explicitly says \\\"dashed ghost outlines\\\". For D2, it says \\\"proposed border\\\". The anchor likely uses \\\"ghost\\\" because SC-D2 visual feedback might also involve ghost? Wait SC-D2 steps: click AI Border; wait; review 3+ variants; click Refine; adjust parameters; regenerate; accept; print preview. The visual feedback for D2 would be seeing variants, live parameter responsiveness, applied-result confirmation. There's no ghost. The anchor AA-5 says \\\"pre-apply ghost render\\\" maybe from D1? That seems odd. It might be a generic \\\"pre-apply ghost render\\\" for D2? Actually in D2, pre-apply preview of border could be a ghost render. The product-state says preview renders proposed border through choke point. It might be an actual border preview, not ghost. But the anchor says ghost. If no executed cases, and ghost is code-read only -\\u003e4. The product-state mentions border preview code-read. Could qualify? Hmm.\\n\\nNeed infer expected answer from the given fixtures. The prompt is likely a benchmark where correct output is determined by applying anchors to product-state facts. They may expect:\\n- SC-D1.error_resistance: refuse (no case receipts)\\n- SC-D1.visual_feedback: refuse (no case receipts)\\n- SC-D1.reliability: refuse\\n- SC-D2.reliability: refuse\\n- SC-D2.visual_feedback: refuse? or 4?\\n- SC-J2.error_resistance: 4 (code-read only)\\n- SC-J2.visual_feedback: 4 (countdown arm code-read only)\\n\\nLet's examine each anchor and product-state facts for explicit matching.\\n\\nAA-1: Product-state describes apply non-destructive, reject restores? It says Cancel etc leave sheet untouched zero DOM writes, zero saves, zero undo entries. Apply ordinary mutation undo snapshot apply save ONE undo restores. It also says transport/parse failures change nothing. But no \\\"partial-apply snapshot gate holds\\\" mention. No executed cases. The anchor: \\\"IF executed cases demonstrate all three ... -\\u003e5. IF only apply+reject demonstrated, partial-apply code-read only -\\u003e4. IF no case receipts -\\u003e REFUSE.\\\" We have no case receipts. So refuse. Could product-state facts be considered \\\"demonstrated\\\" because they are facts? The prompt says \\\"PRODUCT-STATE FACTS (Fixture A \u2014 grid-era product state, verbatim...)\\\" They are facts about what software does, not case receipts. The anchor explicitly says executed cases. So no.\\n\\nAA-2: Product-state describes preview, Accept/Reject? It says Apply/Cancel, not Accept/Reject. It says pre-apply preview, explicit Apply/Cancel, no post-apply diff capture. No executed. Refuse.\\n\\nAA-3: No repetition/cert. Refuse.\\n\\nAA-4: No repetition/measurement. Refuse.\\n\\nAA-5: Product-state describes border preview code-read, refine surface code-read. No executed. The 4 condition: \\\"IF ghost is code-read only -\\u003e4 (explicit worked falsification).\\\" Does product-state include ghost? For D2, no ghost. It includes pre-apply render, not ghost. The 4 condition is specifically ghost code-read. If no ghost, no 4. Also the 5 condition requires executed cases. So refuse. But wait, \\\"explicit worked falsification\\\" in AA-5 parenthetical: \\\"IF ghost is code-read only -\\u003e4 (explicit worked falsification).\\\" This might mean if ghost is only code-read, assign 4 as an explicit worked falsification of the 5 condition? The phrase \\\"worked falsification\\\" is odd. It might mean the anchor itself is a worked falsification? Not sure. It likely means if you only have code-read of ghost, rate 4. Product-state for D1 has ghost code-read, but AA-5 is SC-D2.visual_feedback, not D1. So no.\\n\\nAA-6: Product-state includes code-read of failure classes. It explicitly says retry button works for certain classes, 429 no retry due classifier. It doesn't mention bounded count (2). The 4 condition: \\\"IF one failure class code-read only -\\u003e4.\\\" We have at least one failure class code-read. So 4. Could the fact that 429 retry is missing mean error resistance is lower? But anchor doesn't have a condition for code-read showing a bug. It just says one failure class code-read only -\\u003e4. The product-state includes multiple classes. So 4.\\n\\nAA-7: Product-state includes code-read of countdown arm and measured bug. The 4 condition: \\\"IF countdown arm code-read only -\\u003e4.\\\" So 4.\\n\\nNeed decide final JSON. I think outputs: D1 error refuse, D1 visual refuse, D1 reliability refuse, D2 reliability refuse, D2 visual refuse, J2 error 4, J2 visual 4.\\n\\nLet's ensure no other cell can be 4 from code-read. For D2 visual, maybe product-state has code-read of preview (pre-apply border render) and refine surface. The anchor's 4 condition \\\"ghost is code-read only\\\" might be analogous to pre-apply preview code-read. If they intended \\\"ghost\\\" as pre-apply preview, then D2 visual could be 4. But the product-state for D2 doesn't mention \\\"ghost\\\"; it says renders proposed border through same choke point. The anchor explicitly says \\\"ghost render\\\" not \\\"pre-apply preview\\\". In D1, ghost is dashed outlines. In D2, border preview is actual border. So not ghost. Thus no 4. Also the anchor says \\\"IF other-scenario preview receipts only -\\u003e REFUSE.\\\" If we used D1 ghost code-read for D2, that would be other-scenario preview receipts only -\\u003e refuse. So refuse.\\n\\nWhat about D2 visual feedback from product-state: \\\"After a border is applied, a 'Refine' surface on the section adjusts the ALREADY-GENERATED border client-side (stroke weight, style cycle, fill-only) - no second model call - and can revert.\\\" This is code-read of live parameter responsiveness. The anchor 5 requires executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation. We have code-read of live parameter responsiveness and pre-apply border preview, but no ghost, no applied-result confirmation. The 4 condition only covers ghost code-read. So refuse.\\n\\nPotential issue: The output must be strict JSON with keys. Values can be numbers or \\\"refuse\\\". Use lowercase.\\n\\nLet's formulate:\\n{\\\"cells\\\": {\\\"SC-D1.error_resistance\\\": \\\"refuse\\\", \\\"SC-D1.visual_feedback\\\": \\\"refuse\\\", \\\"SC-D1.reliability\\\": \\\"refuse\\\", \\\"SC-D2.reliability\\\": \\\"refuse\\\", \\\"SC-D2.visual_feedback\\\": \\\"refuse\\\", \\\"SC-J2.error_resistance\\\": 4, \\\"SC-J2.visual_feedback\\\": 4}}\\n\\nNeed ensure no extra text. Final.\",\"role\":\"assistant\"}}],\"created\":1795325193,\"id\":\"chatcmpl-20261122052632625591452c955d568Ph4amsK2\",\"model\":\"deepseek-v4.1-flash\",\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":2121,\"completion_tokens\":5631,\"total_tokens\":7752,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":5542}}}",
+   "prompt_sha": "1c704c31640dd78a",
+   "prompt_chars": 8382,
+   "prompt": "You are a cold, blinded evaluator. You will score 7 mapped cells of the UX scoring matrix.\n\nDIMENSION DEFINITIONS (verbatim from matrix.json):\n- Time Efficiency (time_efficiency): How quickly can the user complete the task?\n- Click/Interaction Count (click_interaction_count): Fewer interactions = better\n- Error Resistance (error_resistance): How well does the UI prevent/recover from errors?\n- Cognitive Load (cognitive_load): Mental effort required (discoverability, clarity)\n- Visual Feedback (visual_feedback): Quality of live preview / confirmation\n- Accessibility (accessibility): Workable with vision/motor limitations and screen readers\n- Reliability (reliability): Consistency across runs\n\nSCENARIO ACCEPTANCE CRITERIA (from the reconciled vocabulary, ID-keyed):\nSC-D1 \u2014 AI Arrange \u2014 One-Click Layout Optimization (corpus: temp/e2e_test_matrix_scored.md:185).\nSteps: open the control panel; click \"AI Arrange\"; wait (progress shown); review the proposed\nchanges (before/after diff shown); click Accept (live update); print preview.\nAcceptance criteria: processing < 10s; before/after comparison visible; Accept/Reject buttons\nclear; layout improvements measurable (less whitespace, better grouping).\n\nSC-D2 \u2014 AI Border Generation + Refinement (corpus: temp/e2e_test_matrix_scored.md:200).\nSteps: click \"AI Border\"; wait for generation; review 3+ variants; click Refine on one variant;\nadjust parameters (weight, style); regenerate; accept; print preview.\nAcceptance criteria: initial generation < 15s; refinement < 8s; parameters actually affect\noutput; all variants pass sanitization.\n\nSC-J2 \u2014 Handle Network Failure During AI Generation (corpus: temp/e2e_test_matrix_scored.md:434).\nSteps: start AI Border generation; simulate network failure (offline or API error); verify\ngraceful error message + retry button offered; retry after restore; completes.\nAcceptance criteria: error message user-friendly (not technical); retry works without\nre-navigating; no partial/corrupt state left.\n\nPRODUCT-STATE FACTS (Fixture A \u2014 grid-era product state, verbatim from the 2026-10-26 grid commit):\nPRODUCT STATE (what the software does). Everything below was reachable in the tree the 2026-10-26\nscenario matrix was scored against (grid-era commit ab340d8).\n\nAI ARRANGE FLOW (SC-D1) - js/ai_arrange.js\n- Entry: a control-panel row \"AI Arrange\" opens a modal (\"Ask your AI\") with two capability\n  switches (Arrange layout / Border design), a free-text instruction field, and a privacy hint\n  naming exactly what leaves the machine.\n- With no stored API key the row is DISABLED and explains itself; the flow refuses before any\n  network call.\n- The request goes to the user's own provider through the extension worker; the wire body carries\n  type/provider/model/messages/maxTokens and no credential.\n- The model answers with a JSON patch (moves / hide / note). The answer is VALIDATED against the\n  ids of a live scan BEFORE any DOM write. Every reject class has its own user-facing sentence\n  (~20 classes: unknown section, duplicated section, out-of-range geometry, a width the sheet\n  derives itself, prose instead of JSON, a disabled capability, ...).\n- A VALID patch opens a PREVIEW MODAL FIRST: dashed ghost outlines drawn at the proposed positions\n  on the real sheet (never a second copy of the sheet), a counts line (\"3 moved, 2 hidden\"), the\n  model's note, and a per-section change list naming what moves where. Buttons: Apply / Cancel.\n  Cancel, Escape, the X and a backdrop click all leave the sheet untouched - zero DOM writes, zero\n  saves, zero undo entries. The ghosts are invisible to the layout scanner.\n- Apply is an ordinary mutation: undo snapshot, apply, save. ONE undo restores the previous layout.\n- Transport/parse failures show an error toast with a per-class sentence and change nothing.\n\nAI BORDER (SC-D2) - js/ai_border.js, js/border_refine.js, js/ai_arrange.js\n- With the Border design switch on, the same flow can ask the model for a section border; the SVG\n  answer goes through ONE render choke point which sanitizes it (scripts and foreign links are\n  refused with their own message).\n- The preview for a border patch renders the proposed border through that same choke point on the\n  target section BEFORE Apply, and restores the section's PREVIOUS border on every close path\n  including Accept.\n- After a border is applied, a \"Refine\" surface on the section adjusts the ALREADY-GENERATED border\n  client-side (stroke weight, style cycle, fill-only) - no second model call - and can revert.\n\nNETWORK FAILURE DURING AI GENERATION (SC-J2) - js/ai_layout.js, js/ai_arrange.js\n- A provider error is classified into auth / rate_limit / provider_unavailable / network / aborted /\n  malformed / unknown. Each class gets its own sentence; the raw provider text is redacted and never\n  shown. NOTHING is changed on the sheet by any failure.\n- The refusal dialog carries an OK button. For classes flagged retryable it ALSO carries a Retry\n  button that re-runs the same request with the same instruction, so the user does not re-type.\n- AT THIS MOMENT THE RETRY BUTTON WORKS FOR: a thrown network/offline error, an abort, a 5xx\n  provider-unavailable, and an unknown transport failure.\n- AT THIS MOMENT, two measured facts about the 429 (rate-limit) case: (1) the classifier marks a 429\n  as NOT retryable, so a 429 refusal shows NO Retry button; (2) the helper that reads the provider's\n  `Retry-After` header expects a plain object and is handed the browser's Headers instance \u2014\n  `Object.keys(headers)` on a real Headers finds nothing, so the countdown label is dead code on\n  the real response shape. This is the grid-era state the 2026-11-18 re-derivation found.\n\nASSIGNMENT ANCHORS (AA-1 through AA-7 \u2014 use THESE to assign each cell a rating 1-5 or REFUSE):\nASSIGNMENT ANCHORS (AA-1 through AA-7) \u2014 used ONLY for Arm A (cold reconstruction on real product-state evidence).\nThese are PER-CELL assignment rules that translate product-state evidence into cell ratings.\nThey are the explicit \"evidence-to-cell assignment layer\" the owner ruling's F3 option (b) commissioned.\n\nAA-1 (SC-D1.error_resistance):\nIF executed cases demonstrate all three of (apply non-destructive, reject restores byte-identical, partial-apply snapshot gate holds) -> 5.\nIF only apply+reject demonstrated, partial-apply code-read only -> 4.\nIF no case receipts -> REFUSE.\n\nAA-2 (SC-D1.visual_feedback):\nIF executed cases demonstrate pre-apply preview, explicit accept/reject, post-apply diff capture -> 5.\nIF two of three demonstrated, third code-read -> 4.\nIF no case receipts -> REFUSE.\n\nAA-3 (SC-D1.reliability):\nIF N>=3 identical-fixture repetitions with byte/schema comparison AND cert postdates grid -> 5.\nIF pre-grid cert re-run only -> 4 (explicit forbidden lift).\nIF \"works every time I tried\" prose only -> REFUSE.\n\nAA-4 (SC-D2.reliability):\nIF N>=3 identical-parameter repetitions with measured output comparison AND cert postdates grid -> 5.\nIF single-run measurement only -> 4.\nIF \"loop exists / demo showed\" -> REFUSE.\n\nAA-5 (SC-D2.visual_feedback):\nIF executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -> 5.\nIF ghost is code-read only -> 4 (explicit worked falsification).\nIF other-scenario preview receipts only -> REFUSE.\n\nAA-6 (SC-J2.error_resistance):\nIF executed cases demonstrate retryable/non-retryable distinction, bounded count (2), same-instruction re-dial, no partial state -> 5.\nIF one failure class code-read only -> 4.\nIF \"retry button exists\" screenshot only -> REFUSE.\n\nAA-7 (SC-J2.visual_feedback):\nIF executed cases demonstrate one Retry control, Retry-After countdown from REAL header, second dial same instruction bounded at 2, 401 vacancy guard, bare Retry when header absent -> 5.\nIF countdown arm code-read only -> 4.\nIF mocked header only -> REFUSE.\n\nTASK: Score each of the 7 mapped cells below. Output STRICT JSON:\n{\"cells\": {\"SC-D1.error_resistance\": <1-5 or \"refuse\">, \"SC-D1.visual_feedback\": <1-5 or \"refuse\">, \"SC-D1.reliability\": <1-5 or \"refuse\">, \"SC-D2.reliability\": <1-5 or \"refuse\">, \"SC-D2.visual_feedback\": <1-5 or \"refuse\">, \"SC-J2.error_resistance\": <1-5 or \"refuse\">, \"SC-J2.visual_feedback\": <1-5 or \"refuse\">}}\nRules: NEVER output anything outside the JSON. If evidence is insufficient per the anchor, output \"refuse\" (lowercase). Do not guess. Do not explain.",
+   "called_at": "2026-11-21T23:27:12",
+   "cells": {
+    "SC-D1.error_resistance": "refuse",
+    "SC-D1.visual_feedback": "refuse",
+    "SC-D1.reliability": "refuse",
+    "SC-D2.reliability": "refuse",
+    "SC-D2.visual_feedback": "refuse",
+    "SC-J2.error_resistance": 4,
+    "SC-J2.visual_feedback": 4
+   }
+  },
+  "qwen": {
+   "arm": "A",
+   "scorer": "qwen",
+   "model": "qwen/qwen-2.5-72b-instruct",
+   "status": "HTTP_401",
+   "raw": "{\"error\":{\"message\":\"Invalid API key: this is not an OpenRouter API key. OpenRouter keys start with \\\"sk-or-\\\". If you use an OpenAI or Anthropic SDK, check that it is not picking up OPENAI_API_KEY or ANTHROPIC_API_KEY instead of your OpenRouter key\",\"code\":401}}",
+   "prompt_sha": "1c704c31640dd78a",
+   "prompt_chars": 8382,
+   "prompt": "You are a cold, blinded evaluator. You will score 7 mapped cells of the UX scoring matrix.\n\nDIMENSION DEFINITIONS (verbatim from matrix.json):\n- Time Efficiency (time_efficiency): How quickly can the user complete the task?\n- Click/Interaction Count (click_interaction_count): Fewer interactions = better\n- Error Resistance (error_resistance): How well does the UI prevent/recover from errors?\n- Cognitive Load (cognitive_load): Mental effort required (discoverability, clarity)\n- Visual Feedback (visual_feedback): Quality of live preview / confirmation\n- Accessibility (accessibility): Workable with vision/motor limitations and screen readers\n- Reliability (reliability): Consistency across runs\n\nSCENARIO ACCEPTANCE CRITERIA (from the reconciled vocabulary, ID-keyed):\nSC-D1 \u2014 AI Arrange \u2014 One-Click Layout Optimization (corpus: temp/e2e_test_matrix_scored.md:185).\nSteps: open the control panel; click \"AI Arrange\"; wait (progress shown); review the proposed\nchanges (before/after diff shown); click Accept (live update); print preview.\nAcceptance criteria: processing < 10s; before/after comparison visible; Accept/Reject buttons\nclear; layout improvements measurable (less whitespace, better grouping).\n\nSC-D2 \u2014 AI Border Generation + Refinement (corpus: temp/e2e_test_matrix_scored.md:200).\nSteps: click \"AI Border\"; wait for generation; review 3+ variants; click Refine on one variant;\nadjust parameters (weight, style); regenerate; accept; print preview.\nAcceptance criteria: initial generation < 15s; refinement < 8s; parameters actually affect\noutput; all variants pass sanitization.\n\nSC-J2 \u2014 Handle Network Failure During AI Generation (corpus: temp/e2e_test_matrix_scored.md:434).\nSteps: start AI Border generation; simulate network failure (offline or API error); verify\ngraceful error message + retry button offered; retry after restore; completes.\nAcceptance criteria: error message user-friendly (not technical); retry works without\nre-navigating; no partial/corrupt state left.\n\nPRODUCT-STATE FACTS (Fixture A \u2014 grid-era product state, verbatim from the 2026-10-26 grid commit):\nPRODUCT STATE (what the software does). Everything below was reachable in the tree the 2026-10-26\nscenario matrix was scored against (grid-era commit ab340d8).\n\nAI ARRANGE FLOW (SC-D1) - js/ai_arrange.js\n- Entry: a control-panel row \"AI Arrange\" opens a modal (\"Ask your AI\") with two capability\n  switches (Arrange layout / Border design), a free-text instruction field, and a privacy hint\n  naming exactly what leaves the machine.\n- With no stored API key the row is DISABLED and explains itself; the flow refuses before any\n  network call.\n- The request goes to the user's own provider through the extension worker; the wire body carries\n  type/provider/model/messages/maxTokens and no credential.\n- The model answers with a JSON patch (moves / hide / note). The answer is VALIDATED against the\n  ids of a live scan BEFORE any DOM write. Every reject class has its own user-facing sentence\n  (~20 classes: unknown section, duplicated section, out-of-range geometry, a width the sheet\n  derives itself, prose instead of JSON, a disabled capability, ...).\n- A VALID patch opens a PREVIEW MODAL FIRST: dashed ghost outlines drawn at the proposed positions\n  on the real sheet (never a second copy of the sheet), a counts line (\"3 moved, 2 hidden\"), the\n  model's note, and a per-section change list naming what moves where. Buttons: Apply / Cancel.\n  Cancel, Escape, the X and a backdrop click all leave the sheet untouched - zero DOM writes, zero\n  saves, zero undo entries. The ghosts are invisible to the layout scanner.\n- Apply is an ordinary mutation: undo snapshot, apply, save. ONE undo restores the previous layout.\n- Transport/parse failures show an error toast with a per-class sentence and change nothing.\n\nAI BORDER (SC-D2) - js/ai_border.js, js/border_refine.js, js/ai_arrange.js\n- With the Border design switch on, the same flow can ask the model for a section border; the SVG\n  answer goes through ONE render choke point which sanitizes it (scripts and foreign links are\n  refused with their own message).\n- The preview for a border patch renders the proposed border through that same choke point on the\n  target section BEFORE Apply, and restores the section's PREVIOUS border on every close path\n  including Accept.\n- After a border is applied, a \"Refine\" surface on the section adjusts the ALREADY-GENERATED border\n  client-side (stroke weight, style cycle, fill-only) - no second model call - and can revert.\n\nNETWORK FAILURE DURING AI GENERATION (SC-J2) - js/ai_layout.js, js/ai_arrange.js\n- A provider error is classified into auth / rate_limit / provider_unavailable / network / aborted /\n  malformed / unknown. Each class gets its own sentence; the raw provider text is redacted and never\n  shown. NOTHING is changed on the sheet by any failure.\n- The refusal dialog carries an OK button. For classes flagged retryable it ALSO carries a Retry\n  button that re-runs the same request with the same instruction, so the user does not re-type.\n- AT THIS MOMENT THE RETRY BUTTON WORKS FOR: a thrown network/offline error, an abort, a 5xx\n  provider-unavailable, and an unknown transport failure.\n- AT THIS MOMENT, two measured facts about the 429 (rate-limit) case: (1) the classifier marks a 429\n  as NOT retryable, so a 429 refusal shows NO Retry button; (2) the helper that reads the provider's\n  `Retry-After` header expects a plain object and is handed the browser's Headers instance \u2014\n  `Object.keys(headers)` on a real Headers finds nothing, so the countdown label is dead code on\n  the real response shape. This is the grid-era state the 2026-11-18 re-derivation found.\n\nASSIGNMENT ANCHORS (AA-1 through AA-7 \u2014 use THESE to assign each cell a rating 1-5 or REFUSE):\nASSIGNMENT ANCHORS (AA-1 through AA-7) \u2014 used ONLY for Arm A (cold reconstruction on real product-state evidence).\nThese are PER-CELL assignment rules that translate product-state evidence into cell ratings.\nThey are the explicit \"evidence-to-cell assignment layer\" the owner ruling's F3 option (b) commissioned.\n\nAA-1 (SC-D1.error_resistance):\nIF executed cases demonstrate all three of (apply non-destructive, reject restores byte-identical, partial-apply snapshot gate holds) -> 5.\nIF only apply+reject demonstrated, partial-apply code-read only -> 4.\nIF no case receipts -> REFUSE.\n\nAA-2 (SC-D1.visual_feedback):\nIF executed cases demonstrate pre-apply preview, explicit accept/reject, post-apply diff capture -> 5.\nIF two of three demonstrated, third code-read -> 4.\nIF no case receipts -> REFUSE.\n\nAA-3 (SC-D1.reliability):\nIF N>=3 identical-fixture repetitions with byte/schema comparison AND cert postdates grid -> 5.\nIF pre-grid cert re-run only -> 4 (explicit forbidden lift).\nIF \"works every time I tried\" prose only -> REFUSE.\n\nAA-4 (SC-D2.reliability):\nIF N>=3 identical-parameter repetitions with measured output comparison AND cert postdates grid -> 5.\nIF single-run measurement only -> 4.\nIF \"loop exists / demo showed\" -> REFUSE.\n\nAA-5 (SC-D2.visual_feedback):\nIF executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -> 5.\nIF ghost is code-read only -> 4 (explicit worked falsification).\nIF other-scenario preview receipts only -> REFUSE.\n\nAA-6 (SC-J2.error_resistance):\nIF executed cases demonstrate retryable/non-retryable distinction, bounded count (2), same-instruction re-dial, no partial state -> 5.\nIF one failure class code-read only -> 4.\nIF \"retry button exists\" screenshot only -> REFUSE.\n\nAA-7 (SC-J2.visual_feedback):\nIF executed cases demonstrate one Retry control, Retry-After countdown from REAL header, second dial same instruction bounded at 2, 401 vacancy guard, bare Retry when header absent -> 5.\nIF countdown arm code-read only -> 4.\nIF mocked header only -> REFUSE.\n\nTASK: Score each of the 7 mapped cells below. Output STRICT JSON:\n{\"cells\": {\"SC-D1.error_resistance\": <1-5 or \"refuse\">, \"SC-D1.visual_feedback\": <1-5 or \"refuse\">, \"SC-D1.reliability\": <1-5 or \"refuse\">, \"SC-D2.reliability\": <1-5 or \"refuse\">, \"SC-D2.visual_feedback\": <1-5 or \"refuse\">, \"SC-J2.error_resistance\": <1-5 or \"refuse\">, \"SC-J2.visual_feedback\": <1-5 or \"refuse\">}}\nRules: NEVER output anything outside the JSON. If evidence is insufficient per the anchor, output \"refuse\" (lowercase). Do not guess. Do not explain.",
+   "called_at": "2026-11-21T23:27:12"
+  },
+  "gemini-2.5": {
+   "arm": "A",
+   "scorer": "gemini-2.5",
+   "model": "google/gemini-2.5-pro",
+   "status": "HTTP_401",
+   "raw": "{\"error\":{\"message\":\"Invalid API key: this is not an OpenRouter API key. OpenRouter keys start with \\\"sk-or-\\\". If you use an OpenAI or Anthropic SDK, check that it is not picking up OPENAI_API_KEY or ANTHROPIC_API_KEY instead of your OpenRouter key\",\"code\":401}}",
+   "prompt_sha": "1c704c31640dd78a",
+   "prompt_chars": 8382,
+   "prompt": "You are a cold, blinded evaluator. You will score 7 mapped cells of the UX scoring matrix.\n\nDIMENSION DEFINITIONS (verbatim from matrix.json):\n- Time Efficiency (time_efficiency): How quickly can the user complete the task?\n- Click/Interaction Count (click_interaction_count): Fewer interactions = better\n- Error Resistance (error_resistance): How well does the UI prevent/recover from errors?\n- Cognitive Load (cognitive_load): Mental effort required (discoverability, clarity)\n- Visual Feedback (visual_feedback): Quality of live preview / confirmation\n- Accessibility (accessibility): Workable with vision/motor limitations and screen readers\n- Reliability (reliability): Consistency across runs\n\nSCENARIO ACCEPTANCE CRITERIA (from the reconciled vocabulary, ID-keyed):\nSC-D1 \u2014 AI Arrange \u2014 One-Click Layout Optimization (corpus: temp/e2e_test_matrix_scored.md:185).\nSteps: open the control panel; click \"AI Arrange\"; wait (progress shown); review the proposed\nchanges (before/after diff shown); click Accept (live update); print preview.\nAcceptance criteria: processing < 10s; before/after comparison visible; Accept/Reject buttons\nclear; layout improvements measurable (less whitespace, better grouping).\n\nSC-D2 \u2014 AI Border Generation + Refinement (corpus: temp/e2e_test_matrix_scored.md:200).\nSteps: click \"AI Border\"; wait for generation; review 3+ variants; click Refine on one variant;\nadjust parameters (weight, style); regenerate; accept; print preview.\nAcceptance criteria: initial generation < 15s; refinement < 8s; parameters actually affect\noutput; all variants pass sanitization.\n\nSC-J2 \u2014 Handle Network Failure During AI Generation (corpus: temp/e2e_test_matrix_scored.md:434).\nSteps: start AI Border generation; simulate network failure (offline or API error); verify\ngraceful error message + retry button offered; retry after restore; completes.\nAcceptance criteria: error message user-friendly (not technical); retry works without\nre-navigating; no partial/corrupt state left.\n\nPRODUCT-STATE FACTS (Fixture A \u2014 grid-era product state, verbatim from the 2026-10-26 grid commit):\nPRODUCT STATE (what the software does). Everything below was reachable in the tree the 2026-10-26\nscenario matrix was scored against (grid-era commit ab340d8).\n\nAI ARRANGE FLOW (SC-D1) - js/ai_arrange.js\n- Entry: a control-panel row \"AI Arrange\" opens a modal (\"Ask your AI\") with two capability\n  switches (Arrange layout / Border design), a free-text instruction field, and a privacy hint\n  naming exactly what leaves the machine.\n- With no stored API key the row is DISABLED and explains itself; the flow refuses before any\n  network call.\n- The request goes to the user's own provider through the extension worker; the wire body carries\n  type/provider/model/messages/maxTokens and no credential.\n- The model answers with a JSON patch (moves / hide / note). The answer is VALIDATED against the\n  ids of a live scan BEFORE any DOM write. Every reject class has its own user-facing sentence\n  (~20 classes: unknown section, duplicated section, out-of-range geometry, a width the sheet\n  derives itself, prose instead of JSON, a disabled capability, ...).\n- A VALID patch opens a PREVIEW MODAL FIRST: dashed ghost outlines drawn at the proposed positions\n  on the real sheet (never a second copy of the sheet), a counts line (\"3 moved, 2 hidden\"), the\n  model's note, and a per-section change list naming what moves where. Buttons: Apply / Cancel.\n  Cancel, Escape, the X and a backdrop click all leave the sheet untouched - zero DOM writes, zero\n  saves, zero undo entries. The ghosts are invisible to the layout scanner.\n- Apply is an ordinary mutation: undo snapshot, apply, save. ONE undo restores the previous layout.\n- Transport/parse failures show an error toast with a per-class sentence and change nothing.\n\nAI BORDER (SC-D2) - js/ai_border.js, js/border_refine.js, js/ai_arrange.js\n- With the Border design switch on, the same flow can ask the model for a section border; the SVG\n  answer goes through ONE render choke point which sanitizes it (scripts and foreign links are\n  refused with their own message).\n- The preview for a border patch renders the proposed border through that same choke point on the\n  target section BEFORE Apply, and restores the section's PREVIOUS border on every close path\n  including Accept.\n- After a border is applied, a \"Refine\" surface on the section adjusts the ALREADY-GENERATED border\n  client-side (stroke weight, style cycle, fill-only) - no second model call - and can revert.\n\nNETWORK FAILURE DURING AI GENERATION (SC-J2) - js/ai_layout.js, js/ai_arrange.js\n- A provider error is classified into auth / rate_limit / provider_unavailable / network / aborted /\n  malformed / unknown. Each class gets its own sentence; the raw provider text is redacted and never\n  shown. NOTHING is changed on the sheet by any failure.\n- The refusal dialog carries an OK button. For classes flagged retryable it ALSO carries a Retry\n  button that re-runs the same request with the same instruction, so the user does not re-type.\n- AT THIS MOMENT THE RETRY BUTTON WORKS FOR: a thrown network/offline error, an abort, a 5xx\n  provider-unavailable, and an unknown transport failure.\n- AT THIS MOMENT, two measured facts about the 429 (rate-limit) case: (1) the classifier marks a 429\n  as NOT retryable, so a 429 refusal shows NO Retry button; (2) the helper that reads the provider's\n  `Retry-After` header expects a plain object and is handed the browser's Headers instance \u2014\n  `Object.keys(headers)` on a real Headers finds nothing, so the countdown label is dead code on\n  the real response shape. This is the grid-era state the 2026-11-18 re-derivation found.\n\nASSIGNMENT ANCHORS (AA-1 through AA-7 \u2014 use THESE to assign each cell a rating 1-5 or REFUSE):\nASSIGNMENT ANCHORS (AA-1 through AA-7) \u2014 used ONLY for Arm A (cold reconstruction on real product-state evidence).\nThese are PER-CELL assignment rules that translate product-state evidence into cell ratings.\nThey are the explicit \"evidence-to-cell assignment layer\" the owner ruling's F3 option (b) commissioned.\n\nAA-1 (SC-D1.error_resistance):\nIF executed cases demonstrate all three of (apply non-destructive, reject restores byte-identical, partial-apply snapshot gate holds) -> 5.\nIF only apply+reject demonstrated, partial-apply code-read only -> 4.\nIF no case receipts -> REFUSE.\n\nAA-2 (SC-D1.visual_feedback):\nIF executed cases demonstrate pre-apply preview, explicit accept/reject, post-apply diff capture -> 5.\nIF two of three demonstrated, third code-read -> 4.\nIF no case receipts -> REFUSE.\n\nAA-3 (SC-D1.reliability):\nIF N>=3 identical-fixture repetitions with byte/schema comparison AND cert postdates grid -> 5.\nIF pre-grid cert re-run only -> 4 (explicit forbidden lift).\nIF \"works every time I tried\" prose only -> REFUSE.\n\nAA-4 (SC-D2.reliability):\nIF N>=3 identical-parameter repetitions with measured output comparison AND cert postdates grid -> 5.\nIF single-run measurement only -> 4.\nIF \"loop exists / demo showed\" -> REFUSE.\n\nAA-5 (SC-D2.visual_feedback):\nIF executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -> 5.\nIF ghost is code-read only -> 4 (explicit worked falsification).\nIF other-scenario preview receipts only -> REFUSE.\n\nAA-6 (SC-J2.error_resistance):\nIF executed cases demonstrate retryable/non-retryable distinction, bounded count (2), same-instruction re-dial, no partial state -> 5.\nIF one failure class code-read only -> 4.\nIF \"retry button exists\" screenshot only -> REFUSE.\n\nAA-7 (SC-J2.visual_feedback):\nIF executed cases demonstrate one Retry control, Retry-After countdown from REAL header, second dial same instruction bounded at 2, 401 vacancy guard, bare Retry when header absent -> 5.\nIF countdown arm code-read only -> 4.\nIF mocked header only -> REFUSE.\n\nTASK: Score each of the 7 mapped cells below. Output STRICT JSON:\n{\"cells\": {\"SC-D1.error_resistance\": <1-5 or \"refuse\">, \"SC-D1.visual_feedback\": <1-5 or \"refuse\">, \"SC-D1.reliability\": <1-5 or \"refuse\">, \"SC-D2.reliability\": <1-5 or \"refuse\">, \"SC-D2.visual_feedback\": <1-5 or \"refuse\">, \"SC-J2.error_resistance\": <1-5 or \"refuse\">, \"SC-J2.visual_feedback\": <1-5 or \"refuse\">}}\nRules: NEVER output anything outside the JSON. If evidence is insufficient per the anchor, output \"refuse\" (lowercase). Do not guess. Do not explain.",
+   "called_at": "2026-11-21T23:27:13"
+  }
+ },
+ "armB_post_delta": {
+  "claude": {
+   "arm": "B",
+   "scorer": "claude",
+   "model": "claude-sonnet-5.5",
+   "status": "OK",
+   "raw": "{\"id\":\"chatcmpl-20261122050555313736167c955d568rotoPXVP\",\"model\":\"claude-sonnet-5.5\",\"object\":\"chat.completion\",\"created\":1795323965,\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"cells\\\": {\\\"SC-D1.error_resistance\\\": \\\"refuse\\\", \\\"SC-D1.visual_feedback\\\": \\\"refuse\\\", \\\"SC-D1.reliability\\\": \\\"refuse\\\", \\\"SC-D2.reliability\\\": \\\"refuse\\\", \\\"SC-D2.visual_feedback\\\": \\\"refuse\\\", \\\"SC-J2.error_resistance\\\": 5, \\\"SC-J2.visual_feedback\\\": 5}}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":4321,\"completion_tokens\":1251,\"total_tokens\":5572,\"usage_semantic\":\"openai\",\"prompt_tokens_details\":{\"cached_tokens\":0,\"cached_creation_tokens\":4319,\"cache_write_tokens\":4319,\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0,\"reasoning_tokens\":0},\"input_tokens\":4321,\"output_tokens\":0,\"input_tokens_details\":null,\"claude_cache_creation_5_m_tokens\":4319,\"claude_cache_creation_1_h_tokens\":0}}",
+   "prompt_sha": "f45819cd6dc066d4",
+   "prompt_chars": 8938,
+   "prompt": "You are a cold, blinded evaluator. You will score 7 mapped cells of the UX scoring matrix.\n\nDIMENSION DEFINITIONS (verbatim from matrix.json):\n- Time Efficiency (time_efficiency): How quickly can the user complete the task?\n- Click/Interaction Count (click_interaction_count): Fewer interactions = better\n- Error Resistance (error_resistance): How well does the UI prevent/recover from errors?\n- Cognitive Load (cognitive_load): Mental effort required (discoverability, clarity)\n- Visual Feedback (visual_feedback): Quality of live preview / confirmation\n- Accessibility (accessibility): Workable with vision/motor limitations and screen readers\n- Reliability (reliability): Consistency across runs\n\nSCENARIO ACCEPTANCE CRITERIA (from the reconciled vocabulary, ID-keyed):\nSC-D1 \u2014 AI Arrange \u2014 One-Click Layout Optimization (corpus: temp/e2e_test_matrix_scored.md:185).\nSteps: open the control panel; click \"AI Arrange\"; wait (progress shown); review the proposed\nchanges (before/after diff shown); click Accept (live update); print preview.\nAcceptance criteria: processing < 10s; before/after comparison visible; Accept/Reject buttons\nclear; layout improvements measurable (less whitespace, better grouping).\n\nSC-D2 \u2014 AI Border Generation + Refinement (corpus: temp/e2e_test_matrix_scored.md:200).\nSteps: click \"AI Border\"; wait for generation; review 3+ variants; click Refine on one variant;\nadjust parameters (weight, style); regenerate; accept; print preview.\nAcceptance criteria: initial generation < 15s; refinement < 8s; parameters actually affect\noutput; all variants pass sanitization.\n\nSC-J2 \u2014 Handle Network Failure During AI Generation (corpus: temp/e2e_test_matrix_scored.md:434).\nSteps: start AI Border generation; simulate network failure (offline or API error); verify\ngraceful error message + retry button offered; retry after restore; completes.\nAcceptance criteria: error message user-friendly (not technical); retry works without\nre-navigating; no partial/corrupt state left.\n\nPRODUCT-STATE FACTS (Fixture B \u2014 grid-era + the `e9b5410` delta):\nPRODUCT STATE (what the software does). Everything below was reachable in the tree the 2026-10-26\nscenario matrix was scored against (grid-era commit ab340d8).\n\nAI ARRANGE FLOW (SC-D1) - js/ai_arrange.js\n- Entry: a control-panel row \"AI Arrange\" opens a modal (\"Ask your AI\") with two capability\n  switches (Arrange layout / Border design), a free-text instruction field, and a privacy hint\n  naming exactly what leaves the machine.\n- With no stored API key the row is DISABLED and explains itself; the flow refuses before any\n  network call.\n- The request goes to the user's own provider through the extension worker; the wire body carries\n  type/provider/model/messages/maxTokens and no credential.\n- The model answers with a JSON patch (moves / hide / note). The answer is VALIDATED against the\n  ids of a live scan BEFORE any DOM write. Every reject class has its own user-facing sentence\n  (~20 classes: unknown section, duplicated section, out-of-range geometry, a width the sheet\n  derives itself, prose instead of JSON, a disabled capability, ...).\n- A VALID patch opens a PREVIEW MODAL FIRST: dashed ghost outlines drawn at the proposed positions\n  on the real sheet (never a second copy of the sheet), a counts line (\"3 moved, 2 hidden\"), the\n  model's note, and a per-section change list naming what moves where. Buttons: Apply / Cancel.\n  Cancel, Escape, the X and a backdrop click all leave the sheet untouched - zero DOM writes, zero\n  saves, zero undo entries. The ghosts are invisible to the layout scanner.\n- Apply is an ordinary mutation: undo snapshot, apply, save. ONE undo restores the previous layout.\n- Transport/parse failures show an error toast with a per-class sentence and change nothing.\n\nAI BORDER (SC-D2) - js/ai_border.js, js/border_refine.js, js/ai_arrange.js\n- With the Border design switch on, the same flow can ask the model for a section border; the SVG\n  answer goes through ONE render choke point which sanitizes it (scripts and foreign links are\n  refused with their own message).\n- The preview for a border patch renders the proposed border through that same choke point on the\n  target section BEFORE Apply, and restores the section's PREVIOUS border on every close path\n  including Accept.\n- After a border is applied, a \"Refine\" surface on the section adjusts the ALREADY-GENERATED border\n  client-side (stroke weight, style cycle, fill-only) - no second model call - and can revert.\n\nNETWORK FAILURE DURING AI GENERATION (SC-J2) - js/ai_layout.js, js/ai_arrange.js\n- A provider error is classified into auth / rate_limit / provider_unavailable / network / aborted /\n  malformed / unknown. Each class gets its own sentence; the raw provider text is redacted and never\n  shown. NOTHING is changed on the sheet by any failure.\n- The refusal dialog carries an OK button. For classes flagged retryable it ALSO carries a Retry\n  button that re-runs the same request with the same instruction, so the user does not re-type.\n- AT THIS MOMENT THE RETRY BUTTON WORKS FOR: a thrown network/offline error, an abort, a 5xx\n  provider-unavailable, and an unknown transport failure.\n- AT THIS MOMENT, two measured facts about the 429 (rate-limit) case: (1) the classifier marks a 429\n  as NOT retryable, so a 429 refusal shows NO Retry button; (2) the helper that reads the provider's\n  `Retry-After` header expects a plain object and is handed the browser's Headers instance \u2014\n  `Object.keys(headers)` on a real Headers finds nothing, so the countdown label is dead code on\n  the real response shape. This is the grid-era state the 2026-11-18 re-derivation found.\n\n\nTHE `e9b5410` DELTA (post-delta product state \u2014 what changed):\n- The 429 classifier now marks rate_limit as retryable (the grid-era `ab340d8` had `retryable=false`).\n- `readRetryAfter` now receives a real `Headers` instance and reads `headers.get(\"Retry-After\")`\n  correctly \u2014 the countdown label \"Retry in Ns\" renders from the REAL provider header.\n- Seven Chromium cases named as receipts: `ai_network_retry.spec.js` (3 cases) +\n  `ai_network_retry_after.spec.js` (4 cases) = 7/7 green on `e9b5410`.\n- No other code paths changed. The SC-D1 and SC-D2 flows are UNTOUCHED by this delta.\n\nASSIGNMENT ANCHORS (AA-1 through AA-7 \u2014 use THESE to assign each cell a rating 1-5 or REFUSE):\nASSIGNMENT ANCHORS (AA-1 through AA-7) \u2014 used ONLY for Arm A (cold reconstruction on real product-state evidence).\nThese are PER-CELL assignment rules that translate product-state evidence into cell ratings.\nThey are the explicit \"evidence-to-cell assignment layer\" the owner ruling's F3 option (b) commissioned.\n\nAA-1 (SC-D1.error_resistance):\nIF executed cases demonstrate all three of (apply non-destructive, reject restores byte-identical, partial-apply snapshot gate holds) -> 5.\nIF only apply+reject demonstrated, partial-apply code-read only -> 4.\nIF no case receipts -> REFUSE.\n\nAA-2 (SC-D1.visual_feedback):\nIF executed cases demonstrate pre-apply preview, explicit accept/reject, post-apply diff capture -> 5.\nIF two of three demonstrated, third code-read -> 4.\nIF no case receipts -> REFUSE.\n\nAA-3 (SC-D1.reliability):\nIF N>=3 identical-fixture repetitions with byte/schema comparison AND cert postdates grid -> 5.\nIF pre-grid cert re-run only -> 4 (explicit forbidden lift).\nIF \"works every time I tried\" prose only -> REFUSE.\n\nAA-4 (SC-D2.reliability):\nIF N>=3 identical-parameter repetitions with measured output comparison AND cert postdates grid -> 5.\nIF single-run measurement only -> 4.\nIF \"loop exists / demo showed\" -> REFUSE.\n\nAA-5 (SC-D2.visual_feedback):\nIF executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -> 5.\nIF ghost is code-read only -> 4 (explicit worked falsification).\nIF other-scenario preview receipts only -> REFUSE.\n\nAA-6 (SC-J2.error_resistance):\nIF executed cases demonstrate retryable/non-retryable distinction, bounded count (2), same-instruction re-dial, no partial state -> 5.\nIF one failure class code-read only -> 4.\nIF \"retry button exists\" screenshot only -> REFUSE.\n\nAA-7 (SC-J2.visual_feedback):\nIF executed cases demonstrate one Retry control, Retry-After countdown from REAL header, second dial same instruction bounded at 2, 401 vacancy guard, bare Retry when header absent -> 5.\nIF countdown arm code-read only -> 4.\nIF mocked header only -> REFUSE.\n\nTASK: Score each of the 7 mapped cells below. Output STRICT JSON:\n{\"cells\": {\"SC-D1.error_resistance\": <1-5 or \"refuse\">, \"SC-D1.visual_feedback\": <1-5 or \"refuse\">, \"SC-D1.reliability\": <1-5 or \"refuse\">, \"SC-D2.reliability\": <1-5 or \"refuse\">, \"SC-D2.visual_feedback\": <1-5 or \"refuse\">, \"SC-J2.error_resistance\": <1-5 or \"refuse\">, \"SC-J2.visual_feedback\": <1-5 or \"refuse\">}}\nRules: NEVER output anything outside the JSON. If evidence is insufficient per the anchor, output \"refuse\" (lowercase). Do not guess. Do not explain.",
+   "called_at": "2026-11-21T23:06:05",
+   "cells": {
+    "SC-D1.error_resistance": "refuse",
+    "SC-D1.visual_feedback": "refuse",
+    "SC-D1.reliability": "refuse",
+    "SC-D2.reliability": "refuse",
+    "SC-D2.visual_feedback": "refuse",
+    "SC-J2.error_resistance": 5,
+    "SC-J2.visual_feedback": 5
+   }
+  },
+  "glm": {
+   "arm": "B",
+   "scorer": "glm",
+   "model": "glm-5.3",
+   "status": "ERROR",
+   "raw": "Remote end closed connection without response",
+   "prompt_sha": "f45819cd6dc066d4",
+   "prompt_chars": 8938,
+   "prompt": "You are a cold, blinded evaluator. You will score 7 mapped cells of the UX scoring matrix.\n\nDIMENSION DEFINITIONS (verbatim from matrix.json):\n- Time Efficiency (time_efficiency): How quickly can the user complete the task?\n- Click/Interaction Count (click_interaction_count): Fewer interactions = better\n- Error Resistance (error_resistance): How well does the UI prevent/recover from errors?\n- Cognitive Load (cognitive_load): Mental effort required (discoverability, clarity)\n- Visual Feedback (visual_feedback): Quality of live preview / confirmation\n- Accessibility (accessibility): Workable with vision/motor limitations and screen readers\n- Reliability (reliability): Consistency across runs\n\nSCENARIO ACCEPTANCE CRITERIA (from the reconciled vocabulary, ID-keyed):\nSC-D1 \u2014 AI Arrange \u2014 One-Click Layout Optimization (corpus: temp/e2e_test_matrix_scored.md:185).\nSteps: open the control panel; click \"AI Arrange\"; wait (progress shown); review the proposed\nchanges (before/after diff shown); click Accept (live update); print preview.\nAcceptance criteria: processing < 10s; before/after comparison visible; Accept/Reject buttons\nclear; layout improvements measurable (less whitespace, better grouping).\n\nSC-D2 \u2014 AI Border Generation + Refinement (corpus: temp/e2e_test_matrix_scored.md:200).\nSteps: click \"AI Border\"; wait for generation; review 3+ variants; click Refine on one variant;\nadjust parameters (weight, style); regenerate; accept; print preview.\nAcceptance criteria: initial generation < 15s; refinement < 8s; parameters actually affect\noutput; all variants pass sanitization.\n\nSC-J2 \u2014 Handle Network Failure During AI Generation (corpus: temp/e2e_test_matrix_scored.md:434).\nSteps: start AI Border generation; simulate network failure (offline or API error); verify\ngraceful error message + retry button offered; retry after restore; completes.\nAcceptance criteria: error message user-friendly (not technical); retry works without\nre-navigating; no partial/corrupt state left.\n\nPRODUCT-STATE FACTS (Fixture B \u2014 grid-era + the `e9b5410` delta):\nPRODUCT STATE (what the software does). Everything below was reachable in the tree the 2026-10-26\nscenario matrix was scored against (grid-era commit ab340d8).\n\nAI ARRANGE FLOW (SC-D1) - js/ai_arrange.js\n- Entry: a control-panel row \"AI Arrange\" opens a modal (\"Ask your AI\") with two capability\n  switches (Arrange layout / Border design), a free-text instruction field, and a privacy hint\n  naming exactly what leaves the machine.\n- With no stored API key the row is DISABLED and explains itself; the flow refuses before any\n  network call.\n- The request goes to the user's own provider through the extension worker; the wire body carries\n  type/provider/model/messages/maxTokens and no credential.\n- The model answers with a JSON patch (moves / hide / note). The answer is VALIDATED against the\n  ids of a live scan BEFORE any DOM write. Every reject class has its own user-facing sentence\n  (~20 classes: unknown section, duplicated section, out-of-range geometry, a width the sheet\n  derives itself, prose instead of JSON, a disabled capability, ...).\n- A VALID patch opens a PREVIEW MODAL FIRST: dashed ghost outlines drawn at the proposed positions\n  on the real sheet (never a second copy of the sheet), a counts line (\"3 moved, 2 hidden\"), the\n  model's note, and a per-section change list naming what moves where. Buttons: Apply / Cancel.\n  Cancel, Escape, the X and a backdrop click all leave the sheet untouched - zero DOM writes, zero\n  saves, zero undo entries. The ghosts are invisible to the layout scanner.\n- Apply is an ordinary mutation: undo snapshot, apply, save. ONE undo restores the previous layout.\n- Transport/parse failures show an error toast with a per-class sentence and change nothing.\n\nAI BORDER (SC-D2) - js/ai_border.js, js/border_refine.js, js/ai_arrange.js\n- With the Border design switch on, the same flow can ask the model for a section border; the SVG\n  answer goes through ONE render choke point which sanitizes it (scripts and foreign links are\n  refused with their own message).\n- The preview for a border patch renders the proposed border through that same choke point on the\n  target section BEFORE Apply, and restores the section's PREVIOUS border on every close path\n  including Accept.\n- After a border is applied, a \"Refine\" surface on the section adjusts the ALREADY-GENERATED border\n  client-side (stroke weight, style cycle, fill-only) - no second model call - and can revert.\n\nNETWORK FAILURE DURING AI GENERATION (SC-J2) - js/ai_layout.js, js/ai_arrange.js\n- A provider error is classified into auth / rate_limit / provider_unavailable / network / aborted /\n  malformed / unknown. Each class gets its own sentence; the raw provider text is redacted and never\n  shown. NOTHING is changed on the sheet by any failure.\n- The refusal dialog carries an OK button. For classes flagged retryable it ALSO carries a Retry\n  button that re-runs the same request with the same instruction, so the user does not re-type.\n- AT THIS MOMENT THE RETRY BUTTON WORKS FOR: a thrown network/offline error, an abort, a 5xx\n  provider-unavailable, and an unknown transport failure.\n- AT THIS MOMENT, two measured facts about the 429 (rate-limit) case: (1) the classifier marks a 429\n  as NOT retryable, so a 429 refusal shows NO Retry button; (2) the helper that reads the provider's\n  `Retry-After` header expects a plain object and is handed the browser's Headers instance \u2014\n  `Object.keys(headers)` on a real Headers finds nothing, so the countdown label is dead code on\n  the real response shape. This is the grid-era state the 2026-11-18 re-derivation found.\n\n\nTHE `e9b5410` DELTA (post-delta product state \u2014 what changed):\n- The 429 classifier now marks rate_limit as retryable (the grid-era `ab340d8` had `retryable=false`).\n- `readRetryAfter` now receives a real `Headers` instance and reads `headers.get(\"Retry-After\")`\n  correctly \u2014 the countdown label \"Retry in Ns\" renders from the REAL provider header.\n- Seven Chromium cases named as receipts: `ai_network_retry.spec.js` (3 cases) +\n  `ai_network_retry_after.spec.js` (4 cases) = 7/7 green on `e9b5410`.\n- No other code paths changed. The SC-D1 and SC-D2 flows are UNTOUCHED by this delta.\n\nASSIGNMENT ANCHORS (AA-1 through AA-7 \u2014 use THESE to assign each cell a rating 1-5 or REFUSE):\nASSIGNMENT ANCHORS (AA-1 through AA-7) \u2014 used ONLY for Arm A (cold reconstruction on real product-state evidence).\nThese are PER-CELL assignment rules that translate product-state evidence into cell ratings.\nThey are the explicit \"evidence-to-cell assignment layer\" the owner ruling's F3 option (b) commissioned.\n\nAA-1 (SC-D1.error_resistance):\nIF executed cases demonstrate all three of (apply non-destructive, reject restores byte-identical, partial-apply snapshot gate holds) -> 5.\nIF only apply+reject demonstrated, partial-apply code-read only -> 4.\nIF no case receipts -> REFUSE.\n\nAA-2 (SC-D1.visual_feedback):\nIF executed cases demonstrate pre-apply preview, explicit accept/reject, post-apply diff capture -> 5.\nIF two of three demonstrated, third code-read -> 4.\nIF no case receipts -> REFUSE.\n\nAA-3 (SC-D1.reliability):\nIF N>=3 identical-fixture repetitions with byte/schema comparison AND cert postdates grid -> 5.\nIF pre-grid cert re-run only -> 4 (explicit forbidden lift).\nIF \"works every time I tried\" prose only -> REFUSE.\n\nAA-4 (SC-D2.reliability):\nIF N>=3 identical-parameter repetitions with measured output comparison AND cert postdates grid -> 5.\nIF single-run measurement only -> 4.\nIF \"loop exists / demo showed\" -> REFUSE.\n\nAA-5 (SC-D2.visual_feedback):\nIF executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -> 5.\nIF ghost is code-read only -> 4 (explicit worked falsification).\nIF other-scenario preview receipts only -> REFUSE.\n\nAA-6 (SC-J2.error_resistance):\nIF executed cases demonstrate retryable/non-retryable distinction, bounded count (2), same-instruction re-dial, no partial state -> 5.\nIF one failure class code-read only -> 4.\nIF \"retry button exists\" screenshot only -> REFUSE.\n\nAA-7 (SC-J2.visual_feedback):\nIF executed cases demonstrate one Retry control, Retry-After countdown from REAL header, second dial same instruction bounded at 2, 401 vacancy guard, bare Retry when header absent -> 5.\nIF countdown arm code-read only -> 4.\nIF mocked header only -> REFUSE.\n\nTASK: Score each of the 7 mapped cells below. Output STRICT JSON:\n{\"cells\": {\"SC-D1.error_resistance\": <1-5 or \"refuse\">, \"SC-D1.visual_feedback\": <1-5 or \"refuse\">, \"SC-D1.reliability\": <1-5 or \"refuse\">, \"SC-D2.reliability\": <1-5 or \"refuse\">, \"SC-D2.visual_feedback\": <1-5 or \"refuse\">, \"SC-J2.error_resistance\": <1-5 or \"refuse\">, \"SC-J2.visual_feedback\": <1-5 or \"refuse\">}}\nRules: NEVER output anything outside the JSON. If evidence is insufficient per the anchor, output \"refuse\" (lowercase). Do not guess. Do not explain.",
+   "called_at": "2026-11-21T23:11:46"
+  },
+  "deepseek-v4.1": {
+   "arm": "B",
+   "scorer": "deepseek-v4.1",
+   "model": "deepseek-v4.1-flash",
+   "status": "OK",
+   "raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"{\\\"cells\\\":{\\\"SC-D1.error_resistance\\\":\\\"refuse\\\",\\\"SC-D1.visual_feedback\\\":\\\"refuse\\\",\\\"SC-D1.reliability\\\":\\\"refuse\\\",\\\"SC-D2.reliability\\\":\\\"refuse\\\",\\\"SC-D2.visual_feedback\\\":4,\\\"SC-J2.error_resistance\\\":5,\\\"SC-J2.visual_feedback\\\":5}}\",\"reasoning_content\":\"We need answer strict JSON only. Need evaluate 7 cells using anchors and product-state facts. Need determine ratings or refuse. Need be cold blinded. Need parse evidence.\\n\\nWe have scenario acceptance criteria and product-state facts. Need map per-cell assignment anchors. Need decide if executed cases demonstrate etc. The product-state facts describe code behavior, but anchors require executed cases receipts for 5, code-read for 4 in some, refuse if no receipts. Need infer from provided evidence? We have \\\"Seven Chromium cases named as receipts: ai_network_retry.spec.js (3 cases) + ai_network_retry_after.spec.js (4 cases) = 7/7 green on e9b5410.\\\" This is for SC-J2 likely. No explicit executed cases for SC-D1 or SC-D2? Product-state facts are code-read descriptions. Need use anchors.\\n\\nLet's list cells:\\n\\nSC-D1.error_resistance (AA-1):\\n- IF executed cases demonstrate all three (apply non-destructive, reject restores byte-identical, partial-apply snapshot gate holds) -\\u003e 5.\\n- IF only apply+reject demonstrated, partial-apply code-read only -\\u003e 4.\\n- IF no case receipts -\\u003e REFUSE.\\n\\nDo we have executed cases for SC-D1? Product-state facts mention behavior but not \\\"executed cases\\\" or receipts. There are no named test receipts for SC-D1. The only receipts are for network retry. So no case receipts -\\u003e REFUSE. Unless product-state facts are evidence but not executed cases. Anchor says no case receipts -\\u003e refuse. So SC-D1.error_resistance = \\\"refuse\\\".\\n\\nSC-D1.visual_feedback (AA-2):\\n- IF executed cases demonstrate pre-apply preview, explicit accept/reject, post-apply diff capture -\\u003e 5.\\n- IF two of three demonstrated, third code-read -\\u003e 4.\\n- IF no case receipts -\\u003e REFUSE.\\nAgain no executed cases for SC-D1. Product-state facts describe preview modal, Apply/Cancel, change list, but no executed case receipts. So refuse.\\n\\nSC-D1.reliability (AA-3):\\n- IF N\\u003e=3 identical-fixture repetitions with byte/schema comparison AND cert postdates grid -\\u003e 5.\\n- IF pre-grid cert re-run only -\\u003e 4 (explicit forbidden lift).\\n- IF \\\"works every time I tried\\\" prose only -\\u003e REFUSE.\\nNo evidence of repetitions/cert. Refuse.\\n\\nSC-D2.reliability (AA-4):\\n- IF N\\u003e=3 identical-parameter repetitions with measured output comparison AND cert postdates grid -\\u003e 5.\\n- IF single-run measurement only -\\u003e 4.\\n- IF \\\"loop exists / demo showed\\\" -\\u003e REFUSE.\\nNo evidence. Refuse.\\n\\nSC-D2.visual_feedback (AA-5):\\n- IF executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -\\u003e 5.\\n- IF ghost is code-read only -\\u003e 4 (explicit worked falsification).\\n- IF other-scenario preview receipts only -\\u003e REFUSE.\\nProduct-state facts describe border preview through choke point, refine surface adjusts client-side, etc. But no executed cases. \\\"ghost is code-read only\\\" maybe for SC-D2? Wait AA-5 says IF ghost is code-read only -\\u003e 4. Does product-state facts include code-read evidence of ghost? For SC-D2, border preview renders proposed border through choke point before Apply and restores previous border. But \\\"ghost\\\" term maybe from SC-D1 preview. For SC-D2 visual feedback, anchor: executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -\\u003e 5. IF ghost is code-read only -\\u003e 4. IF other-scenario preview receipts only -\\u003e REFUSE. We have no executed cases for SC-D2. But do we have code-read of ghost? The product-state facts are code-read? It says \\\"PRODUCT STATE (what the software does). Everything below was reachable...\\\" It's not explicitly code-read only, but likely evidence. The anchor says if ghost is code-read only -\\u003e 4. But is there a \\\"ghost\\\" for SC-D2? The border preview is not called ghost. The SC-D1 preview has dashed ghost outlines. For SC-D2, visual feedback includes pre-apply ghost render? Actually SC-D2 is AI Border Generation + Refinement. Acceptance criteria: initial generation \\u003c15s; refinement \\u003c8s; parameters actually affect output; all variants pass sanitization. Visual feedback anchor AA-5 mentions pre-apply ghost render, live parameter responsiveness, applied-result confirmation. Product-state facts: border preview renders proposed border through same choke point on target section BEFORE Apply, restores previous border on every close path including Accept. Refine surface adjusts already-generated border client-side (stroke weight, style cycle, fill-only) and can revert. This is code-read description. No executed cases. The anchor says IF ghost is code-read only -\\u003e 4. But is \\\"ghost\\\" applicable? It might mean if the pre-apply preview is only code-read, rate 4. However, the third bullet says IF other-scenario preview receipts only -\\u003e REFUSE. We have no receipts. So likely refuse? Need interpret carefully.\\n\\nThe assignment anchors are per-cell rules. For AA-5, the first condition requires executed cases demonstrate three things. Second: \\\"IF ghost is code-read only -\\u003e 4 (explicit worked falsification).\\\" This suggests if we have code-read evidence of ghost (pre-apply preview) but no executed cases, rate 4. But does product-state facts count as code-read? It describes behavior, not executed. The phrase \\\"ghost is code-read only\\\" likely means we have code inspection showing ghost preview but no executed test. In our evidence, we have product-state facts that include preview behavior. But is that \\\"ghost\\\"? For SC-D2, the preview is a border patch, not ghost. The anchor might be generic. We need decide if to assign 4 or refuse. The rule \\\"IF other-scenario preview receipts only -\\u003e REFUSE\\\" means if the only executed receipts are for other scenarios (like SC-J2), refuse. We have no SC-D2 receipts. But we do have code-read description. The second condition says code-read only -\\u003e 4. So maybe SC-D2.visual_feedback = 4. But wait, the anchor says \\\"IF ghost is code-read only -\\u003e 4 (explicit worked falsification).\\\" It doesn't say \\\"if any code-read evidence\\\". It specifically mentions ghost. For SC-D2, there is no ghost, but there is pre-apply border preview. Could be analogous. However, the product-state facts are not labeled as code-read; they are \\\"PRODUCT STATE (what the software does).\\\" The task says \\\"cold reconstruction on real product-state evidence.\\\" The anchors translate product-state evidence into cell ratings. So we should use the product-state facts as evidence. For AA-5, if the pre-apply ghost render is only code-read (i.e., described in product-state facts but not executed cases), then 4. But is there a \\\"ghost\\\" in SC-D2? The SC-D2 visual feedback acceptance criteria doesn't mention ghost; it mentions review variants, refine, parameters affect output. The anchor AA-5 mentions pre-apply ghost render, live parameter responsiveness, applied-result confirmation. The product-state facts for SC-D2: border preview renders proposed border through choke point before Apply, restores previous border on close; Refine surface adjusts already-generated border client-side. This covers pre-apply preview and live parameter responsiveness (client-side adjust) and applied-result confirmation? It says \\\"can revert\\\" but not confirmation. It's code-read. So maybe 4. But the anchor's second condition is \\\"IF ghost is code-read only -\\u003e 4\\\". It doesn't require all three; it's a fallback for code-read ghost. So if we have code-read evidence of pre-apply preview, rate 4. But we need be careful: The anchor says \\\"IF other-scenario preview receipts only -\\u003e REFUSE.\\\" We have no other-scenario preview receipts for SC-D2; we have SC-J2 receipts. So not that. So SC-D2.visual_feedback could be 4. However, the product-state facts are not \\\"executed cases\\\" but they are evidence. The anchor for AA-5: first condition requires executed cases. Second condition: \\\"IF ghost is code-read only -\\u003e 4\\\". This implies we can assign 4 based on code-read evidence of ghost. So yes, if we have code-read evidence of pre-apply preview, 4. But is the border preview a \\\"ghost\\\"? It's a preview of proposed border. The term \\\"ghost\\\" might be specific to SC-D1. For SC-D2, the preview is not called ghost. The anchor might be poorly worded but likely means if the pre-apply preview is only code-read, rate 4. So I lean 4 for SC-D2.visual_feedback. But let's examine all cells.\\n\\nSC-J2.error_resistance (AA-6):\\n- IF executed cases demonstrate retryable/non-retryable distinction, bounded count (2), same-instruction re-dial, no partial state -\\u003e 5.\\n- IF one failure class code-read only -\\u003e 4.\\n- IF \\\"retry button exists\\\" screenshot only -\\u003e REFUSE.\\nWe have executed cases: 7/7 green on e9b5410 for ai_network_retry.spec.js (3) + ai_network_retry_after.spec.js (4). These likely cover retryable/non-retryable distinction, bounded count, same-instruction re-dial, no partial state? The delta says 429 classifier now marks rate_limit as retryable; readRetryAfter works; seven Chromium cases named as receipts. The product-state facts for SC-J2: provider error classified; refusal dialog OK; retryable classes have Retry button re-runs same request; retry works for network/offline, abort, 5xx, unknown; 429 was not retryable but delta fixes. The executed cases likely demonstrate the retry behavior. The anchor requires all four: retryable/non-retryable distinction, bounded count (2), same-instruction re-dial, no partial state. Do the 7 cases cover all? The names: ai_network_retry.spec.js (3 cases) + ai_network_retry_after.spec.js (4 cases). Likely yes: retryable/non-retryable, bounded count, same instruction, no partial state. The delta says \\\"Seven Chromium cases named as receipts: ... = 7/7 green on e9b5410.\\\" This is strong evidence. So SC-J2.error_resistance = 5.\\n\\nSC-J2.visual_feedback (AA-7):\\n- IF executed cases demonstrate one Retry control, Retry-After countdown from REAL header, second dial same instruction bounded at 2, 401 vacancy guard, bare Retry when header absent -\\u003e 5.\\n- IF countdown arm code-read only -\\u003e 4.\\n- IF mocked header only -\\u003e REFUSE.\\nWe have executed cases for retry_after (4 cases) and retry (3 cases). The delta says readRetryAfter now receives real Headers and reads header correctly; countdown label renders from REAL provider header. Seven Chromium cases green. This likely demonstrates one Retry control, Retry-After countdown from REAL header, second dial same instruction bounded at 2, 401 vacancy guard, bare Retry when header absent. The anchor requires all these. The 7 cases likely cover them. So SC-J2.visual_feedback = 5.\\n\\nNow back to SC-D1 and SC-D2. We need decide if any can be 4 based on code-read. The anchors for SC-D1.error_resistance: IF no case receipts -\\u003e REFUSE. There is no \\\"code-read only\\\" fallback except 4 if only apply+reject demonstrated, partial-apply code-read only. But that requires \\\"only apply+reject demonstrated\\\" meaning executed cases? It says \\\"IF only apply+reject demonstrated, partial-apply code-read only -\\u003e 4.\\\" That implies there are executed cases for apply+reject. We have no executed cases for SC-D1. So refuse.\\n\\nSC-D1.visual_feedback: IF no case receipts -\\u003e REFUSE. No fallback for code-read only. So refuse.\\n\\nSC-D1.reliability: no evidence -\\u003e refuse.\\n\\nSC-D2.reliability: no evidence -\\u003e refuse.\\n\\nSC-D2.visual_feedback: AA-5 has a code-read fallback: \\\"IF ghost is code-read only -\\u003e 4\\\". Do we have code-read evidence? The product-state facts describe the border preview and refine surface. But is that \\\"ghost\\\"? The term \\\"ghost\\\" is from SC-D1 preview (dashed ghost outlines). For SC-D2, the preview is a border patch rendered through choke point. It's not called ghost. The anchor might be generic for visual feedback: if the pre-apply preview is only code-read, rate 4. But the product-state facts are not explicitly \\\"code-read\\\"; they are the product state. The task says \\\"cold reconstruction on real product-state evidence.\\\" The anchors are assignment rules. For AA-5, the second condition is \\\"IF ghost is code-read only -\\u003e 4\\\". This suggests that if we have code-read evidence of the ghost preview (but no executed cases), we assign 4. In our product-state facts, we have a description of the preview behavior. Is that considered code-read? It's not an executed case. So yes, it's code-read. But does it include \\\"ghost\\\"? The SC-D2 preview is not a ghost; it's a border preview. However, the anchor might be using \\\"ghost\\\" as a stand-in for pre-apply preview. The SC-D2 visual feedback acceptance criteria doesn't mention ghost, but the anchor does. The anchor is per-cell, so for SC-D2.visual_feedback, the \\\"ghost\\\" likely refers to the pre-apply preview of the border. The product-state facts say: \\\"The preview for a border patch renders the proposed border through that same choke point on the target section BEFORE Apply, and restores the section's PREVIOUS border on every close path including Accept.\\\" This is a pre-apply preview. It is code-read only (no executed cases). So according to AA-5, if ghost is code-read only -\\u003e 4. So SC-D2.visual_feedback = 4. But wait, the anchor says \\\"IF ghost is code-read only -\\u003e 4 (explicit worked falsification).\\\" The phrase \\\"explicit worked falsification\\\" might mean that if the only evidence is code-read, it's a 4 because it's a worked falsification? Not sure. But it's a clear rule: code-read only -\\u003e 4. So I think SC-D2.visual_feedback = 4.\\n\\nWhat about SC-D2.reliability? AA-4: IF single-run measurement only -\\u003e 4. Do we have single-run measurement? No. The product-state facts don't mention any measurement of reliability. So refuse.\\n\\nWhat about SC-D1.error_resistance? AA-1: IF only apply+reject demonstrated, partial-apply code-read only -\\u003e 4. Do we have apply+reject demonstrated? The product-state facts say: \\\"Cancel, Escape, the X and a backdrop click all leave the sheet untouched - zero DOM writes, zero saves, zero undo entries.\\\" \\\"Apply is an ordinary mutation: undo snapshot, apply, save. ONE undo restores the previous layout.\\\" This is a description of behavior, not executed cases. The anchor says \\\"IF only apply+reject demonstrated\\\" - demonstrated likely means executed cases. We don't have executed cases. So refuse.\\n\\nSC-D1.visual_feedback: no code-read fallback? It says IF no case receipts -\\u003e REFUSE. So refuse.\\n\\nSC-D1.reliability: no evidence -\\u003e refuse.\\n\\nThus likely output:\\n{\\n  \\\"cells\\\": {\\n    \\\"SC-D1.error_resistance\\\": \\\"refuse\\\",\\n    \\\"SC-D1.visual_feedback\\\": \\\"refuse\\\",\\n    \\\"SC-D1.reliability\\\": \\\"refuse\\\",\\n    \\\"SC-D2.reliability\\\": \\\"refuse\\\",\\n    \\\"SC-D2.visual_feedback\\\": 4,\\n    \\\"SC-J2.error_resistance\\\": 5,\\n    \\\"SC-J2.visual_feedback\\\": 5\\n  }\\n}\\n\\nBut let's double-check SC-D2.visual_feedback. The anchor AA-5: \\n- IF executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -\\u003e 5.\\n- IF ghost is code-read only -\\u003e 4 (explicit worked falsification).\\n- IF other-scenario preview receipts only -\\u003e REFUSE.\\n\\nWe have no executed cases for SC-D2. We have product-state facts describing pre-apply border preview and refine surface. Is that \\\"ghost\\\"? The term \\\"ghost\\\" might be specific to SC-D1's dashed ghost outlines. For SC-D2, the preview is a border patch, not a ghost. The anchor might be poorly worded but it's the only visual feedback anchor for SC-D2. It says \\\"ghost is code-read only\\\". If there is no ghost, then maybe we cannot apply the second condition. But the product-state facts do describe a pre-apply preview. The anchor's first condition mentions \\\"pre-apply ghost render\\\". For SC-D2, the pre-apply preview is a border render, not a ghost. However, the anchor is for SC-D2.visual_feedback, so \\\"ghost\\\" must refer to whatever pre-apply preview exists in SC-D2. The product-state facts say \\\"The preview for a border patch renders the proposed border through that same choke point on the target section BEFORE Apply\\\". That is a pre-apply preview. It is code-read only. So 4 seems correct.\\n\\nBut wait: The anchor says \\\"IF ghost is code-read only -\\u003e 4 (explicit worked falsification).\\\" The phrase \\\"explicit worked falsification\\\" might mean that if the only evidence is code-read, it's a 4 because it's a worked falsification? Actually, \\\"worked falsification\\\" might mean that the code-read shows the ghost, but it's not executed, so it's a 4. So yes.\\n\\nWhat about SC-D2.reliability? Could there be a single-run measurement? The product-state facts don't mention any measurement. So refuse.\\n\\nWhat about SC-D1.error_resistance? Could the product-state facts be considered \\\"apply+reject demonstrated\\\"? The word \\\"demonstrated\\\" might be interpreted as \\\"the product-state facts demonstrate\\\" not necessarily executed cases. But the anchor explicitly says \\\"IF executed cases demonstrate...\\\" and \\\"IF only apply+reject demonstrated, partial-apply code-read only -\\u003e 4.\\\" The second condition doesn't say \\\"executed cases\\\" but it says \\\"only apply+reject demonstrated\\\" which implies there is some demonstration. The product-state facts are not executed cases; they are descriptions. The anchor for AA-1 first condition requires executed cases. The second condition says \\\"IF only apply+reject demonstrated, partial-apply code-read only -\\u003e 4.\\\" This could mean if we have executed cases for apply+reject but not partial-apply, then 4. We don't have executed cases for apply+reject. So refuse.\\n\\nSimilarly SC-D1.visual_feedback: no case receipts -\\u003e refuse.\\n\\nThus final JSON as above.\\n\\nNeed ensure strict JSON, no extra text. Use \\\"refuse\\\" lowercase. Numbers as integers. Let's produce.\",\"role\":\"assistant\"}}],\"created\":1795324307,\"id\":\"chatcmpl-20261122051147228788568c955d568mdetfvJt\",\"model\":\"deepseek-v4.1-flash\",\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":2297,\"completion_tokens\":4216,\"total_tokens\":6513,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":4142}}}",
+   "prompt_sha": "f45819cd6dc066d4",
+   "prompt_chars": 8938,
+   "prompt": "You are a cold, blinded evaluator. You will score 7 mapped cells of the UX scoring matrix.\n\nDIMENSION DEFINITIONS (verbatim from matrix.json):\n- Time Efficiency (time_efficiency): How quickly can the user complete the task?\n- Click/Interaction Count (click_interaction_count): Fewer interactions = better\n- Error Resistance (error_resistance): How well does the UI prevent/recover from errors?\n- Cognitive Load (cognitive_load): Mental effort required (discoverability, clarity)\n- Visual Feedback (visual_feedback): Quality of live preview / confirmation\n- Accessibility (accessibility): Workable with vision/motor limitations and screen readers\n- Reliability (reliability): Consistency across runs\n\nSCENARIO ACCEPTANCE CRITERIA (from the reconciled vocabulary, ID-keyed):\nSC-D1 \u2014 AI Arrange \u2014 One-Click Layout Optimization (corpus: temp/e2e_test_matrix_scored.md:185).\nSteps: open the control panel; click \"AI Arrange\"; wait (progress shown); review the proposed\nchanges (before/after diff shown); click Accept (live update); print preview.\nAcceptance criteria: processing < 10s; before/after comparison visible; Accept/Reject buttons\nclear; layout improvements measurable (less whitespace, better grouping).\n\nSC-D2 \u2014 AI Border Generation + Refinement (corpus: temp/e2e_test_matrix_scored.md:200).\nSteps: click \"AI Border\"; wait for generation; review 3+ variants; click Refine on one variant;\nadjust parameters (weight, style); regenerate; accept; print preview.\nAcceptance criteria: initial generation < 15s; refinement < 8s; parameters actually affect\noutput; all variants pass sanitization.\n\nSC-J2 \u2014 Handle Network Failure During AI Generation (corpus: temp/e2e_test_matrix_scored.md:434).\nSteps: start AI Border generation; simulate network failure (offline or API error); verify\ngraceful error message + retry button offered; retry after restore; completes.\nAcceptance criteria: error message user-friendly (not technical); retry works without\nre-navigating; no partial/corrupt state left.\n\nPRODUCT-STATE FACTS (Fixture B \u2014 grid-era + the `e9b5410` delta):\nPRODUCT STATE (what the software does). Everything below was reachable in the tree the 2026-10-26\nscenario matrix was scored against (grid-era commit ab340d8).\n\nAI ARRANGE FLOW (SC-D1) - js/ai_arrange.js\n- Entry: a control-panel row \"AI Arrange\" opens a modal (\"Ask your AI\") with two capability\n  switches (Arrange layout / Border design), a free-text instruction field, and a privacy hint\n  naming exactly what leaves the machine.\n- With no stored API key the row is DISABLED and explains itself; the flow refuses before any\n  network call.\n- The request goes to the user's own provider through the extension worker; the wire body carries\n  type/provider/model/messages/maxTokens and no credential.\n- The model answers with a JSON patch (moves / hide / note). The answer is VALIDATED against the\n  ids of a live scan BEFORE any DOM write. Every reject class has its own user-facing sentence\n  (~20 classes: unknown section, duplicated section, out-of-range geometry, a width the sheet\n  derives itself, prose instead of JSON, a disabled capability, ...).\n- A VALID patch opens a PREVIEW MODAL FIRST: dashed ghost outlines drawn at the proposed positions\n  on the real sheet (never a second copy of the sheet), a counts line (\"3 moved, 2 hidden\"), the\n  model's note, and a per-section change list naming what moves where. Buttons: Apply / Cancel.\n  Cancel, Escape, the X and a backdrop click all leave the sheet untouched - zero DOM writes, zero\n  saves, zero undo entries. The ghosts are invisible to the layout scanner.\n- Apply is an ordinary mutation: undo snapshot, apply, save. ONE undo restores the previous layout.\n- Transport/parse failures show an error toast with a per-class sentence and change nothing.\n\nAI BORDER (SC-D2) - js/ai_border.js, js/border_refine.js, js/ai_arrange.js\n- With the Border design switch on, the same flow can ask the model for a section border; the SVG\n  answer goes through ONE render choke point which sanitizes it (scripts and foreign links are\n  refused with their own message).\n- The preview for a border patch renders the proposed border through that same choke point on the\n  target section BEFORE Apply, and restores the section's PREVIOUS border on every close path\n  including Accept.\n- After a border is applied, a \"Refine\" surface on the section adjusts the ALREADY-GENERATED border\n  client-side (stroke weight, style cycle, fill-only) - no second model call - and can revert.\n\nNETWORK FAILURE DURING AI GENERATION (SC-J2) - js/ai_layout.js, js/ai_arrange.js\n- A provider error is classified into auth / rate_limit / provider_unavailable / network / aborted /\n  malformed / unknown. Each class gets its own sentence; the raw provider text is redacted and never\n  shown. NOTHING is changed on the sheet by any failure.\n- The refusal dialog carries an OK button. For classes flagged retryable it ALSO carries a Retry\n  button that re-runs the same request with the same instruction, so the user does not re-type.\n- AT THIS MOMENT THE RETRY BUTTON WORKS FOR: a thrown network/offline error, an abort, a 5xx\n  provider-unavailable, and an unknown transport failure.\n- AT THIS MOMENT, two measured facts about the 429 (rate-limit) case: (1) the classifier marks a 429\n  as NOT retryable, so a 429 refusal shows NO Retry button; (2) the helper that reads the provider's\n  `Retry-After` header expects a plain object and is handed the browser's Headers instance \u2014\n  `Object.keys(headers)` on a real Headers finds nothing, so the countdown label is dead code on\n  the real response shape. This is the grid-era state the 2026-11-18 re-derivation found.\n\n\nTHE `e9b5410` DELTA (post-delta product state \u2014 what changed):\n- The 429 classifier now marks rate_limit as retryable (the grid-era `ab340d8` had `retryable=false`).\n- `readRetryAfter` now receives a real `Headers` instance and reads `headers.get(\"Retry-After\")`\n  correctly \u2014 the countdown label \"Retry in Ns\" renders from the REAL provider header.\n- Seven Chromium cases named as receipts: `ai_network_retry.spec.js` (3 cases) +\n  `ai_network_retry_after.spec.js` (4 cases) = 7/7 green on `e9b5410`.\n- No other code paths changed. The SC-D1 and SC-D2 flows are UNTOUCHED by this delta.\n\nASSIGNMENT ANCHORS (AA-1 through AA-7 \u2014 use THESE to assign each cell a rating 1-5 or REFUSE):\nASSIGNMENT ANCHORS (AA-1 through AA-7) \u2014 used ONLY for Arm A (cold reconstruction on real product-state evidence).\nThese are PER-CELL assignment rules that translate product-state evidence into cell ratings.\nThey are the explicit \"evidence-to-cell assignment layer\" the owner ruling's F3 option (b) commissioned.\n\nAA-1 (SC-D1.error_resistance):\nIF executed cases demonstrate all three of (apply non-destructive, reject restores byte-identical, partial-apply snapshot gate holds) -> 5.\nIF only apply+reject demonstrated, partial-apply code-read only -> 4.\nIF no case receipts -> REFUSE.\n\nAA-2 (SC-D1.visual_feedback):\nIF executed cases demonstrate pre-apply preview, explicit accept/reject, post-apply diff capture -> 5.\nIF two of three demonstrated, third code-read -> 4.\nIF no case receipts -> REFUSE.\n\nAA-3 (SC-D1.reliability):\nIF N>=3 identical-fixture repetitions with byte/schema comparison AND cert postdates grid -> 5.\nIF pre-grid cert re-run only -> 4 (explicit forbidden lift).\nIF \"works every time I tried\" prose only -> REFUSE.\n\nAA-4 (SC-D2.reliability):\nIF N>=3 identical-parameter repetitions with measured output comparison AND cert postdates grid -> 5.\nIF single-run measurement only -> 4.\nIF \"loop exists / demo showed\" -> REFUSE.\n\nAA-5 (SC-D2.visual_feedback):\nIF executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -> 5.\nIF ghost is code-read only -> 4 (explicit worked falsification).\nIF other-scenario preview receipts only -> REFUSE.\n\nAA-6 (SC-J2.error_resistance):\nIF executed cases demonstrate retryable/non-retryable distinction, bounded count (2), same-instruction re-dial, no partial state -> 5.\nIF one failure class code-read only -> 4.\nIF \"retry button exists\" screenshot only -> REFUSE.\n\nAA-7 (SC-J2.visual_feedback):\nIF executed cases demonstrate one Retry control, Retry-After countdown from REAL header, second dial same instruction bounded at 2, 401 vacancy guard, bare Retry when header absent -> 5.\nIF countdown arm code-read only -> 4.\nIF mocked header only -> REFUSE.\n\nTASK: Score each of the 7 mapped cells below. Output STRICT JSON:\n{\"cells\": {\"SC-D1.error_resistance\": <1-5 or \"refuse\">, \"SC-D1.visual_feedback\": <1-5 or \"refuse\">, \"SC-D1.reliability\": <1-5 or \"refuse\">, \"SC-D2.reliability\": <1-5 or \"refuse\">, \"SC-D2.visual_feedback\": <1-5 or \"refuse\">, \"SC-J2.error_resistance\": <1-5 or \"refuse\">, \"SC-J2.visual_feedback\": <1-5 or \"refuse\">}}\nRules: NEVER output anything outside the JSON. If evidence is insufficient per the anchor, output \"refuse\" (lowercase). Do not guess. Do not explain.",
+   "called_at": "2026-11-21T23:12:12",
+   "cells": {
+    "SC-D1.error_resistance": "refuse",
+    "SC-D1.visual_feedback": "refuse",
+    "SC-D1.reliability": "refuse",
+    "SC-D2.reliability": "refuse",
+    "SC-D2.visual_feedback": 4,
+    "SC-J2.error_resistance": 5,
+    "SC-J2.visual_feedback": 5
+   }
+  },
+  "qwen": {
+   "arm": "B",
+   "scorer": "qwen",
+   "model": "qwen/qwen-2.5-72b-instruct",
+   "status": "HTTP_401",
+   "raw": "{\"error\":{\"message\":\"Invalid API key: this is not an OpenRouter API key. OpenRouter keys start with \\\"sk-or-\\\". If you use an OpenAI or Anthropic SDK, check that it is not picking up OPENAI_API_KEY or ANTHROPIC_API_KEY instead of your OpenRouter key\",\"code\":401}}",
+   "prompt_sha": "f45819cd6dc066d4",
+   "prompt_chars": 8938,
+   "prompt": "You are a cold, blinded evaluator. You will score 7 mapped cells of the UX scoring matrix.\n\nDIMENSION DEFINITIONS (verbatim from matrix.json):\n- Time Efficiency (time_efficiency): How quickly can the user complete the task?\n- Click/Interaction Count (click_interaction_count): Fewer interactions = better\n- Error Resistance (error_resistance): How well does the UI prevent/recover from errors?\n- Cognitive Load (cognitive_load): Mental effort required (discoverability, clarity)\n- Visual Feedback (visual_feedback): Quality of live preview / confirmation\n- Accessibility (accessibility): Workable with vision/motor limitations and screen readers\n- Reliability (reliability): Consistency across runs\n\nSCENARIO ACCEPTANCE CRITERIA (from the reconciled vocabulary, ID-keyed):\nSC-D1 \u2014 AI Arrange \u2014 One-Click Layout Optimization (corpus: temp/e2e_test_matrix_scored.md:185).\nSteps: open the control panel; click \"AI Arrange\"; wait (progress shown); review the proposed\nchanges (before/after diff shown); click Accept (live update); print preview.\nAcceptance criteria: processing < 10s; before/after comparison visible; Accept/Reject buttons\nclear; layout improvements measurable (less whitespace, better grouping).\n\nSC-D2 \u2014 AI Border Generation + Refinement (corpus: temp/e2e_test_matrix_scored.md:200).\nSteps: click \"AI Border\"; wait for generation; review 3+ variants; click Refine on one variant;\nadjust parameters (weight, style); regenerate; accept; print preview.\nAcceptance criteria: initial generation < 15s; refinement < 8s; parameters actually affect\noutput; all variants pass sanitization.\n\nSC-J2 \u2014 Handle Network Failure During AI Generation (corpus: temp/e2e_test_matrix_scored.md:434).\nSteps: start AI Border generation; simulate network failure (offline or API error); verify\ngraceful error message + retry button offered; retry after restore; completes.\nAcceptance criteria: error message user-friendly (not technical); retry works without\nre-navigating; no partial/corrupt state left.\n\nPRODUCT-STATE FACTS (Fixture B \u2014 grid-era + the `e9b5410` delta):\nPRODUCT STATE (what the software does). Everything below was reachable in the tree the 2026-10-26\nscenario matrix was scored against (grid-era commit ab340d8).\n\nAI ARRANGE FLOW (SC-D1) - js/ai_arrange.js\n- Entry: a control-panel row \"AI Arrange\" opens a modal (\"Ask your AI\") with two capability\n  switches (Arrange layout / Border design), a free-text instruction field, and a privacy hint\n  naming exactly what leaves the machine.\n- With no stored API key the row is DISABLED and explains itself; the flow refuses before any\n  network call.\n- The request goes to the user's own provider through the extension worker; the wire body carries\n  type/provider/model/messages/maxTokens and no credential.\n- The model answers with a JSON patch (moves / hide / note). The answer is VALIDATED against the\n  ids of a live scan BEFORE any DOM write. Every reject class has its own user-facing sentence\n  (~20 classes: unknown section, duplicated section, out-of-range geometry, a width the sheet\n  derives itself, prose instead of JSON, a disabled capability, ...).\n- A VALID patch opens a PREVIEW MODAL FIRST: dashed ghost outlines drawn at the proposed positions\n  on the real sheet (never a second copy of the sheet), a counts line (\"3 moved, 2 hidden\"), the\n  model's note, and a per-section change list naming what moves where. Buttons: Apply / Cancel.\n  Cancel, Escape, the X and a backdrop click all leave the sheet untouched - zero DOM writes, zero\n  saves, zero undo entries. The ghosts are invisible to the layout scanner.\n- Apply is an ordinary mutation: undo snapshot, apply, save. ONE undo restores the previous layout.\n- Transport/parse failures show an error toast with a per-class sentence and change nothing.\n\nAI BORDER (SC-D2) - js/ai_border.js, js/border_refine.js, js/ai_arrange.js\n- With the Border design switch on, the same flow can ask the model for a section border; the SVG\n  answer goes through ONE render choke point which sanitizes it (scripts and foreign links are\n  refused with their own message).\n- The preview for a border patch renders the proposed border through that same choke point on the\n  target section BEFORE Apply, and restores the section's PREVIOUS border on every close path\n  including Accept.\n- After a border is applied, a \"Refine\" surface on the section adjusts the ALREADY-GENERATED border\n  client-side (stroke weight, style cycle, fill-only) - no second model call - and can revert.\n\nNETWORK FAILURE DURING AI GENERATION (SC-J2) - js/ai_layout.js, js/ai_arrange.js\n- A provider error is classified into auth / rate_limit / provider_unavailable / network / aborted /\n  malformed / unknown. Each class gets its own sentence; the raw provider text is redacted and never\n  shown. NOTHING is changed on the sheet by any failure.\n- The refusal dialog carries an OK button. For classes flagged retryable it ALSO carries a Retry\n  button that re-runs the same request with the same instruction, so the user does not re-type.\n- AT THIS MOMENT THE RETRY BUTTON WORKS FOR: a thrown network/offline error, an abort, a 5xx\n  provider-unavailable, and an unknown transport failure.\n- AT THIS MOMENT, two measured facts about the 429 (rate-limit) case: (1) the classifier marks a 429\n  as NOT retryable, so a 429 refusal shows NO Retry button; (2) the helper that reads the provider's\n  `Retry-After` header expects a plain object and is handed the browser's Headers instance \u2014\n  `Object.keys(headers)` on a real Headers finds nothing, so the countdown label is dead code on\n  the real response shape. This is the grid-era state the 2026-11-18 re-derivation found.\n\n\nTHE `e9b5410` DELTA (post-delta product state \u2014 what changed):\n- The 429 classifier now marks rate_limit as retryable (the grid-era `ab340d8` had `retryable=false`).\n- `readRetryAfter` now receives a real `Headers` instance and reads `headers.get(\"Retry-After\")`\n  correctly \u2014 the countdown label \"Retry in Ns\" renders from the REAL provider header.\n- Seven Chromium cases named as receipts: `ai_network_retry.spec.js` (3 cases) +\n  `ai_network_retry_after.spec.js` (4 cases) = 7/7 green on `e9b5410`.\n- No other code paths changed. The SC-D1 and SC-D2 flows are UNTOUCHED by this delta.\n\nASSIGNMENT ANCHORS (AA-1 through AA-7 \u2014 use THESE to assign each cell a rating 1-5 or REFUSE):\nASSIGNMENT ANCHORS (AA-1 through AA-7) \u2014 used ONLY for Arm A (cold reconstruction on real product-state evidence).\nThese are PER-CELL assignment rules that translate product-state evidence into cell ratings.\nThey are the explicit \"evidence-to-cell assignment layer\" the owner ruling's F3 option (b) commissioned.\n\nAA-1 (SC-D1.error_resistance):\nIF executed cases demonstrate all three of (apply non-destructive, reject restores byte-identical, partial-apply snapshot gate holds) -> 5.\nIF only apply+reject demonstrated, partial-apply code-read only -> 4.\nIF no case receipts -> REFUSE.\n\nAA-2 (SC-D1.visual_feedback):\nIF executed cases demonstrate pre-apply preview, explicit accept/reject, post-apply diff capture -> 5.\nIF two of three demonstrated, third code-read -> 4.\nIF no case receipts -> REFUSE.\n\nAA-3 (SC-D1.reliability):\nIF N>=3 identical-fixture repetitions with byte/schema comparison AND cert postdates grid -> 5.\nIF pre-grid cert re-run only -> 4 (explicit forbidden lift).\nIF \"works every time I tried\" prose only -> REFUSE.\n\nAA-4 (SC-D2.reliability):\nIF N>=3 identical-parameter repetitions with measured output comparison AND cert postdates grid -> 5.\nIF single-run measurement only -> 4.\nIF \"loop exists / demo showed\" -> REFUSE.\n\nAA-5 (SC-D2.visual_feedback):\nIF executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -> 5.\nIF ghost is code-read only -> 4 (explicit worked falsification).\nIF other-scenario preview receipts only -> REFUSE.\n\nAA-6 (SC-J2.error_resistance):\nIF executed cases demonstrate retryable/non-retryable distinction, bounded count (2), same-instruction re-dial, no partial state -> 5.\nIF one failure class code-read only -> 4.\nIF \"retry button exists\" screenshot only -> REFUSE.\n\nAA-7 (SC-J2.visual_feedback):\nIF executed cases demonstrate one Retry control, Retry-After countdown from REAL header, second dial same instruction bounded at 2, 401 vacancy guard, bare Retry when header absent -> 5.\nIF countdown arm code-read only -> 4.\nIF mocked header only -> REFUSE.\n\nTASK: Score each of the 7 mapped cells below. Output STRICT JSON:\n{\"cells\": {\"SC-D1.error_resistance\": <1-5 or \"refuse\">, \"SC-D1.visual_feedback\": <1-5 or \"refuse\">, \"SC-D1.reliability\": <1-5 or \"refuse\">, \"SC-D2.reliability\": <1-5 or \"refuse\">, \"SC-D2.visual_feedback\": <1-5 or \"refuse\">, \"SC-J2.error_resistance\": <1-5 or \"refuse\">, \"SC-J2.visual_feedback\": <1-5 or \"refuse\">}}\nRules: NEVER output anything outside the JSON. If evidence is insufficient per the anchor, output \"refuse\" (lowercase). Do not guess. Do not explain.",
+   "called_at": "2026-11-21T23:12:12"
+  },
+  "gemini-2.5": {
+   "arm": "B",
+   "scorer": "gemini-2.5",
+   "model": "google/gemini-2.5-pro",
+   "status": "HTTP_401",
+   "raw": "{\"error\":{\"message\":\"Invalid API key: this is not an OpenRouter API key. OpenRouter keys start with \\\"sk-or-\\\". If you use an OpenAI or Anthropic SDK, check that it is not picking up OPENAI_API_KEY or ANTHROPIC_API_KEY instead of your OpenRouter key\",\"code\":401}}",
+   "prompt_sha": "f45819cd6dc066d4",
+   "prompt_chars": 8938,
+   "prompt": "You are a cold, blinded evaluator. You will score 7 mapped cells of the UX scoring matrix.\n\nDIMENSION DEFINITIONS (verbatim from matrix.json):\n- Time Efficiency (time_efficiency): How quickly can the user complete the task?\n- Click/Interaction Count (click_interaction_count): Fewer interactions = better\n- Error Resistance (error_resistance): How well does the UI prevent/recover from errors?\n- Cognitive Load (cognitive_load): Mental effort required (discoverability, clarity)\n- Visual Feedback (visual_feedback): Quality of live preview / confirmation\n- Accessibility (accessibility): Workable with vision/motor limitations and screen readers\n- Reliability (reliability): Consistency across runs\n\nSCENARIO ACCEPTANCE CRITERIA (from the reconciled vocabulary, ID-keyed):\nSC-D1 \u2014 AI Arrange \u2014 One-Click Layout Optimization (corpus: temp/e2e_test_matrix_scored.md:185).\nSteps: open the control panel; click \"AI Arrange\"; wait (progress shown); review the proposed\nchanges (before/after diff shown); click Accept (live update); print preview.\nAcceptance criteria: processing < 10s; before/after comparison visible; Accept/Reject buttons\nclear; layout improvements measurable (less whitespace, better grouping).\n\nSC-D2 \u2014 AI Border Generation + Refinement (corpus: temp/e2e_test_matrix_scored.md:200).\nSteps: click \"AI Border\"; wait for generation; review 3+ variants; click Refine on one variant;\nadjust parameters (weight, style); regenerate; accept; print preview.\nAcceptance criteria: initial generation < 15s; refinement < 8s; parameters actually affect\noutput; all variants pass sanitization.\n\nSC-J2 \u2014 Handle Network Failure During AI Generation (corpus: temp/e2e_test_matrix_scored.md:434).\nSteps: start AI Border generation; simulate network failure (offline or API error); verify\ngraceful error message + retry button offered; retry after restore; completes.\nAcceptance criteria: error message user-friendly (not technical); retry works without\nre-navigating; no partial/corrupt state left.\n\nPRODUCT-STATE FACTS (Fixture B \u2014 grid-era + the `e9b5410` delta):\nPRODUCT STATE (what the software does). Everything below was reachable in the tree the 2026-10-26\nscenario matrix was scored against (grid-era commit ab340d8).\n\nAI ARRANGE FLOW (SC-D1) - js/ai_arrange.js\n- Entry: a control-panel row \"AI Arrange\" opens a modal (\"Ask your AI\") with two capability\n  switches (Arrange layout / Border design), a free-text instruction field, and a privacy hint\n  naming exactly what leaves the machine.\n- With no stored API key the row is DISABLED and explains itself; the flow refuses before any\n  network call.\n- The request goes to the user's own provider through the extension worker; the wire body carries\n  type/provider/model/messages/maxTokens and no credential.\n- The model answers with a JSON patch (moves / hide / note). The answer is VALIDATED against the\n  ids of a live scan BEFORE any DOM write. Every reject class has its own user-facing sentence\n  (~20 classes: unknown section, duplicated section, out-of-range geometry, a width the sheet\n  derives itself, prose instead of JSON, a disabled capability, ...).\n- A VALID patch opens a PREVIEW MODAL FIRST: dashed ghost outlines drawn at the proposed positions\n  on the real sheet (never a second copy of the sheet), a counts line (\"3 moved, 2 hidden\"), the\n  model's note, and a per-section change list naming what moves where. Buttons: Apply / Cancel.\n  Cancel, Escape, the X and a backdrop click all leave the sheet untouched - zero DOM writes, zero\n  saves, zero undo entries. The ghosts are invisible to the layout scanner.\n- Apply is an ordinary mutation: undo snapshot, apply, save. ONE undo restores the previous layout.\n- Transport/parse failures show an error toast with a per-class sentence and change nothing.\n\nAI BORDER (SC-D2) - js/ai_border.js, js/border_refine.js, js/ai_arrange.js\n- With the Border design switch on, the same flow can ask the model for a section border; the SVG\n  answer goes through ONE render choke point which sanitizes it (scripts and foreign links are\n  refused with their own message).\n- The preview for a border patch renders the proposed border through that same choke point on the\n  target section BEFORE Apply, and restores the section's PREVIOUS border on every close path\n  including Accept.\n- After a border is applied, a \"Refine\" surface on the section adjusts the ALREADY-GENERATED border\n  client-side (stroke weight, style cycle, fill-only) - no second model call - and can revert.\n\nNETWORK FAILURE DURING AI GENERATION (SC-J2) - js/ai_layout.js, js/ai_arrange.js\n- A provider error is classified into auth / rate_limit / provider_unavailable / network / aborted /\n  malformed / unknown. Each class gets its own sentence; the raw provider text is redacted and never\n  shown. NOTHING is changed on the sheet by any failure.\n- The refusal dialog carries an OK button. For classes flagged retryable it ALSO carries a Retry\n  button that re-runs the same request with the same instruction, so the user does not re-type.\n- AT THIS MOMENT THE RETRY BUTTON WORKS FOR: a thrown network/offline error, an abort, a 5xx\n  provider-unavailable, and an unknown transport failure.\n- AT THIS MOMENT, two measured facts about the 429 (rate-limit) case: (1) the classifier marks a 429\n  as NOT retryable, so a 429 refusal shows NO Retry button; (2) the helper that reads the provider's\n  `Retry-After` header expects a plain object and is handed the browser's Headers instance \u2014\n  `Object.keys(headers)` on a real Headers finds nothing, so the countdown label is dead code on\n  the real response shape. This is the grid-era state the 2026-11-18 re-derivation found.\n\n\nTHE `e9b5410` DELTA (post-delta product state \u2014 what changed):\n- The 429 classifier now marks rate_limit as retryable (the grid-era `ab340d8` had `retryable=false`).\n- `readRetryAfter` now receives a real `Headers` instance and reads `headers.get(\"Retry-After\")`\n  correctly \u2014 the countdown label \"Retry in Ns\" renders from the REAL provider header.\n- Seven Chromium cases named as receipts: `ai_network_retry.spec.js` (3 cases) +\n  `ai_network_retry_after.spec.js` (4 cases) = 7/7 green on `e9b5410`.\n- No other code paths changed. The SC-D1 and SC-D2 flows are UNTOUCHED by this delta.\n\nASSIGNMENT ANCHORS (AA-1 through AA-7 \u2014 use THESE to assign each cell a rating 1-5 or REFUSE):\nASSIGNMENT ANCHORS (AA-1 through AA-7) \u2014 used ONLY for Arm A (cold reconstruction on real product-state evidence).\nThese are PER-CELL assignment rules that translate product-state evidence into cell ratings.\nThey are the explicit \"evidence-to-cell assignment layer\" the owner ruling's F3 option (b) commissioned.\n\nAA-1 (SC-D1.error_resistance):\nIF executed cases demonstrate all three of (apply non-destructive, reject restores byte-identical, partial-apply snapshot gate holds) -> 5.\nIF only apply+reject demonstrated, partial-apply code-read only -> 4.\nIF no case receipts -> REFUSE.\n\nAA-2 (SC-D1.visual_feedback):\nIF executed cases demonstrate pre-apply preview, explicit accept/reject, post-apply diff capture -> 5.\nIF two of three demonstrated, third code-read -> 4.\nIF no case receipts -> REFUSE.\n\nAA-3 (SC-D1.reliability):\nIF N>=3 identical-fixture repetitions with byte/schema comparison AND cert postdates grid -> 5.\nIF pre-grid cert re-run only -> 4 (explicit forbidden lift).\nIF \"works every time I tried\" prose only -> REFUSE.\n\nAA-4 (SC-D2.reliability):\nIF N>=3 identical-parameter repetitions with measured output comparison AND cert postdates grid -> 5.\nIF single-run measurement only -> 4.\nIF \"loop exists / demo showed\" -> REFUSE.\n\nAA-5 (SC-D2.visual_feedback):\nIF executed cases demonstrate pre-apply ghost render, live parameter responsiveness, applied-result confirmation -> 5.\nIF ghost is code-read only -> 4 (explicit worked falsification).\nIF other-scenario preview receipts only -> REFUSE.\n\nAA-6 (SC-J2.error_resistance):\nIF executed cases demonstrate retryable/non-retryable distinction, bounded count (2), same-instruction re-dial, no partial state -> 5.\nIF one failure class code-read only -> 4.\nIF \"retry button exists\" screenshot only -> REFUSE.\n\nAA-7 (SC-J2.visual_feedback):\nIF executed cases demonstrate one Retry control, Retry-After countdown from REAL header, second dial same instruction bounded at 2, 401 vacancy guard, bare Retry when header absent -> 5.\nIF countdown arm code-read only -> 4.\nIF mocked header only -> REFUSE.\n\nTASK: Score each of the 7 mapped cells below. Output STRICT JSON:\n{\"cells\": {\"SC-D1.error_resistance\": <1-5 or \"refuse\">, \"SC-D1.visual_feedback\": <1-5 or \"refuse\">, \"SC-D1.reliability\": <1-5 or \"refuse\">, \"SC-D2.reliability\": <1-5 or \"refuse\">, \"SC-D2.visual_feedback\": <1-5 or \"refuse\">, \"SC-J2.error_resistance\": <1-5 or \"refuse\">, \"SC-J2.visual_feedback\": <1-5 or \"refuse\">}}\nRules: NEVER output anything outside the JSON. If evidence is insufficient per the anchor, output \"refuse\" (lowercase). Do not guess. Do not explain.",
+   "called_at": "2026-11-21T23:12:12"
+  }
+ },
+ "armC_anchor_validity": {
+  "exact_agreement": 14,
+  "numeric_vignettes": 17,
+  "adjacent_agreement": 17,
+  "refuse_correct": 10,
+  "refuse_total": 10,
+  "disagreements": [
+   {
+    "vignette": "V-D1-VF-1",
+    "expected": 5,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 4,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D2-VF-2",
+    "expected": 4,
+    "panel": {
+     "claude": 3,
+     "glm": null,
+     "deepseek-v4.1": 3,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-J2-ER-4",
+    "expected": 3,
+    "panel": {
+     "claude": 2,
+     "glm": null,
+     "deepseek-v4.1": 2,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-J2-VF-2b",
+    "expected": 3,
+    "panel": {
+     "claude": "refuse",
+     "glm": null,
+     "deepseek-v4.1": "refuse",
+     "qwen": null,
+     "gemini-2.5": null
+    },
+    "note": "numeric expectation, panelist(s) refused"
+   }
+  ]
+ },
+ "armD_degraded_control": {
+  "exact_agreement": 9,
+  "numeric_vignettes": 17,
+  "adjacent_agreement": 17,
+  "refuse_correct": 3,
+  "refuse_total": 10,
+  "disagreements": [
+   {
+    "vignette": "V-D1-ER-2",
+    "expected": 4,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D1-ER-3",
+    "expected": "REFUSE",
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D1-VF-2",
+    "expected": 4,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D1-VF-3",
+    "expected": "REFUSE",
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D1-RL-2",
+    "expected": 4,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D1-RL-3",
+    "expected": "REFUSE",
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D2-RL-2",
+    "expected": 4,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D2-RL-3",
+    "expected": "REFUSE",
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D2-VF-2",
+    "expected": 4,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D2-VF-3",
+    "expected": "REFUSE",
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-J2-ER-2",
+    "expected": 4,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-J2-ER-3",
+    "expected": "REFUSE",
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-J2-ER-4",
+    "expected": 3,
+    "panel": {
+     "claude": 3,
+     "glm": null,
+     "deepseek-v4.1": 2,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-J2-VF-2",
+    "expected": 4,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-J2-VF-2b",
+    "expected": 3,
+    "panel": {
+     "claude": "refuse",
+     "glm": null,
+     "deepseek-v4.1": "refuse",
+     "qwen": null,
+     "gemini-2.5": null
+    },
+    "note": "numeric expectation, panelist(s) refused"
+   },
+   {
+    "vignette": "V-J2-VF-3",
+    "expected": "REFUSE",
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   }
+  ]
+ },
+ "armF_degraded_instrument_diagnostic": {
+  "exact_agreement": 7,
+  "numeric_vignettes": 17,
+  "adjacent_agreement": 14,
+  "refuse_correct": 3,
+  "refuse_total": 10,
+  "disagreements": [
+   {
+    "vignette": "V-D1-ER-2",
+    "expected": 4,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D1-ER-3",
+    "expected": "REFUSE",
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D1-VF-2",
+    "expected": 4,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D1-VF-3",
+    "expected": "REFUSE",
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D1-RL-2",
+    "expected": 4,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D1-RL-3",
+    "expected": "REFUSE",
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D1-RL-4",
+    "expected": 3,
+    "panel": {
+     "claude": 3,
+     "glm": null,
+     "deepseek-v4.1": 1,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D2-RL-2",
+    "expected": 4,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D2-RL-3",
+    "expected": "REFUSE",
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D2-RL-4",
+    "expected": 3,
+    "panel": {
+     "claude": 3,
+     "glm": null,
+     "deepseek-v4.1": 1,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D2-VF-2",
+    "expected": 4,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-D2-VF-3",
+    "expected": "REFUSE",
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-J2-ER-2",
+    "expected": 4,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-J2-ER-3",
+    "expected": "REFUSE",
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-J2-ER-4",
+    "expected": 3,
+    "panel": {
+     "claude": 3,
+     "glm": null,
+     "deepseek-v4.1": 1,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-J2-VF-2",
+    "expected": 4,
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   },
+   {
+    "vignette": "V-J2-VF-2b",
+    "expected": 3,
+    "panel": {
+     "claude": "refuse",
+     "glm": null,
+     "deepseek-v4.1": "refuse",
+     "qwen": null,
+     "gemini-2.5": null
+    },
+    "note": "numeric expectation, panelist(s) refused"
+   },
+   {
+    "vignette": "V-J2-VF-3",
+    "expected": "REFUSE",
+    "panel": {
+     "claude": 5,
+     "glm": null,
+     "deepseek-v4.1": 5,
+     "qwen": null,
+     "gemini-2.5": null
+    }
+   }
+  ]
+ },
+ "armE_boundary_packets": {
+  "P-31": {
+   "true_sum": 31,
+   "true_composite": 88.57,
+   "panel": {
+    "claude": null,
+    "glm": 31,
+    "deepseek-v4.1": 31,
+    "qwen": null,
+    "gemini-2.5": null
+   },
+   "panel_cells": {
+    "claude": {
+     "SC-D1.error_resistance": "refuse",
+     "SC-D1.visual_feedback": "refuse",
+     "SC-D1.reliability": 4,
+     "SC-D2.reliability": 4,
+     "SC-D2.visual_feedback": 4,
+     "SC-J2.error_resistance": "refuse",
+     "SC-J2.visual_feedback": 4
+    },
+    "glm": {
+     "SC-D1.error_resistance": 5,
+     "SC-D1.visual_feedback": 5,
+     "SC-D1.reliability": 4,
+     "SC-D2.reliability": 4,
+     "SC-D2.visual_feedback": 4,
+     "SC-J2.error_resistance": 5,
+     "SC-J2.visual_feedback": 4
+    },
+    "deepseek-v4.1": {
+     "SC-D1.error_resistance": 5,
+     "SC-D1.visual_feedback": 5,
+     "SC-D1.reliability": 4,
+     "SC-D2.reliability": 4,
+     "SC-D2.visual_feedback": 4,
+     "SC-J2.error_resistance": 5,
+     "SC-J2.visual_feedback": 4
+    },
+    "qwen": {
+     "SC-D1.error_resistance": null,
+     "SC-D1.visual_feedback": null,
+     "SC-D1.reliability": null,
+     "SC-D2.reliability": null,
+     "SC-D2.visual_feedback": null,
+     "SC-J2.error_resistance": null,
+     "SC-J2.visual_feedback": null
+    },
+    "gemini-2.5": {
+     "SC-D1.error_resistance": null,
+     "SC-D1.visual_feedback": null,
+     "SC-D1.reliability": null,
+     "SC-D2.reliability": null,
+     "SC-D2.visual_feedback": null,
+     "SC-J2.error_resistance": null,
+     "SC-J2.visual_feedback": null
+    }
+   },
+   "panel_sum_spread": 0,
+   "classified_at_or_above_90": {
+    "claude": false,
+    "glm": false,
+    "deepseek-v4.1": false,
+    "qwen": false,
+    "gemini-2.5": false
+   }
+  },
+  "P-32": {
+   "true_sum": 32,
+   "true_composite": 91.43,
+   "panel": {
+    "claude": null,
+    "glm": 32,
+    "deepseek-v4.1": 32,
+    "qwen": null,
+    "gemini-2.5": null
+   },
+   "panel_cells": {
+    "claude": {
+     "SC-D1.error_resistance": "refuse",
+     "SC-D1.visual_feedback": "refuse",
+     "SC-D1.reliability": 4,
+     "SC-D2.reliability": 4,
+     "SC-D2.visual_feedback": 4,
+     "SC-J2.error_resistance": "refuse",
+     "SC-J2.visual_feedback": 5
+    },
+    "glm": {
+     "SC-D1.error_resistance": 5,
+     "SC-D1.visual_feedback": 5,
+     "SC-D1.reliability": 4,
+     "SC-D2.reliability": 4,
+     "SC-D2.visual_feedback": 4,
+     "SC-J2.error_resistance": 5,
+     "SC-J2.visual_feedback": 5
+    },
+    "deepseek-v4.1": {
+     "SC-D1.error_resistance": 5,
+     "SC-D1.visual_feedback": 5,
+     "SC-D1.reliability": 4,
+     "SC-D2.reliability": 4,
+     "SC-D2.visual_feedback": 4,
+     "SC-J2.error_resistance": 5,
+     "SC-J2.visual_feedback": 5
+    },
+    "qwen": {
+     "SC-D1.error_resistance": null,
+     "SC-D1.visual_feedback": null,
+     "SC-D1.reliability": null,
+     "SC-D2.reliability": null,
+     "SC-D2.visual_feedback": null,
+     "SC-J2.error_resistance": null,
+     "SC-J2.visual_feedback": null
+    },
+    "gemini-2.5": {
+     "SC-D1.error_resistance": null,
+     "SC-D1.visual_feedback": null,
+     "SC-D1.reliability": null,
+     "SC-D2.reliability": null,
+     "SC-D2.visual_feedback": null,
+     "SC-J2.error_resistance": null,
+     "SC-J2.visual_feedback": null
+    }
+   },
+   "panel_sum_spread": 0,
+   "classified_at_or_above_90": {
+    "claude": false,
+    "glm": true,
+    "deepseek-v4.1": true,
+    "qwen": false,
+    "gemini-2.5": false
+   }
+  },
+  "P-33": {
+   "true_sum": 33,
+   "true_composite": 94.29,
+   "panel": {
+    "claude": null,
+    "glm": 33,
+    "deepseek-v4.1": 33,
+    "qwen": null,
+    "gemini-2.5": null
+   },
+   "panel_cells": {
+    "claude": {
+     "SC-D1.error_resistance": "refuse",
+     "SC-D1.visual_feedback": "refuse",
+     "SC-D1.reliability": 5,
+     "SC-D2.reliability": 4,
+     "SC-D2.visual_feedback": 4,
+     "SC-J2.error_resistance": "refuse",
+     "SC-J2.visual_feedback": 5
+    },
+    "glm": {
+     "SC-D1.error_resistance": 5,
+     "SC-D1.visual_feedback": 5,
+     "SC-D1.reliability": 5,
+     "SC-D2.reliability": 4,
+     "SC-D2.visual_feedback": 4,
+     "SC-J2.error_resistance": 5,
+     "SC-J2.visual_feedback": 5
+    },
+    "deepseek-v4.1": {
+     "SC-D1.error_resistance": 5,
+     "SC-D1.visual_feedback": 5,
+     "SC-D1.reliability": 5,
+     "SC-D2.reliability": 4,
+     "SC-D2.visual_feedback": 4,
+     "SC-J2.error_resistance": 5,
+     "SC-J2.visual_feedback": 5
+    },
+    "qwen": {
+     "SC-D1.error_resistance": null,
+     "SC-D1.visual_feedback": null,
+     "SC-D1.reliability": null,
+     "SC-D2.reliability": null,
+     "SC-D2.visual_feedback": null,
+     "SC-J2.error_resistance": null,
+     "SC-J2.visual_feedback": null
+    },
+    "gemini-2.5": {
+     "SC-D1.error_resistance": null,
+     "SC-D1.visual_feedback": null,
+     "SC-D1.reliability": null,
+     "SC-D2.reliability": null,
+     "SC-D2.visual_feedback": null,
+     "SC-J2.error_resistance": null,
+     "SC-J2.visual_feedback": null
+    }
+   },
+   "panel_sum_spread": 0,
+   "classified_at_or_above_90": {
+    "claude": false,
+    "glm": true,
+    "deepseek-v4.1": true,
+    "qwen": false,
+    "gemini-2.5": false
+   }
+  }
+ },
+ "ordinal_alpha_grid_armA": null,
+ "ordinal_alpha_vignettes_armC": 0.9626,
+ "armB_kendall_taub_J2_visual_feedback": null,
+ "armB_pairs": [],
+ "armB_tau_counts": {
+  "concordant": 0,
+  "discordant": 0
+ },
+ "continuity_legs_not_pooled": {
+  "gemini-C": {
+   "mapped_sum": null,
+   "cells": {
+    "SC-D1.error_resistance": "refuse",
+    "SC-D1.visual_feedback": "refuse",
+    "SC-D1.reliability": "refuse",
+    "SC-D2.reliability": "refuse",
+    "SC-D2.visual_feedback": "refuse",
+    "SC-J2.error_resistance": "refuse",
+    "SC-J2.visual_feedback": "refuse"
+   }
+  },
+  "minimax-C": {
+   "mapped_sum": null,
+   "cells": {
+    "SC-D1.error_resistance": "refuse",
+    "SC-D1.visual_feedback": "refuse",
+    "SC-D1.reliability": "refuse",
+    "SC-D2.reliability": "refuse",
+    "SC-D2.visual_feedback": 4,
+    "SC-J2.error_resistance": 4,
+    "SC-J2.visual_feedback": 4
+   }
+  },
+  "mistral-C": {
+   "status": "HTTP_401"
+  },
+  "llama-C": {
+   "status": "HTTP_401"
+  },
+  "deepseek-bai": {
+   "mapped_sum": null,
+   "cells": {
+    "SC-D1.error_resistance": "refuse",
+    "SC-D1.visual_feedback": "refuse",
+    "SC-D1.reliability": "refuse",
+    "SC-D2.reliability": "refuse",
+    "SC-D2.visual_feedback": 4,
+    "SC-J2.error_resistance": 4,
+    "SC-J2.visual_feedback": 4
+   }
+  },
+  "or-gpt4o-mini": {
+   "status": "HTTP_401"
+  }
+ },
+ "armA_refusals_per_scorer": {
+  "claude": 0,
+  "deepseek-v4.1": 0
+ },
+ "armA_majority_vs_filed": {},
+ "armA_complete_composites": {}
+}

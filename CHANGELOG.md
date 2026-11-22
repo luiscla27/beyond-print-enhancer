@@ -135,6 +135,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   harsh-anchor cells) so the control can fail; and (ii) give the assignment layer its own per-cell
   anchor discipline — gate 1 is the measurement of that absence. Neither is started here.
 
+### Owner ruling (2026-11-21, continuation) — **option (b) COMMISSIONED**: repair iteration Commit C2
+- **Owner choice recorded**: option (b) — commission repair iteration. Rebuild control corpus with packets where generous/strict rubrics genuinely disagree (empty-evidence refusals, harsh-anchor cells) so control CAN fail. Add per-cell anchor discipline to assignment layer. More scorers (N>=3 complete legs). Revise reliability anchor's evidence bar. Anchors themselves are good (60/60 exact); grid-assembly is stable at cut. Repair is narrow.
+- **Metadata updated**: `commit_C2_repair_ruling` block added to `metadata.json` with status `RULING_RECEIVED`, owner_choice `b`, received_utc `2026-11-21T22:00:00Z`.
+- **Next action**: Pre-register Commit C2 calibration program, then execute.
+
+### Commit C repair — Phase 1 corpus rebuilt + instrument FROZEN (2026-11-22, `ai_arrange_repair_20261121`)
+- **Phase 1 (corpus rebuild) DONE.** `ac1_repair_cell_anchors.md`: repair anchors R1–R7 replace A1–A7 + AA-1–AA-7, each with a per-cell decision table, explicit 3-vs-4 / 4-vs-5 discriminators, and a REFUSE bar; R3/R4 carry the revised reliability evidence bar (3 = executed evidence of INCONSISTENCY at N≥3, not "single-run success"). `ac1_repair_corpus.md`: **64 packets** = 22 carried from Commit C + 42 repair (14 empty-evidence refusals `-3b`/`-3c`, 21 harsh-anchor-3 `-4a/b/c`, 7 boundary-4 alternatives `-2b`); Part 2 (P-31/32/33) and Part 3 (degraded rubric, pre-registered prediction **57/64 disagreements vs 7 agreements**) carried forward.
+- **Integrity verified before freeze**: `temp/scratch/verify_repair_corpus.py` → PASS — 64 headers / 64 parsed by the corrected regex, 0 empty EVIDENCE blocks, taxonomy measured 22+42=64, Parts 2–4 present.
+- **C2 injection defect root-caused (measured, not hypothesised)**: the C2 harness regex carried `[A-Z0-9-]`, which cannot match a lowercase suffix — on the C2 corpus it parsed 24/28 (missing exactly `V-D1-RL-3b`, `V-D2-RL-3b`, `V-J2-VF-2b`, `V-J2-VF-3b`), and on the repair corpus 21/64; `[A-Za-z0-9-]` + the `**EVIDENCE**:` colon parses 64/64. The corrected contract is Part 4 of the corpus; the repair harness MUST assert `len(parsed) == 64` before the first panel call.
+- **Instrument FROZEN before any panel call (protocol §6.5)**: sha256 of corpus, anchors, harness snapshot, C2 program, vocabulary, and verifier recorded in plan.md §Freeze record + `temp/scratch/repair_freeze_hashes.json`. Any post-freeze change to scored material voids the run.
+- **Next action**: Phase 2 — panel recruitment + repair harness prep (`ac1_commitC2_calibrate.py` adapted: corrected regex, 64-packet expectations, anchor file R1–R7).
+
 ### Conductor (2026-11-19/20, `closeout_sweep_20261119` — the close-out sweep: 13 UNDECLARED items to zero, two tracks archived, one closure package prepared)
 - **The triage bucket is empty.** The guard's `UNDECLARED (no closing condition — the triage bucket)`
   count went **13 → 0**, measured: 6 of the 2026-11-12 accessibility-gap cards (`canvas_capture`,
