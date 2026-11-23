@@ -273,3 +273,9 @@ __pycache__/
 /conductor/archive/*/orchestrator/ledger.jsonl
 /conductor/archive/*/orchestrator/state.json
 /conductor/archive/*/orchestrator/handoffs/
+
+# Playwright video walkthrough artifacts (generated, large). `.last-run.json` is already
+# TRACKED, so it is re-included rather than silently left as an ignored-but-versioned file.
+/test-results/*
+!/test-results/.last-run.json
+/temp/walkthrough/

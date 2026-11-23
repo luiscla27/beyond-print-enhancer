@@ -43,7 +43,7 @@ paths under `scripts/perf/` (three `.js` helpers/tools, one `.py` helper, two `.
 six `.md` documents), all rowed below — and track `scripts_runtime_smoke_20261017` (2026-10-17)
 added the area's runtime smoke, so the surface this file governs and
 `scripts/check_scripts_hygiene.js` enforces is now
-**70 files**: 52 `.js`, 9 `.py`, 3 `.json`, 6 `.md`. The `scripts/perf/` subdirectory is new for
+**71 files**: 53 `.js`, 9 `.py`, 3 `.json`, 6 `.md`. The `scripts/perf/` subdirectory is new for
 this area; it exists because the dossier's own plan named those artifact paths, and the area's flat
 layout has no other place for a tool plus its schema/budget/report set.
 
@@ -66,6 +66,8 @@ arm can fail for the reason it names:
 **Correction, 2026-11-05 (track `zero_click_preview_improvement_20261103`)**. Added `scripts/measure_zero_click.js` (Zero-Click preview measurement artifact). The surface is now **69 files**: 51 `.js`, 9 `.py`, 3 `.json`, 6 `.md`.
 
 **Correction, 2026-11-06 (track `beyond11_high_contrast_a11y`)**. Added `scripts/high_contrast_gcontrast.js` (G-CONTRAST, the measured high-contrast accessibility gate — BEYOND-11 AC-5), which supersedes the total above. The surface is now **70 files**: 52 `.js`, 9 `.py`, 3 `.json`, 6 `.md`.
+
+**Correction, 2026-11-22 (feature video walkthrough)**. Added `scripts/run_video_walkthrough.js` (the Playwright tour runner — see its row below), which supersedes the total above. The surface is now **71 files**: 53 `.js`, 9 `.py`, 3 `.json`, 6 `.md`.
 
 ## 2. Risk rubric (declared before anything was rated)
 
@@ -145,6 +147,7 @@ is 0 (27 `.webp` remain — the `asset_compression_20260318` migration removed t
 | `scripts/recovery_collage.js` | Collage composer for the destructive_recovery_20260911 visual gates. | `node scripts/recovery_collage.js` | node, `sharp` | medium `harness` — historical capture frames |
 | `scripts/relay_serving_identity.py` | relay_serving_identity.py — is the process serving THIS project's relay port actually running the relay unit this project has pinned? | `python scripts/relay_serving_identity.py` | python, stdlib + `subprocess`, `urllib` | medium — probes a live port; reads `modelstack.lock` |
 | `scripts/release_gate.js` | The release gate — refuse a version bump on a browser suite that is RED, STALE or UNVERIFIED. | `npm run release:check` | node, `child_process`, `fs`, `path` | medium — spawns `git`; its exit status gates a release |
+| `scripts/run_video_walkthrough.js` | One-shot runner for the Playwright video walkthrough Drives `test/video_walkthrough.spec.js` through the Playwright CLI to record a full feature tour of the extension against the public demo sheet. Resolves the CLI as a module (`require.resolve('@playwright/test/cli')`) rather than shelling out to `npx`, and passes the test file as a POSIX-style relative path because Playwright reads that positional argument as a REGEX (a Windows backslash path matches nothing). `--headless` runs the same tour with video recording off (CI/smoke); `--section` greps one section; `--debug` opens the inspector. Preflight refuses when `manifest.json` is absent at the root, which is what makes "unpacked from the project root" the only supported load path. | `node scripts/run_video_walkthrough.js [--headless] [--debug] [--section NAME]` | node, `@playwright/test` (devDependency), `playwright` | **low** — read-only against the live demo sheet; writes only under gitignored `test-results/` |
 | `scripts/scaling_innerwidth_collision_probe.js` | probe: does the fit-to-container compensation width land on the same element and property the layout record owns? | `node scripts/scaling_innerwidth_collision_probe.js` | node, `test/browser_e2e/_helpers.js` | medium — needs a live browser boot |
 | `scripts/scaling_page_collage.js` | side-by-side of the SAME printed page, before vs after the scaling wiring | `node scripts/scaling_page_collage.js` | node, `sharp` | medium `harness` — needs before/after rasters that are not in the tree |
 | `scripts/scaling_resize_refire_probe.js` | does a resize of a section re-fire the fit-to-container measure? | `node scripts/scaling_resize_refire_probe.js` | node, `test/browser_e2e/_helpers.js` | medium — needs a live browser boot |

@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Tooling (2026-11-22 — feature video walkthrough, recorded)
+- **A repeatable full-feature video tour of the extension now exists**, and the recording itself was
+  produced from it: `test/video_walkthrough.spec.js` (Playwright) drives the live extension on the
+  public demo sheet through 15 sections and records 1920×1080 VP9 video plus a trace, and
+  `scripts/run_video_walkthrough.js` is the one-command runner (`--headless` for CI/smoke, `--section`
+  to grep one section, `--debug` for the inspector). Config: `playwright.config.mjs` (ESM on purpose —
+  this repo's shared ESLint config treats `**/*.js` as `sourceType: module`, so a CommonJS `.js` config
+  reported `require`/`module`/`__dirname` as `no-undef`). Runbook: `docs/VIDEO_WALKTHROUGH_PLAYWRIGHT.md`.
+- **Measured artefact, this session:** `temp/walkthrough/beyond-print-enhancer-walkthrough.webm` —
+  70 s, 1920×1080, 25 fps, 4.3 MB, from a 23-screenshot run; every PNG verified 1920×1080 and five
+  decoded frames hashed distinct (a frozen recording would repeat one hash).
+- **The selectors are MEASURED, not guessed.** A first draft drove invented `#penh-*` ids and stalled
+  8 s per step. Two throwaway probes dumped the real DOM (`temp/walkthrough/{ui,panel}_inventory.json`)
+  and pinned three properties that the tour now depends on: the real ids are `#print-enhance-controls`
+  / `#be-*`; **the tray and band heads are TOGGLES and LAYOUT/OUTPUT start EXPANDED**, so an
+  unconditional click COLLAPSES them and hides every control inside (that is what made High Contrast,
+  Undo and Save to Browser "not reachable" at first — `ensureExpanded()` now reads `aria-expanded` and
+  only clicks on `false`); and several controls sit behind a per-tray "More" disclosure
+  (`#be-btn-add-shape`, `#be-btn-ai-arrange`, `#be-btn-ai-settings`, the export/import pair).
+- **BYOK detection reads the real store key.** The credential lives at `be.ai.key`
+  (`js/ai_settings.js:68`, `AI_KEY_STORE_KEY`), not at the `penh_openai_key` name an earlier draft
+  guessed; the tour reports both AI controls as disabled-by-design when no key is present rather than
+  pretending to demo them.
+- **The tour never fails on a missing control** — that is deliberate, because it is a demo, not a gate:
+  every step runs through `tryStep()` and every click through `tap()`, which dismisses the enhancer's
+  own overlays in-page, takes the first VISIBLE match, tries a real pointer click and falls back to an
+  in-page `el.click()` when the element is covered. A step that cannot run logs `⊘ skipped — <reason>`.
+- **Repo plumbing:** `@playwright/test` added as a devDependency (the harness previously used
+  `playwright` alone); `/test-results/*` and `/temp/walkthrough/` gitignored with `.last-run.json`
+  re-included because it is ALREADY TRACKED (an ignore rule alone would have left it ignored-but-
+  versioned); one row added to `TECH_DEBT_SCRIPTS.md` (surface re-stated 70 → **71 files**, 53 `.js`)
+  so `npm run lint`'s scripts-hygiene arm stays green, and the runner's exec bit set to match its
+  shebang. `npm run lint` exit 0.
+
 ### Conductor (2026-11-21 — codex Astra escalation on `ai_arrange_improvement_20261103` AC-1: filed, not started; the owner's forks stand)
 - **The owner's "ask codex Astra on high how to achieve AC-1" directive ran and is filed.** Instrument:
   the escalation seat (`gpt-6-astra`, effort `high`, read-only lane — same configuration as the
