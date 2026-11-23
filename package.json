@@ -67,6 +67,7 @@
   "license": "Blue Oak 1.0.0",
   "devDependencies": {
     "@eslint/js": "^9.39.2",
+    "@playwright/test": "^1.65.1",
     "eslint": "^9.39.2",
     "fake-indexeddb": "^6.2.5",
     "globals": "^17.3.0",
