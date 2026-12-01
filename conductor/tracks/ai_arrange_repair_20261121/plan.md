@@ -46,61 +46,52 @@ post-freeze change to scored material voids the run.
 ---
 
 ## Phase 2: Panel recruitment + harness prep
-- [ ] Phase 2 NOT STARTED — cold panel recruitment + repair harness prep
 
-### 2.1 Cold panel (≥3 complete legs target)
+- [x] **2.1 Cold panel recruitment (2026-12-01)** — `ac1_repair_panel_recon.md` written BEFORE any scored call: N=5 confirmed (`claude`, `deepseek-v4.1`, `qwen`, `gemini-2.5`, `gpt-5-mini`), `glm` EXCLUDED with receipts (3/3 transport drops ~341 s on the real 30k arm-C payload + empty content at every cap; C2 history 3/4 drops), `mistralai/mistral-large` verified reserve (64/64 arm-C). C2's 3 failures root-caused: qwen/gemini HTTP_401 = `OPEN_ROUTER_API_KEY` never in harness env (`temp/secrets.env` not loaded — fixed); glm = single-attempt transport flake (retry 2× added — but the channel fails at scale anyway, excluded). Freshness re-read recorded openly (§2): 21 carried-packet evidence prose was seen by the two C2-answering legs; 3/5 panelists unconditioned on any C2 output; R1–R7 + the 42 repair packets new to all. Muse barred.
+- [x] **2.2 Repair harness** — `temp/scratch/ac1_repair_calibrate.py` built from the frozen C2 snapshot with 7 measured fixes: secrets loader (name+length only, never values), R1–R7 anchors parsed from the frozen anchors file (with `(filed: …)` + "filed value" headers STRIPPED for blinding — the anchors doc leaks filed values in its section headers; recorded), Part-4 corrected regex `###\s+(V-[A-Za-z0-9-]+)…` + hard assert `len(parsed) == 64`, EXPECTED map parsed FROM THE CORPUS (no hand-typed map), flat-key `_norm_cells` (C2's nested-shape read is why its majority table came back EMPTY), transport retry ×3, freeze v2 gate (`repair_freeze_hashes_v2.json`; harness refuses to call if any digest drifts). Selftest: 64/64, taxonomy `{5:7, 4:14, REFUSE:21, 3:22}` == Part-3 declaration; all six arm prompts blinding-LEAK-FREE (no `filed`, `**EXPECTED**`, `**WHY**`, sums, composites — C2's arm-E prompt leaked the P-31/32/33 values+sums; repair arm-E REBUILDS the packets as ID→evidence-prose only).
+- [x] **2.3 Freeze v2 recorded 2026-12-01 before any scored call** — corpus/anchors/C2-program/verifier digests UNCHANGED vs the 2026-11-22 freeze; vocabulary pinned at the CURRENT file `77a92d62…` (drift `9f76112` measured append-only prose, canonical vocabulary section untouched; frozen-bytes blob preserved `temp/scratch/vocab_frozen_d8082e5.md` = `5561ab84…`); harness snapshot `f184ab1b…` + repair harness digests pinned.
 
-- Same 4 channels: `gemini-3.8-flash`, `MiniMax-M3.1-Flash`, `mistral-medium-3-5`, `llama-4-maverick`
-- Temperature 0, strict JSON, blinding protocol (no filed values, no 90/91.43 in prompts)
-- Completion cap: 32k tokens (first run: 12k exhausted 2 models)
-- Continuity legs: `deepseek-v4-flash` (api.b.ai), `openai/gpt-4o-mini` (OpenRouter) — **not pooled**, reported separately
-- Muse barred as supervisor
+**Deliverable:** `ac1_repair_panel_recon.md` + `temp/scratch/ac1_repair_calibrate.py` + `repair_freeze_hashes_v2.json` ✅
 
-### 2.2 Harness updates (ac1_commitC_calibrate.py → ac1_repair_calibrate.py)
-
-- Parse per-cell anchors from the new anchor file
-- Add empty-evidence / harsh-anchor packet parsing
-- Pre-registered metrics unchanged (ACs 1–5)
-- Freeze hashes recorded in raw outputs before any panel call
+**Phase-2 disclosures (recorded here so the gate can read them):**
+- The panel channels were PRE-PROBED on the real arm-A/arm-C payloads 2026-12-01 BEFORE the
+  scored run (channel viability + token-budget evidence; full disclosure
+  `ac1_repair_panel_recon.md` §6). Probe answers entered no metric; scored material byte-frozen.
+- The probes injected the anchors block WITH its `(filed: N)` headers; the scored harness strips
+  every `filed` mention (`load_repair_anchors`). The scored prompts are therefore *more* blinded
+  than C2's were, and C2's arm-E prompt leaked the boundary packets' values/sums — the repair
+  arm-E prompt rebuilds them evidence-only (`load_boundary_packets_text` + leak assert).
+- Vocabulary freeze-pin superseded: `9f76112` (operator-gated post-gate act, 2026-11-22) appended
+  prose to `scenario_vocabulary_reconciled.md`; measured append-only (canonical vocab section
+  byte-identical; diff vs frozen blob preserved `temp/scratch/vocab_frozen_d8082e5.md`). Freeze v2
+  pins the CURRENT digest `77a92d62…`.
 
 ---
 
 ## Phase 3: Blind panel run
-- [ ] Phase 3 NOT STARTED — arms A–E + F on the frozen corpus
 
-Run arms A–E + F (continuity) + D (degraded control) on frozen corpus:
-
-- **Arm A:** Full grid (7 scenarios × 7 dims) on 2026-11-18 pass-A fixture
-- **Arm B:** Full grid on 2026-11-18 pass-B fixture (post-delta)
-- **Arm C:** Vignettes (22 per-cell packets)
-- **Arm D:** Degraded rubric on same vignettes
-- **Arm E:** Packet grids (P-31/P-32/P-33)
-- **Arm F:** Continuity legs on Arm A fixture
-
-**Every raw response filed to `ac1_repair_raw/<arm>_<scorer>.json` before parsing.** Failed legs (empty, refused, timeout) filed with status — never dropped.
+- [x] **EXECUTED 2026-12-01** — arms A–F × 5 cold panelists + 6 continuity legs on the frozen instrument: **36/36 legs delivered, transport attempts=1** (C2: 2/5 cold). Raws filed to `temp/scratch/repair_raw/<arm>_<scorer>.json` BEFORE parsing (each record embeds prompt text + prompt_sha + freeze digests + attempt count), mirrored durably to `ac1_repair_raw/`. Failed leg recorded, never dropped: deepseek-v4.1 arm C `finish=length`, 32,000/32,000 reasoning tokens, empty content — surfaced, not silently pooled. Continuity legs run after the panel, never pooled.
 
 ---
 
 ## Phase 4: Metrics + validation
-- [ ] Phase 4 NOT STARTED — compute ACs, gate-by-gate verdict
 
-- Compute all 5 ACs from filed raw data
-- Gate-by-gate verdict in `ac1_repair_instrument_validation.md`
-- Freeze hash (sha256 of corpus + anchors + harness + protocol) recorded
-- If ALL PASS → Commit D unblocked; if ANY FAIL → unmet disposition, track closes
+- [x] **DONE 2026-12-01** — all five ACs computed from filed raws (`repair_metrics.json`, mirror `ac1_repair_raw/_metrics_computed.json`): **AC-1 FAIL** (majority composite 74.29; complete legs 1; cell-match 4/7 — mismatches are exactly the three filed-5 cells read at the anchors' code-read 3-tier; SC-D2.visual_feedback unanimous 4 = filed), **AC-2 PASS** (degraded arm 36 disagreements; exact 21 < 23; flips land in the predicted `-2/-3/-2b/-4b` categories), **AC-3 FAIL** (n=1, spread unmeasurable — refusals, not transport), **AC-4 FAIL-narrow** (spread 1 vs pre-registered 0; 4/5 legs reproduce 31/32/33 exactly; 14/15 classifications correct), **AC-5 FAIL** (refuse-correct 21/21 holds; exact 23/43 — the panel refuses the harsh-3 tier, 46 refuse-votes; qwen solo 42/43). Gate-by-gate verdicts + root causes + the Commit-D may/may-not-claim line: `ac1_repair_instrument_validation.md`. Per-leg data + full 64-packet matrices: `ac1_repair_results.md`. Freeze digests re-verified unchanged post-run (corpus 3649c66a…, anchors aa21bba5…). ANY-FAIL ⇒ unmet disposition; Commit D NOT unblocked.
 
 ---
 
 ## Phase 5: Filing + registry update
-- [ ] Phase 5 NOT STARTED — durable files, parent metadata, tracks.md, CHANGELOG
 
-- Durable files: `ac1_repair_program.md`, `ac1_repair_corpus.md`, `ac1_repair_panel_recon.md`, `ac1_repair_results.md`, `ac1_repair_instrument_validation.md`, `ac1_repair_raw/`
-- Parent track `metadata.json` updated with repair track reference
-- `conductor/tracks.md` row added for repair track
-- CHANGELOG entry for Commit C repair run
+- [x] **DONE 2026-12-01 (close-out, unmet disposition)** — durable files in the track folder: `ac1_repair_program_20261201.md` (pre-registration + §8 outcome), `ac1_repair_panel_recon.md`, `ac1_repair_results.md`, `ac1_repair_instrument_validation.md`, `final_report.md`, `ac1_repair_raw/` (31 leg files + metrics mirror + harness snapshot + freeze mirror + 6 recruitment probes; the frozen corpus/anchors stay at their cited paths). Parent `metadata.json` `commit_C_repair` block updated with the outcome; `conductor/tracks.md` row → CLOSED (honest unmet disposition; AC-1 NOT claimed met); CHANGELOG entry added. **Keep-live exception documented** in `final_report.md` close-out ledger (frozen corpus/anchors are cited by-name in six records + the harness; archival would break digest-verifiability at cited paths). Local commit only — no push, per policy.
 
 ---
 
 ## Current status
 
-**Phase 0 + Phase 1 complete (corpus rebuilt, integrity verified PASS, instrument FROZEN 2026-11-22 before any panel call). Phases 2–5 pending. Next: panel recruitment + harness prep (Phase 2) — the repair harness must adopt the corrected Part-4 regex and assert 64/64 parsed before the first call.**
+**CLOSED 2026-12-01 — all five phases complete. Verdict: the instrument is REPAIRED (36/36 legs,
+64/64 injection, blinding clean, control binds — AC-2 PASS) but the calibration gates do not pass:
+AC-1/AC-3/AC-4/AC-5 FAIL on the panel's convergent reading — the filed grid's ceiling cells are not
+reconstructible from grid-era code-read evidence under anchors whose 5-tier demands executed
+receipts. Honest unmet disposition per the spec's fallback; Commit D stays blocked; the parent
+track stays LIVE. Evidence: `ac1_repair_instrument_validation.md` + `ac1_repair_results.md` +
+`ac1_repair_raw/`.**

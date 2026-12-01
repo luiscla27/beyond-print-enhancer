@@ -7,6 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Tooling (2026-12-01 — ai_arrange_repair_20261121: Commit C repair run executed, track CLOSED with honest unmet disposition)
+- **The repair calibration run executed 2026-12-01 on the frozen instrument** (repair anchors R1–R7 +
+  64-packet repair corpus, freeze v2 `3649c66a…`/`aa21bba5…` re-verified unchanged post-run): cold panel
+  N=5 (`claude-sonnet-5.5`, `deepseek-v4.1-flash`, `qwen/qwen-2.5-72b-instruct`, `google/gemini-2.5-pro`,
+  `openai/gpt-5-mini`; `glm-5.3` excluded with receipts — 3/3 transport drops ~341 s on the real 30k
+  payload + reasoning-exhaustion empty content at every cap; `mistral-large` verified reserve), arms A–F
+  + 6 continuity legs, **36/36 legs delivered** (C2: 2/5 cold legs). Harness
+  `temp/scratch/ac1_repair_calibrate.py` carries the 7 measured fixes over the C2 snapshot:
+  `temp/secrets.env` loading (root cause of C2's two HTTP_401 legs — `OPEN_ROUTER_API_KEY` was never in
+  the harness env), transport retry, the Part-4 64/64 parse assert, EXPECTED parsed from the corpus,
+  flat-key `_norm_cells` (C2's nested-key read produced its empty majority tables), `(filed: …)` stripping
+  from anchor prompts, and evidence-only arm-E injection (C2's arm-E prompt leaked the packets' values
+  and 88.57/91.43/94.29 sums).
+- **Gate verdicts (spec AC-1…AC-5, sealed 2026-11-22, text unchanged): AC-2 PASS — AC-1/AC-3/AC-4/AC-5
+  FAIL.** The degraded control now genuinely fails (36/64-packet disagreements; exact 21 < 23; flips land
+  in the corpus's predicted categories) — C2's inertness is dead. AC-1 fails CONVERGENTLY: majority
+  composite **74.29**, the three filed-5 cells read at R1/R6/R7's code-read 3-tier by the panel majority,
+  every filed-4 cell reproduced (SC-D2.visual_feedback 5/5 unanimous; the four refusing legs refuse the
+  same three no-executed-receipt cells). **Durable finding: the instrument/grid evidence-bar gap is now
+  MEASURED with a working instrument — the filed grid's ceiling values are not reconstructible from
+  grid-era code-read evidence under anchors whose 5-tier demands executed receipts.** Arm B: the
+  `e9b5410` delta is cold-visible and surgical — every leg moved exactly its two cells and held the five
+  untouched (C2 plan's own falsifiability criterion). AC-4 narrow miss (spread 1 vs pre-registered 0;
+  4/5 legs reproduce 31/32/33 exactly; 14/15 cut-classifications correct); AC-5 refuses the harsh-3 tier
+  (21/21 refuse-correct holds, exact 23/43, α 0.9651, qwen solo 42/43). One truncation caught and filed
+  (deepseek-v4.1 arm C, finish=length 32k/32k reasoning) — never silently pooled.
+- **Consequence (pre-registered):** ANY-FAIL ⇒ **Commit D stays blocked; AC-1 NOT claimed met; parent
+  track `ai_arrange_improvement_20261103` stays LIVE**; no rubric was tuned to recover 91.43 (non-goal).
+  Records: `conductor/tracks/ai_arrange_repair_20261121/{ac1_repair_program_20261201.md,
+  ac1_repair_panel_recon.md, ac1_repair_results.md, ac1_repair_instrument_validation.md, final_report.md,
+  ac1_repair_raw/}` (31 leg files + metrics mirror + harness snapshot + freeze mirror + 6 recruitment
+  probes). Keep-live exception documented (frozen corpus/anchors stay digest-verifiable at cited paths).
+  Vocabulary freeze-pin superseded with receipt (drain commit `9f76112` measured append-only; frozen blob
+  preserved `temp/scratch/vocab_frozen_d8082e5.md`).
+
 ### Tooling (2026-11-22 — feature video walkthrough, recorded)
 - **A repeatable full-feature video tour of the extension now exists**, and the recording itself was
   produced from it: `test/video_walkthrough.spec.js` (Playwright) drives the live extension on the
