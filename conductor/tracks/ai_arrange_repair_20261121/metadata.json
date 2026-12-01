@@ -2,7 +2,7 @@
   "track_id": "ai_arrange_repair_20261121",
   "parent_track": "ai_arrange_improvement_20261103",
   "type": "repair",
-  "status": "IN_PROGRESS",
+  "status": "CLOSED_UNMET_DISPOSITION",
   "created": "2026-11-21",
   "owner_ruling": "B",
   "description": "Repair Commit C calibration instrument: assignment layer per-cell anchors + control corpus where degraded rubric can fail",
@@ -28,16 +28,58 @@
       "frozen_before_panel_call": true
     },
     "2_panel_recruitment": {
-      "status": "PENDING"
+      "status": "DONE",
+      "completed": "2026-12-01",
+      "deliverables": [
+        "ac1_repair_panel_recon.md",
+        "temp/scratch/ac1_repair_calibrate.py",
+        "temp/scratch/repair_freeze_hashes_v2.json",
+        "recruitment probes temp/scratch/repair_probe_*.{py,json}"
+      ],
+      "panel": [
+        "claude-sonnet-5.5",
+        "deepseek-v4.1-flash",
+        "qwen/qwen-2.5-72b-instruct",
+        "google/gemini-2.5-pro",
+        "openai/gpt-5-mini"
+      ],
+      "excluded": "glm-5.3 (3/3 transport drops ~341s on the real 30k arm-C payload + reasoning-exhaustion empty content at every cap; C2 history 3/4 drops)",
+      "reserve": "mistralai/mistral-large (64/64 arm-C verified)",
+      "freeze_v2": "corpus 3649c66a / anchors aa21bba5 / program a488920a / vocab 77a92d62 (re-pinned: 9f76112 append-only drift dispositioned) / harness cd6e70a5 / C2 snapshot f184ab1b"
     },
     "3_panel_run": {
-      "status": "PENDING"
+      "status": "DONE",
+      "completed": "2026-12-01",
+      "legs_delivered": "36/36 (6 arms x 5 cold + 6 continuity), transport attempts=1 all",
+      "recorded_incomplete": "deepseek-v4.1 arm C: finish=length, 32000/32000 reasoning tokens, empty content",
+      "raws": "ac1_repair_raw/ (31 cold+cont leg files, mirrors of temp/scratch/repair_raw/)"
     },
     "4_metrics_validation": {
-      "status": "PENDING"
+      "status": "DONE",
+      "completed": "2026-12-01",
+      "verdicts": {
+        "AC-1": "FAIL (majority composite 74.29; complete legs 1; cell-match 4/7)",
+        "AC-2": "PASS (degraded arm 36 disagreements; exact 21<23; control binds)",
+        "AC-3": "FAIL (n=1 complete legs; spread unmeasurable)",
+        "AC-4": "FAIL (spread 1 vs pre-registered 0; 4/5 legs exact 31/32/33; 14/15 classifications)",
+        "AC-5": "FAIL (exact 23/43; refuse-correct 21/21 holds)"
+      },
+      "records": [
+        "ac1_repair_instrument_validation.md",
+        "ac1_repair_results.md",
+        "ac1_repair_raw/_metrics_computed.json"
+      ]
     },
     "5_filing_registry": {
-      "status": "PENDING"
+      "status": "DONE",
+      "completed": "2026-12-01",
+      "deliverables": [
+        "ac1_repair_program_20261201.md",
+        "final_report.md",
+        "tracks.md row CLOSED",
+        "parent metadata commit_C_repair outcome",
+        "CHANGELOG entry"
+      ]
     }
   },
   "acceptance_criteria": {
@@ -74,11 +116,18 @@
     "parent_raw": "conductor/tracks/ai_arrange_improvement_20261103/ac1_calibration_raw/"
   },
   "outputs": {
-    "repair_program": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_program_YYYYMMDD.md",
+    "repair_program": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_program_20261201.md",
     "repair_corpus": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_corpus.md",
     "repair_panel_recon": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_panel_recon.md",
     "repair_results": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_results.md",
     "repair_validation": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_instrument_validation.md",
     "repair_raw": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_raw/"
+  },
+  "closed": "2026-12-01",
+  "close_out": {
+    "final_report": "conductor/tracks/ai_arrange_repair_20261121/final_report.md",
+    "keep_live_exception": "track folder NOT archived: the frozen corpus/anchors are cited by-name in the freeze manifest, the harness and six records; archival would break digest-verifiability at the cited paths. Terminal state carried by final_report.md + tracks.md row.",
+    "ac1_claimed_met": false,
+    "commit_D": "STAYs BLOCKED (spec success definition requires all five ACs PASS)"
   }
 }

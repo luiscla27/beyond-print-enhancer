@@ -114,11 +114,15 @@
         },
         "commit_C_repair": {
           "track_id": "ai_arrange_repair_20261121",
-          "status": "IN_PROGRESS",
+          "status": "CLOSED_UNMET_DISPOSITION",
           "created": "2026-11-21",
           "goal": "Repair Commit C's calibration instrument: per-cell anchors for assignment layer + control corpus where degraded rubric can fail",
           "target": "All 5 ACs PASS -> instrument validated -> Commit D unblocked",
-          "phase1": "DONE 2026-11-22 \u2014 repair corpus (64 packets) + R1-R7 anchors frozen before any panel call; verifier PASS 64/64"
+          "phase1": "DONE 2026-11-22 \u2014 repair corpus (64 packets) + R1-R7 anchors frozen before any panel call; verifier PASS 64/64",
+          "closed": "2026-12-01",
+          "phase2": "DONE 2026-12-01 - cold panel N=5 recruited (glm excluded w/ receipts), repair harness ac1_repair_calibrate.py (7 measured fixes), freeze v2",
+          "phases_3_4": "DONE 2026-12-01 - 36/36 legs delivered; AC-2 PASS, AC-1/3/4/5 FAIL (majority composite 74.29; panel prices Fixture A's code-read evidence at the anchors' 3-tier)",
+          "outcome": "Instrument REPAIRED and executing (injection 64/64, blinding clean, control binds, delta surgically cold-visible) but the calibration gates do not pass: the filed grid's ceiling cells are NOT reconstructible from grid-era code-read evidence under executed-receipt-bar anchors. AC-1 NOT claimed met; COMMIT D STAYS BLOCKED; the 90-gate claim remains carried, not instrument-derived. Records: conductor/tracks/ai_arrange_repair_20261121/{ac1_repair_instrument_validation.md, ac1_repair_results.md, final_report.md, ac1_repair_raw/}"
         },
         "commit_C2_repair_ruling": {
           "status": "RULING_RECEIVED",
