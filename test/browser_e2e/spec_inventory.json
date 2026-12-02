@@ -167,7 +167,7 @@
     },
     {
       "file": "high_contrast_accessibility.spec.js",
-      "tests": 5
+      "tests": 6
     },
     {
       "file": "icons_privacy_surface.spec.js",

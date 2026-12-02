@@ -346,4 +346,55 @@ describe("BEYOND-11 / SC-H3 — high contrast accessibility mode (Playwright e2e
     assert.strictEqual(printed.controlsDisplay, "none", "the panel chrome stays hidden on paper");
     console.log(`  [AC-3] print: sheet background-image=${printed.backgroundImage}, background-color=${printed.backgroundColor}, controls=${printed.controlsDisplay}`);
   });
+
+  /**
+   * AC-3, THE REAL-CHROME WALK (item 9, track product_consult_agy_20261130).
+   *
+   * WHY THIS CASE EXISTS. The G-CONTRAST gate used to measure a HAND-WRITTEN markup string with the
+   * product's stylesheet pasted into it. Two of the defects the operator could see in the first
+   * second of the walkthrough — the `More` disclosure at ~1.2:1 and the HC `Color Picker` CTA at
+   * ~1.1:1 — both passed that gate, because neither element existed in the string. This case runs
+   * the SAME walk the CLI gate runs (`scripts/high_contrast_gcontrast.js#runWalk`), against the
+   * extension this spec already booted, so the nightly browser gate and the release gate cannot
+   * disagree about what "measured on real chrome" means.
+   */
+  it("AC-3: every visible control in the MOUNTED chrome clears AA in both modes (real-chrome walk)", async function () {
+    // The AC-3 print case above leaves the page in print media, where the whole panel is
+    // display:none. Measuring that would be a walk over nothing.
+    await page.emulateMedia({ media: "screen" });
+    await page.waitForTimeout(600);
+
+    const runner = require("../../scripts/high_contrast_gcontrast.js");
+    const { report, failures } = await runner.runWalk({ ctx, page });
+
+    console.log(
+      `  [AC-3] walked ${report.modes.base.elements} elements in base mode, ` +
+        `${report.modes.hc.elements} in hc mode; ${report.mode_changed_elements} changed ink; ` +
+        `opened ${JSON.stringify(report.opened)}`,
+    );
+
+    // VACUITY FIRST: a walk that measured nothing must not be reportable as a pass.
+    assert.ok(
+      report.modes.hc.elements >= runner.RULE.min_elements,
+      `the walk measured ${report.modes.hc.elements} elements, the rule requires ${runner.RULE.min_elements}`,
+    );
+    assert.ok(
+      report.opened.disclosures.length > 0,
+      "the walk opened no disclosures — the panel's expansion state was not reachable",
+    );
+
+    // THE TWO SURFACES THE CONSULTATION NAMED must be IN the walk, by name. This is what stops the
+    // gate drifting back into "measures a string that happens to contain a tray".
+    const walked = new Set(
+      report.modes.hc.walk.map((r) => `${r.selector}`),
+    );
+    for (const required of [".be-ctl-tray-more", ".be-color-picker-btn"]) {
+      assert.ok(
+        Array.from(walked).some((s) => s.includes(required.replace(/^\./, ""))),
+        `the walk never reached ${required} — the gate is measuring less than the chrome renders`,
+      );
+    }
+
+    assert.deepStrictEqual(failures, [], `G-CONTRAST failures:\n  - ${failures.join("\n  - ")}`);
+  });
 });
