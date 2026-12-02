@@ -11,16 +11,26 @@ Tiering is **derived**, not quoted: the reference doc has no separate P0/P1/P2 s
 
 ## Current status
 
+- **2026-12-02 — EXECUTION OPEN, Phases 1a + 1b landed (partial), 1c/1d/1e + Phases 2/3 + Close-out
+  REMAIN.** Phase 1a (items 9, 27) and Phase 1b's items 1 + 10 are in the tree; items 2, 3, 8 of 1b and
+  every later phase box is still `[ ]`. Execution model: the orchestrator mandate's spawn contract
+  (`python vendor/tools/orchestrator/cli.py spawn --track product_consult_agy_20261130 …`), one phase
+  session at a time in its own git worktree, budget-monitored from its events JSONL.
+  **MEASURED BLOCKER, recorded here rather than papered over:** three spawned phase sessions were killed
+  at the RED boundary with `run_done ok=false, num_turns 0` — Phase 1 at 3.22M session tokens (8× the
+  400k envelope), Phase 1a at 721k, Phase 1b at 1.63M — and NONE produced its completion report, its
+  handoff card, or a `conductor(checkpoint):` commit. The work that survived is what the killed sessions
+  had already written to their worktrees before dying, recovered and committed by the orchestrator
+  (Phase 1's 8 files at `1758ec17` → merged `8ddf74c1`; Phase 1a's harness work at `bec81a5b`). No
+  phase report exists for any of them, so no phase's completion may be claimed on a report — the
+  claims above are made on measured tree state only.
 - **2026-12-01 — Phase 0 authored.** Track shell written: `spec.md` (reference-doc gate, problem
   statement, 50-item grouping into P0/P1/P2, goals, AC-0…AC-17, non-goals carrying the consultant's
   do-not-build rulings), `plan.md` (this file), `index.md`, `metadata.json`, one registry row appended
   to `conductor/tracks.md`, one `CHANGELOG.md` entry section. Zero product code, zero `docs/`, zero
   `vendor/`, zero `extension/` changes; nothing filed under `temp/issues/`; nothing pushed.
-- **Open (owed by the committing session, not claimable from the authoring context):** the required
-  `python vendor/housekeeping_guard.py check` run, and the single local commit that lands this shell.
-  The authoring sub-agent had no shell capability, so both are listed as unticked boxes in Phase 0
-  rather than asserted. **This document does not claim the commit happened.**
-- **Open:** GATE 2 has not been run. The shell is deliberately not a work order yet.
+- **GATE 2 PASSED 2026-12-01** (Muse 3-review, commit `a0f30b4`): all 18 criteria COVERED, zero gating
+  inconsistencies.
 - **Interaction with live tracks (no claim is made against either):** `ai_arrange_improvement_20261103`
   remains the gate owner for the AI Arrange metric stack — this plan does **not** restate or replace its
   AC-1. Items 27/28/42 are filed against *this* track because they concern contrast, truncation, print
