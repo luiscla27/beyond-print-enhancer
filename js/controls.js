@@ -848,7 +848,10 @@ function createControls() {
   colorPickerBtn.style.fontSize = "10px";
   colorPickerBtn.style.padding = "4px 8px";
   colorPickerBtn.style.width = "100%";
-  colorPickerBtn.className = "be-modal-ok"; // Use consistent style
+  colorPickerBtn.className = "be-color-picker-btn"; // its own CTA class (item 5) — borrowing
+  // `.be-modal-ok` made its ink depend on where the button was MOUNTED: inside `.be-filters-container`
+  // the filter-button recipe (0,1,1) outranked the modal CTA rule and the HC branch painted
+  // cream-on-gold at ~1.1:1. The recipe now lives on `.be-color-picker-btn` in js/ui_theme.js.
   colorPickerBtn.setAttribute("aria-label", "Color Picker");
   sliders.hue.row.appendChild(colorPickerBtn);
 
