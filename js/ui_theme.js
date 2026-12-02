@@ -668,6 +668,11 @@ const THEME_CSS = `
   text-align: left;
   cursor: pointer;
   font: inherit;
+  /* Item 4 (product_consult_agy_20261130): this rule declared a background but NO colour, so the
+   * <button> fell back to the UA's black "buttontext" and the disclosure labels measured ~1.2:1
+   * against the panel ground (#000 on #191410) — measured by the consultant, and invisible to a
+   * gate that never mounted the panel. The ink is now declared, not inherited. */
+  color: ${TOKENS.boneDim} !important;
 }
 .be-ctl-fold:hover {
   color: ${TOKENS.bone} !important;
@@ -713,6 +718,13 @@ const THEME_CSS = `
   cursor: pointer;
   font: inherit;
   margin-top: 4px; /* subtle separation from tray head */
+  /* Same defect as .be-ctl-fold just above, same fix: the label's ink is declared. */
+  color: ${TOKENS.boneDim} !important;
+}
+/* The OPEN state is a state, not only an arrow rotation: the label's ink lifts to gold while the
+ * tray's advanced half is showing, and both inks clear AA on the panel ground in their own mode. */
+.be-ctl-tray-more[aria-expanded="true"] {
+  color: ${TOKENS.gold} !important;
 }
 .be-ctl-tray-more:hover {
   color: ${TOKENS.bone} !important;
@@ -982,7 +994,12 @@ const THEME_CSS = `
 .be-filters-container label span {
   font-variant-numeric: tabular-nums;
 }
-.be-filters-container button {
+/* The :not(.be-color-picker-btn) and :not(.be-modal-ok) exclusions are NOT cosmetic (item 5,
+ * product_consult_agy_20261130). The Color Picker CTA lives INSIDE this container, and this rule
+ * is 0,1,1 while the HC CTA rule was 0,2,0-plus-a-fill — so the filter-button ink won and the CTA
+ * painted cream on gold (~1.1:1). The CTA now carries its own class, the band's other confirm
+ * plaque keeps the modal class, and BOTH are excluded here, in every mode. */
+.be-filters-container button:not(.be-color-picker-btn):not(.be-modal-ok) {
   color: ${TOKENS.taupe} !important;
   background: none !important;
   border: none !important;
@@ -991,9 +1008,28 @@ const THEME_CSS = `
   min-height: 24px;
   border-radius: ${TOKENS.radiusInner};
 }
-.be-filters-container button:hover {
+.be-filters-container button:not(.be-color-picker-btn):not(.be-modal-ok):hover {
   color: ${TOKENS.goldHi} !important;
   background: rgba(91,77,40,0.12) !important;
+}
+/* ---------- the filter band's one CTA ----------
+ * Decoupled from the modal's confirm class on purpose: the CTA's job is "confirm this colour", and
+ * borrowing .be-modal-ok made its ink depend on where it was mounted. It declares the same
+ * gold-fill/dark-ink recipe under its own name, so neither the filter-button selector nor the
+ * modal's can outrank it. */
+.be-color-picker-btn {
+  background: ${TOKENS.gold} !important;
+  border: 1px solid ${TOKENS.goldShadow} !important;
+  box-shadow: inset 0 1px 0 ${TOKENS.goldHi};
+  color: ${TOKENS.goldInk} !important;
+  font-family: ${TOKENS.fontTool};
+  font-weight: 600;
+  border-radius: ${TOKENS.radiusInner} !important;
+}
+.be-color-picker-btn:hover {
+  background: ${TOKENS.goldHi} !important;
+  border-color: ${TOKENS.gold} !important;
+  color: ${TOKENS.goldInk} !important;
 }
 /* custom range slider skin — 3px leather track, bone ringed thumb (unified) */
 .be-filters-container input[type="range"],
@@ -2580,13 +2616,24 @@ body.hc-mode .be-border-options button,
 body.hc-mode .be-restore-when {
   color: var(--be-hc-taupe) !important;
 }
+/* Item 4 (product_consult_agy_20261130): the disclosure labels' RESTING ink, in HC. The base rule
+ * declares boneDim; without this branch the mode would repaint every other family and leave the
+ * fold heads on the base palette — the "HC is a second reading of the SAME roles" rule the token
+ * block states. The open state keeps its gold cue, lifted to hcGold. */
+body.hc-mode .be-ctl-fold,
+body.hc-mode .be-ctl-tray-more {
+  color: var(--be-hc-bone-dim) !important;
+}
+body.hc-mode .be-ctl-tray-more[aria-expanded="true"] {
+  color: var(--be-hc-gold) !important;
+}
 /* hcTaupeFaint (was taupeFaint) — the AA failure family the card was filed on:
  * 3.66-4.19:1 in the base theme, 11.4:1 here. Icons/ticks/reset controls are
  * meaningful glyphs, so they take the TEXT floor, not the 3:1 non-text floor. */
 body.hc-mode #be-ctl-collapse,
 body.hc-mode #be-ctl-help,
 body.hc-mode #be-ctl-off,
-body.hc-mode .be-filters-container button,
+body.hc-mode .be-filters-container button:not(.be-color-picker-btn):not(.be-modal-ok),
 body.hc-mode .be-layer-panel-header button,
 body.hc-mode .be-layer-controls button[data-state="locked"],
 body.hc-mode .be-feedback-dismiss {
@@ -2609,7 +2656,7 @@ body.hc-mode #be-ctl-off:hover,
 body.hc-mode .be-ctl-templates:hover,
 body.hc-mode .be-ctl-btn:hover .be-ctl-ico,
 body.hc-mode #be-btn-add-shape:hover .be-ctl-ico,
-body.hc-mode .be-filters-container button:hover,
+body.hc-mode .be-filters-container button:not(.be-color-picker-btn):not(.be-modal-ok):hover,
 body.hc-mode .be-layer-panel-header button:hover,
 body.hc-mode .be-layer-controls button:hover,
 body.hc-mode .be-layer-mode-seg:hover,
@@ -2658,6 +2705,7 @@ body.hc-mode .be-feedback-error .be-feedback-dismiss {
 body.hc-mode .be-ctl-btn.be-ctl-hero,
 body.hc-mode .be-modal-ok,
 body.hc-mode .be-modal-actions .be-modal-ok,
+body.hc-mode .be-color-picker-btn,
 body.hc-mode #be-onboarding-hint .be-onboarding-hint-dismiss,
 body.hc-mode .be-feedback-undo-btn {
   background: ${TOKENS.hcGold} !important;
@@ -2665,6 +2713,7 @@ body.hc-mode .be-feedback-undo-btn {
 }
 body.hc-mode .be-ctl-btn.be-ctl-hero:hover,
 body.hc-mode .be-modal-ok:hover,
+body.hc-mode .be-color-picker-btn:hover,
 body.hc-mode #be-onboarding-hint .be-onboarding-hint-dismiss:hover,
 body.hc-mode .be-feedback-undo-btn:hover {
   background: ${TOKENS.hcBone} !important;

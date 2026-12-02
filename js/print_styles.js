@@ -1822,6 +1822,25 @@ function enforceFullHeight() {
               transform: none !important;
           }
 
+          /* THE PAPER GROUND, UNCONDITIONALLY (item 1, track product_consult_agy_20261130).
+             The sheet's ground is declared for SCREEN only, further up this sheet
+             (the ".ct-character-sheet { background: url(avatar.jpeg) no-repeat,
+             url(background_texture.png) #333 }" rule),
+             so a standard-mode print carried the site's avatar JPEG and texture into the PDF. Only the
+             high-contrast branch removed them — which is why the consultant's defect was visible on
+             every standard-mode page and invisible to every gate that measured HC. This rule is NOT
+             gated on the high-contrast body class: paper is white in every mode, and the ink on it is
+             the sheet's own. The explicit background-image:none matters on its own — the shorthand
+             can be overridden later in the cascade by a background-image !important elsewhere. */
+          html,
+          body,
+          .ct-character-sheet,
+          .ct-character-sheet-desktop {
+              background: #FFFFFF !important;
+              background-color: #FFFFFF !important;
+              background-image: none !important;
+          }
+
           /* Content Opacity Fix */
           html body .be-section-wrapper,
           html body .be-shape-wrapper,
@@ -1885,6 +1904,18 @@ function enforceFullHeight() {
           .be-rotation-handle,
           .be-shapes-mode-btn,
           .print-page-separator,
+          /* Item 10 (product_consult_agy_20261130): the EDITOR'S MEASURING CHROME. Each of these is
+           * positioned (fixed/absolute) over the sheet, so un-hidden it repeats on every printed
+           * page: the resize seam between the panel and the sheet, the border-refine HUD, the drop
+           * target indicator, the drag guides and the page separator the layout draws. They are
+           * editor affordances with no paper meaning, and the [data-be-chrome="true"] catch-all
+           * catches the next one somebody adds without a class of its own (AC-1's list). */
+          .be-panel-seam,
+          .be-border-refine,
+          #be-drop-zone-indicator,
+          .be-drag-guides,
+          .be-page-separator,
+          [data-be-chrome="true"],
           #print-enhance-controls, 
           #print-enhance-overlay,
           #be-onboarding-hint,
