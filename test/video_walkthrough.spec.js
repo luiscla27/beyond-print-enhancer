@@ -12,8 +12,12 @@
  *   *.png       per-section screenshots
  *
  * The extension loads UNPACKED from the project root (manifest.json lives there) — no build step.
- * The demo sheet is public. Every step is bounded and wrapped in `tryStep`: a section that cannot
- * run is logged and skipped, never allowed to stall the tour.
+ * The demo sheet is public. Every step is bounded and wrapped in `tryStep`, and every step asserts
+ * its OWN post-condition (item 27, track product_consult_agy_20261130): a step that cannot run is
+ * RECORDED and fails the run, never "logged and skipped". The previous behaviour — `⊘ skipped`,
+ * keep going, exit 0 — is what let this tour certify a build with five visibly broken stops (the
+ * consultant's G-WALKTHROUGH finding: stops 5, 6, 7 and 14 among them). A stop whose click lands
+ * but changes nothing is a failure too: "the control was reachable" is not "the product worked".
  *
  * SELECTORS ARE MEASURED, NOT GUESSED (temp/walkthrough/panel_inventory.json):
  *   #print-enhance-controls            the whole control panel
@@ -61,15 +65,29 @@ async function shot(page, name) {
     .catch(() => {});
 }
 
-/** Run one narrated step; a failure is logged and skipped, never fatal. */
+/**
+ * Every stop's failure, in the order it happened. Asserted EMPTY at the end of the tour, which is
+ * what makes this file a gate: the tour still runs every remaining stop after a failure (a single
+ * run should report every broken stop, not only the first), but it can no longer END green.
+ */
+const STEP_FAILURES = [];
+
+/** Run one narrated step. A failure is recorded and reported — never swallowed. */
 async function tryStep(label, fn) {
   console.log(`\n  ▸ ${label}`);
   try {
     await fn();
     console.log(`    ✓ ${label}`);
   } catch (e) {
-    console.log(`    ⊘ skipped — ${String(e.message || e).split("\n")[0].slice(0, 150)}`);
+    const message = String((e && e.message) || e).split("\n")[0].slice(0, 300);
+    STEP_FAILURES.push({ label, message });
+    console.log(`    ✗ FAILED — ${message}`);
   }
+}
+
+/** Fail a stop whose action landed but whose effect is not observable. */
+function assertThat(condition, message) {
+  if (!condition) throw new Error(message);
 }
 
 /**
@@ -287,6 +305,15 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
     await tryStep("1. Enhanced sheet — the control panel is live", async () => {
       await clearOverlays(page);
       await expect(page.locator("#print-enhance-controls")).toBeVisible({ timeout: STEP_TIMEOUT });
+      // POST-CONDITION: a visible panel is not enough — the chrome has to be MOUNTED and populated.
+      const anatomy = await page.evaluate(() => ({
+        buttons: document.querySelectorAll("#print-enhance-controls .be-ctl-btn").length,
+        trays: document.querySelectorAll("#print-enhance-controls .be-ctl-tray").length,
+        sections: !!document.getElementById("print-enhance-sections-layer"),
+      }));
+      assertThat(anatomy.buttons >= 4, `control panel mounted ${anatomy.buttons} .be-ctl-btn (need >= 4)`);
+      assertThat(anatomy.trays >= 2, `control panel mounted ${anatomy.trays} trays (need LAYOUT + OUTPUT)`);
+      assertThat(anatomy.sections, "no #print-enhance-sections-layer — the sheet was never sectioned");
       await shot(page, "01-enhanced-sheet");
     });
 
@@ -296,10 +323,24 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
         ["layout-tray", "output-tray", "properties", "filters"].map((k) => k),
       );
       console.log("    bands: " + JSON.stringify(bands));
-      await maybeTap(page, "#be-ctl-band-properties-head", "expand PROPERTIES");
+      const propsOpen = await ensureExpanded(page, "#be-ctl-band-properties-head", "expand PROPERTIES");
       await shot(page, "02-properties-band");
-      await maybeTap(page, "#be-ctl-band-filters-head", "expand CANVAS FILTERS");
+      const filtersOpen = await ensureExpanded(page, "#be-ctl-band-filters-head", "expand CANVAS FILTERS");
       await shot(page, "02-filters-band");
+      // POST-CONDITION: both bands must be open AND carry a label — an unlabelled band is the
+      // truncated-chrome defect this tour is supposed to see, not skip.
+      assertThat(propsOpen, "PROPERTIES band disclosure did not open");
+      assertThat(filtersOpen, "CANVAS FILTERS band disclosure did not open");
+      const labels = await page.evaluate(() =>
+        ["#be-ctl-band-properties-head", "#be-ctl-band-filters-head"].map((sel) => {
+          const el = document.querySelector(sel);
+          return el ? (el.textContent || "").trim().replace(/\s+/g, " ") : "";
+        }),
+      );
+      assertThat(
+        labels.every((t) => t.length >= 6),
+        `band heads carry no usable label: ${JSON.stringify(labels)}`,
+      );
     });
 
     // ── 3. Layer system ─────────────────────────────────────────────────
@@ -311,6 +352,11 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
         layerRows: document.querySelectorAll(".be-layer-row").length,
       }));
       console.log("    " + JSON.stringify(counts));
+      // POST-CONDITION: both layers must exist. The layer rows are the panel's, and a zero count
+      // means the layer manager never mounted (the tour used to screenshot that state happily).
+      assertThat(counts.sectionsLayer, "no #print-enhance-sections-layer");
+      assertThat(counts.shapesLayer, "no #print-enhance-shapes-layer");
+      assertThat(counts.layerRows > 0, "the layer manager rendered 0 .be-layer-row");
       await maybeTap(page, "#be-btn-templates", "open the TEMPLATES chooser");
       await shot(page, "03-templates-chooser");
       await page.keyboard.press("Escape").catch(() => {});
@@ -335,33 +381,43 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
         ).map((b) => (b.textContent || "").trim().slice(0, 24)),
       );
       console.log("    layout tools: " + JSON.stringify(tools));
+      // POST-CONDITION: an expanded "More" tray with nothing in it is the disclosure defect this
+      // stop exists to show. One tool is not a tray.
+      assertThat(tools.length >= 2, `the Layout Tools tray rendered ${tools.length} controls (need >= 2)`);
       await shot(page, "04-layout-tools");
     });
 
     // ── 5. Add a shape ──────────────────────────────────────────────────
     await tryStep("5. Add a shape layer", async () => {
+      const before = await page.evaluate(
+        () => document.querySelectorAll(".be-shape-wrapper").length,
+      );
       const added = await maybeTap(page, "#be-btn-add-shape", "click Add Shape");
       if (!added) throw new Error("Add Shape not reachable");
       await page.waitForTimeout(1400);
       const after = await page.evaluate(
         () => document.querySelectorAll(".be-shape-wrapper").length,
       );
-      console.log(`    shape wrappers now: ${after}`);
+      console.log(`    shape wrappers: ${before} -> ${after}`);
+      // POST-CONDITION: the click must ADD a shape. A reachable button that adds nothing is the
+      // silently-broken stop the consultant named (item 27); it must go red, not "⊘ skipped".
+      assertThat(after > before, `Add Shape added no wrapper (${before} -> ${after})`);
       await shot(page, "05-shape-added");
     });
 
     // ── 6. Manipulate a shape — select and drag ─────────────────────────
     await tryStep("6. Manipulate a shape — select, then drag it", async () => {
-      const box = await page.evaluate(() => {
+      const pick = () => {
         const ws = Array.from(document.querySelectorAll(".be-shape-wrapper"));
         for (const w of ws) {
           const r = w.getBoundingClientRect();
           if (r.width > 40 && r.height > 40 && r.y > 0 && r.y < window.innerHeight) {
-            return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+            return { x: r.x + r.width / 2, y: r.y + r.height / 2, left: r.left, top: r.top };
           }
         }
         return null;
-      });
+      };
+      const box = await page.evaluate(pick);
       if (!box) throw new Error("no on-screen .be-shape-wrapper to drag");
       await page.mouse.move(box.x, box.y);
       await page.waitForTimeout(500);
@@ -370,6 +426,18 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
       await page.waitForTimeout(400);
       await page.mouse.up();
       await page.waitForTimeout(BEAT);
+      // POST-CONDITION: the wrapper must have MOVED. A drag that lands and moves nothing is the
+      // second of the broken stops: the video shows a gesture, the product did not perform it.
+      const moved = await page.evaluate((start) => {
+        const ws = Array.from(document.querySelectorAll(".be-shape-wrapper"));
+        const best = ws
+          .map((w) => w.getBoundingClientRect())
+          .map((r) => Math.max(Math.abs(r.left - start.left), Math.abs(r.top - start.top)))
+          .sort((a, b) => b - a)[0];
+        return typeof best === "number" ? Math.round(best) : -1;
+      }, { left: box.left, top: box.top });
+      console.log(`    largest wrapper displacement: ${moved}px`);
+      assertThat(moved >= 20, `the drag moved nothing (largest displacement ${moved}px)`);
       await shot(page, "06-shape-dragged");
     });
 
@@ -380,6 +448,15 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
         () => document.querySelectorAll("#be-ctl-band-filters input[type='range']").length,
       );
       console.log(`    filter sliders in the band: ${sliders}`);
+      assertThat(sliders > 0, "the CANVAS FILTERS band rendered 0 sliders");
+      const readFilter = () =>
+        page.evaluate(() => {
+          const el =
+            document.getElementById("print-enhance-sections-layer") ||
+            document.getElementById("print-enhance-shapes-layer");
+          return el ? getComputedStyle(el).filter : null;
+        });
+      const before = await readFilter();
       const slider = page.locator("#be-ctl-band-filters input[type='range']").first();
       if (await slider.count()) {
         await slider.fill("45", { timeout: STEP_TIMEOUT }).catch(() => {});
@@ -389,15 +466,24 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
           .catch(() => {});
         await page.waitForTimeout(BEAT);
       }
-      const painted = await page.evaluate(() => {
-        const el =
-          document.getElementById("print-enhance-sections-layer") ||
-          document.getElementById("print-enhance-shapes-layer");
-        return el ? getComputedStyle(el).filter : null;
-      });
-      console.log(`    computed filter on the layer: ${painted}`);
+      const painted = await readFilter();
+      console.log(`    computed filter on the layer: ${before} -> ${painted}`);
+      // POST-CONDITION: moving the slider must reach the sheet. A CSS filter that never lands is
+      // the third broken stop: the video showed a slider moving over an unchanged canvas.
+      assertThat(
+        painted && painted !== before,
+        `the slider did not change the sheet's filter (${before} -> ${painted})`,
+      );
       await shot(page, "07-filter-applied");
-      await maybeTap(page, "#be-reset-all-filters", "Reset All Filters");
+      const reset = await maybeTap(page, "#be-reset-all-filters", "Reset All Filters");
+      assertThat(reset, "Reset All Filters not reachable");
+      await page.waitForTimeout(BEAT);
+      const afterReset = await readFilter();
+      console.log(`    after Reset All: ${afterReset}`);
+      assertThat(
+        afterReset === before,
+        `Reset All left the sheet at ${afterReset} (expected ${before})`,
+      );
       await shot(page, "07-filter-reset");
     });
 
@@ -409,16 +495,34 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
       await page.waitForTimeout(800);
       const mode = await page.evaluate(() => document.body.className);
       console.log(`    body classes: "${mode}"`);
+      // POST-CONDITION: the toggle must ACTUALLY change the mode class, both ways.
+      assertThat(/hc-mode/.test(mode), `High Contrast ON did not add body.hc-mode ("${mode}")`);
       await shot(page, "08-high-contrast");
       await maybeTap(page, "#be-btn-high-contrast", "toggle High Contrast back OFF");
+      const offMode = await page.evaluate(() => document.body.className);
+      assertThat(!/hc-mode/.test(offMode), `High Contrast OFF left body.hc-mode ("${offMode}")`);
     });
 
     // ── 9. Undo ─────────────────────────────────────────────────────────
     await tryStep("9. Undo — the history stack", async () => {
       await ensureExpanded(page, "#be-ctl-tray-output-head", "OUTPUT tray open");
+      const geometry = () =>
+        page.evaluate(() =>
+          Array.from(document.querySelectorAll(".be-shape-wrapper"))
+            .map((w) => {
+              const r = w.getBoundingClientRect();
+              return `${Math.round(r.left)},${Math.round(r.top)}`;
+            })
+            .join("|"),
+        );
+      const beforeUndo = await geometry();
       const ok = await maybeTap(page, "#be-btn-undo", "Undo the drag from step 6");
       if (!ok) throw new Error("Undo not reachable");
       await page.waitForTimeout(900);
+      const afterUndo = await geometry();
+      // POST-CONDITION: Undo must CHANGE the sheet. Step 6 recorded a real mutation, so an Undo
+      // that leaves every wrapper where it was has not undone anything.
+      assertThat(afterUndo !== beforeUndo, "Undo changed nothing on the sheet");
       await shot(page, "09-undo");
     });
 
@@ -437,6 +541,9 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
         })),
       );
       console.log("    aria-live regions: " + JSON.stringify(live));
+      // POST-CONDITION: the a11y surface must exist — an empty region list means the live-region
+      // contract the product advertises is absent, which is a finding, not a screenshot.
+      assertThat(live.length > 0, "no [aria-live] region on the page");
       await shot(page, "10-live-region");
     });
 
@@ -462,10 +569,30 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
       });
       console.log(`    @media print blocks: ${rules.length}`);
       for (const r of rules) console.log("      " + r);
+      // POST-CONDITION: the product must ship print CSS at all.
+      assertThat(rules.length > 0, "no @media print block reached the page");
 
       // Show the PRINT rendering itself, not the print dialog.
       await page.emulateMedia({ media: "print" });
       await page.waitForTimeout(1400);
+      // POST-CONDITION (AC-1's print-media slice, and the reason this stop is worth recording):
+      // the editor chrome must be GONE on paper. A visible panel in print media is a print-fidelity
+      // failure, and the tour photographs it either way — so it must also fail.
+      const chromeInPrint = await page.evaluate(() => {
+        const sel = ["#print-enhance-controls", ".be-panel-seam", ".be-drag-guides"];
+        return sel.filter((s) => {
+          const el = document.querySelector(s);
+          if (!el) return false;
+          const r = el.getBoundingClientRect();
+          const cs = getComputedStyle(el);
+          return cs.display !== "none" && cs.visibility !== "hidden" && r.width > 0 && r.height > 0;
+        });
+      });
+      console.log(`    editor chrome visible in print media: ${JSON.stringify(chromeInPrint)}`);
+      assertThat(
+        chromeInPrint.length === 0,
+        `editor chrome leaks onto paper: ${chromeInPrint.join(", ")}`,
+      );
       await shot(page, "11-print-media");
       await page.emulateMedia({ media: "screen" });
       await page.waitForTimeout(BEAT);
@@ -486,6 +613,8 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
           }),
       );
       console.log(`    chrome.storage.local keys: ${JSON.stringify(keys)}`);
+      // POST-CONDITION: "Save to Browser" must reach storage.
+      assertThat(keys.length > 0, "Save to Browser wrote nothing to chrome.storage.local");
       await shot(page, "12-saved-to-browser");
 
       await ensureExpanded(page, "#be-ctl-tray-output .be-ctl-tray-more", "Advanced (More) open");
@@ -512,6 +641,12 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
           }),
         );
         console.log("    AI controls (BYOK disabled by design): " + JSON.stringify(state));
+        // POST-CONDITION: the AI affordances must EXIST even without a key (the product's own
+        // design: they explain themselves). A missing control is a broken release, not a BYOK state.
+        assertThat(
+          state.every((s) => !s.missing),
+          `AI controls absent without a key: ${JSON.stringify(state)}`,
+        );
         await shot(page, "13-byok-disabled");
         return;
       }
@@ -532,6 +667,11 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
       const off = await maybeTap(page, "#be-ctl-off", "turn the enhancer OFF for this page");
       if (!off) throw new Error("turn-off control not reachable");
       await page.waitForTimeout(1500);
+      // POST-CONDITION: "off" must actually remove the editor from the page.
+      const stillMounted = await page.evaluate(() =>
+        !!document.getElementById("print-enhance-controls"),
+      );
+      assertThat(!stillMounted, "the enhancer is still mounted after 'turn off'");
       await shot(page, "14-turned-off");
       // The panel is gone while off, so the control that restores it is the in-page overlay.
       await page
@@ -545,6 +685,13 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
       await page.waitForTimeout(1800);
       await page.reload({ waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {});
       await page.waitForTimeout(3000);
+      // POST-CONDITION: after the reload the enhancer must be BACK — this is the stop whose whole
+      // point is recoverability. (It used to reload and photograph whatever came back.)
+      const backOn = await page
+        .waitForSelector(READY_SELECTOR, { timeout: 30000, state: "visible" })
+        .then(() => true)
+        .catch(() => false);
+      assertThat(backOn, "the enhancer did not come back after the reload");
       await shot(page, "14-back-on");
     });
 
@@ -552,10 +699,32 @@ test("Video walkthrough — full feature tour", async ({ context }) => {
     await tryStep("15. Final sheet", async () => {
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(BEAT);
+      // POST-CONDITION: the tour ends on a live, populated sheet — not on an empty page.
+      const final = await page.evaluate(() => ({
+        controls: !!document.getElementById("print-enhance-controls"),
+        sections: document.querySelectorAll("#print-enhance-sections-layer [class*='be-section'], #print-enhance-sections-layer > *").length,
+      }));
+      assertThat(final.controls, "the control panel is gone at the end of the tour");
+      assertThat(final.sections > 0, "the sections layer is empty at the end of the tour");
       await shot(page, "15-final");
     });
 
     await context.tracing.stop({ path: path.join(VIDEO_DIR, "trace.zip") }).catch(() => {});
+
+    // ── THE GATE CLAUSE ─────────────────────────────────────────────────
+    // Every stop above recorded its own failures. This is what turns the tour into a gate: a run
+    // that saw a broken stop cannot end green, and the report NAMES each stop and the post-condition
+    // it missed (item 27 / AC-10: "the walkthrough spec fails on any step error with post-conditions
+    // asserted at every stop").
+    if (STEP_FAILURES.length) {
+      console.log("\n✗ Walkthrough found " + STEP_FAILURES.length + " broken stop(s):");
+      for (const f of STEP_FAILURES) console.log(`    ✗ ${f.label} — ${f.message}`);
+      throw new Error(
+        `${STEP_FAILURES.length} walkthrough stop(s) failed: ` +
+          STEP_FAILURES.map((f) => `${f.label} (${f.message})`).join(" | "),
+      );
+    }
+    console.log("\n✓ Walkthrough: every stop asserted and passed");
   } finally {
     await extCtx.close().catch(() => {});
   }

@@ -83,6 +83,11 @@ const PRODUCT_DIR = "js";
 /** The release surface: every one of these must have run, at its inventoried count, and passed. */
 const DEFAULT_REQUIRED = [
   "byok_arrange_roundtrip.spec.js",
+  // AC-3 (track product_consult_agy_20261130, item 9): the high-contrast spec is now part of the
+  // release surface because it carries the REAL-CHROME CONTRAST WALK. Before this row existed, the
+  // only contrast instrument was the CLI gate; the release could be certified from an artifact in
+  // which the product's own accessibility reading had never run at all.
+  "high_contrast_accessibility.spec.js",
   "manual_verification_phase0.spec.js",
   "manual_verification_phase1.spec.js",
   "manual_verification_phase2.spec.js",
