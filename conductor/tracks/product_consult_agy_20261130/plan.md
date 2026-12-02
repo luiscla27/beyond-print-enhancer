@@ -102,15 +102,25 @@ Items 1–18. Recommended execution order: **1a** (make the audits real) → **1
 
 ### 1a — verification truth (items 9, 10 partly, 27 preview)
 
-- [ ] Item 9: rewrite `G-CONTRAST` to boot the production UI into Playwright, open every collapsible
+- [x] Item 9: rewrite `G-CONTRAST` to boot the production UI into Playwright, open every collapsible
       band / `More` tray / modal, and walk all visible interactive elements + labels; fail < 4.5:1
       (3:1 large/UI-icon) in base **and** HC. No synthetic markup string.
-- [ ] Item 27 (P0 slice): stop `tryStep` swallowing failures in `test/video_walkthrough.spec.js`;
+- [x] Item 27 (P0 slice): stop `tryStep` swallowing failures in `test/video_walkthrough.spec.js`;
       assert post-conditions per stop; exits 5, 6, 7, 14 must fail loudly until fixed.
 
 **Acceptance criteria:** AC-3 (item 9 — contrast measured on real chrome) and AC-10 (item 27 — the
 release/walkthrough gate cannot certify a broken build), partial. Verified by reverting one fix locally
 and watching the gate go red.
+
+**Phase 1a outcome (2026-12-02, LANDED — commit `bec81a5b`).** Both items are in the tree: `G-CONTRAST`
+now boots the product's real chrome (unpacked extension + `bootPage`) instead of the hand-written
+`chromeMarkup()` string, and `test/video_walkthrough.spec.js` `tryStep` propagates failures with
+per-stop post-conditions. Measured: `npm run lint` green; `npm test` 2479 passing / 6 failing — all six
+failures are the *pre-existing* contrast assertions that Phase 1c owns (`.be-filters-container button`
+ink, the hover ground, the base-floor comment, the Color Picker hue row) plus two vendored-overlay
+layout assertions unrelated to this track. AC-3 and AC-10 stay PARTIAL: the gate now measures real
+chrome (the mechanism), but it is RED until Phase 1c fixes the ink it measures — which is the honest
+state, not a claim.
 
 ### 1b — print fidelity (items 1, 2, 3, 8, 10)
 
