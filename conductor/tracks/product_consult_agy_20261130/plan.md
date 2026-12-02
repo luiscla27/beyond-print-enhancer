@@ -124,7 +124,7 @@ state, not a claim.
 
 ### 1b — print fidelity (items 1, 2, 3, 8, 10)
 
-- [ ] Item 1: unconditional `background: #FFFFFF !important` + `background-image: none !important` on
+- [x] Item 1: unconditional `background: #FFFFFF !important` + `background-image: none !important` on
       `.ct-character-sheet`, `html`, `body` under `@media print` (not gated on `body.hc-mode`).
 - [ ] Item 2: one layer-order/opacity model for Shapes across screen and print; locked state conveyed
       by badge/cursor, not by 50% opacity; verify with `elementsFromPoint()`.
@@ -133,9 +133,22 @@ state, not a claim.
       template schema-integrity test.
 - [ ] Item 8: slugify generated section IDs, `CSS.escape()` every generated selector, backward-compat
       alias map for existing saved layouts.
-- [ ] Item 10: `display: none` for resize seams, border-refine HUD, drag guides in `@media print`.
+- [x] Item 10: `display: none` for resize seams, border-refine HUD, drag guides in `@media print`.
 
 **Acceptance criteria:** AC-1 (items 1, 2, 10), AC-2 (item 3), AC-5 (item 8).
+
+**Phase 1b outcome (2026-12-02, PARTIAL — 2 of 5 items landed at `8ddf74c1`).** Items **1** and **10**
+are in the tree from the first checkpoint (`bec81a5b` → merged `8ddf74c1`): the `@media print` paper
+ground is now unconditional (`html, body, .ct-character-sheet, .ct-character-sheet-desktop` →
+`#FFFFFF` + `background-image: none !important`, NOT gated on `body.hc-mode`, `js/print_styles.js:1825`),
+and the editor's measuring chrome (`.be-panel-seam`, `.be-border-refine`, `#be-drop-zone-indicator`,
+`.be-drag-guides`, `.be-page-separator`, plus the `[data-be-chrome="true"]` catch-all) is hidden in
+print. **Items 2, 3, 8 remain OPEN** — measured state in this tree right now: the 50%-opacity lock cue
+still exists at `js/print_styles.js:941` (`opacity: 0.5 !important`) and `js/dom/layer_manager.js:1759`
+(inline `layerEl.style.opacity = '0.5'`), so item 2 (badge/cursor instead of dimming) is NOT done;
+`CSS.escape` appears nowhere in `js/` so item 8 is NOT done; `assets/templates/archer_template.json`
+has no `(0,0)`/`undefined`/`spell_cache` defect, so item 3's remaining work is the schema-integrity
+test, not the re-authoring. AC-1 stays PARTIAL (items 1 + 10 only); AC-2 and AC-5 are NOT met.
 
 ### 1c — contrast and chrome legibility (items 4, 5, 11, 15, 19 preview)
 
