@@ -267,3 +267,14 @@ git log --oneline -1
 - [ ] Intent reconciliation against the reference doc (GATE 4): every one of the 50 items dispositioned
       as done / deferred-with-reason / rejected-with-reason.
 - [ ] Registry row status updated to match the seal.
+
+**Verification commands:**
+
+```
+python vendor/housekeeping_guard.py seal --track product_consult_agy_20261130
+python vendor/housekeeping_guard.py check
+git diff HEAD conductor/tracks/product_consult_agy_20261130/spec.md
+git log --oneline -1
+```
+
+**Gate:** seal succeeds with `Status: DONE` + `Landed as:` resolved; guard reports no debt naming this track.
