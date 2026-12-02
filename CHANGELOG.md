@@ -7,6 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Governance (2026-12-01 — conductor track shell `product_consult_agy_20261130` created)
+- Registered one new conductor track as a **shell only** — no product code, no `docs/`, no `vendor/`,
+  no `extension/` changes, nothing filed under `temp/issues/`:
+  `conductor/tracks/product_consult_agy_20261130/{index.md,spec.md,plan.md,metadata.json}` plus its row in
+  `conductor/tracks.md`. The track carries the external **AGY (`gemini-4-neon-xhigh`, effort xhigh)
+  product consultation of 2026-11-30** — 50 ranked actionable to-dos with `file:line` citations —
+  whose record is committed at `docs/consultation_agy_neon_xhigh_20261130.md` (`8ee68ed`), raw reply
+  mirrored at `temp/agy_consult_20261130/response.txt`.
+- Spec groups and sequences all 50 items (P0 items 1–18: print fidelity, default-experience integrity,
+  undo/autosave safety, real-DOM gates; P1 items 19–30: chrome polish, authoring controls, gate
+  hardening, payload hygiene; P2 items 31–50: accessibility depth, architecture, feature growth),
+  states goals and an acceptance-criteria outline (AC-0…AC-17, each naming the items it covers and the
+  failure that would falsify it), and carries the consultant's what-not-to-build rulings as explicit
+  non-goals. **Recorded honestly:** the committed doc has no separate P0/P1/P2 section and no
+  do-not-build heading — it ends at item 50's `Gate` line — so the tiering is **derived** from the
+  doc's ranked order, its line-13 impact ruling, and the per-item `Gate` fields, and the derivation is
+  documented in `spec.md` → *Sequencing-source fidelity note* rather than attributed to a section that
+  does not exist.
+- The consultation's headline findings are filed as evidence, not laundered: the print path ships D&D
+  Beyond's dark background artwork and a 100%-opacity occluding shape layer (item 1, 2), the bundled
+  Archer template ships broken (item 3), the `More` tray and the High-Contrast Color Picker CTA measure
+  1.2:1 and 1.1:1 contrast (items 4, 5 — a `body.hc-mode .be-filters-container button` specificity bug
+  overriding `.be-modal-ok`), `suppressResizeEvents()` swallows the extension's own `window.resize`
+  listeners at boot (item 6), generated section ids can contain a space (`"Ability 1"`) producing
+  selectors `querySelectorAll` throws on (item 8), `G-CONTRAST` audits a synthetic HTML string that
+  never mounts the controls where the real 1.1:1/1.2:1 failures live (item 9), `tryStep` swallows video
+  walkthrough step failures so exits 5, 6, 7, 14 report success while broken (item 27), 161 of 431
+  browser cases self-skip so a release can be certified without print or high-contrast verification
+  (item 28), `release:check` requires only 6 of 67 specs and freshness misses manifest/catalog/templates
+  (item 29), and `createBackupSnapshot()` reads stale IndexedDB instead of the live DOM (item 18).
+- `metadata.json` declares `deliberation: "not-required"` with its reason: the guard's deliberation
+  floor is opt-in by declaration, and declaring a record that does not exist is itself DEBT. Gate
+  status is recorded as it stands — **GATE 1 (reference doc) satisfied, GATE 2 Muse 3-review NOT RUN** —
+  so the shell does not masquerade as an approved work order.
+
 ### Tooling (2026-12-01 — ai_arrange_repair_20261121: Commit C repair run executed, track CLOSED with honest unmet disposition)
 - **The repair calibration run executed 2026-12-01 on the frozen instrument** (repair anchors R1–R7 +
   64-packet repair corpus, freeze v2 `3649c66a…`/`aa21bba5…` re-verified unchanged post-run): cold panel
