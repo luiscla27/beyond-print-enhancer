@@ -456,7 +456,7 @@ describe("feature_05_controls_panel — canvas filters band", function () {
     const hueSlider = getSliderForLabel(document.querySelector(".be-filters-container"), "Hue Shift");
     assert.strictEqual(hueSlider.style.display, "none");
     const hueRow = hueSlider.closest("div").parentElement;
-    const cpBtn = hueRow.querySelector("button.be-modal-ok");
+    const cpBtn = hueRow.querySelector("button.be-color-picker-btn");
     assert.ok(cpBtn && cpBtn.textContent.includes("Color Picker"), "Color Picker button should be in the hue row");
   });
 
