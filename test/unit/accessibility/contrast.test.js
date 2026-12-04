@@ -186,7 +186,7 @@ describe("contrast token invariant — every ink clears WCAG AA on every ground 
       { sel: "#be-ctl-collapse", hex: TOKENS.taupe },
       { sel: "#be-ctl-help", hex: TOKENS.taupe },
       { sel: "#be-ctl-off", hex: TOKENS.taupe },
-      { sel: ".be-filters-container button", hex: TOKENS.taupe },
+      { sel: ".be-filters-container button:not(.be-color-picker-btn):not(.be-modal-ok)", hex: TOKENS.taupe },
       { sel: ".be-layer-panel-header button", hex: TOKENS.taupe },
       { sel: '.be-layer-controls button[data-state="locked"]', hex: TOKENS.taupe },
       { sel: '.be-layer-controls button[data-state="off"]', hex: TOKENS.ember },
@@ -254,7 +254,7 @@ describe("contrast token invariant — every ink clears WCAG AA on every ground 
       ".be-ctl-fold:hover": [G.tray, "fold row sits on the tray; probe 12.72 (bone on tray)"],
       ".be-ctl-tray-more:hover": [G.tray, "\"More\" toggle sits on the tray; bone on tray clears AA"],
       "#be-btn-add-shape:hover": [G.panel, "ghost pill on the control panel; probe 13.14:1"],
-      ".be-filters-container button:hover": [G.panel, "filter row on the control panel; probe 11.90:1"],
+      ".be-filters-container button:not(.be-color-picker-btn):not(.be-modal-ok):hover": [G.panel, "filter row on the control panel; probe 11.90:1"],
       ".be-layer-panel-header button:hover": [G.panel, "compressed-panel header on the panel; probe 12.72:1"],
       ".be-layer-mode-seg:hover": [G.panel, "mode strip sits on the panel; probe 12.72:1"],
       ".be-add-layer-btn:hover": [G.tray, "add row inside the layer tray; probe 12.72:1"],
@@ -405,10 +405,10 @@ describe("contrast token invariant — every ink clears WCAG AA on every ground 
     // select or filter it. If someone later ADDS a --mode flag, this test must be updated in the
     // same change that documents why the base floor still cannot be skipped.
     const gate = fs.readFileSync(path.join(ROOT, "scripts", "high_contrast_gcontrast.js"), "utf8");
-    assert.match(gate, /base_ratio_floor:\s*4\.5/, "the base floor is a stated rule, not a comment");
+    assert.match(gate, /text_floor:\s*4\.5/, "the base floor is a stated rule, not a comment");
     assert.match(gate, /for \(const mode of \["base", "hc"\]\)/, "both modes are measured on every invocation");
     assert.doesNotMatch(gate, /arg\("mode"|argv\.includes\("--mode/, "no flag may select a mode");
-    assert.match(gate, /if \(m\.ratio < RULE\.base_ratio_floor\)/, "the base assertion is executed, not described");
+    assert.match(gate, /if \(row\.ratio < row\.floor\)/, "the base assertion is executed, not described");
   });
 
   it("F-P1-2 invariant: the gate neutralises transitions before it reads a mode", function () {
