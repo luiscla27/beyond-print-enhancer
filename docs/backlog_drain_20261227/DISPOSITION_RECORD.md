@@ -46,3 +46,26 @@ moment of measurement, so the citation is a committed object AND the artifacts a
 
 This record is amended by dated additions, never rewritten. Later corrections appear as new sections.
 
+
+## Amendment 2026-12-27T20:3xZ — the acts above, as EXECUTED
+
+This record is the audit's disposition table. What the drain actually did (full account:
+`docs/backlog_drain_20261227/DRAIN_RECORD_20261227.md`):
+
+- **13 tracker closes, all read back `State=Closed`** — BEYOND-56 / -60 / -78 as `Superseded`; BEYOND-1,
+  -2, -3, -4, -6, -7, -8, -17, -37, -45 as `No Action`. The six `CLOSE_AS_DONE` rows for
+  BEYOND-2/-3/-4/-8/-17/-45 and the `DISCARD` row for BEYOND-1 execute as `No Action`, because the
+  policy's `Superseded` citation is "the key of the issue that replaced this one" and no issue
+  replaced them — the code landed, the premise failed.
+- **BEYOND-16 does NOT close** — `KEEP_LIVE`, named blocker (byte-drift half unmeasurable here).
+- **BEYOND-54 / -55 / -67 do NOT close** — `KEEP_LIVE`: their supersession was measured against the
+  UNCOMMITTED working tree, and the council ruled a verdict false of the committed tree is not a close.
+- **2 registry archives** — `orchestrator_backlog_sweep_20261101`, `ux_feature_fleet_20261029`: ARCHIVED
+  in place in `conductor/tracks.md` (commit `c112bbe2`), folders kept at `conductor/tracks/` because a
+  move breaks 126 measured references.
+- **2 MSF filings** — MSF-528, MSF-529 (filings under `temp/backlog_drain_20261227/filings/`, receipts
+  `temp/issue_filings/MSF-528.json` / `MSF-529.json`).
+- **56 KEEP_LIVE** unchanged from the list above, plus BEYOND-16 / -54 / -55 / -67 (moved out of the
+  terminal set by the above), minus the 13 closed.
+- Tracker receipt after: revision `607bea15b4db`, 101 issues, **52 unresolved / 49 resolved**
+  (was 65 / 36). `python vendor/housekeeping_guard.py check` → `HOUSEKEEPING GUARD OK`, exit 0.
