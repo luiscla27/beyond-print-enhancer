@@ -7,6 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Governance (2026-12-27 — backlog drain, council-delegated dispositions executed)
+- Backlog-drain mission `temp/backlog_drain_20261227/` over 71 units (65 open BEYOND tracker issues +
+  6 `conductor/tracks.md` § Active rows). The operator's instruction delegated every escalated
+  disposition to the council (`temp/backlog_drain_20261227/operator_delegation.md`); the council's
+  unanimous round-5 verdict (`council_proposal_v4.md`) was executed, no second human pause.
+  **15 terminal acts + 2 cross-project filings; 56 KEEP_LIVE.**
+- **Registry (this commit):** two fleet DECKS marked ARCHIVED in place under `## Archived` —
+  `orchestrator_backlog_sweep_20261101` (its `TRACE.md` RETIRED 2026-11-22 receipt) and
+  `ux_feature_fleet_20261029` (`FINAL_CHECKPOINT.md` + `units.json`, 18/18 units terminal).
+  **Deviation from `conductor/archive/`, measured:** 124 archived records cite these decks
+  (202 citation lines, 47 deliberation records the guard judges) and 2 live external spec citers
+  (`ai_arrange_improvement_20261103`, `direct_manipulation_improvement_20261103`) — a `git mv`
+  breaks 126 references, so the folders stay put and the ARCHIVED row marker is the archive act.
+  Four live-track rows got a `**Registration**:` line so a registry reader sees IN FLIGHT rather
+  than `unregistered`. Guard stays green (`HOUSEKEEPING GUARD OK`, exit 0).
+- **Tracker closes (P1, after this commit):** BEYOND-56 / BEYOND-60 / BEYOND-78 → `Closed` /
+  `Superseded` (the superseding artifacts ARE tracked: `scripts/high_contrast_gcontrast.js`
+  real-DOM rewrite + `scripts/release_gate.js:90` + `test/browser_e2e/high_contrast_accessibility.spec.js`
+  at `1758ec17`, contrast test expectations `b22698a9`, `test/video_walkthrough.spec.js` gate fix).
+  BEYOND-1 / -2 / -3 / -4 / -6 / -7 / -8 / -17 / -37 / -45 → `Closed` / `No Action` (premise measured
+  false at pin `b40ea5754db7`; the overlay artifacts they cite are gitignored so no commit-anchored
+  blob can exist — each close cites its `docs/backlog_drain_20261227/evidence/<ID>.md` record).
+  BEYOND-16 → KEEP_LIVE, named blocker: its AC's byte-drift half cannot be measured from this tree
+  (the relay stamps catalog/policy revisions, not a body digest; no identity probe answers).
+- **Cross-project filings on the MSF tracker (P1-F):** `MSF-528`
+  (council.loop's framework-default consultant seat `muse-spark-1.3-contributor@muse` 404s at the
+  muse provider, and the served `muse-spark-1.3` has no catalog row so the seat cannot be dialled)
+  and `MSF-529` (a PUBLIC consumer cannot commit-anchor an overlay citation — gitignored AND
+  refused by pre-commit ARM A — and the framework stamps no body digest). Filed via
+  `vendor/tools/file_issue/cli.py --apply`, receipts `temp/issue_filings/MSF-528.json` / `MSF-529.json`.
+- **56 KEEP_LIVE:** the 44 still-open NEON cards, BEYOND-5/-16/-33/-46/-51/-54/-55/-67, and 4 live
+  tracks. Full per-item evidence: `docs/backlog_drain_20261227/` (16 evidence records at `fe0ab89f`,
+  disposition record, council brief + 4 proposal rounds), close-out record
+  `docs/backlog_drain_20261227/DRAIN_RECORD_20261227.md`.
+
 ### Governance (2026-12-01 — conductor track shell `product_consult_agy_20261130` created)
 - Registered one new conductor track as a **shell only** — no product code, no `docs/`, no `vendor/`,
   no `extension/` changes, nothing filed under `temp/issues/`:
