@@ -110,7 +110,7 @@ describe('Ability Separation', () => {
         
         assert.strictEqual(sections.length, 2);
         
-        const strSection = document.getElementById('section-Ability-STR');
+        const strSection = document.getElementById('section-ability-str');
         assert.ok(strSection, 'STR section should exist');
         
         // Check content moved

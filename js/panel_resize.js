@@ -446,7 +446,11 @@
     } catch {
       /* no ResizeObserver: the window listeners below still keep the seams on the edges */
     }
-    window.addEventListener("resize", prSyncAll);
+    // Item 6 (product_consult_agy_20261130): bound through the extension's own
+    // seam — a plain addEventListener("resize") is refused by the suppression
+    // js/main.js installs BEFORE this module boots.
+    (window.__beAddResizeListener ||
+      ((fn) => window.addEventListener("resize", fn)))(prSyncAll);
     window.addEventListener("scroll", prSyncAll, true);
   }
 

@@ -92,7 +92,12 @@ async function createSpellDetailSection(
     return;
   }
 
-  const id = restoreData ? restoreData.id : `spell-detail-${Date.now()}`;
+  // Item 8: minted through the slug producer (see js/section_utils.js). A
+  // restored record keeps its own id verbatim — that is the alias contract.
+  const id = restoreData
+    ? restoreData.id
+    : (window.SectionUtils?.uniqueSectionId?.(`spell-detail-${Date.now()}`) ??
+       `spell-detail-${Date.now()}`);
 
   // 1. Create immediate shell
   const content = document.createElement("div");
@@ -165,17 +170,31 @@ async function createSpellDetailSection(
     headerContent.textContent = spell.name;
     header.appendChild(headerContent);
 
-    contentWrapper.innerHTML = `
-          <div style="padding: 10px; color: black; background: white;">
-              <div style="font-weight: bold; border-bottom: 1px solid #ccc; margin-bottom: 5px; padding-bottom: 2px;">
-                  Level ${spell.level} ${spell.school}
-              </div>
-              <div style="margin-bottom: 10px; font-style: italic; font-size: 0.9em;">
-                  Range: ${spell.range}
-              </div>
-              <div class="spell-description" style="white-space: pre-wrap; font-size: 13px;">${spell.description}</div>
-          </div>
-      `;
+    // Item 17: every value here comes from the sheet (homebrew included), so the
+    // card is BUILT FROM NODES, not from an interpolated HTML string. A name or a
+    // description containing `<img onerror=…>` is now text, not markup.
+    contentWrapper.textContent = "";
+    const card = document.createElement("div");
+    card.style.cssText = "padding: 10px; color: black; background: white;";
+
+    const meta = document.createElement("div");
+    meta.style.cssText =
+      "font-weight: bold; border-bottom: 1px solid #ccc; margin-bottom: 5px; padding-bottom: 2px;";
+    meta.textContent = "Level " + String(spell.level) + " " + String(spell.school);
+    card.appendChild(meta);
+
+    const rangeRow = document.createElement("div");
+    rangeRow.style.cssText = "margin-bottom: 10px; font-style: italic; font-size: 0.9em;";
+    rangeRow.textContent = "Range: " + String(spell.range);
+    card.appendChild(rangeRow);
+
+    const desc = document.createElement("div");
+    desc.className = "spell-description";
+    desc.style.cssText = "white-space: pre-wrap; font-size: 13px;";
+    renderSanitizedText(spell.description, desc);
+    card.appendChild(desc);
+
+    contentWrapper.appendChild(card);
     contentWrapper.prepend(header);
   } else {
     // 4. Render Error — AC-4 (U-18): name the ACTUAL cause. The manage-spells
@@ -188,25 +207,38 @@ async function createSpellDetailSection(
       (typeof getLastSpellLoadFailure === "function"
         ? getLastSpellLoadFailure()
         : null);
-    const failureCopy =
-      reason === "not-in-list"
-        ? `<strong>&ldquo;${spellName}&rdquo; is not in this character&rsquo;s spell list.</strong> ` +
-          `Only spells the character has are available here. ` +
-          `Please add the spell from the manage spells button and try again.`
-        : reason === "no-character"
-          ? `<strong>No character is open, so spell details cannot be loaded.</strong> ` +
-            `Open a character sheet and try again.`
-          : `<strong>Loading &ldquo;${spellName}&rdquo; failed.</strong> ` +
-            `This is usually temporary. Try Retry.`;
-    contentWrapper.innerHTML = `
-          <div style="padding: 15px; color: #721c24; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 4px;">
-              ${failureCopy}
-              <div class="be-error-actions">
-                  <button class="ct-theme-button be-retry-button">Retry</button>
-                  <button class="ct-theme-button be-delete-button">Delete</button>
-              </div>
-          </div>
-      `;
+    // Item 17: the spell NAME is sheet text, so the copy is assembled as nodes.
+    const failBox = document.createElement("div");
+    failBox.style.cssText =
+      "padding: 15px; color: #721c24; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 4px;";
+    const strong = document.createElement("strong");
+    const tail = document.createElement("span");
+    if (reason === "not-in-list") {
+      strong.textContent = "“" + String(spellName) + "” is not in this character’s spell list.";
+      tail.textContent =
+        " Only spells the character has are available here. Please add the spell from the manage spells button and try again.";
+    } else if (reason === "no-character") {
+      strong.textContent = "No character is open, so spell details cannot be loaded.";
+      tail.textContent = " Open a character sheet and try again.";
+    } else {
+      strong.textContent = "Loading “" + String(spellName) + "” failed.";
+      tail.textContent = " This is usually temporary. Try Retry.";
+    }
+    failBox.appendChild(strong);
+    failBox.appendChild(tail);
+    const actions = document.createElement("div");
+    actions.className = "be-error-actions";
+    const retryBtn = document.createElement("button");
+    retryBtn.className = "ct-theme-button be-retry-button";
+    retryBtn.textContent = "Retry";
+    const delBtn = document.createElement("button");
+    delBtn.className = "ct-theme-button be-delete-button";
+    delBtn.textContent = "Delete";
+    actions.appendChild(retryBtn);
+    actions.appendChild(delBtn);
+    failBox.appendChild(actions);
+    contentWrapper.textContent = "";
+    contentWrapper.appendChild(failBox);
 
     contentWrapper.querySelector(".be-delete-button").onclick = () =>
       container.remove();
@@ -229,8 +261,52 @@ async function createSpellDetailSection(
   return container;
 }
 
+/**
+ * Item 17 (track product_consult_agy_20261130): rich spell text arrives from the
+ * character sheet (homebrew included), so it is UNTRUSTED. This allowlist renderer
+ * walks a detached parse tree and rebuilds only the inline elements a description
+ * legitimately uses — no attributes, no event handlers, no `<script>`/`<style>`/`<img>`.
+ * Anything unknown is flattened to its text, which is the fail-closed direction:
+ * a homebrew `<img onerror=…>` becomes the word it contained, never an element.
+ */
+const SPELL_DESC_ALLOWED = new Set([
+  "P", "BR", "STRONG", "B", "EM", "I", "U", "UL", "OL", "LI", "SPAN", "DIV",
+]);
+
+function renderSanitizedText(html, target) {
+  target.textContent = "";
+  const parsed = new DOMParser().parseFromString(String(html == null ? "" : html), "text/html");
+  const walk = (node, parent) => {
+    for (const child of Array.from(node.childNodes)) {
+      if (child.nodeType === 3) {
+        parent.appendChild(document.createTextNode(child.nodeValue));
+        continue;
+      }
+      if (child.nodeType !== 1) continue;
+      const tag = child.tagName;
+      if (!SPELL_DESC_ALLOWED.has(tag)) {
+        // Unknown element: keep the words, drop the element and every attribute.
+        parent.appendChild(document.createTextNode(child.textContent || ""));
+        continue;
+      }
+      const safe = document.createElement(tag.toLowerCase());
+      walk(child, safe);
+      parent.appendChild(safe);
+    }
+  };
+  walk(parsed.body, target);
+}
+
+/**
+ * Item 17 (track product_consult_agy_20261130): `pathname.split("/").pop()` returns
+ * "" for a trailing slash and "builder" for the sub-routes D&D Beyond serves, so
+ * per-character persistence keyed on it silently moved to the wrong bucket. The id
+ * is the numeric segment of `/characters/<id>` — matched, not assumed to be last.
+ */
 function getCharacterId() {
-  return window.location.pathname.split("/").pop();
+  const path = String(window.location && window.location.pathname ? window.location.pathname : "");
+  const match = path.match(/\/characters\/(\d+)/);
+  return match ? match[1] : "";
 }
 
 /**

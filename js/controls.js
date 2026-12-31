@@ -534,6 +534,18 @@ function createControls() {
     moreBtn.addEventListener("click", () => {
       const expanded = tray.classList.toggle("be-ctl-advanced-visible");
       moreBtn.setAttribute("aria-expanded", String(expanded));
+      // Item 4 (track product_consult_agy_20261130): the label states the ACTION
+      // the disclosure now offers, so an open drawer is not still announced as
+      // "More" — the visible word was the only cue and it never changed.
+      const labelEl = moreBtn.querySelector(".be-ctl-fold-label");
+      if (labelEl) labelEl.textContent = expanded ? "Less" : "More";
+      moreBtn.setAttribute("aria-label", expanded ? "Fewer controls" : "More controls");
+      // The drawer opens BELOW its button, off the panel's bottom edge. Bringing
+      // it into view is what makes the toggle's promise true instead of leaving
+      // the revealed controls outside the scrollport.
+      if (expanded && advancedContainer.scrollIntoView) {
+        advancedContainer.scrollIntoView({ block: "nearest" });
+      }
       if (expanded && tray.contains(document.activeElement)) {
         moreBtn.focus();
       }

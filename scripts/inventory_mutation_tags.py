@@ -62,7 +62,7 @@ NON_SITE_CALL_NAMES = {"beginMutation": "takes a snapshot; a tag site passes it 
 #: this script exists to replace.
 NON_TAGS: dict[str, str] = {
     "element": (
-        "js/properties_panel.js:226 — the LABEL's fallback inside a nested expression "
+        "js/properties_panel.js:228 — the LABEL's fallback inside a nested expression "
         "(`wrapper.dataset.title || wrapper.id || \"element\"`), not a class tag. The tag at "
         "that call is \"position\", the next argument."
     ),

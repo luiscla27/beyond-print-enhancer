@@ -111,7 +111,9 @@ function bindSelectionRingTracking() {
   if (typeof window === "undefined" || selectionRingTrackingBound) return;
   selectionRingTrackingBound = true;
   const reposition = () => positionSelectionRing();
-  window.addEventListener("resize", reposition);
+  // Item 6 (product_consult_agy_20261130): our seam, not the suppressed one.
+  (window.__beAddResizeListener ||
+    ((fn) => window.addEventListener("resize", fn)))(reposition);
   window.addEventListener("scroll", reposition, true);
   window.addEventListener("be-layout-moved", reposition);
 }

@@ -1,3 +1,4 @@
+
 /**
  * Print styles: injected @media print CSS generation, layout-bounds
  * recomputation, page separators and compact-mode CSS.
@@ -14,6 +15,24 @@
 // main.js runs). A top-level `const safeLog` here would collide with js/dnd.js
 // (also `const safeLog`) in suites that concatenate both files into one
 // <script>, so resolve it lazily at the single call site below.
+
+  /**
+   * Item 8 (track product_consult_agy_20261130): every generated selector goes
+   * through this. Section ids are NOT all CSS-safe — the shipped templates carry
+   * ids like `section-Features_&_Traits`, and the `&` makes `#section-Features_&_Traits`
+   * an INVALID selector, so the rule was silently dropped and the section kept
+   * printing with the wrong z-index / visibility. `CSS.escape` is the standard
+   * escape; the fallback covers a bare harness with no CSS global.
+   */
+  function cssEscapeId(id) {
+    const s = String(id == null ? "" : id);
+    if (typeof CSS !== "undefined" && typeof CSS.escape === "function") {
+      return CSS.escape(s);
+    }
+    // Minimal spec-compatible fallback: escape anything that is not
+    // [A-Za-z0-9_-] or a non-leading digit.
+    return s.replace(/[^A-Za-z0-9_-]/g, (ch) => "\\" + ch.charCodeAt(0).toString(16) + " ");
+  }
 
   /**
    * Updates the injected CSS block for print z-index based on data attributes.
@@ -68,7 +87,7 @@
     // Hide layers that are explicitly disabled for print
     disabledLayers.forEach((layer) => {
       if (layer.id) {
-        css += `  #${layer.id} { display: none !important; }\n`;
+        css += `  #${cssEscapeId(layer.id)} { display: none !important; }\n`;
       }
     });
 
@@ -77,7 +96,7 @@
     // selectors never target the same element.
     printOnlyLayers.forEach((layer) => {
       if (layer.id) {
-        css += `  #${layer.id} { display: block !important; }\n`;
+        css += `  #${cssEscapeId(layer.id)} { display: block !important; }\n`;
       }
     });
 
@@ -88,7 +107,7 @@
     // other sections exactly where the user put them instead of reflowing the page.
     hiddenSections.forEach((section) => {
       if (section.id) {
-        css += `  #${section.id} { display: none !important; }\n`;
+        css += `  #${cssEscapeId(section.id)} { display: none !important; }\n`;
       }
     });
 
@@ -97,7 +116,7 @@
       const z = el.dataset.printZ;
       if (el && el.id) {
         // Use ID for maximum specificity to override inline styles during print
-        css += `  #${el.id} { z-index: ${z} !important; }\n`;
+        css += `  #${cssEscapeId(el.id)} { z-index: ${z} !important; }\n`;
       } else {
         // Fallback to data attribute if ID is missing
         css += `  [data-print-z="${z}"] { z-index: ${z} !important; }\n`;
@@ -936,11 +955,24 @@ function enforceFullHeight() {
          / hide / delete controls became unreachable and the lock was a trap.
          Locking now means "not draggable / resizable / rotatable": the drag
          engine refuses a locked wrapper (isElementLocked) and the move
-         affordances are hidden, while the wrapper stays interactive (dimmed as
-         the state cue). */
+         affordances are hidden, while the wrapper stays interactive.
+         Locked state is conveyed by a visible badge + cursor (not opacity dimming),
+         per item 2 (product_consult_agy_20261130). */
       .be-layer-locked .be-section-wrapper {
-          opacity: 0.5 !important;
           cursor: not-allowed;
+      }
+      .be-layer-locked .be-section-wrapper::before {
+          content: "🔒";
+          position: absolute;
+          top: 2px;
+          right: 2px;
+          font-size: 12px;
+          background: #fff;
+          border: 1px solid #ccc;
+          border-radius: 3px;
+          padding: 1px 4px;
+          z-index: 10;
+          pointer-events: none;
       }
       /* ONE mechanism, precise about WHICH layer is locked: .be-layer-locked is set on the
          LAYER CONTAINER, so it names exactly the locked layer.
@@ -1960,7 +1992,7 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
   }
 }
 
-const PrintStyles = { updatePrintStyles, updateLayoutBounds, drawPageSeparators, injectCompactStyles, enforceFullHeight };
+const PrintStyles = { cssEscapeId, updatePrintStyles, updateLayoutBounds, drawPageSeparators, injectCompactStyles, enforceFullHeight };
 if (typeof module !== "undefined" && module.exports) {
   module.exports = PrintStyles;
 }

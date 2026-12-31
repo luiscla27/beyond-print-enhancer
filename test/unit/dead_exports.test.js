@@ -233,7 +233,8 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // `window.createDraggableContainer`, all resolved at CALL time. The three pre-existing BARE
     // seams are kept beside the namespace for exactly those callers (the extraction must not turn
     // a live call-time seam into a silent no-op), so the delta is +1 and not +1-minus-three.
-    assert.strictEqual(SUMMARY.directExports, 178, "direct `window.*` assignments (+1 focusManagement from Cluster B)");
+    assert.strictEqual(SUMMARY.directExports, 179,
+      "direct `window.*` assignments (+1 focusManagement from Cluster B; +1 the item-6 resize seam __beAddResizeListener)");
     // 168 -> 169 with the same +1: `window.BorderRefine` is a module export (the module assigns
     // `window.BorderRefine = BorderRefine`, exactly like `window.AiBorder`), not a bare global.
     // 171 -> 172 by the same rule for `window.UiPreferences`: the module assigns the namespace
@@ -247,7 +248,8 @@ describe("AC-1/AC-2 — the audit classifies every export on both surfaces", fun
     // invariant `summarize()` computes (scripts/audit_dead_exports.js).
     // 176 -> 177 by the same rule for `window.Shapes`: the module assigns the identifier
     // `Shapes` to the global, which is a module export on this audit's surface.
-    assert.strictEqual(SUMMARY.moduleExports, 177, "of which module exports (+1 focusManagement from Cluster B)");
+    assert.strictEqual(SUMMARY.moduleExports, 178,
+      "of which module exports (+1 focusManagement from Cluster B; +1 the item-6 resize seam)");
     assert.strictEqual(SUMMARY.hostProperties, 1, "of which host-object properties");
     assert.ok(
       SUMMARY.namespaceMembers > 50,

@@ -362,9 +362,18 @@ class LayerManager {
         // not identify any Restore affordance in the rail header.
         const minBtn = document.createElement('button');
         minBtn.className = 'be-layer-min-btn';
-        minBtn.textContent = this.isMinimized ? 'Restore' : 'Minimize';
-        minBtn.title = this.isMinimized ? 'Restore' : 'Minimize';
-        minBtn.setAttribute('aria-label', this.isMinimized ? 'Restore' : 'Minimize');
+        // Item 11 (track product_consult_agy_20261130): an 8-character word in a
+        // 28px icon-tier button rendered as "Minimiz" against the header title,
+        // with zero gap. The AFFORDANCE is now an icon; the NAME stays in
+        // `aria-label`/`title`, so assistive tech and the tooltip still say the
+        // word the button no longer has room to print.
+        const minWord = this.isMinimized ? 'Restore' : 'Minimize';
+        minBtn.innerHTML = window.Icons?.svg
+          ? window.Icons.svg(this.isMinimized ? 'restore' : 'collapse', 16)
+          : '';
+        if (!minBtn.innerHTML) minBtn.textContent = minWord;
+        minBtn.title = minWord;
+        minBtn.setAttribute('aria-label', minWord);
         // Cluster C (track accessibility_rescore_20261112, Phase 3): this is the panel's disclosure
         // control — minimize folds the panel to a rail, restore expands it — and it carried a name
         // but no STATE, so assistive tech could not tell which of the two it was in. The state is now

@@ -136,9 +136,19 @@ function separateAbilities() {
     const parentSection = ability.closest("section");
     if (parentSection) parentsToRemove.add(parentSection);
 
-    const nameEl = ability.querySelector(".ct-quick-info__ability-name");
-    const name = nameEl ? nameEl.textContent.trim() : `Ability ${index + 1}`;
-    const id = `section-Ability-${name}`;
+    // Item 15: the label comes from the one resolver, which reads the CURRENT
+    // `.ddbc-*` selectors before the legacy `.ct-*` ones. A positional
+    // `Ability N` is only a last resort — it is the opaque label being removed.
+    const name =
+      window.SectionUtils?.resolveSectionLabel?.(ability) ||
+      (ability.querySelector(".ct-quick-info__ability-name")?.textContent || "").trim() ||
+      `Ability ${index + 1}`;
+    // Item 8: slugified so `#section-Ability-str` is always a valid selector (a
+    // raw label such as `Ability 1` is not). `SectionUtils.uniqueSectionId`
+    // keeps two identically-named scores apart.
+    const id =
+      window.SectionUtils?.uniqueSectionId?.(name, "section-ability") ??
+      `section-Ability-${name}`;
 
     // Create container and MOVE the element
     const wrapper = window.createDraggableContainer(name, ability, id);
@@ -186,10 +196,11 @@ function separateQuickInfoBoxes() {
     const parentGroup = box.closest(".ct-quick-info");
     if (parentGroup) parentsToRemove.add(parentGroup);
 
-    const labelEl = box.querySelector(
-      ".ct-quick-info__box-label",
-    );
-    const label = labelEl ? labelEl.textContent.trim() : `Box ${index + 1}`;
+    // Item 15: same resolver, same reason — `Box N` names nothing.
+    const label =
+      window.SectionUtils?.resolveSectionLabel?.(box) ||
+      (box.querySelector(".ct-quick-info__box-label")?.textContent || "").trim() ||
+      `Box ${index + 1}`;
     const id = `section-Box-${label.replace(/\s+/g, "-")}`;
 
     // Create container and MOVE the element
