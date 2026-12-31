@@ -294,3 +294,13 @@ __pycache__/
 /test/absolute.html
 /test/repro_issue.html
 
+# Re-homed fleet tooling (repo_history_cleanup_20261231 Phase 4): these instruments
+# validate FRAMEWORK/fleet machinery and are filed for adoption into the unit —
+# MSF-543 (relay_serving_identity), MSF-544 (idlegate pair + its test), MSF-546
+# (verify_lanes), MSF-545 (input_budget_report), MSF-542 (agy bridge). Working
+# copies stay on disk until the re-stamped unit tools land; DND history must not
+# carry them meanwhile.
+/scripts/relay_serving_identity.py
+/scripts/idlegate_census_v2.py
+/scripts/idlegate_events.py
+/test/unit/idlegate_census.test.js

@@ -91,37 +91,82 @@ dependencies as cruft; each keep below names the tracked consumer that proved it
 
 | Path | Proposed owner | Action |
 | --- | --- | --- |
-| `tools/agy_oauth_bridge.py` | telegram_orchestrator | move (file issue) |
+| `tools/agy_oauth_bridge.py` | msf (catalog unit `policy/agy-oauth-bridge` — telorc copy is a THIRD divergent body) | move (file issue) |
 | `scripts/relay_serving_identity.py` | msf | move (file issue) |
-| `scripts/idlegate_census_v2.py` | msf | move (file issue) |
-| `scripts/idlegate_events.py` | msf | move (file issue) |
+| `scripts/idlegate_census_v2.py` + `scripts/idlegate_events.py` (+ their tracked test `test/unit/idlegate_census.test.js`) | msf (instrument the FRAMEWORK idle gate) | move (file issue) |
 | `scripts/input_budget_report.py` | msf | move (file issue) |
 | `scripts/verify_lanes.py` | msf | move (file issue) |
-| `scripts/utility_telemetry.py` | msf | move (file issue) |
-| `scripts/e2e_inventory_runner.js` | msf | move (file issue) |
-| `scripts/e2e_video_preload.js` | msf | move (file issue) |
-| `scripts/perf/model_call_telemetry.js` | msf | move (file issue) |
-| `scripts/perf/model_call_telemetry.py` | msf | move (file issue) |
-| `scripts/perf/validate_model_call_telemetry.js` | msf | move (file issue) |
-| `scripts/perf/runtime_perf_report.js` | msf | move (file issue) |
+| `scripts/utility_telemetry.py` | THIS repo | **keep (amended 2026-12-31)** — its own header declares "WHY A PROJECT SCRIPT AND NOT A FRAMEWORK ONE", blessed by the 2026-09-18 MSF telemetry handoff |
+| `scripts/e2e_inventory_runner.js` + `scripts/e2e_video_preload.js` | THIS repo | **keep (amended)** — harness for THIS project's skill run (`e2e_feature_inventory_minimax_20261029`); already untracked-excluded (.gitignore:207-208), zero history impact |
+| `scripts/perf/*` | THIS repo | **keep (amended)** — instruments THIS extension's own model-call budget (`border_design_generator.js:84` requires the helper; `test/unit/model_call_telemetry.test.js` is tracked and loads it); moving would break the tracked suite |
 | every other `scripts/*` | THIS repo | keep (project-owned visual gates, collages, probes, release gate) |
+
+**Amend rationale (2026-12-31):** `utility_telemetry.py`, the e2e pair and `scripts/perf/*` were
+misclassified as move candidates in the shell plan. Evidence in the table rows: self-declared
+project ownership (header), skill-run harness already ignored, and tracked consumers that a move
+would break (`npm test` runs `model_call_telemetry.test.js`, which `require`s
+`scripts/perf/model_call_telemetry.js` at :39-40). None of the three classes has history impact
+(ignored already, or project product).
 
 - [ ] For each `move` row, file a tracker issue on the owner with verbatim evidence, root cause
       (`file:line` in the owner tree), fix options and `acceptance_criteria`, via
-      `python -m tools.file_issue.cli <spec>.json --apply`; record each receipt here.
-- [ ] Untrack each moved file here (`git rm --cached`); add `/tools/` is already ignored; add shape
-      rules only if a moved path's class can recur.
+      `python vendor/tools/file_issue/cli.py <spec>.json --apply`; record each receipt here.
+- [ ] Untrack each moved file here (`git rm --cached` + a `/scripts/<name>` ignore rule so a clone
+      does not expect it); the on-disk working copy retires when the unit tool lands re-stamped.
+
+**Filed 2026-12-31 (all PLAN-then-APPLY through `vendor/tools/file_issue/cli.py`, duplicate guard
+run against fresh BEYOND/MSF/TELORC receipts first):**
+
+| Filing | Receipt | Targets |
+| --- | --- | --- |
+| MSF-542 (agy-bridge 3-way drift, stamp never delivered) | `temp/issue_filings/MSF-542.json` | DND's fork + canonical + telorc body |
+| MSF-543 (relay_serving_identity → unit) | `temp/issue_filings/MSF-543.json` | untracked here, ignored |
+| MSF-544 (idlegate typed grammar → unit) | `temp/issue_filings/MSF-544.json` | both scripts + `test/unit/idlegate_census.test.js` untracked, ignored |
+| MSF-545 (input_budget_report → unit) | `temp/issue_filings/MSF-545.json` | already ignored+untracked-by-R3 lineage; spec filed for adoption |
+| MSF-546 (verify_lanes → unit) | `temp/issue_filings/MSF-546.json` | already ignored (R3); spec filed for adoption |
+| MSF-547 (utility-telemetry signal schema → unit; tool stays project-local) | `temp/issue_filings/MSF-547.json` | keep (amended) |
+| TELORC-119 (e2e video harness → telorc tool bus) | `temp/issue_filings/TELORC-119.json` | already ignored (.gitignore:207-208); working copy keeps running |
+
+`TECH_DEBT_SCRIPTS.md` §1 shape corrected 71→68 in the same commit (arm 5 reads that sentence;
+lint green: `SCRIPTS HYGIENE OK`, 59 scripts judged, 68 tracked files 53 js/6 py/3 json/6 md).
 
 **Verification (AC-6):** classification table complete; each `move` row has a receipt; `git ls-files` no longer lists any moved path.
 
 ## Phase 5 — History rewrite (OPERATOR-GATED) + force-push
 
-- [ ] Operator approval recorded here (date + verbatim go).
-- [ ] `git filter-repo --invert-paths --path temp/ --path tools/ --path prompts/ --path test_z.js --path test_z2.js …` plus every Phase 2/4 purged path (and `--path-glob` for the cruft patterns).
-- [ ] Verify BEFORE push: `git filter-repo --analyze` report, fresh `git clone` → `git ls-files` shows zero purged paths, `git log --all --name-only` shows none (AC-7).
-- [ ] Force-push the rewritten branch to `origin/master_nov04` (the operator's delivery act); remote ref updated.
+**Scope re-measured 2026-12-31 (this branch's history only — `git log` on `master_nov04`):**
+the branch's own history carries `temp/` (50 paths), `tools/` (1: `agy_oauth_bridge.py`),
+`prompts/` (2 handoff docs), `test_z.js`/`test_z2.js`, `fleet_progress.jsonl` and the
+Phase-2/4 cruft (`test/absolute.html`, `test/repro_issue.html`, the accessibility_rescore
+orchestrator files, `relay_serving_identity.py`, `idlegate_*`, `test/unit/idlegate_census.test.js`).
+It carries **NO** framework artifacts (`vendor/`, `.reasonix/`, `config/lanes/pipeline/registry.yaml`,
+`stack_adapter.py`, `housekeeping_guard.py`, AGENTS.md, lock/toml: 0 touches on this branch) —
+those exist only on `backup/flatten-preserve-20260914`, which stays untouched (operator call:
+the backup branch is the preservation record of the pre-flatten tree and is not part of the public
+rewrite). Two stray one-touch root images (`sc.png`, `sc-m.png`, added in `f69c8c54` /
+`8241e40c`) are named in the purge list for the operator to include or keep.
 
-**Verification (AC-7, AC-8):** `git log --all --name-only | grep -E "^(temp/|tools/|prompts/|test_z\.js|test_z2\.js|scripts/(relay_serving_identity|idlegate_|input_budget_report|verify_lanes|utility_telemetry|e2e_inventory_runner|e2e_video_preload|perf/model_call_telemetry|perf/validate_model_call_telemetry|perf/runtime_perf_report))"` → no output; operator approval recorded.
+- [ ] Operator approval recorded here (date + verbatim go).
+- [ ] **Prerequisite:** install `git-filter-repo` (`python -m pip install git-filter-repo`; MEASURED
+      2026-12-31: not installed, `git filter-repo` → "not a git command") or provide the operator's
+      preferred rewrite tool. Verify with `git filter-repo --version` before running.
+- [ ] `git filter-repo --force --invert-paths --path temp/ --path tools/ --path prompts/
+      --path test_z.js --path test_z2.js --path fleet_progress.jsonl --path test/absolute.html
+      --path test/repro_issue.html
+      --path conductor/archive/accessibility_rescore_20261112/orchestrator/
+      --path scripts/relay_serving_identity.py --path scripts/idlegate_census_v2.py
+      --path scripts/idlegate_events.py --path test/unit/idlegate_census.test.js` — run on a
+      FRESH CLONE of `master_nov04` (filter-repo refuses a non-fresh clone by design), not in this
+      worktree; then re-verify and push from that clone.
+- [ ] Verify BEFORE push: `git log --all --name-only` on the rewritten clone shows none of the purged
+      paths; the tag/rename history (docs moves) still resolves; `npm test` in the clone matches the
+      baseline (2502 pass / the 4 pre-existing failures).
+- [ ] Force-push the rewritten branch to `origin/master_nov04` (the operator's delivery act); remote ref updated.
+- [ ] Operator decision recorded for the ~25 other local branches + remote branches: purge applies
+      branch-agnostically via `--refs` only if the operator wants the whole repo rewritten; default
+      here is `master_nov04` only.
+
+**Verification (AC-7, AC-8):** on the rewritten clone, `git log --all --name-only | grep -E "^(temp/|tools/|prompts/|test_z\.js|test_z2\.js|fleet_progress\.jsonl|test/absolute\.html|test/repro_issue\.html|scripts/(relay_serving_identity|idlegate_))"` → no output; operator approval recorded above.
 
 ## Phase 6 — Verification + close-out
 

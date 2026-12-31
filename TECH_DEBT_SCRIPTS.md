@@ -43,9 +43,11 @@ paths under `scripts/perf/` (three `.js` helpers/tools, one `.py` helper, two `.
 six `.md` documents), all rowed below — and track `scripts_runtime_smoke_20261017` (2026-10-17)
 added the area's runtime smoke, so the surface this file governs and
 `scripts/check_scripts_hygiene.js` enforces is now
-**71 files**: 53 `.js`, 9 `.py`, 3 `.json`, 6 `.md`. The `scripts/perf/` subdirectory is new for
+**68 files**: 53 `.js`, 6 `.py`, 3 `.json`, 6 `.md`. The `scripts/perf/` subdirectory is new for
 this area; it exists because the dossier's own plan named those artifact paths, and the area's flat
-layout has no other place for a tool plus its schema/budget/report set.
+layout has no other place for a tool plus its schema/budget/report set. (Amended 2026-12-31, track
+`repo_history_cleanup_20261231` Phase 4: three fleet instruments were untracked for re-homing —
+see the dated correction at the end of this section.)
 
 **Correction, 2026-10-17 (track `scripts_inventory_hygiene_20261017`, finding F-9).** The paragraph
 above used to declare this surface as *"66 files: 47 `.js`, 9 `.py`, 2 `.json`, 8 `.md`"*. Measured at
@@ -68,6 +70,8 @@ arm can fail for the reason it names:
 **Correction, 2026-11-06 (track `beyond11_high_contrast_a11y`)**. Added `scripts/high_contrast_gcontrast.js` (G-CONTRAST, the measured high-contrast accessibility gate — BEYOND-11 AC-5), which supersedes the total above. The surface is now **70 files**: 52 `.js`, 9 `.py`, 3 `.json`, 6 `.md`.
 
 **Correction, 2026-11-22 (feature video walkthrough)**. Added `scripts/run_video_walkthrough.js` (the Playwright tour runner — see its row below), which supersedes the total above. The surface is now **71 files**: 53 `.js`, 9 `.py`, 3 `.json`, 6 `.md`.
+
+**Correction, 2026-12-31 (track `repo_history_cleanup_20261231`, Phase 4)**. Three fleet instruments were UNTRACKED for re-homing — `scripts/relay_serving_identity.py` (MSF-543), `scripts/idlegate_census_v2.py` + `scripts/idlegate_events.py` (MSF-544) — and gained `.gitignore` rules, so they are no longer tracked paths (their working copies remain until the re-stamped unit tools land). The surface this file governs is now **68 files**: 53 `.js`, 6 `.py`, 3 `.json`, 6 `.md`.
 
 ## 2. Risk rubric (declared before anything was rated)
 
