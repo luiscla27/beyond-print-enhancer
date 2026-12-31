@@ -10,7 +10,8 @@
   "source": "operator directive (2026-12-31)",
   "operator_decisions": [
     "./test scope: CRUXT-ONLY (keep the real unit + e2e suite; remove temporal test artifacts) — operator corrected the initial wholesale ./test removal",
-    "history rewrite: FULL git-filter-repo purge of the removed paths from all history, force-push as the final OPERATOR-APPROVED phase"
+    "history rewrite: FULL git-filter-repo purge of the removed paths from all history, force-push as the final OPERATOR-APPROVED phase",
+    "OPERATOR GO (verbatim, 2026-12-31): \"Run re-write and push!! And regarding the images, exdel, purge and also purge nanobanana output images\" — approves the master_nov04-only rewrite + force-push AND extends the purge with demo/sc.png, demo/sc-m.png, sc.png, sc-m.png and nanobanana-output"
   ],
   "reference_doc": "conductor/tracks/repo_history_cleanup_20261231/spec.md",
   "track_files": ["index.md", "spec.md", "plan.md", "metadata.json"],

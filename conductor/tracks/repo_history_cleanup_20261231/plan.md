@@ -150,7 +150,12 @@ the backup branch is the preservation record of the pre-flatten tree and is not 
 rewrite). Two stray one-touch root images (`sc.png`, `sc-m.png`, added in `f69c8c54` /
 `8241e40c`) are named in the purge list for the operator to include or keep.
 
-- [ ] Operator approval recorded here (date + verbatim go).
+- [x] **Operator approval recorded 2026-12-31 (verbatim go):** "Run re-write and push!! And
+      regarding the images, exdel, purge and also purge nanobanana output images" — approves the
+      `master_nov04`-only rewrite + force-push, AND extends the purge list with the capture images
+      (`demo/sc.png`, `demo/sc-m.png`, root `sc.png`/`sc-m.png` where present) and
+      `nanobanana-output` (16 MB on disk, never tracked on this branch lineage; working copies
+      stay on disk — deletion was not ordered, scratch image copies in `temp/scratch/purged-images-20261231/`).
 - [x] **Prerequisite DONE 2026-12-31:** `git-filter-repo` installed (`python -m pip install
       git-filter-repo`; `git filter-repo --version` → `a40bce548d2c`). Note: cloning the worktree
       over `file://` as the bot user needed `git config --global --add safe.directory` — recorded.
