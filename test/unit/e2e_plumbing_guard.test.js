@@ -193,7 +193,42 @@ describe("AC-6 — the capture plumbing is shared and the roster stopped growing
     //
     // A `--grep` over the recursive run was considered and rejected for both on that ground; the
     // retired `verify0`..`verify4` aliases are unrelated and remain retired (asserted above).
-    const ROSTER_AFTER = 44;
+    // 44 -> 45, beyond13_ai_network_error / BEYOND-13 (builder B13-U1, 2026-11-08):
+    // `test:e2e:ainetwork` runs `ai_network_retry.spec.js`, the BROWSER PROOF of B-AC-4, and the
+    // roster's existing shape applies unchanged — a curated run per topic, not a duplicate of the
+    // glob. The reason it is a NAME and not a `--grep` is the same one the `byok*` aliases above
+    // give, with a sharper edge: every case in it patches `self.fetch` INSIDE the MV3 service
+    // worker (`serviceWorker.evaluate`) and plants a test key in the store, so its cases must not
+    // interleave with another file's store or relay assertions in the same context — the file also
+    // captures the provider request BODIES the worker sends, which a shared context would corrupt.
+    // A ONE-SPEC-PER-PROCESS rule is measured in this repo, which is exactly what a per-file alias
+    // guarantees and a grep over 89 files does not.
+    // 45 -> 46, beyond13_ai_network_error / BEYOND-13 (builder B13-U2, 2026-11-08):
+    // `test:e2e:ainetretryafter` runs `ai_network_retry_after.spec.js`, the BROWSER PROOF of
+    // B-AC-2's countdown leg (`Retry in <n>s`), and the roster's existing shape applies unchanged —
+    // a curated run per topic, not a duplicate of the glob. It is a NAME and not a `--grep` for the
+    // same reason as `ainetwork` directly above, plus one of its own: this file's PREMISE is a
+    // single header (`Retry-After`) carrying ONE number through the relay into the button's label,
+    // so it patches `self.fetch` inside the MV3 service worker and asserts the count of provider
+    // dials; a shared context or an interleaved case would corrupt both the count and the label.
+    // 46 -> 47, beyond22_canvas_filters / BEYOND-22 (M-22 integration, 2026-11-08):
+    // `test:e2e:filters` runs `canvas_filters_surface.spec.js`, the BROWSER PROOF of the canvas
+    // filter surface (including its revert paths), and the roster's existing shape applies
+    // unchanged — a curated run per topic, not a duplicate of the glob. It is a NAME and not a
+    // `--grep` for the BYOK-family reason above: a curated by-file run is what the track's
+    // verification cites, and the alias keeps that citation stable and cheap to re-run. (NOT the
+    // isolation reason: this spec mints its own persistent profile per launchExtensionContext()
+    // call, so unlike the relay specs it would not corrupt another file's store in a shared run.)
+    // 47 -> 49, direct_manipulation_improvement_20261103 (2026-11-17, commits 260938d + 6e1f43c):
+    // `test:e2e:initiation` runs `initiation_threshold.spec.js` and `test:e2e:droptargeting`
+    // runs `drop_targeting.spec.js` — the BROWSER PROOFS of the two DND halves that track
+    // shipped (the armed-press threshold 4->8px with the press cursor, and the valid/invalid
+    // drop-zone targeting with snap-to-slot). The roster's existing shape applies unchanged: a
+    // curated run per topic. The NAME-not-grep reason is the DND family's own — both specs drive
+    // real pointer sequences and read page state through the isolated world (contentCall), so
+    // interleaving them with another file's sheet state in a shared recursive run would corrupt
+    // both sides' assertions.
+    const ROSTER_AFTER = 49;
     assert.strictEqual(
       perSpec.length,
       ROSTER_AFTER,

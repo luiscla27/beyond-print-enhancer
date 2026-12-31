@@ -1,0 +1,10 @@
+BEYOND-12: await the appearance write before painting it
+
+The import path called `UiPreferences.write(...)` fire-and-forget (the shape the
+toggle uses) and then painted. In the browser the store write is a promise, so the
+paint could report a state the store had not committed yet, and a caller reading
+`be.ui` immediately after an import could still see the old value. An import is one
+operation, not a click, so it awaits the write before painting.
+
+Re-measured after the change: browser spec 6/6 passing (3m); persistence unit 34/34;
+lint 0 violations.

@@ -1,0 +1,20 @@
+
+
+  AC-1/AC-2 — the audit classifies every export on both surfaces
+    ✔ audits the direct surface and the namespace surface, not just one
+    ✔ gives every row exactly one of the three verdicts (never guesses, never omits)
+    ✔ names the test that reaches a test-seam row (a seam without a reason is not a seam)
+    ✔ reports a dead export only if it is explicitly handled (AC-3/AC-6)
+
+  AC-5/AC-6 — the kept seams are annotated and the surface cannot re-rot
+    ✔ inspects the export surface rather than passing on nothing (not vacuous)
+    ✔ AC-5: every kept export with no product caller carries a reason at its declaring site (1972ms)
+    ✔ AC-6: the guard reports zero violations on the current surface
+
+  AC-7 — retiring window.UiTheme did not disturb the theme (no behaviour change)
+    ✔ still self-injects its stylesheet at module scope (injectTheme() runs on load) (134ms)
+    ✔ leaves the retired export retired (window.UiTheme stays gone)
+
+
+  9 passing (2s)
+

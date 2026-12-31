@@ -1,0 +1,92 @@
+{
+  "prompt_tokens": 7060,
+  "completion_tokens": 3,
+  "cache_hit_tokens": 6784,
+  "cache_miss_tokens": 276,
+  "steps": 1,
+  "cost": 0.000220376,
+  "currency": "USD",
+  "cost_complete": true,
+  "display_complete": true,
+  "display_status": "matched",
+  "aggregate_mode": "single_currency",
+  "original_totals": [
+    {
+      "amount": "0.000220376",
+      "currency": "USD"
+    }
+  ],
+  "original_costs": {
+    "USD": 0.000220376
+  },
+  "cost_quotes": [
+    {
+      "original": {
+        "amount": "0.000220376",
+        "currency": "USD"
+      },
+      "valuations": {
+        "USD": {
+          "money": {
+            "amount": "0.000220376",
+            "currency": "USD"
+          },
+          "basis": "identity",
+          "source": "rate_card",
+          "asOf": "2026-11-08"
+        }
+      },
+      "selected": {
+        "amount": "0.000220376",
+        "currency": "USD"
+      },
+      "billingMode": "payg",
+      "estimated": true,
+      "costComplete": true,
+      "displayComplete": true,
+      "complete": true,
+      "displayStatus": "matched",
+      "aggregateMode": "single_currency",
+      "modelRef": "deepseek-flash/deepseek-v4-flash",
+      "usageSource": "executor",
+      "pricingFingerprint": "5f35aab018a3af3b"
+    }
+  ],
+  "estimated": true,
+  "compactions": 0,
+  "readiness_checks": 0,
+  "readiness_allowed": 0,
+  "readiness_blocks": 0,
+  "readiness_recoveries": 0,
+  "readiness_errors": 0,
+  "readiness_missing_project_checks": 0,
+  "readiness_incomplete_todos": 0,
+  "readiness_command_mismatches": 0,
+  "readiness_missing_acceptance_criteria": 0,
+  "readiness_missing_verification": 0,
+  "readiness_missing_review": 0,
+  "readiness_missing_signoff": 0,
+  "readiness_missing_action_evidence": 0,
+  "readiness_missing_mutation": 0,
+  "capability_routes": 1,
+  "complete": true,
+  "usage_by_source": {
+    "executor": {
+      "calls": 1,
+      "prompt_tokens": 7060,
+      "completion_tokens": 3,
+      "cost": 0.000220376,
+      "original_costs": {
+        "USD": 0.000220376
+      }
+    }
+  },
+  "arm": "full",
+  "duration_ms": 1414,
+  "outcome": "success",
+  "tool_calls": 0,
+  "tool_failures": 0,
+  "tool_duration_ms": 0,
+  "subagent_tool_calls": 0,
+  "retries": 0
+}

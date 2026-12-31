@@ -48,7 +48,23 @@ describe('DOM Extraction Logic (Integration)', function() {
     let domManager = fs.readFileSync(path.resolve(__dirname, '../../js/dom/dom_manager.js'), 'utf8');
     // Encapsulated modules (encapsulation_functionality_20260907) — must be
     // present before main.js in the page, mirroring the production load list.
+    //
+    // THE TWO MODULES THIS LIST WAS MISSING, and what their absence cost:
+    // `js/boot.js` (extracted out of main.js by track refactor_surface_20261101 Phase 1) and
+    // `js/shape_orchestration.js` (extracted out of main.js by track
+    // refactor_main_js_monolith_20261117 Candidate A). Both load immediately BEFORE `js/main.js`
+    // in the product roster (`js/background.js`'s executeScript list), and main.js now refuses to
+    // start without the first: `if (!window.Boot …) { safeLog("error", "js/boot.js did not load
+    // — startup sequence skipped"); return }` (`js/main.js:2864`). Evals are ordered, so with
+    // boot.js absent this harness took that `return` — the whole startup sequence never ran, no
+    // clone was injected, and the case below timed out in its poll. `js/boot.js` then drives
+    // `window.createDraggableContainer`, which lives in shape_orchestration.js, so a boot.js-only
+    // repair swaps one failure ("did not load") for the next ("createDraggableContainer is not a
+    // function" in `injectClonesIntoSpellsView`). MEASURED: pre-repair = 1 failing (2483 passing);
+    // boot.js alone = still failing; boot.js + shape_orchestration.js = 1 passing.
     const moduleSources = [
+        'boot.js',
+        'shape_orchestration.js',
         'storage.js', 'image_processor.js', 'section_utils.js', 'print_styles.js',
         'asset_catalog.js', 'context_menu.js', 'section_cloning.js', 'layout_ops.js', 'filters.js', 'spells_ui.js', 'modals.js', 'shape_picker.js', 'properties_panel.js', 'controls.js',
     ].map((m) => fs.readFileSync(path.resolve(__dirname, `../../js/${m}`), 'utf8')).join('\n');

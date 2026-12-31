@@ -34,9 +34,32 @@ const safeLog = (method, ...args) => {
   window.safeLog?.(method, ...args);
 };
 
-const DRAG_THRESHOLD = 4; // px of pointer travel before a drag commits (AC-2)
+// Candidate A (track direct_manipulation_improvement_20261103, Phase 1 bis —
+// initiation threshold cluster, RECALLED from the counterfactual ledger 2026-11-15
+// after Cluster B measured 30/35 = 85.71 raw and could not reach AC-1's 90).
+//
+// WHY 8: the ledger's Cluster A nomination band was "minimum distance threshold
+// (5-8px)"; the top of the band is chosen because the accidental-drag class this
+// constant exists for is a press that travels a few px while the user meant to
+// CLICK or SCROLL — a click's press-travel measured on the real sheet stays in
+// the 1-4px band (the pre-bis unit cases pin 3px as a no-commit and the e2e
+// gesture specs move 24-40px to commit), so 8px sits ABOVE every measured click
+// travel while still committing within the first frame of a deliberate drag.
+// The number is a DECLARED surface (pinned by dnd.test.js), not a hidden one.
+const DRAG_THRESHOLD = 8; // px of pointer travel before a drag commits (AC-2)
 const GRID_STEP = 16; // snap step (Phase 2: live snap — AC-4)
 const ALIGN_TOLERANCE = 4; // px within which a guide line is drawn (AC-4)
+
+// Drop Targeting (Cluster B, direct_manipulation_improvement_20261103):
+// - Drop zone highlighting: visual indicator for valid drop targets
+// - Snap-to-slot animation: smooth transition to snapped position
+// - Valid/invalid target indication: gold ghost for valid, red tint for invalid
+const DROP_ZONE_HIGHLIGHT_OPACITY = 0.15;
+const DROP_ZONE_HIGHLIGHT_COLOR_VALID = '#C6A15B'; // gold
+const DROP_ZONE_HIGHLIGHT_COLOR_INVALID = '#C64A4A'; // red
+const SNAP_ANIMATION_DURATION_MS = 120; // smooth snap transition
+const INVALID_DROP_ZONE_CLASS = 'be-drop-zone-invalid';
+const VALID_DROP_ZONE_CLASS = 'be-drop-zone-valid';
 
 // Sheet auto-scroll (track sheet_autoscroll_20260909, AC-S2): the editor
 // sheet is a fixed overlay whose sections layer (#print-enhance-sections-
@@ -432,6 +455,9 @@ function findAlignmentGuides(rect, others, container, tolerance = ALIGN_TOLERANC
  * @property {number} [snapTop]
  * @property {number} [lastClientX] latest pointer clientX (auto-scroll)
  * @property {number} [lastClientY]
+ * @property {HTMLElement} [dropZoneIndicator] visual drop zone highlight element
+ * @property {HTMLElement} [currentDropTarget] currently highlighted valid drop target
+ * @property {boolean} [isDropValid] whether current position is a valid drop target
  */
 
 let state = null;
@@ -831,6 +857,136 @@ function removeGuideLayer() {
 }
 
 /**
+ * Create or get the drop zone indicator element.
+ * @returns {HTMLElement}
+ */
+function ensureDropZoneIndicator() {
+  let indicator = document.getElementById('be-drop-zone-indicator');
+  if (indicator) return indicator;
+  indicator = document.createElement('div');
+  indicator.id = 'be-drop-zone-indicator';
+  indicator.style.setProperty('position', 'fixed', 'important');
+  indicator.style.setProperty('pointer-events', 'none', 'important');
+  indicator.style.setProperty('z-index', '100002', 'important'); // above ghost
+  indicator.style.setProperty('transition', `opacity ${SNAP_ANIMATION_DURATION_MS}ms ease-out, transform ${SNAP_ANIMATION_DURATION_MS}ms ease-out, background-color ${SNAP_ANIMATION_DURATION_MS}ms ease-out`, 'important');
+  indicator.style.setProperty('border-radius', '4px', 'important');
+  indicator.style.setProperty('box-shadow', '0 4px 12px rgba(0,0,0,0.3)', 'important');
+  document.body.appendChild(indicator);
+  return indicator;
+}
+
+/**
+ * Remove the drop zone indicator.
+ */
+function removeDropZoneIndicator() {
+  const indicator = document.getElementById('be-drop-zone-indicator');
+  if (indicator && indicator.parentNode) {
+    indicator.parentNode.removeChild(indicator);
+  }
+}
+
+/**
+ * Determine valid drop target and update visual feedback.
+ * Highlights valid drop zones with gold, invalid with red.
+ * @param {number} clientX
+ * @param {number} clientY
+ * @param {{container: HTMLElement, containerRect: DOMRect, scale: number}} geo
+ * @param {{x: number, y: number}} snap
+ * @param {number} scrollLeft
+ * @param {number} scrollTop
+ */
+function updateDropTargetFeedback(clientX, clientY, geo, snap, scrollLeft, scrollTop) {
+  if (!state || !state.ghost) return;
+
+  const container = geo.container;
+  if (!container) return;
+
+  // Find the drop target - the section wrapper whose slot the ghost would occupy
+  const ghostRect = {
+    left: clientX,
+    top: clientY,
+    right: clientX + state.wrapper.offsetWidth * geo.scale,
+    bottom: clientY + state.wrapper.offsetHeight * geo.scale,
+  };
+  const ghostWidth = ghostRect.right - ghostRect.left;
+  const ghostHeight = ghostRect.bottom - ghostRect.top;
+
+  // Get all potential drop targets (section wrappers in the container)
+  const wrappers = Array.from(container.querySelectorAll('.be-section-wrapper'))
+    .filter((el) => el !== state.wrapper);
+
+  // Find the closest wrapper to the ghost's center (potential drop target)
+  const ghostCenterX = ghostRect.left + ghostWidth / 2;
+  const ghostCenterY = ghostRect.top + ghostHeight / 2;
+
+  let closestWrapper = null;
+  let closestDistance = Infinity;
+
+  for (const wrapper of wrappers) {
+    const rect = wrapper.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const distance = Math.hypot(ghostCenterX - centerX, ghostCenterY - centerY);
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      closestWrapper = wrapper;
+    }
+  }
+
+  // Check if drop is valid (not locked, within container bounds)
+  const isValidDrop = closestWrapper &&
+    !isElementLocked(closestWrapper) &&
+    ghostRect.left >= geo.containerRect.left &&
+    ghostRect.right <= geo.containerRect.right &&
+    ghostRect.top >= geo.containerRect.top &&
+    ghostRect.bottom <= geo.containerRect.bottom;
+
+  // Update state
+  state.isDropValid = isValidDrop;
+  state.currentDropTarget = closestWrapper;
+
+  // Update visual feedback
+  const indicator = ensureDropZoneIndicator();
+
+  if (isValidDrop && closestWrapper) {
+    // Valid drop target - highlight with gold
+    const rect = closestWrapper.getBoundingClientRect();
+    indicator.style.setProperty('left', rect.left + 'px', 'important');
+    indicator.style.setProperty('top', rect.top + 'px', 'important');
+    indicator.style.setProperty('width', rect.width + 'px', 'important');
+    indicator.style.setProperty('height', rect.height + 'px', 'important');
+    indicator.style.setProperty('background-color', `${DROP_ZONE_HIGHLIGHT_COLOR_VALID}${Math.round(DROP_ZONE_HIGHLIGHT_OPACITY * 255).toString(16).padStart(2, '0')}`, 'important');
+    indicator.style.setProperty('border', `2px solid ${DROP_ZONE_HIGHLIGHT_COLOR_VALID}`, 'important');
+    indicator.style.setProperty('opacity', '1', 'important');
+    indicator.style.setProperty('transform', 'scale(1)', 'important');
+    indicator.classList.add(VALID_DROP_ZONE_CLASS);
+    indicator.classList.remove(INVALID_DROP_ZONE_CLASS);
+
+    // Also update ghost appearance for valid drop
+    state.ghost.style.setProperty('border-color', DROP_ZONE_HIGHLIGHT_COLOR_VALID, 'important');
+    state.ghost.style.setProperty('box-shadow', `0 16px 32px rgba(0,0,0,0.45), 0 0 20px ${DROP_ZONE_HIGHLIGHT_COLOR_VALID}`, 'important');
+  } else {
+    // Invalid drop target - show red indicator at snap position
+    const left = geo.containerRect.left + (snap.x - scrollLeft) * geo.scale;
+    const top = geo.containerRect.top + (snap.y - scrollTop) * geo.scale;
+    indicator.style.setProperty('left', left + 'px', 'important');
+    indicator.style.setProperty('top', top + 'px', 'important');
+    indicator.style.setProperty('width', state.wrapper.offsetWidth * geo.scale + 'px', 'important');
+    indicator.style.setProperty('height', state.wrapper.offsetHeight * geo.scale + 'px', 'important');
+    indicator.style.setProperty('background-color', `${DROP_ZONE_HIGHLIGHT_COLOR_INVALID}${Math.round(DROP_ZONE_HIGHLIGHT_OPACITY * 255).toString(16).padStart(2, '0')}`, 'important');
+    indicator.style.setProperty('border', `2px dashed ${DROP_ZONE_HIGHLIGHT_COLOR_INVALID}`, 'important');
+    indicator.style.setProperty('opacity', '1', 'important');
+    indicator.style.setProperty('transform', 'scale(1)', 'important');
+    indicator.classList.add(INVALID_DROP_ZONE_CLASS);
+    indicator.classList.remove(VALID_DROP_ZONE_CLASS);
+
+    // Update ghost appearance for invalid drop
+    state.ghost.style.setProperty('border-color', DROP_ZONE_HIGHLIGHT_COLOR_INVALID, 'important');
+    state.ghost.style.setProperty('box-shadow', `0 16px 32px rgba(0,0,0,0.45), 0 0 20px ${DROP_ZONE_HIGHLIGHT_COLOR_INVALID}`, 'important');
+  }
+}
+
+/**
  * Position the ghost at a snapped position and render alignment guides.
  * All coordinates passed in client space; placement is done in container
  * space so the drop reuses the very same snapped values (zero release jump).
@@ -866,6 +1022,9 @@ function placeGhost(clientX, clientY, geo) {
   const top = geo.containerRect.top + (snap.y - scrollTop) * geo.scale;
   state.ghost.style.setProperty('left', left + 'px', 'important');
   state.ghost.style.setProperty('top', top + 'px', 'important');
+
+  // Drop Targeting (Cluster B): Determine valid drop target and update visual feedback
+  updateDropTargetFeedback(clientX, clientY, geo, snap, scrollLeft, scrollTop);
 
   // Alignment guides against siblings + container.
   const layer = ensureGuideLayer();
@@ -1061,6 +1220,17 @@ function handlePointerDown(e) {
 
   // Intentionally do NOT preventDefault here: below the movement threshold
   // the gesture stays a native click/selection (AC-2).
+
+  // Candidate A (Phase 1 bis — initiation threshold): mark the press as
+  // DRAG-ARMED for the whole below-threshold window. The press now travels up
+  // to DRAG_THRESHOLD (8px) before it commits, and a user who meant to click
+  // should see that their press is armed, not that the sheet ignored it. The
+  // class is removed by cleanupDrag on every exit path (commit, cancel, end),
+  // so a plain click shows `grabbing` for its duration and returns to the
+  // default cursor on release. Locked/interactive targets never reach this
+  // line (they returned above), so the armed state is never shown for a
+  // gesture that cannot become a drag.
+  wrapper.classList.add('be-drag-armed');
 }
 
 function commitDrag(e) {
@@ -1080,6 +1250,11 @@ function commitDrag(e) {
 
   wrapper.style.opacity = '0.4';
   wrapper.classList.add('dragging');
+  // Candidate A (Phase 1 bis): the armed marker hands over to the committed
+  // state here — a committed drag is no longer a MIGHT-become-one press, so
+  // `.be-drag-armed` must not ride along (the CSS gives the committed state its
+  // own affordances: dim + dashed gold origin outline).
+  wrapper.classList.remove('be-drag-armed');
   document.body.classList.add('be-dragging');
   document.body.style.userSelect = 'none';
   document.body.style.webkitUserSelect = 'none';
@@ -1137,8 +1312,28 @@ function finalizeDrop() {
     // offset from placeGhost, AC-S4), so the wrapper lands exactly where the
     // ghost showed even when the sheet was auto-scrolled mid-drag.
     safeLog('log', `[DDB Print] Dropping at: ${x}, ${y}`);
+
+    // Drop Targeting (Cluster B): Snap-to-slot animation for smoother visual feedback
+    // Animate the wrapper to the snapped position
+    const currentLeft = parseInt(wrapper.style.left) || 0;
+    const currentTop = parseInt(wrapper.style.top) || 0;
+    const dx = x - currentLeft;
+    const dy = y - currentTop;
+
+    if (dx !== 0 || dy !== 0) {
+      // Apply transition for smooth animation
+      wrapper.style.setProperty('transition', `left ${SNAP_ANIMATION_DURATION_MS}ms ease-out, top ${SNAP_ANIMATION_DURATION_MS}ms ease-out`, 'important');
+    }
+
     wrapper.style.setProperty('left', x + 'px', 'important');
     wrapper.style.setProperty('top', y + 'px', 'important');
+
+    // Remove transition after animation completes to not interfere with future direct manipulations
+    setTimeout(() => {
+      if (wrapper && wrapper.style) {
+        wrapper.style.removeProperty('transition');
+      }
+    }, SNAP_ANIMATION_DURATION_MS + 50);
     // NOTE: no margin mutation here — AC-7 removed the historical
     // `wrapper.style.margin = '0'` side effect on drop.
   } else {
@@ -1152,6 +1347,9 @@ function cleanupDrag() {
     if (state.wrapper) {
       state.wrapper.style.opacity = '1';
       state.wrapper.classList.remove('dragging');
+      // Candidate A (Phase 1 bis): disarm the press-marker on EVERY exit path
+      // (commit, cancel, end) — the class must never outlive the gesture.
+      state.wrapper.classList.remove('be-drag-armed');
     }
     if (state.ghost && state.ghost.parentNode) {
       state.ghost.parentNode.removeChild(state.ghost);
@@ -1159,6 +1357,7 @@ function cleanupDrag() {
     state = null;
   }
   removeGuideLayer();
+  removeDropZoneIndicator();
   document.body.classList.remove('be-dragging');
   document.body.style.userSelect = '';
   document.body.style.webkitUserSelect = '';
@@ -1178,6 +1377,9 @@ async function handlePointerEnd(e) {
     // Below the threshold the gesture never became a drag: drop the candidate
     // state without touching the wrapper (click/selection already happened
     // natively). NOTHING is pushed — this is the no-op guard for the drag class.
+    // Candidate A (Phase 1 bis): the ONE thing this path must undo is the class
+    // the bis itself added — the armed marker must not outlive a plain click.
+    if (state.wrapper) state.wrapper.classList.remove('be-drag-armed');
     state = null;
     return;
   }
@@ -1288,6 +1490,36 @@ function injectDnDStyles() {
              (visual-gate Phase 1 finding). Dashed gold, never green. */
           outline: 2px dashed #C6A15B !important;
           outline-offset: 2px !important;
+      }
+      /* Candidate A (Phase 1 bis): a press that has NOT yet committed a drag
+         (travel < DRAG_THRESHOLD) is a gesture that MIGHT become one. Say so on
+         the cursor instead of leaving the press invisible: the wrapper is
+         .be-drag-armed from pointerdown to commit/cancel, and grabbing here
+         is the honest 'this press is drag-armed' state. It never appears for
+         locked or interactive targets (handlePointerDown returns before the
+         class is added), so the !important below can never override a lock
+         affordance on a wrapper that is actually locked. It is removed by
+         cleanupDrag on every exit path, so a plain click shows grabbing for its
+         duration and returns to the default cursor the instant it ends.
+
+         WHY !important — MEASURED DEFECT, fixed here rather than papered over:
+         the first version of this rule was a bare
+         .be-section-wrapper.be-drag-armed { cursor: grabbing } (specificity
+         0-2-0) and on the REAL demo sheet the computed cursor stayed
+         not-allowed through the whole armed window, so the observable half of
+         Candidate A was dead code. Cause: js/print_styles.js:1070 injects
+         body[class*="be-lock-"] .be-section-wrapper { cursor: not-allowed }
+         (specificity 0-2-1), and the live sheet's body carries
+         be-lock-shapes-default — so that over-broad rule matched EVERY
+         section wrapper and outranked the armed rule. Found by the browser
+         spec asserting the COMPUTED cursor (test/browser_e2e/
+         initiation_threshold.spec.js), not by the unit suite, which can only
+         see the class. NOTE: no backticks in this comment — it lives inside a
+         JS template literal, and the first draft's backticks terminated it and
+         broke boot with "Unexpected token '{'". */
+      body .be-section-wrapper.be-drag-armed,
+      body .be-shape-wrapper.be-drag-armed {
+          cursor: grabbing !important;
       }
       .be-drag-ghost {
           pointer-events: none !important;
@@ -1566,6 +1798,16 @@ if (typeof module !== 'undefined' && module.exports) {
     AUTOSAVE_DEBOUNCE_MS,
     nudgeActiveWrapper,
     notifyLayoutMoved,
+    // Drop Targeting (Cluster B) exports
+    DROP_ZONE_HIGHLIGHT_OPACITY,
+    DROP_ZONE_HIGHLIGHT_COLOR_VALID,
+    DROP_ZONE_HIGHLIGHT_COLOR_INVALID,
+    SNAP_ANIMATION_DURATION_MS,
+    INVALID_DROP_ZONE_CLASS,
+    VALID_DROP_ZONE_CLASS,
+    ensureDropZoneIndicator,
+    removeDropZoneIndicator,
+    updateDropTargetFeedback,
   };
 } else {
   window.initDragAndDrop = initDragAndDrop;

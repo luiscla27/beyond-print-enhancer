@@ -3,14 +3,14 @@
   "provenance": {
     "produced_by": "node scripts/gen_spec_inventory.js",
     "collects_with": "mocha test/browser_e2e --recursive --dry-run --reporter json",
-    "measured_at": "2026-11-01",
+    "measured_at": "2026-11-21",
     "tracked_by": "vendor/conductor/tracks/gate_coverage_20260912 (Phase 0 deliverable; asserted by AC-3)",
     "pending_is_runtime": "A dry run CANNOT see the pending set: the flag-gated capture/probe specs skip at RUNTIME (this.skip() inside the test body), so `stats.pending` is 0 here — MEASURED. The pending expectation lives beside this file in spec_pending.json, read from a REAL run."
   },
   "expected": {
-    "loaded_js_files": 93,
-    "spec_files": 87,
-    "tests_collected": 448
+    "loaded_js_files": 108,
+    "spec_files": 102,
+    "tests_collected": 501
   },
   "spec_files": [
     {
@@ -26,12 +26,36 @@
       "tests": 13
     },
     {
+      "file": "ai_network_retry.spec.js",
+      "tests": 4
+    },
+    {
+      "file": "ai_network_retry_after.spec.js",
+      "tests": 3
+    },
+    {
       "file": "beyond18_activation_overlay_capture.spec.js",
       "tests": 2
     },
     {
       "file": "beyond18_activation_overlay_repro.spec.js",
       "tests": 3
+    },
+    {
+      "file": "beyond20_save_confirmation_visual.spec.js",
+      "tests": 1
+    },
+    {
+      "file": "beyond21_print_path_e2e.spec.js",
+      "tests": 5
+    },
+    {
+      "file": "beyond23_undo_history.spec.js",
+      "tests": 1
+    },
+    {
+      "file": "beyond26_spells_details_capture.spec.js",
+      "tests": 1
     },
     {
       "file": "border_picker_base.spec.js",
@@ -74,6 +98,10 @@
       "tests": 1
     },
     {
+      "file": "canvas_filters_surface.spec.js",
+      "tests": 7
+    },
+    {
       "file": "character_name_templates.spec.js",
       "tests": 6
     },
@@ -114,6 +142,10 @@
       "tests": 10
     },
     {
+      "file": "drop_targeting.spec.js",
+      "tests": 3
+    },
+    {
       "file": "encoding_classify.spec.js",
       "tests": 3
     },
@@ -134,8 +166,20 @@
       "tests": 3
     },
     {
+      "file": "high_contrast_accessibility.spec.js",
+      "tests": 6
+    },
+    {
       "file": "icons_privacy_surface.spec.js",
       "tests": 3
+    },
+    {
+      "file": "initiation_threshold.spec.js",
+      "tests": 3
+    },
+    {
+      "file": "keyboard_nudge_roundtrip.spec.js",
+      "tests": 1
     },
     {
       "file": "layer_delete_constraints.spec.js",
@@ -196,6 +240,10 @@
     {
       "file": "panel_measure.spec.js",
       "tests": 1
+    },
+    {
+      "file": "panel_real_estate.spec.js",
+      "tests": 6
     },
     {
       "file": "persistence_panel.spec.js",
@@ -266,6 +314,10 @@
       "tests": 3
     },
     {
+      "file": "rotate_roundtrip.spec.js",
+      "tests": 1
+    },
+    {
       "file": "rotation_picker.spec.js",
       "tests": 4
     },
@@ -318,12 +370,16 @@
       "tests": 4
     },
     {
+      "file": "spells_tab_details_flow.spec.js",
+      "tests": 5
+    },
+    {
       "file": "state_feedback_ai_arrange.spec.js",
       "tests": 1
     },
     {
       "file": "state_feedback_ai_borders.spec.js",
-      "tests": 1
+      "tests": 5
     },
     {
       "file": "state_feedback_save_to_browser.spec.js",
@@ -352,6 +408,10 @@
     {
       "file": "undo_stack_visual_capture.spec.js",
       "tests": 1
+    },
+    {
+      "file": "upload_lifecycle_states.spec.js",
+      "tests": 3
     },
     {
       "file": "webp_assets.spec.js",

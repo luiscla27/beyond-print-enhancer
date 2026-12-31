@@ -1,3 +1,4 @@
+
 /**
  * Print styles: injected @media print CSS generation, layout-bounds
  * recomputation, page separators and compact-mode CSS.
@@ -14,6 +15,24 @@
 // main.js runs). A top-level `const safeLog` here would collide with js/dnd.js
 // (also `const safeLog`) in suites that concatenate both files into one
 // <script>, so resolve it lazily at the single call site below.
+
+  /**
+   * Item 8 (track product_consult_agy_20261130): every generated selector goes
+   * through this. Section ids are NOT all CSS-safe — the shipped templates carry
+   * ids like `section-Features_&_Traits`, and the `&` makes `#section-Features_&_Traits`
+   * an INVALID selector, so the rule was silently dropped and the section kept
+   * printing with the wrong z-index / visibility. `CSS.escape` is the standard
+   * escape; the fallback covers a bare harness with no CSS global.
+   */
+  function cssEscapeId(id) {
+    const s = String(id == null ? "" : id);
+    if (typeof CSS !== "undefined" && typeof CSS.escape === "function") {
+      return CSS.escape(s);
+    }
+    // Minimal spec-compatible fallback: escape anything that is not
+    // [A-Za-z0-9_-] or a non-leading digit.
+    return s.replace(/[^A-Za-z0-9_-]/g, (ch) => "\\" + ch.charCodeAt(0).toString(16) + " ");
+  }
 
   /**
    * Updates the injected CSS block for print z-index based on data attributes.
@@ -68,7 +87,7 @@
     // Hide layers that are explicitly disabled for print
     disabledLayers.forEach((layer) => {
       if (layer.id) {
-        css += `  #${layer.id} { display: none !important; }\n`;
+        css += `  #${cssEscapeId(layer.id)} { display: none !important; }\n`;
       }
     });
 
@@ -77,7 +96,7 @@
     // selectors never target the same element.
     printOnlyLayers.forEach((layer) => {
       if (layer.id) {
-        css += `  #${layer.id} { display: block !important; }\n`;
+        css += `  #${cssEscapeId(layer.id)} { display: block !important; }\n`;
       }
     });
 
@@ -88,7 +107,7 @@
     // other sections exactly where the user put them instead of reflowing the page.
     hiddenSections.forEach((section) => {
       if (section.id) {
-        css += `  #${section.id} { display: none !important; }\n`;
+        css += `  #${cssEscapeId(section.id)} { display: none !important; }\n`;
       }
     });
 
@@ -97,12 +116,47 @@
       const z = el.dataset.printZ;
       if (el && el.id) {
         // Use ID for maximum specificity to override inline styles during print
-        css += `  #${el.id} { z-index: ${z} !important; }\n`;
+        css += `  #${cssEscapeId(el.id)} { z-index: ${z} !important; }\n`;
       } else {
         // Fallback to data attribute if ID is missing
         css += `  [data-print-z="${z}"] { z-index: ${z} !important; }\n`;
       }
     });
+    // ---------------------------------------------------------------------------------------
+    // AC-3 (track beyond11_high_contrast_a11y, BEYOND-11 / SC-H3): the PRINT-TIME half of
+    // high-contrast mode.
+    //
+    // WHAT PAPER CAN AND CANNOT EXPRESS. The chrome this extension paints on screen is hidden in
+    // print (the hide list lives in enforceFullHeight below), so "print output maintains high
+    // contrast" cannot mean recolouring the D&D Beyond sheet's own ink — the extension does not own
+    // that text. Three things ARE ours, and each is asserted by the AC-3 spec under
+    // emulateMedia(print):
+    //   1. THE STATE SURVIVES THE MEDIA SWITCH. js/ui_theme.js's HC rules carry no @media screen
+    //      guard for exactly this reason, and the body class is still on the document at print
+    //      time — this branch is the print path READING that same state, which is what makes the
+    //      mode a mode rather than a screen-only skin.
+    //   2. THE ONE GROUND THE EXTENSION PAINTS ON PAPER SIMPLIFIES. The sheet wrapper carries a
+    //      textured #333 ground plus an avatar image; under HC it becomes plain paper, which is the
+    //      highest-contrast ground the sheet's own dark ink can sit on. (Pure white, the value of
+    //      TOKENS.hcBone in js/ui_theme.js — this module cannot require the theme module, so the
+    //      twin value is named here instead of imported.)
+    //   3. HC MUST NOT RESURRECT A HIDDEN SURFACE. Its stronger frames are colours, never
+    //      displays, but the guarantee is stated here so a future HC rule cannot quietly un-hide
+    //      chrome on paper.
+    // ---------------------------------------------------------------------------------------
+    if (document.body && document.body.classList.contains("hc-mode")) {
+      css += "  /* HC AC-3: the sheet's paper ground simplifies under high contrast. */\n";
+      css += "  html body .ct-character-sheet { background: #FFFFFF !important; }\n";
+      css += "  html body .ct-character-sheet-desktop,\n";
+      css += "  html body #character-tools-target { background-color: #FFFFFF !important; }\n";
+      css += "  /* HC AC-3: HC frames every surface, so the print hide list is restated for them. */\n";
+      css += "  body.hc-mode #print-enhance-controls,\n";
+      css += "  body.hc-mode .be-modal,\n";
+      css += "  body.hc-mode .be-context-menu,\n";
+      css += "  body.hc-mode .be-feedback,\n";
+      css += "  body.hc-mode #be-onboarding-hint,\n";
+      css += "  body.hc-mode .be-progress { display: none !important; }\n";
+    }
     css += "}";
     style.textContent = css;
   }
@@ -605,7 +659,11 @@ function enforceFullHeight() {
           position: fixed;
           top: 10px;
           right: 10px;
-          width: 250px;
+          /* BEYOND-27/AC-1: same contract as the control tray — the width comes from the user's
+             seam gesture (js/panel_resize.js writes the custom property), and 250px is only the
+             fallback. .be-layer-panel.minimized below stays a fixed 180px: the minimized rail is a
+             header, not a content column. */
+          width: var(--be-w-layer, 250px);
           background: #222;
           color: white;
           border: 1px solid #444;
@@ -897,11 +955,24 @@ function enforceFullHeight() {
          / hide / delete controls became unreachable and the lock was a trap.
          Locking now means "not draggable / resizable / rotatable": the drag
          engine refuses a locked wrapper (isElementLocked) and the move
-         affordances are hidden, while the wrapper stays interactive (dimmed as
-         the state cue). */
+         affordances are hidden, while the wrapper stays interactive.
+         Locked state is conveyed by a visible badge + cursor (not opacity dimming),
+         per item 2 (product_consult_agy_20261130). */
       .be-layer-locked .be-section-wrapper {
-          opacity: 0.5 !important;
           cursor: not-allowed;
+      }
+      .be-layer-locked .be-section-wrapper::before {
+          content: "🔒";
+          position: absolute;
+          top: 2px;
+          right: 2px;
+          font-size: 12px;
+          background: #fff;
+          border: 1px solid #ccc;
+          border-radius: 3px;
+          padding: 1px 4px;
+          z-index: 10;
+          pointer-events: none;
       }
       /* ONE mechanism, precise about WHICH layer is locked: .be-layer-locked is set on the
          LAYER CONTAINER, so it names exactly the locked layer.
@@ -1783,6 +1854,25 @@ function enforceFullHeight() {
               transform: none !important;
           }
 
+          /* THE PAPER GROUND, UNCONDITIONALLY (item 1, track product_consult_agy_20261130).
+             The sheet's ground is declared for SCREEN only, further up this sheet
+             (the ".ct-character-sheet { background: url(avatar.jpeg) no-repeat,
+             url(background_texture.png) #333 }" rule),
+             so a standard-mode print carried the site's avatar JPEG and texture into the PDF. Only the
+             high-contrast branch removed them — which is why the consultant's defect was visible on
+             every standard-mode page and invisible to every gate that measured HC. This rule is NOT
+             gated on the high-contrast body class: paper is white in every mode, and the ink on it is
+             the sheet's own. The explicit background-image:none matters on its own — the shorthand
+             can be overridden later in the cascade by a background-image !important elsewhere. */
+          html,
+          body,
+          .ct-character-sheet,
+          .ct-character-sheet-desktop {
+              background: #FFFFFF !important;
+              background-color: #FFFFFF !important;
+              background-image: none !important;
+          }
+
           /* Content Opacity Fix */
           html body .be-section-wrapper,
           html body .be-shape-wrapper,
@@ -1846,6 +1936,18 @@ function enforceFullHeight() {
           .be-rotation-handle,
           .be-shapes-mode-btn,
           .print-page-separator,
+          /* Item 10 (product_consult_agy_20261130): the EDITOR'S MEASURING CHROME. Each of these is
+           * positioned (fixed/absolute) over the sheet, so un-hidden it repeats on every printed
+           * page: the resize seam between the panel and the sheet, the border-refine HUD, the drop
+           * target indicator, the drag guides and the page separator the layout draws. They are
+           * editor affordances with no paper meaning, and the [data-be-chrome="true"] catch-all
+           * catches the next one somebody adds without a class of its own (AC-1's list). */
+          .be-panel-seam,
+          .be-border-refine,
+          #be-drop-zone-indicator,
+          .be-drag-guides,
+          .be-page-separator,
+          [data-be-chrome="true"],
           #print-enhance-controls, 
           #print-enhance-overlay,
           #be-onboarding-hint,
@@ -1869,7 +1971,28 @@ function enforceFullHeight() {
   document.head.appendChild(style);
 }
 
-const PrintStyles = { updatePrintStyles, updateLayoutBounds, drawPageSeparators, injectCompactStyles, enforceFullHeight };
+/* BEYOND-11 AC-3 (track beyond11_high_contrast_a11y): the print sheet is regenerated from the
+ * document's state, so it has to be regenerated when the high-contrast mode changes — otherwise the
+ * print block above would describe whichever mode was active the last time the LAYOUT changed, and a
+ * user who turns HC on and prints immediately would print the base description. The toggle dispatches
+ * be-hc-changed from js/controls.js; the listener is best-effort because a page without the control
+ * panel (or without this module's caller) must still print. */
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  try {
+    document.addEventListener("be-hc-changed", () => {
+      try {
+        updatePrintStyles();
+      } catch (err) {
+        // A print-sheet refresh must never be the reason a click fails.
+        window.safeLog?.("error", "[DDB Print] Could not refresh the print sheet for high contrast", err);
+      }
+    });
+  } catch {
+    /* no document listener support: the next layout change picks the state up anyway */
+  }
+}
+
+const PrintStyles = { cssEscapeId, updatePrintStyles, updateLayoutBounds, drawPageSeparators, injectCompactStyles, enforceFullHeight };
 if (typeof module !== "undefined" && module.exports) {
   module.exports = PrintStyles;
 }

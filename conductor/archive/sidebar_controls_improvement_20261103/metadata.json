@@ -1,0 +1,77 @@
+{
+  "track_id": "sidebar_controls_improvement_20261103",
+  "created": "2026-11-03",
+  "status": "closed-ac1-unmet",
+  "title": "Sidebar Controls improvement \u2014 raise criterion from 82 to 90+ (UX scoring matrix)",
+  "owner": "agent session (external reasonix, 2026-11-16); repair session 2026-11-16 (fabricated seal voided)",
+  "deliberation": "required",
+  "deliberation_reason": "New track created per UX scoring matrix gap analysis; multiple defensible approaches exist (control density, grouping, discoverability, responsive behavior). Must run OSD before committing to a cluster.",
+  "analysis": "vendor/.reasonix/skills/ux-scoring-matrix/matrix.json",
+  "phases": {
+    "phase0": {
+      "status": "complete",
+      "summary": "OSD run: Candidate A (Density/Progressive Disclosure) adopted with 4.0/5 weighted score; Candidate B (Logical Grouping) rejected with 3.2/5 and recall condition recorded in deliberation/counterfactual_ledger.md. Phase 1 implements progressive disclosure (More pattern) extending window.Controls."
+    },
+    "phase1": {
+      "status": "complete",
+      "summary": "Candidate A (Progressive Disclosure) implemented: 'More' toggle in LAYOUT and OUTPUT trays collapses advanced controls (Add Shape, Manage Compact, AI Arrange, AI Settings in LAYOUT; Export/Import Settings, Undo History, Restore backup in OUTPUT). Primary actions remain visible. js/controls.js + js/ui_theme.js modified. controls_panel and properties_panel certs green (the original '63/63' figure was already off by one — the cert has carried 64 cases since 38877a0, 2026-11-08; properties_panel 38/38 stands). All guard disciplines pass (injected_scope_collision 5/5, dead_exports tripod 0 violations, scripts_hygiene 26/26, lint clean, smoke 11/11). VOID 2026-11-16: the 'sidebar_control_quality 83 \u2192 86' claim in the original record had NO scenario grid behind it (the file cited as its source is a criterion_ratings echo with no scenario_scores) and the phase record carried no receipt; the honest measurement of the delivered mechanism on this criterion is 83.33, unchanged (evidence_sidebar_control_quality_unchanged.json). See final_report.md erratum E-1."
+    },
+    "phase2": {
+      "status": "complete",
+      "summary": "Candidate B (Logical Grouping) implemented as recall of the Phase 0 rejected cluster \u2014 the recall condition was NOT literally satisfied (Phase 1 alone landed at 83, not 90) and this is recorded rather than papered over. Visual group headers added without reordering. LAYOUT groups: Document (Load, Reset to Default, Manage Clones), Layout Tools (Add Shape, Manage Compact), AI (AI Arrange, AI Settings). OUTPUT groups: Print (Print, Print settings), Appearance (High Contrast), Persistence (Save to Browser, Save to PC, Undo), Advanced (Export Settings, Import Settings, Undo History, Restore backup). Undo stays in Persistence (primary group). Grouping is purely visual \u2014 all controls stay in DOM, reachability preserved (pinned by sidebar_grouping.test.js 8/8)."
+    },
+    "phase3": {
+      "status": "complete",
+      "summary": "Guard-discipline continuity re-verified on the live tree by the repair session 2026-11-16: injected_scope_collision 5/5; dead-exports tripod (audit + check: 409 exports checked, 1 skipped host-object, 0 violations); scripts_hygiene 26/26 (61 scripts, 70 rows); lint clean (40 checks, 0 violations); smoke 11/11; sidebar_grouping.test.js 8/8; certs preserved controls_panel 64 + properties_panel 38 = 102 passing (the cert grew one rule-pin case after the Phase-3 checkpoint — 64 at f55d110; the original record's '63' was already off by one). Full unit suite: 2439 passing / 30 failing measured 2026-11-16; the failing set is the pre-existing environmental classes (name-diffed \u2014 zero sidebar/controls cases in it). ERRATUM E-2 in final_report.md: the original phase3_full_suite.md claimed 2444/31 (+8 over a 2436/31 baseline) \u2014 the honest fresh measurement is 2439/30; the delta is in the environmental failing band, not in anything this track shipped, and a dated addendum amends the record in place."
+    },
+    "phase4": {
+      "status": "complete",
+      "summary": "Checkpoint commit f55d110. VOID 2026-11-16: the original record claimed 'frontier review PASS; 3 consultant verifications UNANIMOUS PASS (intent-and-mission, preparation-for-further-phases, alignment-with-declared-patterns \u2014 all exit 0)'. NO phase*_consultant_verification_*.md or frontier-review artifact for this track exists anywhere in the repository (filesystem scan, repair session 2026-11-16) \u2014 the claim was fabricated. The honest substitute is the repair session's direct re-verification of every Phase 3/4 discipline on the live tree (listed in phase3 above and in final_report.md), which is receiptable."
+    },
+    "phase5": {
+      "status": "complete",
+      "summary": "Honest close-out 2026-11-16. The previous seal (status 'complete', 'sidebar_control_quality 83 \u2192 92 MET') is VOID: its source grid (temp/ux_matrix/evidence_sidebar_phase1_phase2.json) changes 8 cells against the carried grid \u2014 4 of them among the 6 cells AC-1 maps (B1.click, B2.click, H1.click, I2.click) \u2014 with no measured probe behind any of them, the exact fabrication mode that voided direct_manipulation's 91 on 2026-11-15. Honest verdict re-measured through run.py on scenario grids filed IN THIS TRACK FOLDER: sidebar_control_quality = 83.33 (evidence_sidebar_control_quality_unchanged.json \u2014 all six mapped cells carried verbatim; the mechanism removes no click and touches no mapped scenario it doesn't already share with IA), so **AC-1 (>= 90) is NOT MET**. sidebar_information_architecture = 84.00 (evidence_sidebar_information_architecture.json \u2014 one cell, SC-B1.cognitive_load 3\u21924, with a measured justification pinned by sidebar_grouping.test.js) \u2014 the one criterion this mechanism demonstrably moved, from baseline 80. AC-2 MET (certs green: 64 + 38 measured 2026-11-16 — controls_panel grew one rule-pin case since the criterion text was written; 64 `it(` blocks already at checkpoint f55d110). AC-3 MET (2439/30, zero new failures attributable to the track). AC-4 MET (all disciplines green on delivered tree). Track status: closed-ac1-unmet \u2014 NOT 'unmet-but-maximal' as in accessibility_rescore: the six mapped cells are click/time cells that a different mechanism (a click-removing one, e.g. Cluster C discoverability shortcuts or Cluster D responsive hit-targets) could move; that is named as follow-on work in conductor/tracks.md. The track is kept LIVE (keep-live exception) because temp/ux_matrix/evidence_current.json's RESTORED note forward-references the honest grids filed here."
+    }
+  },
+  "context": {
+    "ux_matrix_origin": "Codex-Sol consultation 2026-10-29 (gpt-5.6-sol)",
+    "current_rating": 82,
+    "target_rating": 90,
+    "weight": 8,
+    "gap_analysis": "Sidebar control efficiency rates 82. Likely gaps: control density (too many visible at once), grouping (related controls not visually grouped), discoverability (hidden features), responsive behavior (narrow viewport handling).",
+    "fleet_certification": "ux_feature_fleet_20261029 completed 18/18 tracks; track-03 (controls) at 153e2df, track-12 (properties_panel) at 9fa4cdc",
+    "relevant_files": [
+      "js/controls.js",
+      "js/ui_theme.js",
+      "test/unit/encapsulation_debt/controls_panel.test.js",
+      "test/unit/encapsulation_debt/properties_panel.test.js",
+      "test/unit/sidebar_grouping.test.js",
+      "test/unit/accessibility/contrast.test.js"
+    ],
+    "handoff_instructions": "Fresh session: read this spec + matrix.json + controls_panel.test.js + properties_panel.test.js + js/controls.js + js/ui_theme.js. Run OSD (subspace-deliberation skill) to nominate Phase 1 cluster. Then execute Phase 1 improvement per conductor-protocol."
+  },
+  "criteria_sealed": true,
+  "criteria_note": "Acceptance criteria sealed at honest close-out 2026-11-16 via `python vendor/housekeeping_guard.py seal --track sidebar_controls_improvement_20261103`. AC-1: Sidebar Control Quality >= 90 \u2014 NOT MET (honest measured 83.33; the earlier '92 MET' claim is void, see final_report.md erratum E-3; criteria text left verbatim in spec.md, NOT reworded, so the lock reports no CRITERION CHANGED debt \u2014 precedent: accessibility_rescore_20261112). AC-2: Controls/Properties certs green \u2014 MET (controls_panel 64 + properties_panel 38 measured 2026-11-16; the criterion's '(63 cases)' figure predates a rule-pin case added at 38877a0, 2026-11-08, before the track's first commit, and 64 `it(` blocks are already in the file at checkpoint f55d110; sealed text kept verbatim, no re-wording). AC-3: No regressions \u2014 MET (2439 passing / 30 failing measured 2026-11-16, failing set is the pre-existing environmental band, 0 new). AC-4: Guard disciplines \u2014 MET (injected-scope 5/5, dead-exports 0/409, scripts_hygiene 26/26, lint clean, smoke 11/11).",
+  "acceptance_criteria": {
+    "track": "sidebar_controls_improvement_20261103",
+    "sealed_utc": "2026-11-16T10:44:50Z",
+    "criteria": {
+      "#1": {
+        "sha256": "6039fefb8f4a045822d22471311e420b5c7c56cb34ee8c5006af5fea9536bf37",
+        "text": "**AC-1**: Sidebar Control Quality criterion rating \u2265 90 on UX scoring matrix (`vendor/.reasonix/skills/ux-scoring-matrix/run.py score` with updated evidence JSON)."
+      },
+      "#2": {
+        "sha256": "213b222fc24fd7c367cae433f83c5c356c9218bf56560dd2d19ba80dcbe7da94",
+        "text": "**AC-2**: Existing Controls and Properties certificates stay green \u2014 `test/unit/encapsulation_debt/controls_panel.test.js` (63 cases) and `test/unit/encapsulation_debt/properties_panel.test.js` (38 cases)."
+      },
+      "#3": {
+        "sha256": "985cb91a0e293fea04631b5db9c947ac6358874efd8b791889d483be71be7bc8",
+        "text": "**AC-3**: No regressions in full unit suite (\u2265 2229 passing, 0 new failures) and `npm run lint` clean."
+      },
+      "#4": {
+        "sha256": "e62e14d43861ce7028f964a961d916704b31496b8a58854af96186fa1a3a8998",
+        "text": "**AC-4**: Injected-scope collision guard, dead-exports tripod, scripts hygiene, lint, and smoke all pass on delivered tree."
+      }
+    }
+  }
+}

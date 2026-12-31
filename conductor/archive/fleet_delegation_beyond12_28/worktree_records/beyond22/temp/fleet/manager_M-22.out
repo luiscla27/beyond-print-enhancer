@@ -1,0 +1,38 @@
+BEYOND-22 is delivered to integration-ready state in the M-22 worktree. Summary:
+
+## What the card asked for → what is now measured
+
+`test/browser_e2e/canvas_filters_surface.spec.js` (7 browser cases, real Chromium + unpacked extension + real IndexedDB, store read via the existing isolated-world probe):
+
+| card word | measurement |
+|---|---|
+| shown open | band 359 px inside the 586 px scrollport, `aria-expanded="true"`, 5 labelled rows, 8 visible controls |
+| greyscale | chain `grayscale(100%)`→`grayscale(40%)`→`none` **and** mean saturation 7.268→9.867→13.33 |
+| hue | 600 swatches; two picked → `hue-rotate(120deg)/-120deg`, `240deg/-240deg`, label + RGB follow |
+| defaults | fresh profile `{hue 0, contrast 100, saturate 100, greyscale 100, sepia 0}` in store/sliders/labels/chain |
+| reset | `Reset Filters` restores the four decoration defaults, leaves `hue:120` alone |
+| Apply | slider `change` and `Continue` both persist; `input`-only move writes nothing; values survive a reload |
+| Undo | dismiss restores slider/label/chain exactly and writes nothing — **even at greyscale 0 / saturate 0** |
+
+## The defect the witness falsified (and fixed)
+
+`js/controls.js` read a deliberate greyscale 0 as "unset" (`|| 100`) and seeded the Tint picker's own slider/label once at construction. Measured consequence at greyscale 0: the picker opened showing 100 next to a label saying 0 %, and **dismissing** it left the panel at 100 %, the root at `grayscale(100%)`, the store at 0 — sheet changed, UI and store disagreeing; Continue would also have written 100 over the stored 0. Fixed with `filterValue(value, fallback)` ("0 is a value, absent is not") + the picker's snapshot/seeds/slider/label captured when the surface opens, pinned by a jsdom case.
+
+## Numbers
+
+- witness spec: **2 passing / 5 failing** (red, untouched product) → **7 passing** (verified again at the final commit)
+- `controls_panel` unit: **64 passing** (63 before)
+- `npm run lint`: 37 checks / 0 violations; `npm test`: smoke 11/11, mocha **2236 passing / 31 failing** — all 31 reproduce at base `a47f87a` with `js/controls.js` reverted *and* restored (identical 59/30 and 0/1), none touching filters/band/picker
+- `color_picker.spec.js`: 4 passing
+- budget: own telemetry `est_tokens=150525` vs soft 150 000 / hard 240 000 ⇒ **YELLOW lived**, handoff generated from `temp/fleet/fleet_progress.jsonl` (`wc -l` = 6)
+
+## Commits (local only, nothing pushed)
+
+```
+38877a0 test(beyond22): witness spec + falsy-zero rule-pin
+435f658 fix(beyond22): a greyscale/saturate of 0 is a value, not "unset"
+6015a63 docs(beyond22): deliberation, verification, YELLOW handoff, final report
+```
+Track docs: `conductor/tracks/beyond22_canvas_filters/{deliberation/, verification.md, plan.md (boxes flipped where run), final_report.md, prompts/handoff_M-22_20261108T1140Z.md}`; `conductor/tracks.md` beyond22 entry updated and the earlier edit that had pasted M-22's status into the **beyond12/M-12** section reverted.
+
+Follow-ups filed (measured, not this card's): **F1** no undo for a committed filter value (BEYOND-23), **F2** band 714 px below the fold (BEYOND-27), **F3** concurrent `saveFilter` lost update (`js/storage.js:236`, BEYOND-12), **F4** swatch previews painted once at construction.

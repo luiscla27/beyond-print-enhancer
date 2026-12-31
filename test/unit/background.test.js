@@ -435,7 +435,15 @@ describe("feature_16_background_context — background service worker (js/backgr
     assert.ok(relay, "fetch-character relay present");
     let replied = null;
     const sendResponse = (v) => { replied = v; };
-    const ret = relay({ type: "FETCH_CHARACTER_DATA", url: "https://character-service.dndbeyond.com/character/v5/character/1" }, {}, sendResponse);
+    // Item 16 (track product_consult_agy_20261130): the relay is now GATED — the sender
+    // must be this extension's own content script on a dndbeyond.com tab. The gate's own
+    // cases live in test/unit/background_security.test.js; this one only needs a legal
+    // sender so the ALLOWED path is still exercised end to end.
+    const legalSender = {
+      id: sb.chrome.runtime.id,
+      tab: { url: "https://www.dndbeyond.com/characters/1" },
+    };
+    const ret = relay({ type: "FETCH_CHARACTER_DATA", url: "https://character-service.dndbeyond.com/character/v5/character/1" }, legalSender, sendResponse);
     assert.strictEqual(ret, true, "returns true to keep channel open");
     await new Promise((r) => setTimeout(r, 50));
     crossDeepEqual(replied, { success: true, data: payload });
@@ -446,7 +454,14 @@ describe("feature_16_background_context — background service worker (js/backgr
     });
     const errRelay = errSb.listeners.onMessage.find((fn) => fn.toString().includes("FETCH_CHARACTER_DATA"));
     let errReply = null;
-    errRelay({ type: "FETCH_CHARACTER_DATA", url: "https://example.com/x" }, {}, (v) => { errReply = v; });
+    // `example.com` is NOT on the D&D Beyond allowlist, so this case would now be
+    // refused before fetch. Use an allowlisted URL with a failing fetch so the
+    // network-error path is the one under test.
+    errRelay(
+      { type: "FETCH_CHARACTER_DATA", url: "https://character-service.dndbeyond.com/x" },
+      { id: errSb.chrome.runtime.id, tab: { url: "https://www.dndbeyond.com/characters/1" } },
+      (v) => { errReply = v; },
+    );
     await new Promise((r) => setTimeout(r, 50));
     assert.strictEqual(errReply.success, false);
     assert.ok(errReply.error.includes("net down"));

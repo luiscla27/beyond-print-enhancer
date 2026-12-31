@@ -1,0 +1,65 @@
+{
+  "name": "beyond23_undo_stack",
+  "id": "beyond23_undo_stack",
+  "msf_key": "BEYOND-23",
+  "parent": "fleet_delegation_beyond12_28",
+  "tracked_issue": "BEYOND-23",
+  "type": "manager",
+  "deliberation": "inherited_per_ac (single-issue Manager; per-AC Builder verdict from orchestrator deliberation B)",
+  "created": "2026-11-07",
+  "completed": "2026-11-08",
+  "status": "DELIVERED_INTEGRATION_READY",
+  "goal": "Deliver BEYOND-23 (undo stack depth/history) to integration-ready state in its own worktree off master_nov04. Spawn Builders per per-AC unit, monitor Builder token budgets, generate handoff MDs on YELLOW/RED, report progress to the Orchestrator via fleet_progress.jsonl.",
+  "issues": [],
+  "acceptance_criteria": {
+    "track": "beyond23_undo_stack",
+    "criteria": {
+      "AC-1": "Manager track folder created in worktree with metadata.json, spec.md, plan.md",
+      "AC-2": "Manager track registered in worktree's conductor/tracks.md",
+      "AC-3": "Builders spawned per per-AC unit; fleet_progress.jsonl appended per completed unit",
+      "AC-4": "Builder token budgets monitored (poll every 3 turns); YELLOW/RED interrupt + handoff tested",
+      "AC-5": "Guard suite green in worktree: npm run lint + unit + e2e",
+      "AC-6": "All BEYOND ACs measured (command + count), worktree integration-ready",
+      "AC-7": "Local commits only; no pushes"
+    },
+    "product": {
+      "_note": "The three defect classes of temp/issue_filings/BEYOND-23.json, restated as measurable criteria. Each is verified by a command + a count in verification.md §1.",
+      "P-AC-1": "Undo DEPTH is visible: the panel's Undo row renders a count that agrees with the stack (two independent readings), and the count is in the accessible name as well as the pixels",
+      "P-AC-2": "The post-reload state is LEGIBLE: at depth 0 — including after a real reload + re-injection — the affordance and the history surface state the session scope and where older states live (the stack itself stays session-scoped by contract)",
+      "P-AC-3": "A long undo label is readable UNCLAMPED somewhere: history rows carry the full label (asserted beyond the 24-char clamp) and every row/toast message keeps its full text in `title`",
+      "P-AC-4": "Undo/redo toasts do not stack: one toast per ACTION CLASS with a ×N counter inside a 2500 ms burst window; different classes and errors never merge; un-classed callers keep the old behaviour",
+      "P-AC-5": "No regression: lint + smoke + unit/integration green against a measured baseline, and the new behaviour is covered by two unit suites plus one browser closure probe with frames"
+    }
+  },
+  "evidence": {
+    "registry": "conductor/tracks.md entry beyond23_undo_stack",
+    "worktree": "../dndbeyond-printenhance-beyond23",
+    "progress_log": "fleet_progress.jsonl"
+  },
+  "non_goals": [
+    "This Manager does NOT implement product code directly — Builders do, in the worktree only",
+    "This Manager does NOT modify the Orchestrator's track folder",
+    "This Manager does NOT push to any remote"
+  ],
+  "delivery": {
+    "commits": [
+      "558f737 feat(undo): make undo DEPTH and HISTORY visible, collapse undo toasts (BEYOND-23)"
+    ],
+    "pushed": false,
+    "verification": "conductor/tracks/beyond23_undo_stack/verification.md",
+    "final_report": "conductor/tracks/beyond23_undo_stack/final_report.md",
+    "artifacts_local_only": "vendor/docs/beyond23-undo-history/shots/ (vendor/ is gitignored; 4 frames + beyond23-probe.json)",
+    "known_gaps": [
+      "The clamped-label case is asserted in the unit suite (66-char label) rather than in the e2e frames: the real operations driven there produced labels that fit the 24-char panel budget.",
+      "The per-AC Builder verdict was executed by the Manager session itself — no external Builder process was reachable (plan.md 1.4).",
+      "30 unit/integration cases are red in this worktree and are BASELINE: the same files with js/* reverted to HEAD give 31 red (62 passing). Causes are gitignored governance.yaml/modelstack.lock, jsdom style-tag cases, and a missing D4 visual fixture."
+    ]
+  },
+  "environment": {
+    "os": "windows/amd64",
+    "python": "python3",
+    "npm": "npm",
+    "node": "node"
+  },
+  "metadata_version": "1.0"
+}

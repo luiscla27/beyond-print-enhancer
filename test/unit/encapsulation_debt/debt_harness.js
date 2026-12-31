@@ -39,6 +39,7 @@ const LAYOUT_OPS_PATH = path.resolve(__dirname, "../../../js/layout_ops.js");
 const FILTERS_PATH = path.resolve(__dirname, "../../../js/filters.js");
 const SPELLS_UI_PATH = path.resolve(__dirname, "../../../js/spells_ui.js");
 const MODALS_PATH = path.resolve(__dirname, "../../../js/modals.js");
+const FOCUS_MANAGEMENT_PATH = path.resolve(__dirname, "../../../js/focus_management.js");
 const SHAPE_PICKER_PATH = path.resolve(__dirname, "../../../js/shape_picker.js");
 const PROPERTIES_PANEL_PATH = path.resolve(__dirname, "../../../js/properties_panel.js");
 const CONTROLS_PATH = path.resolve(__dirname, "../../../js/controls.js");
@@ -51,6 +52,7 @@ const RECOVERY_UI_PATH = path.resolve(__dirname, "../../../js/recovery_ui.js");
 const LAYOUT_SCAN_PATH = path.resolve(__dirname, "../../../js/layout_scan.js");
 const LAYOUT_APPLY_PATH = path.resolve(__dirname, "../../../js/layout_apply.js");
 const BOOT_PATH = path.resolve(__dirname, "../../../js/boot.js");
+const SHAPE_ORCHESTRATION_PATH = path.resolve(__dirname, "../../../js/shape_orchestration.js");
 
 const MAIN_JS = fs.readFileSync(MAIN_JS_PATH, "utf8");
 const ELEMENT_WRAPPER_JS = fs.readFileSync(ELEMENT_WRAPPER_PATH, "utf8");
@@ -69,6 +71,7 @@ const LAYOUT_OPS_JS = fs.readFileSync(LAYOUT_OPS_PATH, "utf8");
 const FILTERS_JS = fs.readFileSync(FILTERS_PATH, "utf8");
 const SPELLS_UI_JS = fs.readFileSync(SPELLS_UI_PATH, "utf8");
 const MODALS_JS = fs.readFileSync(MODALS_PATH, "utf8");
+const FOCUS_MANAGEMENT_JS = fs.readFileSync(FOCUS_MANAGEMENT_PATH, "utf8");
 const SHAPE_PICKER_JS = fs.readFileSync(SHAPE_PICKER_PATH, "utf8");
 const PROPERTIES_PANEL_JS = fs.readFileSync(PROPERTIES_PANEL_PATH, "utf8");
 const CONTROLS_JS = fs.readFileSync(CONTROLS_PATH, "utf8");
@@ -78,6 +81,7 @@ const RECOVERY_UI_JS = fs.readFileSync(RECOVERY_UI_PATH, "utf8");
 const LAYOUT_SCAN_JS = fs.readFileSync(LAYOUT_SCAN_PATH, "utf8");
 const LAYOUT_APPLY_JS = fs.readFileSync(LAYOUT_APPLY_PATH, "utf8");
 const BOOT_JS = fs.readFileSync(BOOT_PATH, "utf8");
+const SHAPE_ORCHESTRATION_JS = fs.readFileSync(SHAPE_ORCHESTRATION_PATH, "utf8");
 
 /** Standard D&D Beyond character-sheet skeleton used by most fixture builders. */
 const DDB_SHEET_HTML = `<!DOCTYPE html>
@@ -209,6 +213,7 @@ function boot(html = DDB_SHEET_HTML, opts = {}) {
   window.eval(FILTERS_JS);
   window.eval(SPELLS_UI_JS);
   window.eval(MODALS_JS);
+  window.eval(FOCUS_MANAGEMENT_JS);
   window.eval(SHAPE_PICKER_JS);
   window.eval(PROPERTIES_PANEL_JS);
   window.eval(CONTROLS_JS);
@@ -218,6 +223,7 @@ function boot(html = DDB_SHEET_HTML, opts = {}) {
   window.eval(RECOVERY_UI_JS);
   window.eval(PERSISTENCE_JS);
   window.eval(BOOT_JS);
+  window.eval(SHAPE_ORCHESTRATION_JS);
   window.eval(MAIN_JS);
   if (opts.catalogService) {
     window.eval(CATALOG_SERVICE_JS);

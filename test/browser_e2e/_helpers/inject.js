@@ -112,8 +112,18 @@ const CONTENT_PROBE_NAMES = [
   "writeGlobalFiltersProbe",
   "readAiSettingsProbe",
   "writeAiSettingsProbe",
+  // beyond12_settings_export (BEYOND-12) — the `be.ui` appearance record: the SIXTH
+  // customization type the settings bundle must carry. Driven through the product's
+  // own seam (window.UiPreferences, js/controls.js), which lives in the isolated world.
+  "readUiPreferenceProbe",
+  "writeUiPreferenceProbe",
   // BEYOND-19 AC-5 — the save-to-browser in-flight marker (content-script world).
   "saveBrowserProbe",
+  // BEYOND-25 (beyond25_upload_lifecycle) — the upload lifecycle snapshot. A PROBE and not a
+  // page.evaluate read for the same reason as the library probes above: `window.ShapePicker`
+  // lives in the content-script world. It is also the ONLY way this suite can read `placed`,
+  // because that state is reached in the same click that removes the modal overlay.
+  "uploadLifecycleProbe",
 ];
 /**
  * Run a named probe INSIDE the extension's isolated world — the world the
@@ -822,6 +832,18 @@ async function contentCall(ctx, name, args = []) {
             dialogs: document.querySelectorAll(".be-modal-overlay").length,
             previewOpen: Boolean(document.querySelector(".be-ai-preview-accept")),
             refusalText: (document.querySelector(".be-ai-refusal") || {}).textContent || "",
+            // BEYOND-13 / B-AC-4 (builder B13-U1). The refusal dialog's own controls, COUNTED:
+            // "exactly one Retry" and "no Retry at all" are two different claims and a
+            // `Boolean(querySelector(...))` cannot tell them apart, which is the shape a spec
+            // written against a dialog it never counted would take.
+            refusalCount: document.querySelectorAll(".be-ai-refusal").length,
+            retryCount: document.querySelectorAll(".be-ai-refusal-retry").length,
+            retryLabel: (document.querySelector(".be-ai-refusal-retry") || {}).textContent || "",
+            okCount: document.querySelectorAll(".be-ai-refusal-ok").length,
+            // The flow's OWN copy table, so a case can compare the rendered sentence against the
+            // module's string instead of re-typing it (the rot `AI_ARRANGE_REJECT_COPY` documents:
+            // a re-typed sentence and a drifted table are indistinguishable in a passing test).
+            errorCopy: (api && api.AI_ARRANGE_ERROR_COPY) || null,
             toast: Array.from(document.querySelectorAll(".be-feedback"))
               .map((n) => n.textContent)
               .join(" / "),
@@ -942,6 +964,84 @@ async function contentCall(ctx, name, args = []) {
           if (o.action === "settings") {
             await S.saveSettings({ provider: "openai", model: o.model || "gpt-4o-mini" });
             return { ok: true, settings: await S.loadSettings() };
+          }
+
+          // ---------------------------------------------------------------------------------
+          // BEYOND-13 / B-AC-4 (builder B13-U1, beyond13_ai_network_error): drive the PROMPT that
+          // the panel row opens, and read the refusal dialog's own controls.
+          //
+          // WHY THESE ARE ACTIONS ON THIS PROBE rather than a new probe: everything they need is
+          // already here — the two counters `count()` reports (`applies`/`saves`), the refusal
+          // reads, the flow's copy table — and a second probe would have to re-install the same
+          // spies to report the same numbers. The ROUTE they drive is the product's: `ask` types
+          // into the dialog `js/controls.js`'s row opened and presses its own Ask control. It never
+          // calls `arrangeWithAi` directly, which is what keeps the browser proof a proof of the
+          // shipped route rather than of the function underneath it.
+          // ---------------------------------------------------------------------------------
+          if (o.action === "ask") {
+            const input = document.getElementById("be-ai-instruction");
+            const askBtn = document.querySelector(".be-ai-ask");
+            if (!input || !askBtn) {
+              return Object.assign({ ok: false, why: "the prompt surface is not open" }, count());
+            }
+            // AC-5's target gate refuses BEFORE the network when Border design is on and no
+            // section is targeted (`js/ai_arrange.js:757`), so a case that wants the TRANSPORT's
+            // refusal has to switch it off — through the dialog's own control, exactly as
+            // `test/unit/ai_arrange.test.js:1463` does, never by calling past the dialog. Without
+            // this the dialog a case observes can be `border_target_required`, which is precisely
+            // the "a dialog from another cause" the vacancy guard exists to rule out.
+            let border = null;
+            if (o.border === false) {
+              const sw = document.getElementById("be-ai-cap-border");
+              if (!sw) return Object.assign({ ok: false, why: "no #be-ai-cap-border" }, count());
+              sw.checked = false;
+              sw.dispatchEvent(new Event("change", { bubbles: true }));
+              border = false;
+            }
+            input.value = String(o.instruction || "");
+            // The counters are per-ASK, not per-world: `window.__AI_E2E` outlives a case, so a
+            // stale count would make "a refusal applies nothing" unfalsifiable.
+            st.applies = 0;
+            st.saves = 0;
+            st.out = undefined;
+            askBtn.click();
+            return Object.assign(
+              { ok: true, instruction: input.value, border, clicked: true },
+              count(),
+            );
+          }
+
+          // Poll for the refusal dialog INSIDE the world. `o.expect` makes the poll wait for a
+          // SPECIFIC sentence, which is what lets a case that has just pressed Retry wait for the
+          // SECOND dialog rather than match the one still on screen from the first dial.
+          if (o.action === "refusal") {
+            const want = typeof o.expect === "string" ? o.expect : null;
+            const matches = () => {
+              const node = document.querySelector(".be-ai-refusal");
+              if (!node) return false;
+              return want === null ? true : node.textContent === want;
+            };
+            const seen = await new Promise((resolve) => {
+              const t0 = Date.now();
+              const tick = () => {
+                if (matches()) return resolve(true);
+                if (Date.now() - t0 > (o.timeoutMs || 30000)) return resolve(false);
+                setTimeout(tick, 50);
+              };
+              tick();
+            });
+            return Object.assign({ ok: seen, seen, out: st.out }, count());
+          }
+
+          // Press the RETRY control — the user's click, on the real button, nothing simulated.
+          if (o.action === "retry") {
+            const btn = document.querySelector(".be-ai-refusal-retry");
+            if (!btn) {
+              return Object.assign({ ok: false, why: "no .be-ai-refusal-retry to click" }, count());
+            }
+            const label = btn.textContent;
+            btn.click();
+            return Object.assign({ ok: true, label }, count());
           }
 
           // Phase 4 (measured defect, 2026-09-29). The gallery's first Muse round returned NOT MET
@@ -1223,6 +1323,17 @@ async function contentCall(ctx, name, args = []) {
               };
             }
             if (o.op === "state") return Object.assign({ ok: !!api }, facts());
+            if (o.op === "applyAdjust") {
+              // The refinement SEAM, driven in the isolated world where it lives (a page.evaluate read
+              // of window.BorderRefine is undefined — main-world vs isolated-world). The refusal case
+              // uses this because the surface DISABLES its controls on a fill-only border (AC-1): the
+              // user cannot click their way to a refusal, so the "cleared on failure" contract is
+              // exercised through the exported seam — the only honest path to it.
+              if (!section) return { ok: false, reason: "no_section", id: sid };
+              if (!api || typeof api.applyAdjust !== "function") return { ok: false, reason: "no_BorderRefine" };
+              const res = await api.applyAdjust(section, o.params || {});
+              return Object.assign({ ok: res.ok, reason: res.reason, changed: res.changed }, facts());
+            }
             if (o.op === "click") {
               const root = surface();
               if (!root) return { ok: false, reason: "no_surface" };
@@ -2332,6 +2443,72 @@ async function contentCall(ctx, name, args = []) {
           }
         },
         /**
+         * BEYOND-12 (track beyond12_settings_export) — read the `be.ui` appearance
+         * record through the product's own seam.
+         *
+         * Returns `{ok, stored, highContrast, painted}` where `stored` is the RAW
+         * record (`null` = no choice ever recorded — the distinction the bundle has
+         * to preserve), `highContrast` is the resolved runtime state and `painted`
+         * is the body class the theme and the print path key off. Three readings of
+         * one preference on purpose: a bundle built from a RESOLVED value would turn
+         * "never chose" into a durable choice on import.
+         */
+        readUiPreferenceProbe: async () => {
+          if (!window.UiPreferences || typeof window.UiPreferences.raw !== "function") {
+            return { ok: false, why: "no window.UiPreferences.raw in this world" };
+          }
+          try {
+            const stored = await window.UiPreferences.raw();
+            return {
+              ok: true,
+              stored: stored || null,
+              highContrast: !!(stored && stored.highContrast === true),
+              painted: !!(document.body && document.body.classList.contains("hc-mode")),
+            };
+          } catch (err) {
+            return { ok: false, why: String(err && err.message ? err.message : err) };
+          }
+        },
+
+        /**
+         * BEYOND-12 — record an appearance choice through the toggle's OWN writer and
+         * painter (window.UiPreferences.write/apply), then WAIT until the store answers
+         * with that value.
+         *
+         * The wait is not politeness: `hcPrefWrite` is fire-and-forget by design (a click
+         * must not block on a store write), so a probe that returned immediately could
+         * hand the next step a store that had not landed yet and turn a real pass into a
+         * flake — or, worse, a real failure into a pass.
+         *
+         * args = { on: boolean }
+         */
+        writeUiPreferenceProbe: async (opts) => {
+          const o = opts || {};
+          if (!window.UiPreferences || typeof window.UiPreferences.write !== "function") {
+            return { ok: false, why: "no window.UiPreferences.write in this world" };
+          }
+          const want = o.on === true;
+          try {
+            window.UiPreferences.write(want);
+            if (typeof window.UiPreferences.apply === "function") window.UiPreferences.apply(want);
+            for (let i = 0; i < 40; i += 1) {
+              const raw = await window.UiPreferences.raw();
+              if (raw && raw.highContrast === want) break;
+              await new Promise((r) => setTimeout(r, 50));
+            }
+            const raw = await window.UiPreferences.raw();
+            return {
+              ok: true,
+              stored: raw || null,
+              highContrast: !!(raw && raw.highContrast === true),
+              painted: !!(document.body && document.body.classList.contains("hc-mode")),
+            };
+          } catch (err) {
+            return { ok: false, why: String(err && err.message ? err.message : err) };
+          }
+        },
+
+        /**
          * BEYOND-19 AC-5 — the save-to-browser in-flight marker, driven from the world that
          * OWNS `window.handleSaveBrowser`.
          *
@@ -2383,6 +2560,42 @@ async function contentCall(ctx, name, args = []) {
             markersDuringWrite: seen.duringWrite,
             markersAfter: markers(),
             toast,
+          };
+        },
+        /**
+         * BEYOND-25: read the upload lifecycle machine (and the panel's own
+         * projection of it) from the world that owns it. `state: null` with a
+         * `why` means the seam is missing — a probe that returns a plausible
+         * default for an absent seam is how a suite passes on nothing.
+         */
+        uploadLifecycleProbe: async () => {
+          const sp = window.ShapePicker;
+          if (!sp || typeof sp.uploadLifecycle !== "function") {
+            return { ok: false, why: "no window.ShapePicker.uploadLifecycle in this world" };
+          }
+          const snap = sp.uploadLifecycle();
+          const panel = document.querySelector(".be-upload-status");
+          const cancel = document.querySelector('[data-upload-action="cancel-upload"]');
+          return {
+            ok: true,
+            state: snap.state,
+            reason: snap.reason,
+            sequence: snap.sequence,
+            rejected: snap.rejected,
+            staged: snap.staged,
+            lastUpload: snap.lastUpload,
+            history: (snap.history || []).map((h) => h.state),
+            dom: panel
+              ? {
+                  state: panel.getAttribute("data-upload-state"),
+                  text: panel.textContent.trim(),
+                  role: panel.getAttribute("role"),
+                  live: panel.getAttribute("aria-live"),
+                }
+              : null,
+            cancelAffordance: cancel ? !cancel.disabled : null,
+            cells: document.querySelectorAll(".be-modal-overlay .be-border-option").length,
+            sheetShapes: document.querySelectorAll(".be-shape-wrapper").length,
           };
         },
       };

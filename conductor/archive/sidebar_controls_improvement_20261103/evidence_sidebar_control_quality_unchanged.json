@@ -1,0 +1,60 @@
+{
+  "scenario_scores": {
+    "SC-B1": {
+      "reliability": 4,
+      "time_efficiency": 4,
+      "visual_feedback": 5,
+      "cognitive_load": 3,
+      "accessibility": 5,
+      "click_interaction_count": 4,
+      "error_resistance": 4
+    },
+    "SC-B2": {
+      "reliability": 3,
+      "time_efficiency": 3,
+      "visual_feedback": 4,
+      "cognitive_load": 3,
+      "accessibility": 2,
+      "click_interaction_count": 3,
+      "error_resistance": 4
+    },
+    "SC-B3": {
+      "reliability": 4,
+      "time_efficiency": 5,
+      "visual_feedback": 4,
+      "cognitive_load": 4,
+      "accessibility": 3,
+      "click_interaction_count": 4,
+      "error_resistance": 4
+    },
+    "SC-H1": {
+      "reliability": 5,
+      "time_efficiency": 5,
+      "visual_feedback": 5,
+      "cognitive_load": 4,
+      "accessibility": 4,
+      "click_interaction_count": 4,
+      "error_resistance": 4
+    },
+    "SC-I2": {
+      "reliability": 4,
+      "time_efficiency": 5,
+      "visual_feedback": 4,
+      "cognitive_load": 4,
+      "accessibility": 3,
+      "click_interaction_count": 4,
+      "error_resistance": 4
+    }
+  },
+  "gate_results": {
+    "zero_click_preview_success_rate": 1.0,
+    "data_state_safety": true,
+    "core_flow_accessibility": true
+  },
+  "severity_issues": {
+    "critical": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "evidence_summary": "AC-1 re-read (sidebar_controls_improvement_20261103, Phase 5, 2026-11-16): the six cells the matrix maps onto sidebar_control_quality, carried VERBATIM from temp/ux_matrix/evidence_phase2_clusterB.json — the last complete 27-scenario grid — with not one cell lifted. This file exists to state the criterion honestly rather than to raise it: progressive disclosure and grouping do not remove a click (opening 'More' to reach an advanced row ADDS one), and SC-B2 (the font slider) lives in the properties band, SC-H1 in the print preview, SC-I2 in the layer panel on a 100+ section sheet — none of which this track's bytes touch. Severity block is the standing {0,0,0} re-derivation (evidence_phase4_severity_rederived.json), adopted because run.py applies it globally. Arithmetic: 4+5+3+5+4+4 = 25/30, mean 4.1667, x20 = 83.33 -> AC-1 (>= 90) NOT MET by this mechanism. See final_report.md for the honest verdict and the criterion this track DID move (sidebar_information_architecture 80 -> 84)."
+}

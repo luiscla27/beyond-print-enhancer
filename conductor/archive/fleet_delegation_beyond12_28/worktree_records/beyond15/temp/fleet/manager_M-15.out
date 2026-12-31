@@ -1,0 +1,25 @@
+M-15 / BEYOND-15 is delivered to integration-ready state with **6 of 7 criteria MET and AC-5 handed off OPEN** — measured, committed locally, never pushed.
+
+## What was executed
+
+**STEP 1–2** — Read the Manager brief and track contract. Worktree `C:/luiscla27/projects/dndbeyond-printenhance-beyond15` (detached HEAD at `a47f87a` = `master_nov04`), lane `fleet-manager` (soft 150 000 / hard 240 000, `calibrated: false`). An earlier session had already sealed the candidate set; this session added the per-AC half.
+
+**STEP 3 — Deliberation** (`deliberation/`, 6 files)
+- Inherited frame preserved: **candidate A (verify-only certification) ADOPTED**, B not admitted ("smoother" has no instrument here, and `rebuildPanel` falsifies the FLIP it assumes), **C not selected but its contract retained** (per-unit JSONL + interrupter-authored handoff).
+- New `ac_dispositions.md`: AC-1..AC-7, each with the decision it forces, the option **not** taken, the chosen vehicle and its falsifier. AC-3's Builder half is a **stated deviation**, not a silent omission: no external Builder was spawned because no authored product unit exists to delegate.
+
+**STEP 4 — Work (3 local commits, no push)**
+- `tools/fleet_budget_handoff.js` — derives GREEN/YELLOW/RED from the log alone; **tested**: GREEN exit 0 / no handoff, YELLOW exit 2 + 5/5-section handoff, RED exit 3 + `status=RED-INTERRUPT`. Real-log run: `state=GREEN used=115000 pct_soft=76.7 entries=7 acs_done=6/7`.
+- `tools/append_progress.js` — schema-validated, append-only; rejects a `commands[]` entry without an exit code.
+- **Card certified without touching product code**: `layer_reorder_keyboard.spec.js` → **7/7 passing (4m)**, every press through the row's own `keydown` handler. `git diff a47f87a HEAD -- js/ test/ scripts/` → **0 files**; whole diff = 16 files, all under `conductor/`.
+- **AC-5 left OPEN, measured:** lint `exit 0` (37/37 border-SVG checks, SCRIPTS HYGIENE OK); `npm test` → **2236 passing / 7 pending / 30 failing**, attributed three ways to the pre-existing tree (0 product files changed; 8 of 9 failing specs never read `conductor`; messages name absent vendored assets — `modelstack.lock`, root `governance.yaml`); bounded layer-family e2e **38 passing / 1 failing** (the failure reproduces in isolation → deterministic pre-existing, PR #33 glow); the full 88-spec/398-case sweep is ≥3.3 h and was **not** completed.
+
+**STEP 5** — `temp/fleet/fleet_progress.jsonl`: **7 lines**, one per AC unit (AC-5 `partial` — which is why the instrument reads `acs_done=6/7`).
+
+**STEP 6** — `verification.md` (every claim = command + count, five residuals recorded not converted into passes) and `final_report.md` (verdict, dispositions, residuals, integrator handoff). `plan.md` boxes flipped **only** where a command ran — 3.1 stays open.
+
+## Two findings worth your attention
+1. **Cross-track contamination, reverted.** An uncommitted edit had rewritten the *beyond12_settings_export* registry entry to claim "Phase 2 in this worktree" pointing at BEYOND-15's folder/path. Restored to its committed text before my amendment; recorded in `final_report.md` §6.
+2. **Three untracked Orchestrator prompt MDs** in the parent track's folder were deliberately left uncommitted (Manager non-goal: don't modify the Orchestrator's track folder).
+
+Commits: `d90fb61`, `7d7eebd`, `4031e70` — all local on the detached HEAD; `origin` recorded but never written.

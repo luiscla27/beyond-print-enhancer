@@ -1,0 +1,25 @@
+{
+  "criterion_ratings": {
+    "print_readiness": 76,
+    "print_fidelity": 76,
+    "sidebar_information_architecture": 72.0,
+    "sidebar_control_quality": 75.33,
+    "direct_manipulation": 74.86,
+    "layer_visibility": 72.0,
+    "ai_arrange": 76,
+    "feedback_and_state": 72.0,
+    "accessibility": 65.33,
+    "error_prevention_and_recovery": 76
+  },
+  "gate_results": {
+    "zero_click_preview_success_rate": 0.94,
+    "data_state_safety": true,
+    "core_flow_accessibility": true
+  },
+  "severity_issues": {
+    "critical": 0,
+    "major": 1,
+    "minor": 2
+  },
+  "overall_score": 73.55
+}

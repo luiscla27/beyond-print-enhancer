@@ -46,6 +46,7 @@ describe('Rotation UI Injection', function() {
         const layoutScan = fs.readFileSync(path.resolve(__dirname, '../../js/layout_scan.js'), 'utf8');
         const layoutApply = fs.readFileSync(path.resolve(__dirname, '../../js/layout_apply.js'), 'utf8');
         const persistence = fs.readFileSync(path.resolve(__dirname, '../../js/persistence.js'), 'utf8');
+        const shapeOrchestration = fs.readFileSync(path.resolve(__dirname, '../../js/shape_orchestration.js'), 'utf8');
 
 
         // Execute scripts in JSDOM context
@@ -68,6 +69,10 @@ describe('Rotation UI Injection', function() {
                 window.eval(filters);
                 window.eval(layoutOps);
         window.eval(sectionCloning);
+        // js/shape_orchestration.js owns createShape / createDraggableContainer since track
+        // refactor_main_js_monolith_20261117; main.js resolves window.Shapes at CALL time, so this
+        // module must be eval'd immediately before it (js/background.js production order).
+        window.eval(shapeOrchestration);
 window.eval(mainJs);
     });
 

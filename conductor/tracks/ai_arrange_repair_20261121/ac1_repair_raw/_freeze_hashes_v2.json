@@ -1,0 +1,46 @@
+{
+ "recorded_at": "2026-12-01T02:54:10",
+ "note": "repair-run freeze v2: recorded BEFORE the first scored panel call; the repair harness hard-fails if any digest drifts. The vocabulary file drifted once post-freeze (2026-11-22 drain commit 9f76112); the frozen-bytes blob is preserved at temp/scratch/vocab_frozen_d8082e5.md (sha256 5561ab84\u2026) and the harness pins the CURRENT file so any further drift stops the run.",
+ "components": {
+  "repair_corpus": {
+   "path": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_corpus.md",
+   "sha256": "3649c66a8faf18b5b8c0ee6fffa970fe952ba730313a14d2976be08f85a929a0",
+   "bytes": 39387
+  },
+  "repair_cell_anchors": {
+   "path": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_cell_anchors.md",
+   "sha256": "aa21bba52949af6699e231c60ca131b829542984a317dc4cd9f268b909dfff9a",
+   "bytes": 22811
+  },
+  "c2_program": {
+   "path": "conductor/tracks/ai_arrange_improvement_20261103/ac1_calibration_program_C2_20261121.md",
+   "sha256": "a488920a69404efbdeda773ea863707eee66bdd59c64bd672e6c3aebfd74f139",
+   "bytes": 15659
+  },
+  "vocabulary": {
+   "path": "conductor/tracks/ai_arrange_improvement_20261103/scenario_vocabulary_reconciled.md",
+   "sha256": "77a92d622d652d5e9fad77cd111c4f745de82aa5331fdd2e9ba9c4d7a61a752b",
+   "bytes": 14703
+  },
+  "harness_C2_snapshot": {
+   "path": "temp/scratch/ac1_commitC2_calibrate.py",
+   "sha256": "f184ab1bd3c4bee8ca5248abee984644e70fd63a1ece3ab098aa09a13345cf66",
+   "bytes": 50666
+  },
+  "this_harness": {
+   "path": "temp/scratch/ac1_repair_calibrate.py",
+   "sha256": "cd6e70a56bc7f78ed2be0ab960a2ec1c918237eab1599176a25d5ab0eb74f297",
+   "bytes": 39822
+  },
+  "verifier": {
+   "path": "temp/scratch/verify_repair_corpus.py",
+   "sha256": "278eb995e2e6629f8c24a64b711f578d54cb8e28dd3bb84bc5beff5fbdbd880c",
+   "bytes": 2655
+  },
+  "panel_recon": {
+   "path": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_panel_recon.md",
+   "sha256": "a2b2e2a46a5a4d6153bdc8092c92bf11996c06387d520c70f1d2bb37011bffa3",
+   "bytes": 11836
+  }
+ }
+}

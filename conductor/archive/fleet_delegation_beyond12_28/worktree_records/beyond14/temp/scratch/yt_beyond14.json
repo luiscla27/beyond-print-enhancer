@@ -1,0 +1,152 @@
+{
+  "customFields": [
+    {
+      "value": {
+        "name": "Critical",
+        "$type": "EnumBundleElement"
+      },
+      "name": "Priority",
+      "$type": "SingleEnumIssueCustomField"
+    },
+    {
+      "value": {
+        "name": "Task",
+        "$type": "EnumBundleElement"
+      },
+      "name": "Type",
+      "$type": "SingleEnumIssueCustomField"
+    },
+    {
+      "value": {
+        "name": "Triage",
+        "$type": "StateBundleElement"
+      },
+      "name": "State",
+      "$type": "StateIssueCustomField"
+    },
+    {
+      "value": null,
+      "name": "Assignee",
+      "$type": "SingleUserIssueCustomField"
+    },
+    {
+      "value": null,
+      "name": "Subsystem",
+      "$type": "SingleOwnedIssueCustomField"
+    },
+    {
+      "value": [],
+      "name": "Fix versions",
+      "$type": "MultiVersionIssueCustomField"
+    },
+    {
+      "value": [],
+      "name": "Affected versions",
+      "$type": "MultiVersionIssueCustomField"
+    },
+    {
+      "value": null,
+      "name": "Fixed in build",
+      "$type": "SingleBuildIssueCustomField"
+    },
+    {
+      "value": null,
+      "name": "Closing Condition",
+      "$type": "TextIssueCustomField"
+    },
+    {
+      "value": {
+        "name": "Defect",
+        "$type": "EnumBundleElement"
+      },
+      "name": "Kind",
+      "$type": "SingleEnumIssueCustomField"
+    },
+    {
+      "value": null,
+      "name": "Closure Evidence Ref",
+      "$type": "TextIssueCustomField"
+    },
+    {
+      "value": null,
+      "name": "Resolution",
+      "$type": "SingleEnumIssueCustomField"
+    },
+    {
+      "value": "BEYOND-SC-G3-EXTENSION-RELOAD-PERSISTENCE",
+      "name": "MSF Key",
+      "$type": "SimpleIssueCustomField"
+    },
+    {
+      "value": {
+        "name": "dndbeyond-printenhance",
+        "$type": "EnumBundleElement"
+      },
+      "name": "Origin Project",
+      "$type": "SingleEnumIssueCustomField"
+    },
+    {
+      "value": null,
+      "name": "Next Review At",
+      "$type": "SimpleIssueCustomField"
+    },
+    {
+      "value": {
+        "name": "Manual",
+        "$type": "EnumBundleElement"
+      },
+      "name": "Automation",
+      "$type": "SingleEnumIssueCustomField"
+    },
+    {
+      "value": null,
+      "name": "Automation Not Before",
+      "$type": "SimpleIssueCustomField"
+    },
+    {
+      "value": null,
+      "name": "Wait Reason",
+      "$type": "SingleEnumIssueCustomField"
+    },
+    {
+      "value": 1,
+      "name": "MSF Revision",
+      "$type": "SimpleIssueCustomField"
+    },
+    {
+      "value": null,
+      "name": "Evidence Status",
+      "$type": "SingleEnumIssueCustomField"
+    },
+    {
+      "value": "file-sc-g3-20261025",
+      "name": "MSF Last Operation",
+      "$type": "SimpleIssueCustomField"
+    },
+    {
+      "value": {
+        "name": "Required",
+        "$type": "EnumBundleElement"
+      },
+      "name": "Delivery Requirement",
+      "$type": "SingleEnumIssueCustomField"
+    },
+    {
+      "value": "youtrack-handoff-v1",
+      "name": "Policy Version",
+      "$type": "SimpleIssueCustomField"
+    },
+    {
+      "value": null,
+      "name": "Import Status",
+      "$type": "SingleEnumIssueCustomField"
+    }
+  ],
+  "summary": "[UX Gap] SC-G3: Extension reload persistence — settings persist but not all customizations verified",
+  "resolved": null,
+  "updated": 1792987895897,
+  "idReadable": "BEYOND-14",
+  "created": 1792942199512,
+  "description": "**UX Gap from e2e test matrix (approved scores 2026-10-25)**\n\n**Scenario**: SC-G3 (UC-09: Undo/Redo After Mistake)\n**Composite UX Score**: 2.3 (weak)\n\n**Evidence from matrix & specs**:\n- `byok_settings_persistence.spec.js` verifies settings persistence\n- `undo_stack_class_verification.spec.js` verifies undo stack\n- But: custom shapes, border selections, layer states not explicitly tested across extension reload\n- Gap: full customization state persistence unverified\n\n**Gap classification**: Partially implemented — settings persist, customizations not verified\n\n**Priority**: P1 (High) — data loss risk on extension update/reload\n\n**Quick win**: YES — test coverage extension, likely just needs verification + minor fixes\n\n**Acceptance criteria**:\n1. E2E test `byok_settings_persistence.spec.js` extended to cover: custom shapes, border selections, layer visibility states, template selections\n2. All customization types persist across chrome.runtime.reload()\n3. Undo stack survives reload (or is correctly cleared with notification)\n4. Gate G-PERSIST passes for all customization types\n\n## Acceptance criteria\n- E2E test `byok_settings_persistence.spec.js` extended to cover: custom shapes, border selections, layer visibility states, template selections\n- All customization types persist across chrome.runtime.reload()\n- Undo stack survives reload (or is correctly cleared with notification)\n- Gate G-PERSIST passes for all customization types\n",
+  "$type": "Issue"
+}

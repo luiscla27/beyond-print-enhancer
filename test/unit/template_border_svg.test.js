@@ -35,7 +35,10 @@ const TEMPLATES = {
   basic: path.join(__dirname, "..", "..", "assets", "templates", "basic_template.json"),
   archer: path.join(__dirname, "..", "..", "assets", "templates", "archer_template.json"),
 };
-const EXPECTED_STAMPED = { basic: 13, archer: 10 };
+// archer is 11 (was 10) since track product_consult_agy_20261130 added the
+// `section-extra-tidbits` header slot — it is borderStyle:null like its siblings,
+// so the AC-B1 rule ("every null/no-border section carries borderSvg") still holds.
+const EXPECTED_STAMPED = { basic: 13, archer: 11 };
 
 function sectionsOf(tpl) {
   return Array.isArray(tpl.sections) ? tpl.sections : Object.values(tpl.sections);

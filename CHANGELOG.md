@@ -7,6 +7,611 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Product (2026-12-31 — `product_consult_agy_20261130` Phase 1c/1d/1e items land: 4, 6, 8, 11, 15, 16, 17 + template item 3)
+- Tracked on `conductor/tracks/product_consult_agy_20261130/plan.md` (Phase 1b item 3 + Phase 1c
+  items 4, 11, 15; Phase 1d item 6; Phase 1e items 16, 17). 24 files, ~592 insertions, 2 new test
+  files. Committed by the operator's direct request; delivered as a PR branch
+  `master_nov04` → `master`, NOT a direct merge (delivery policy 2026-12-29).
+- **Item 16 (security):** `FETCH_CHARACTER_DATA` gated through `characterDataRefusal()` —
+  sender must be this extension's own tab on an HTTPS `dndbeyond.com` host, no credentials in the
+  URL, unparseable URLs refused. `test/unit/background_security.test.js` (new, 9 cases) drives the
+  named function, and `test/unit/background.test.js` is re-armed with a legal sender.
+- **Item 17 (security):** spell cards assemble as DOM nodes; rich spell text passes through
+  `renderSanitizedText()` (allowlist walk, no `innerHTML` from sheet text);
+  `getCharacterId()` parses the character id from `location.pathname` (no `split("/").pop()`).
+- **Item 8 (ids):** `slugifySectionId`/`uniqueSectionId` in `js/section_utils.js` are the one
+  producer for minted section ids; extractions, spell details and layout-apply go through it,
+  with a documented legacy alias map so pre-slug saved layouts still restore;
+  `cssEscapeId` in `js/print_styles.js` for generated selectors.
+- **Item 6 (seam):** `suppressResizeEvents()` no longer starves the extension's own resize
+  handlers — a capture-phase fan-out registered before the stopper, bound via
+  `window.__beAddResizeListener`; `dom/layer_manager` narrow guard, `panel_resize` and
+  `properties_panel` now bind through the seam.
+- **Item 3 (template):** `archer_template.json` re-authored (no `(0,0)` overlap on INT, canonical
+  ability ids, `spell_cache` leak removed, quick-info boxes `section-Box-Box-1/2`);
+  `test/unit/template_schema_integrity.test.js` (new, 14 cases) pins the schema.
+- **Items 4/11/15 (contrast + legibility):** `More` disclosure states its action ("Fewer controls")
+  and scroll-into-view; Layer Management header gets an icon minimize control + flex gap
+  (root `js/layer_manager.js` copy; `js/dom/layer_manager.js` keeps the text word);
+  identical curated shape names get `#N` ordinals in the layer rows; opaque section labels via
+  `SectionUtils.resolveSectionLabel`.
+### Governance (2026-12-27 — backlog drain, council-delegated dispositions executed)
+- Backlog-drain mission `temp/backlog_drain_20261227/` over 71 units (65 open BEYOND tracker issues +
+  6 `conductor/tracks.md` § Active rows). The operator's instruction delegated every escalated
+  disposition to the council (`temp/backlog_drain_20261227/operator_delegation.md`); the council's
+  unanimous round-5 verdict (`council_proposal_v4.md`) was executed, no second human pause.
+  **15 terminal acts + 2 cross-project filings; 56 KEEP_LIVE.**
+- **Registry (this commit):** two fleet DECKS marked ARCHIVED in place under `## Archived` —
+  `orchestrator_backlog_sweep_20261101` (its `TRACE.md` RETIRED 2026-11-22 receipt) and
+  `ux_feature_fleet_20261029` (`FINAL_CHECKPOINT.md` + `units.json`, 18/18 units terminal).
+  **Deviation from `conductor/archive/`, measured:** 124 archived records cite these decks
+  (202 citation lines, 47 deliberation records the guard judges) and 2 live external spec citers
+  (`ai_arrange_improvement_20261103`, `direct_manipulation_improvement_20261103`) — a `git mv`
+  breaks 126 references, so the folders stay put and the ARCHIVED row marker is the archive act.
+  Four live-track rows got a `**Registration**:` line so a registry reader sees IN FLIGHT rather
+  than `unregistered`. Guard stays green (`HOUSEKEEPING GUARD OK`, exit 0).
+- **Tracker closes (P1, after this commit):** BEYOND-56 / BEYOND-60 / BEYOND-78 → `Closed` /
+  `Superseded` (the superseding artifacts ARE tracked: `scripts/high_contrast_gcontrast.js`
+  real-DOM rewrite + `scripts/release_gate.js:90` + `test/browser_e2e/high_contrast_accessibility.spec.js`
+  at `1758ec17`, contrast test expectations `b22698a9`, `test/video_walkthrough.spec.js` gate fix).
+  BEYOND-1 / -2 / -3 / -4 / -6 / -7 / -8 / -17 / -37 / -45 → `Closed` / `No Action` (premise measured
+  false at pin `b40ea5754db7`; the overlay artifacts they cite are gitignored so no commit-anchored
+  blob can exist — each close cites its `docs/backlog_drain_20261227/evidence/<ID>.md` record).
+  BEYOND-16 → KEEP_LIVE, named blocker: its AC's byte-drift half cannot be measured from this tree
+  (the relay stamps catalog/policy revisions, not a body digest; no identity probe answers).
+- **Cross-project filings on the MSF tracker (P1-F):** `MSF-528`
+  (council.loop's framework-default consultant seat `muse-spark-1.3-contributor@muse` 404s at the
+  muse provider, and the served `muse-spark-1.3` has no catalog row so the seat cannot be dialled)
+  and `MSF-529` (a PUBLIC consumer cannot commit-anchor an overlay citation — gitignored AND
+  refused by pre-commit ARM A — and the framework stamps no body digest). Filed via
+  `vendor/tools/file_issue/cli.py --apply`, receipts `temp/issue_filings/MSF-528.json` / `MSF-529.json`.
+- **56 KEEP_LIVE:** the 44 still-open NEON cards, BEYOND-5/-16/-33/-46/-51/-54/-55/-67, and 4 live
+  tracks. Full per-item evidence: `docs/backlog_drain_20261227/` (16 evidence records at `fe0ab89f`,
+  disposition record, council brief + 4 proposal rounds), close-out record
+  `docs/backlog_drain_20261227/DRAIN_RECORD_20261227.md`.
+
+### Governance (2026-12-01 — conductor track shell `product_consult_agy_20261130` created)
+- Registered one new conductor track as a **shell only** — no product code, no `docs/`, no `vendor/`,
+  no `extension/` changes, nothing filed under `temp/issues/`:
+  `conductor/tracks/product_consult_agy_20261130/{index.md,spec.md,plan.md,metadata.json}` plus its row in
+  `conductor/tracks.md`. The track carries the external **AGY (`gemini-4-neon-xhigh`, effort xhigh)
+  product consultation of 2026-11-30** — 50 ranked actionable to-dos with `file:line` citations —
+  whose record is committed at `docs/consultation_agy_neon_xhigh_20261130.md` (`8ee68ed`), raw reply
+  mirrored at `temp/agy_consult_20261130/response.txt`.
+- Spec groups and sequences all 50 items (P0 items 1–18: print fidelity, default-experience integrity,
+  undo/autosave safety, real-DOM gates; P1 items 19–30: chrome polish, authoring controls, gate
+  hardening, payload hygiene; P2 items 31–50: accessibility depth, architecture, feature growth),
+  states goals and an acceptance-criteria outline (AC-0…AC-17, each naming the items it covers and the
+  failure that would falsify it), and carries the consultant's what-not-to-build rulings as explicit
+  non-goals. **Recorded honestly:** the committed doc has no separate P0/P1/P2 section and no
+  do-not-build heading — it ends at item 50's `Gate` line — so the tiering is **derived** from the
+  doc's ranked order, its line-13 impact ruling, and the per-item `Gate` fields, and the derivation is
+  documented in `spec.md` → *Sequencing-source fidelity note* rather than attributed to a section that
+  does not exist.
+- The consultation's headline findings are filed as evidence, not laundered: the print path ships D&D
+  Beyond's dark background artwork and a 100%-opacity occluding shape layer (item 1, 2), the bundled
+  Archer template ships broken (item 3), the `More` tray and the High-Contrast Color Picker CTA measure
+  1.2:1 and 1.1:1 contrast (items 4, 5 — a `body.hc-mode .be-filters-container button` specificity bug
+  overriding `.be-modal-ok`), `suppressResizeEvents()` swallows the extension's own `window.resize`
+  listeners at boot (item 6), generated section ids can contain a space (`"Ability 1"`) producing
+  selectors `querySelectorAll` throws on (item 8), `G-CONTRAST` audits a synthetic HTML string that
+  never mounts the controls where the real 1.1:1/1.2:1 failures live (item 9), `tryStep` swallows video
+  walkthrough step failures so exits 5, 6, 7, 14 report success while broken (item 27), 161 of 431
+  browser cases self-skip so a release can be certified without print or high-contrast verification
+  (item 28), `release:check` requires only 6 of 67 specs and freshness misses manifest/catalog/templates
+  (item 29), and `createBackupSnapshot()` reads stale IndexedDB instead of the live DOM (item 18).
+- `metadata.json` declares `deliberation: "not-required"` with its reason: the guard's deliberation
+  floor is opt-in by declaration, and declaring a record that does not exist is itself DEBT. Gate
+  status is recorded as it stands — **GATE 1 (reference doc) satisfied, GATE 2 Muse 3-review NOT RUN** —
+  so the shell does not masquerade as an approved work order.
+
+### Tooling (2026-12-01 — ai_arrange_repair_20261121: Commit C repair run executed, track CLOSED with honest unmet disposition)
+- **The repair calibration run executed 2026-12-01 on the frozen instrument** (repair anchors R1–R7 +
+  64-packet repair corpus, freeze v2 `3649c66a…`/`aa21bba5…` re-verified unchanged post-run): cold panel
+  N=5 (`claude-sonnet-5.5`, `deepseek-v4.1-flash`, `qwen/qwen-2.5-72b-instruct`, `google/gemini-2.5-pro`,
+  `openai/gpt-5-mini`; `glm-5.3` excluded with receipts — 3/3 transport drops ~341 s on the real 30k
+  payload + reasoning-exhaustion empty content at every cap; `mistral-large` verified reserve), arms A–F
+  + 6 continuity legs, **36/36 legs delivered** (C2: 2/5 cold legs). Harness
+  `temp/scratch/ac1_repair_calibrate.py` carries the 7 measured fixes over the C2 snapshot:
+  `temp/secrets.env` loading (root cause of C2's two HTTP_401 legs — `OPEN_ROUTER_API_KEY` was never in
+  the harness env), transport retry, the Part-4 64/64 parse assert, EXPECTED parsed from the corpus,
+  flat-key `_norm_cells` (C2's nested-key read produced its empty majority tables), `(filed: …)` stripping
+  from anchor prompts, and evidence-only arm-E injection (C2's arm-E prompt leaked the packets' values
+  and 88.57/91.43/94.29 sums).
+- **Gate verdicts (spec AC-1…AC-5, sealed 2026-11-22, text unchanged): AC-2 PASS — AC-1/AC-3/AC-4/AC-5
+  FAIL.** The degraded control now genuinely fails (36/64-packet disagreements; exact 21 < 23; flips land
+  in the corpus's predicted categories) — C2's inertness is dead. AC-1 fails CONVERGENTLY: majority
+  composite **74.29**, the three filed-5 cells read at R1/R6/R7's code-read 3-tier by the panel majority,
+  every filed-4 cell reproduced (SC-D2.visual_feedback 5/5 unanimous; the four refusing legs refuse the
+  same three no-executed-receipt cells). **Durable finding: the instrument/grid evidence-bar gap is now
+  MEASURED with a working instrument — the filed grid's ceiling values are not reconstructible from
+  grid-era code-read evidence under anchors whose 5-tier demands executed receipts.** Arm B: the
+  `e9b5410` delta is cold-visible and surgical — every leg moved exactly its two cells and held the five
+  untouched (C2 plan's own falsifiability criterion). AC-4 narrow miss (spread 1 vs pre-registered 0;
+  4/5 legs reproduce 31/32/33 exactly; 14/15 cut-classifications correct); AC-5 refuses the harsh-3 tier
+  (21/21 refuse-correct holds, exact 23/43, α 0.9651, qwen solo 42/43). One truncation caught and filed
+  (deepseek-v4.1 arm C, finish=length 32k/32k reasoning) — never silently pooled.
+- **Consequence (pre-registered):** ANY-FAIL ⇒ **Commit D stays blocked; AC-1 NOT claimed met; parent
+  track `ai_arrange_improvement_20261103` stays LIVE**; no rubric was tuned to recover 91.43 (non-goal).
+  Records: `conductor/tracks/ai_arrange_repair_20261121/{ac1_repair_program_20261201.md,
+  ac1_repair_panel_recon.md, ac1_repair_results.md, ac1_repair_instrument_validation.md, final_report.md,
+  ac1_repair_raw/}` (31 leg files + metrics mirror + harness snapshot + freeze mirror + 6 recruitment
+  probes). Keep-live exception documented (frozen corpus/anchors stay digest-verifiable at cited paths).
+  Vocabulary freeze-pin superseded with receipt (drain commit `9f76112` measured append-only; frozen blob
+  preserved `temp/scratch/vocab_frozen_d8082e5.md`).
+
+### Tooling (2026-11-22 — feature video walkthrough, recorded)
+- **A repeatable full-feature video tour of the extension now exists**, and the recording itself was
+  produced from it: `test/video_walkthrough.spec.js` (Playwright) drives the live extension on the
+  public demo sheet through 15 sections and records 1920×1080 VP9 video plus a trace, and
+  `scripts/run_video_walkthrough.js` is the one-command runner (`--headless` for CI/smoke, `--section`
+  to grep one section, `--debug` for the inspector). Config: `playwright.config.mjs` (ESM on purpose —
+  this repo's shared ESLint config treats `**/*.js` as `sourceType: module`, so a CommonJS `.js` config
+  reported `require`/`module`/`__dirname` as `no-undef`). Runbook: `docs/VIDEO_WALKTHROUGH_PLAYWRIGHT.md`.
+- **Measured artefact, this session:** `temp/walkthrough/beyond-print-enhancer-walkthrough.webm` —
+  70 s, 1920×1080, 25 fps, 4.3 MB, from a 23-screenshot run; every PNG verified 1920×1080 and five
+  decoded frames hashed distinct (a frozen recording would repeat one hash).
+- **The selectors are MEASURED, not guessed.** A first draft drove invented `#penh-*` ids and stalled
+  8 s per step. Two throwaway probes dumped the real DOM (`temp/walkthrough/{ui,panel}_inventory.json`)
+  and pinned three properties that the tour now depends on: the real ids are `#print-enhance-controls`
+  / `#be-*`; **the tray and band heads are TOGGLES and LAYOUT/OUTPUT start EXPANDED**, so an
+  unconditional click COLLAPSES them and hides every control inside (that is what made High Contrast,
+  Undo and Save to Browser "not reachable" at first — `ensureExpanded()` now reads `aria-expanded` and
+  only clicks on `false`); and several controls sit behind a per-tray "More" disclosure
+  (`#be-btn-add-shape`, `#be-btn-ai-arrange`, `#be-btn-ai-settings`, the export/import pair).
+- **BYOK detection reads the real store key.** The credential lives at `be.ai.key`
+  (`js/ai_settings.js:68`, `AI_KEY_STORE_KEY`), not at the `penh_openai_key` name an earlier draft
+  guessed; the tour reports both AI controls as disabled-by-design when no key is present rather than
+  pretending to demo them.
+- **The tour never fails on a missing control** — that is deliberate, because it is a demo, not a gate:
+  every step runs through `tryStep()` and every click through `tap()`, which dismisses the enhancer's
+  own overlays in-page, takes the first VISIBLE match, tries a real pointer click and falls back to an
+  in-page `el.click()` when the element is covered. A step that cannot run logs `⊘ skipped — <reason>`.
+- **Repo plumbing:** `@playwright/test` added as a devDependency (the harness previously used
+  `playwright` alone); `/test-results/*` and `/temp/walkthrough/` gitignored with `.last-run.json`
+  re-included because it is ALREADY TRACKED (an ignore rule alone would have left it ignored-but-
+  versioned); one row added to `TECH_DEBT_SCRIPTS.md` (surface re-stated 70 → **71 files**, 53 `.js`)
+  so `npm run lint`'s scripts-hygiene arm stays green, and the runner's exec bit set to match its
+  shebang. `npm run lint` exit 0.
+
+### Conductor (2026-11-21 — codex Astra escalation on `ai_arrange_improvement_20261103` AC-1: filed, not started; the owner's forks stand)
+- **The owner's "ask codex Astra on high how to achieve AC-1" directive ran and is filed.** Instrument:
+  the escalation seat (`gpt-6-astra`, effort `high`, read-only lane — same configuration as the
+  sidebar track's 2026-11-16 consultation). Brief `temp/scratch/astra_ac1_brief.md`, raw stream
+  `temp/scratch/astra_ask.events.jsonl` (thread `01a1fec9-e04a-7ca2-be5b-20898483047a`, 44 events,
+  exit 0; Astra's own `powershell`/`rg` probes failed in the read-only sandbox and it fell back to
+  `cmd /c type`, as the sidebar run also recorded), answer `temp/scratch/astra_ac1_answer.md`.
+  Durable record: `conductor/tracks/ai_arrange_improvement_20261103/deliberation/astra_consultation_20261121.md`
+  (lane receipt + per-finding dispositions, per the Muse-First cumulative-approach protocol).
+- **Astra's three answers.** Q1 (reading): the sealed AC-1 sentence names its own operational test
+  (`run.py score` with updated evidence JSON), so the defensible reading is the **automated composite
+  criterion** — 91.43 establishes the numerical predicate for the filed grid, NOT that independent
+  evaluators would derive that grid (`run.py` does arithmetic over supplied ratings; it does not
+  derive them from receipts). Q2 (sequence): *"a calculation receipt can establish the literal
+  numerical condition now; a met-claim that survives blind re-score needs an instrument change
+  first"* — four commits (A interpretation+measurement protocol; B repair the evidence-to-cell
+  instrument with explicit per-cell assignment rules, label reconciliation, and input checks that
+  reject missing cells/gates/fallback-only inputs; C calibration corpus + blinded independent
+  validation with held-out cases around the 90 boundary; D acceptance receipt + disposition), and
+  *"this sequence makes an honest decision possible; it cannot promise a pass … the rubric must not
+  be adjusted to recover 91.43."* Q3 (F3 fork): **(b) calibrate the instrument's assignment layer**
+  (the arithmetic is already deterministic); no human usability study is required for this composite,
+  but anchors, a calibration corpus, blinded evaluators and held-out boundary cases are.
+- **One record correction adopted, and verified against the source.** Astra corrected the spread's
+  provenance: the 2026-11-18 re-score table is **two providers / three pass columns** — 94.29 is
+  openrouter on the FIXED input (pass B = pass A + the `e9b5410` delta), not a third identical-input
+  blind scorer. The truly identical-input spread is pass A only (deepseek 85.71 vs openrouter 91.43),
+  which still straddles 90, so F3 stands but the ±5.7 noise-floor figure should be re-derived with
+  N≥3 cold scorers before being quoted as the instrument's discriminant bound again. Astra's Commit-B
+  premise about the runner was also verified against source here: `run.py:41-47` silently averages
+  only the PRESENT mapped pairs, `:56,63,69` default absent gate results to passing, `:100-110` is
+  the direct-`criterion_ratings` fallback.
+- **Disposition: filed, NOT started; nothing ruled.** Commits A–D are the owner's options, not a track
+  plan — Commit B touches a governed skill (`vendor/.reasonix/skills/ux-scoring-matrix/`), whose
+  delivery route is the framework's stamp/sync process, not a hand edit. Track state unchanged:
+  **LIVE, unsealed, unarchived; AC-1 NOT CLAIMED MET; F2/F3 remain owner forks (D1 open); the Phase 5
+  box stays UNTICKED.** What the consultation adds: F2's strongest textual reading is now tabled for
+  the owner's ruling (composite, citing the sealed sentence's own instrument), F3's recommended
+  mechanism is named and priced, and the runner's silent-averaging/gate-default behaviours are
+  documented as Commit-B defects. Local commit only; nothing pushed.
+- **UPDATE (same session, later): the owner RULED both forks and commissioned A–D as the track's work
+  plan.** `owner_ruling_F2_F3_20261121.md`: F2 = the automated composite reading (AC-1 is the
+  `run.py score` arithmetic predicate over a filed grid, NOT a human-usability claim; Muse's
+  category-error finding stands as a limit, not a veto); F3 = Astra's option (b), calibrate the
+  evidence-to-cell assignment layer (arithmetic, threshold 90, mappings, gates, severity penalties
+  all unchanged; "this sequence makes an honest decision possible; it cannot promise a pass").
+  **Commit A executed and filed:** `ac1_interpretation_and_measurement_protocol.md` (the instrument's
+  five structural defects + the measurement contract). **Commit B executed and filed:**
+  `ac1_cell_anchors_20261121.md` (explicit assignment rules A1–A7 for the seven mapped cells, each
+  with distinguishing evidence, insufficient-evidence lists and adjacent-rating boundaries),
+  `scenario_vocabulary_reconciled.md` (the 26/28 label drift reconciled as a TRACKED ID-keyed
+  artifact — `matrix.json` is vendored and the corpus is gitignored `temp/`, so the reconciliation
+  lives in the track folder; arithmetic-invariance receipt included), and the `run.py` runner
+  contract: `--strict-acceptance` (all mapped pairs present, explicit gate values, fallback-only
+  input refused, explicit severity block) + `--criterion <id>`, with `validate` upgraded from
+  all-10-criteria hard error to per-criterion advisory on single-criterion grids. Delivery route
+  verified before the edit: `governance.stamps.json` (27 units) contains NO ux-scoring entry and the
+  unit is absent framework-wide — the skill is project-local per `governance.yaml`'s `local:` block,
+  so the commission is not a framework-unit hand edit; the durability mirror is this CHANGELOG entry
+  plus the track artifacts (`vendor/` is untracked in this public repo by design). **Regression
+  receipts:** 33/33 checks in `temp/scratch/ac1_commitB_verify.py` (invariance: default-mode output
+  JSON-identical to the pre-change baseline, fallback path passthrough 89 unchanged, sidebar grids
+  83.33/84.00 unchanged; strict refusals: missing pair, missing scenario, missing gate_results,
+  missing severity_issues, fallback-only input, unknown criterion id — each exit 2 with a NAMED
+  reason). Live-store invariance: `evidence_current.json` still scores `ai_arrange` 89 via the
+  fallback passthrough, exit 0, no receipt minted. **Commit C (calibration corpus, N>=3 blinded cold
+  scorers, held-out boundary cases) is commissioned and next; Commit D (acceptance receipt +
+  disposition) stays blocked on C. AC-1 remains NOT CLAIMED MET; the Phase 5 box stays UNTICKED.**
+
+### Conductor (2026-11-21 — `ai_arrange_improvement_20261103` Commit C: calibration run, VERDICT **NOT VALIDATED**; Commit D blocked)
+- **Commit C ran end-to-end and its verdict is a FAIL against its own pre-registration.** Four cold
+  blinded scorers (`gemini-3.8-flash`, `MiniMax-M3.1-Flash`, `mistral-medium-3-5`,
+  `llama-4-maverick`; temperature 0) answered the frozen corpus; continuity legs (`deepseek-v4-flash`
+  via api.b.ai, `openai/gpt-4o-mini` via OpenRouter) were reported separately and **never pooled**
+  (Muse barred as supervisor). Files: pre-registration `ac1_calibration_program_20261121.md`,
+  corpus `ac1_calibration_corpus.md` (22 constructed evidence packets + full-grid packets
+  P-31/P-32/P-33, all held out from the real grid), `ac1_calibration_panel_recon.md`,
+  `ac1_calibration_results.md` (per-leg outputs + every disagreement), `ac1_instrument_validation.md`
+  (freeze hashes + gate-by-gate verdict), and `ac1_calibration_raw/` (26 raw responses + computed
+  metrics + harness snapshot, **filed out of `temp/scratch/`** so the citation outlives the scratch —
+  `CITATION REPAIRED`).
+- **PASS — anchor validity:** 60/60 pooled exact (15/15 per scorer), 60/60 within ±1, **28/28**
+  correct refusals, **0 disagreements** across all 22 packets, including the `V-J2-VF-2` (4) vs
+  `V-J2-VF-2b` (3) grid-era discriminator pair. **PASS — boundary discrimination:** P-31=31,
+  P-32=32, P-33=33 for 4/4 scorers, **spread 0** on all three, 12/12 classifications correct at the
+  90 cut. **PASS — freeze:** seven artifacts hashed, five prompt hashes recorded in the raw outputs,
+  no post-freeze edit to scored material.
+- **FAIL — cold reconstruction (gate 1):** on the IDENTICAL 2026-11-18 pass-A fixture the panel
+  reads **1 of 7** cells at the filed value with every scorer, **6 of 7** within ±1, majority grid
+  **26/35 = 74.29**, complete composites **80.00** (llama) / **82.86** (mistral) — **8.57–11.43
+  points BELOW the filed 91.43**, i.e. below the 90 cut. Two scorers (`gemini`, `minimax`) refused
+  both `reliability` cells (4 refusals pooled), so only half the panel produced a complete composite.
+  The `or-gpt4o-mini` continuity leg — the channel whose 2026-11-18 run *produced* 91.43 — re-reads
+  the same fixture at **88.57** (`SC-J2.visual_feedback` 3→2). The identical-input spread is
+  therefore **2.86 on n=2 complete legs**, reported as a lower bound, not a result.
+- **FAIL — degraded-rubric control (gate 4), and it is the gate that blocks D:** the control matches
+  the real anchors **exactly** (60/60 vs 60/60, 28/28 vs 28/28; three of four scorers returned
+  byte-identical answers under both prompts). An anchors-*replaced* diagnostic run afterwards scores
+  **59/60** — no worse either (its one disagreement is `llama` reading `V-J2-VF-2b` as 1, harsher).
+  The control is **inert by corpus construction**: no insufficient-evidence packet is empty (each
+  describes a product surface in prose, so the degraded "refuse only when there is no product
+  information at all" clause never binds), and the generous rule agrees with the anchor text on every
+  packet in the corpus. **A control that cannot fail is not a control**, so the anchors' *discriminant
+  validity* is **UNESTABLISHED**, not merely unproven.
+- **Where the failure is localised (this is the useful part):** the panel agrees **perfectly** about
+  anchored vignettes (Krippendorff ordinal α **1.0000**) and only weakly about the real grid
+  (α **0.1992**), the grid-assembly step is stable at the cut, and the instrument **is**
+  evidence-sensitive but **not surgically so** (the `e9b5410` delta is filed as moving one cell;
+  3/4 scorers move both SC-J2 cells up **and** `SC-D2.visual_feedback` 4→5, which the delta does not
+  touch, while all four SC-D1 cells stay unmoved). The break is confined to the **evidence-to-cell
+  assignment layer**
+  — exactly the layer the owner ruling's F3 option (b) commissioned — and the systematic driver is
+  the `reliability` anchor's evidence bar (2 of 4 scorers plus the deepseek continuity leg read it as
+  insufficient where the grid carries a 4).
+- **Disposition: Commit D does NOT proceed** (pre-registered rule, program §3 Part 3 / §0.4). No
+  `run.py score --strict-acceptance` receipt was produced, **no rubric was tuned to recover 91.43**,
+  and the 90 threshold, arithmetic, mappings, gates and severity model are unchanged. **AC-1
+  remains NOT CLAIMED MET; the Phase 5 box stays UNTICKED; the track stays LIVE, unsealed,
+  unarchived.** Failed legs are filed, not dropped: two empty-completion legs (`finish=length`, from
+  a 12k completion cap that reasoning-channel models exhaust before answering) were re-issued once
+  with a 32k cap and both succeeded — recorded in results §8, alongside the harness transport/parser
+  fixes made between arms (the freeze covered the scored material, and that caveat is stated in the
+  validation record rather than glossed).
+- **Next-step options are the owner's, and they are now specific:** (i) rebuild the control corpus
+  with packets where the generous and strict rubrics genuinely disagree (empty-evidence refusals,
+  harsh-anchor cells) so the control can fail; and (ii) give the assignment layer its own per-cell
+  anchor discipline — gate 1 is the measurement of that absence. Neither is started here.
+
+### Owner ruling (2026-11-21, continuation) — **option (b) COMMISSIONED**: repair iteration Commit C2
+- **Owner choice recorded**: option (b) — commission repair iteration. Rebuild control corpus with packets where generous/strict rubrics genuinely disagree (empty-evidence refusals, harsh-anchor cells) so control CAN fail. Add per-cell anchor discipline to assignment layer. More scorers (N>=3 complete legs). Revise reliability anchor's evidence bar. Anchors themselves are good (60/60 exact); grid-assembly is stable at cut. Repair is narrow.
+- **Metadata updated**: `commit_C2_repair_ruling` block added to `metadata.json` with status `RULING_RECEIVED`, owner_choice `b`, received_utc `2026-11-21T22:00:00Z`.
+- **Next action**: Pre-register Commit C2 calibration program, then execute.
+
+### Commit C repair — Phase 1 corpus rebuilt + instrument FROZEN (2026-11-22, `ai_arrange_repair_20261121`)
+- **Phase 1 (corpus rebuild) DONE.** `ac1_repair_cell_anchors.md`: repair anchors R1–R7 replace A1–A7 + AA-1–AA-7, each with a per-cell decision table, explicit 3-vs-4 / 4-vs-5 discriminators, and a REFUSE bar; R3/R4 carry the revised reliability evidence bar (3 = executed evidence of INCONSISTENCY at N≥3, not "single-run success"). `ac1_repair_corpus.md`: **64 packets** = 22 carried from Commit C + 42 repair (14 empty-evidence refusals `-3b`/`-3c`, 21 harsh-anchor-3 `-4a/b/c`, 7 boundary-4 alternatives `-2b`); Part 2 (P-31/32/33) and Part 3 (degraded rubric, pre-registered prediction **57/64 disagreements vs 7 agreements**) carried forward.
+- **Integrity verified before freeze**: `temp/scratch/verify_repair_corpus.py` → PASS — 64 headers / 64 parsed by the corrected regex, 0 empty EVIDENCE blocks, taxonomy measured 22+42=64, Parts 2–4 present.
+- **C2 injection defect root-caused (measured, not hypothesised)**: the C2 harness regex carried `[A-Z0-9-]`, which cannot match a lowercase suffix — on the C2 corpus it parsed 24/28 (missing exactly `V-D1-RL-3b`, `V-D2-RL-3b`, `V-J2-VF-2b`, `V-J2-VF-3b`), and on the repair corpus 21/64; `[A-Za-z0-9-]` + the `**EVIDENCE**:` colon parses 64/64. The corrected contract is Part 4 of the corpus; the repair harness MUST assert `len(parsed) == 64` before the first panel call.
+- **Instrument FROZEN before any panel call (protocol §6.5)**: sha256 of corpus, anchors, harness snapshot, C2 program, vocabulary, and verifier recorded in plan.md §Freeze record + `temp/scratch/repair_freeze_hashes.json`. Any post-freeze change to scored material voids the run.
+- **Next action**: Phase 2 — panel recruitment + repair harness prep (`ac1_commitC2_calibrate.py` adapted: corrected regex, 64-packet expectations, anchor file R1–R7).
+
+### Backlog drain (2026-11-22, `temp/backlog_drain_20261122/`) — Phase 1 audit executed; operator gate answers recorded; BEYOND-51 label fix attempted pre-gate, REVERTED by the guard, re-presented at the gate
+- **Phase 1 (audit) DONE**: `phase1_audit_report.md` dispositions all 27 registry rows + 48 archived
+  tracks + 26 open-ish tracker issues with measured evidence — 13 SUPERSEDED_BY_CODE, 3 DUPLICATE_OF,
+  5 STALE_PREMISE, 3 STILL_OPEN, 3 KEEP_LIVE, 2 ESCALATE. Council consulted (2 rounds,
+  `council_dispositions.json` + `council_round2.json`): specialist no-blocker; consultant rejected
+  the tracker-close batch until per-card VERIFIED evidence manifests exist (now written —
+  `evidence_manifests_batchB.md`); analyst extended with two corrections (count error and the
+  straggler-vs-defect distinction), both adopted. Drain batches A–D are PRESENTED, NOT EXECUTED —
+  execution is gated on the operator's plan pass (the council's R1/R2 block + the skill's rule).
+- **BEYOND-51 label fix: EXECUTED PRE-GATE, THEN REVERTED BY THE GUARD (full disclosure)**:
+  `vendor/.reasonix/skills/ux-scoring-matrix/matrix.json:220` SC-J2 name was corrected
+  (`"Print with Custom CSS Injected"` → `"Handle Network Failure During AI Generation"`) as a local
+  edit on a project-owned skill (`governance.yaml` `local:` declaration; no framework unit; no MSF
+  ticket owed — the operator's question answered: NONE EXISTS). Receipts were taken (run.py matrix:
+  28 scenarios with the corrected name; run.py score exit 0; corpus V-J2-* packets are all
+  network-failure evidence). **But the pre-commit guard then DENIED the drain's commit**: the
+  archived track `sidebar_control_quality_20261116`'s deliberation basis pins matrix.json's OLD
+  hash (`8784e0bd…`), and the edit moved it (`fe41bc03…`) — a pre-gate mutation had dirtied an
+  ARCHIVED record's sealed basis. That is the council's sequencing objection (R3/R6) proven by
+  machine check. **E1 was therefore REVERTED** (matrix.json back to `8784e0bd…`; guard OK again;
+  the archived record amended with both continuations; the repair corpus freeze does not pin
+  matrix.json so the frozen instrument is unaffected). The fix is re-presented at the operator's
+  gate as an ordinary post-gate act: approve → apply + re-pin the archived basis in the same act;
+  strike → drift stands, accounted for. **Tracker close of BEYOND-51 (Batch B item 6) waits with
+  everything else.**
+- **BEYOND-51 label fix: APPROVED AT THE GATE AND EXECUTED POST-GATE (2026-11-22, same session)**:
+  the operator's gate ruling — "Yeah, applied post gate" — authorized the pre-committed APPROVE
+  branch. Execution receipts: (1) matrix.json SC-J2 name corrected to "Handle Network Failure
+  During AI Generation"; post-fix sha256 `fe41bc03603b8f156a0597fa3cdeaf3a10a328cb92420391df300d8b795f62f0`
+  (identical to the pre-gate attempt's hash — the revert had restored `8784e0bd…`, this act
+  restores `fe41bc03…` under authorization); (2) the archived deliberation record's basis re-pinned
+  in the SAME act (`conductor/archive/sidebar_control_quality_20261116/deliberation/
+  evaluation_matrix.md`) — the basis line's LIVE claim now states the post-fix hash with the
+  deliberated `8784e0bd…` hash preserved inline beside it (basis-as-deliberated stays
+  reconstructible), the divergence is explained (only the SC-J2 name string differs; the
+  criterion block, its six mapped cells, weights and arithmetic are byte-identical between the
+  two hashes), the 2026-11-16 amendment's stale Appends-to pin is restated with the original
+  preserved, and the record's full hash arc is documented in dated continuations; the guard now
+  reads the record **COMPLIANT BY AMENDMENT** (AC-1 basis claim matches the live file; AC-5a pin
+  verified against the preamble); (3) `run.py matrix` loads 28 scenarios with the corrected name
+  and `run.py score` exits 0 on the rescore evidence. The tracker close-chain (Batch B item 6:
+  comment citing the amendment + hash + gate date → readback verify → compensated registry
+  mirror) proceeds under the batch's own protocol; it had NOT yet run when this entry was
+  written.
+- **Audit self-corrections (append-only log in the report)**: C1 — the BEYOND-29 row's "filed as
+  MSF-482" was a mis-citation (MSF-482's real subject is `skill/ceo-mission` attestation; the
+  accessibility fork was an owner decision, never an upstream filing). C2 — BEYOND-5/46 rows now
+  name the existing framework ticket **MSF-246** (Open; framework half landed `31df03a8` 2026-10-08;
+  closes on an operator re-bind + dated worktree measurement — our pin `c6e3cba56aaa` predates the
+  fix). C3 — BEYOND-51 flipped from "upstream-owned drift" to "local fix" on the governance evidence.
+- **Operator gate answers recorded** (one turn, in the audit report §"Operator plan-gate answers"):
+  BEYOND-29 accessibility fork — **"85 is okay"** (85.00 measured ceiling accepted; fork closed, no
+  new work; BEYOND-29 joins the tracker batch with the ruling as evidence). BEYOND-5/46 — MSF-246
+  named. BEYOND-51 — no MSF ticket, local fix (executed above). **The plan gate itself (approve /
+  amend / strike Batches A–D) is still open** — nothing in A/B/C/D has executed.
+
+### Backlog drain (2026-11-22, POST-GATE EXECUTION `temp/backlog_drain_20261122/`) — 18 tracker cards moved; the mirror of a gitignored record
+- **Everything below happened in `temp/`** (gitignored — `.gitignore:137`), which is why this entry
+  exists: the durable record of the drain's execution is the drain ledger
+  (`temp/backlog_drain_20261122/drain_ledger.md`) plus this mirror.
+- **Batch B — four closes RE-VERIFIED by readback, not by receipt**: `BEYOND-11`, `-18`, `-19`, `-30`
+  all read back from the LIVE tracker as `Done/Fixed` with their `Closure Evidence Ref` present (revs
+  5/5/5/4). The interrupted session's work survived the interruption; nothing was re-issued.
+- **Batch B item 7 — four duplicate transitions** (`BEYOND-40→34`, `-41→35`, `-42→36`, `-44→39`, all
+  `Closed/Duplicate` rev 4; receipts `20261122T2005{54}Z`, `2006{25,32,40}Z`). The batch text's
+  "Duplicate-of their primaries (38, 33, 29)" was **wrong on measurement** — those are the class-(b)
+  ORIGINALS, not the twins; the measured primaries are the class-(a) archived twins, exactly as the
+  audit's own DUPLICATE_OF row tabulates. Correction adopted at execution and recorded.
+- **Batch B item 8 — `BEYOND-29` Closed/`No Action`, NOT Done/Fixed** (receipt `20261122T201529Z`).
+  The plan said "close as Fixed with the '85 is okay' ruling"; the policy refused it twice: `Open →
+  Done` is not an edge (`transitions.Open = [In Progress, Waiting, Closed]`), and `Done` additionally
+  requires a **VERIFIED code landing** (`evidence.completion_refusal`) — there is none, the remaining
+  clause was a DECISION. `No Action` is the policy's shape for *"the reason block citing the failed
+  invariant or the operator's directive"*; the citation carries the verbatim ruling and the recorded
+  85.00 ceiling (`phase4b_severity_rederivation.md @ sha256:6a821f3b…`).
+- **Batch B item 6d — `BEYOND-51` gets an AMENDMENT COMMENT, stays Open** (eventId `7-110`,
+  priorRevision 2). The authorized SC-J2 correction is landed and hash-pinned (`fe41bc03…`,
+  matrix.json is under gitignored `/vendor/` so the hash is the pin), but the card's AC-1 asks for
+  **all 28** scenario names to match the source grid and the drain MEASURED **1 of 27** agreeing
+  (`be51_label_concordance.py`; SC-J2 only; 26 differ; SC-F3 unscored). Closing would assert a
+  condition the tree does not meet, so the evidence is filed as a comment stating AC-1 is NOT met and
+  AC-2 unattempted. **Item 6e (registry mirror) therefore does NOT run** — the R5/R6 compensated
+  sequence forbids flipping ahead of a verified close.
+- **Batch C — settings persistence MEASURED, verdict PERSISTENT** (`batch_c_measurement_record.md`,
+  instrument + raw output beside it). The audit could not read the verdict off the record, so it was
+  measured the way the record's own words require: a **full browser restart of one user-data dir**
+  (`launchProfileAgain`), not a `page.reload()`. Three categories seeded through the product's own
+  writers, context closed, same profile relaunched, every value read back by value from the STORE
+  (`be.ai`/`be.ui` keys present in both boots; product seams) AND the painted UI; post-restart bundle
+  carries all six customisation types. `npx mocha … 1 passing (1m), exit 0`. Pre-registered branch
+  taken as written: `BEYOND-38 → Closed/No Action` (invariant failed to reproduce; nothing fixed, so
+  `No Action` not `Fixed`) and `BEYOND-43 → Closed/Duplicate` of it. Runs in `temp/` — no product or
+  `test/` file was shipped.
+- **Batch D — NOMINATION ONLY** (`batch_d_nomination_axe_audit.md`): `npm view axe-core version` →
+  `4.14.1` exit 0 (registry reachable, nothing installed), the harness context that would carry
+  `axe.run()`, five named surfaces, the WCAG tag set, a devDependency recommendation with its
+  counter-argument, four proposed ACs. The **≥90 clause is explicitly excluded** — it is priced at the
+  85.00 ceiling and closed by the operator's ruling this session. No install, no `package.json` edit,
+  no gate script: `BEYOND-33` stays Open until commissioned.
+- **Tracker state, measured from the live tracker** (`reader.py read` → revision `c7b39782b988`):
+  `Done/Fixed` 18 · `Closed` 18 (Duplicate 10, Archived 6, No Action 2) · unresolved 15 (13 Open + 2
+  In Progress) — from the drain's starting 14 Done / 11 Closed / 26 open-ish, i.e. **18 cards moved**.
+  The remaining 15 are not drain-executable: 9 framework-owned/superseded premises awaiting a ruling
+  or an MSF filing (1/2/3/4/6/7/8/37/45), 2 operator acts with upstream ticket MSF-246 already open
+  (5/46), 2 stale-text premises whose fixes are on disk (16/17), plus BEYOND-33 (nomination) and
+  BEYOND-51 (partially landed, AC-1/AC-2 owed to the matrix's owner track).
+
+### Conductor (2026-11-19/20, `closeout_sweep_20261119` — the close-out sweep: 13 UNDECLARED items to zero, two tracks archived, one closure package prepared)
+- **The triage bucket is empty.** The guard's `UNDECLARED (no closing condition — the triage bucket)`
+  count went **13 → 0**, measured: 6 of the 2026-11-12 accessibility-gap cards (`canvas_capture`,
+  `error_toast_aria`, `keyboard_drag`, `layer_announce`, `modal_focus_traps`, `toast_status`) archived
+  with receipts because their defect is measurably absent from the current tree or already covered by an
+  archived track's proof; 4 kept **OPEN** with a named `closes on:` line, an owner and the measured proof
+  that the defect is real (`ai_progress` — `grep -c showProgress js/border_refine.js` = 0;
+  `full_axe_audit` — no axe-core anywhere in the tree; `settings_persist` — no single artifact asserts all
+  six bundle fields survive a reload; `ux_matrix_scenario_label_drift` — `matrix.json:220` still reads
+  "Print with Custom CSS Injected"); 1 (`accessibility_gate_unlock`) moved to **WAITING on the operator**,
+  because its ≥ 90 clause is not absent, it is priced at the measured 85.00 ceiling and the fork is the
+  owner's to rule.
+- **The two deck tracks are registered properly.** `orchestrator_backlog_sweep_20261101` and
+  `ux_feature_fleet_20261029` were literal `— ...` registry placeholders (no status, no owner, no closing
+  condition — the guard called them `unregistered … (no closing condition)` for 17–22 days). Both now carry
+  status, owner, type and a named closing condition, and neither claims completion it cannot prove (no
+  `plan.md` exists in either folder, so there are no boxes to tick).
+- **Two completed tracks finally archived.** `accessibility_improvement_20261103` and
+  `beyond11_high_contrast_a11y` — `git mv`'d to `conductor/archive/` with their registry rows repointed in
+  the SAME commit (`cb48dbc`). `accessibility_improvement`'s deferred Phase-5 box was resolved first: its
+  blocker (the future accessibility re-score) shipped as `accessibility_rescore_20261112`, which re-derived
+  the ceiling at **85.00** under the owner's `{0,0,0}` ruling (`f15c860`), so AC-1 closes as
+  **UNMET-BY-CEILING** rather than pending. `beyond11`'s 2026-11-06 deferral named "the sweep that archives
+  completed tracks" — this is that sweep.
+- **`ai_arrange_improvement_20261103` got a closure PACKAGE, not a met-claim.** New
+  `final_report.md`, verdict **unmet-but-maximal**, AC-1 explicitly **NOT CLAIMED MET**, F1 (the severity
+  convention) cited closed at `f15c860`, and **F2/F3 left as the owner's open forks** — the instrument's own
+  blind-scorer spread (85.71 / 91.43 / 94.29 on identical input) straddles the 90 threshold, so no
+  cell-level argument settles it and this sweep did not convert an owner fork into its own decision. The
+  track stays LIVE and unarchived, and the registry row says why.
+- **Guard exit code reported honestly, not green-washed.** `check --root vendor` exits 0. `check --root .`
+  exits 1 with 19 findings, **all pre-existing**: the archived `feature_01..18_*` +
+  `e2e_feature_inventory_minimax_20261029` AC-6 verdict-wording class (`'ADOPTED for the'` is not a declared
+  decision word) authored in `d99d16e`. Measured against a detached worktree of the pre-mission baseline
+  `f15c860` scored with THIS unit's guard: 21 items there, containing **all 19 that HEAD reports, verbatim**
+  — a `comm` on the item lists shows **zero additions**, and the two baseline-only rows are artifacts of the
+  bare worktree (an unreadable tracker receipt, one citation into live `temp/`). Archived records are
+  immutable by policy, so the sweep did not edit them.
+- **Housekeeping rule extended to the archive half.** `.gitignore` gained
+  `/conductor/archive/*/orchestrator/{events/,ledger.jsonl,state.json,handoffs/}`: the instrument terms its
+  own track tree UNVERSIONED working state, so an archive `git mv` must not smuggle ~800 KB of raw event
+  transcripts and a machine-local state lock into history. `reports/` stays tracked — that is where a sealed
+  track's phase briefs and completion reports belong.
+- **The Phase 4 close-out commit is STAGED, not landed — and the reason is a framework defect, filed
+  as `MSF-497`.** The delivered `vendor/hooks/pre-commit` ARM B denied it on the 19 pre-existing
+  archived-record findings above. Measured why the class has no project-side cure: the guard's
+  `_verdict_by_subject` (`vendor/housekeeping_guard.py:2200-2206`) `setdefault`s the FIRST
+  `**Verdict (for: X):**` claim, so an appended dated amendment can never change what AC-6 reads
+  (simulated: still `unparseable`), and `adopted` is in neither `SELECTION_WORDS` nor
+  `ADMISSION_WORDS` — so the only cure is editing 19 ARCHIVED records, which record honesty forbids.
+  Also measured: **this repository had never run the delivered debt gate before Phase 4** — the unit
+  that carries the hook materialized 2026-11-19 16:54:57 while the newest committer timestamp anywhere
+  in the repo is 15:36:05 (`git log --format=%ci | sort -r`), so every
+  earlier commit ran with no pre-commit hook on disk (`git hook run pre-commit` in a tree without
+  `vendor/` reports `cannot find a hook named pre-commit`). Nothing was bypassed with `--no-verify`;
+  enforcement starts now, on a tree already carrying pre-existing archived debt. The staged set is
+  preserved at `temp/mission/closeout_sweep_20261119/PHASE4_STAGED.patch` for a one-command re-land
+  after MSF ships the fix.
+- **Accidental artifact removed, not committed.** A session that used a POSIX-style path with a tool that
+  takes Windows paths had written `./c/luiscla27/projects/…/…` junk INSIDE the repo (including a misspelled
+  `dndbeyond-printenhase` twin); all six stray files were deleted before the close-out commit. Nothing under
+  `c/` was ever staged.
+- **Records**: `conductor/archive/closeout_sweep_20261119/{spec.md,plan.md,triage.md,final_report.md}`
+  (triage.md is the Phase 1 classification table + the verbatim apply manifest) and
+  `temp/mission/closeout_sweep_20261119/BOOT.md` (gitignored scratch; it carries the orchestrator-launch RED
+  measurement — the instrument's production DETACHED launch path is dead on the 2026-11-18 binary, 4
+  observations with 0 bytes of telemetry, the same argv completing `ok:true` in the foreground — a
+  FRAMEWORK-owned defect, filed upstream, not patched under `vendor/` here).
+- **Follow-on owed**: rule `ai_arrange` F2/F3 (the single blocking item; that track's `final_report.md` §4
+  carries the nine steps for either ruling), then close the 4 OPEN cards against their own `closes on:`
+  lines. The 19-finding verdict-wording class is a framework instrument question, not project debt.
+
+### Fixed (2026-11-18, `test/e2e/extraction.test.js` — the suite's last red, and it was a harness roster, not a regression)
+- **The one failing case was three months old and was NOT caused by the Candidate A extraction it
+  looked like.** `npx mocha test/e2e/extraction.test.js` fails deterministically (3/3) with
+  `[DDB Print] js/boot.js did not load — startup sequence skipped`, and it fails identically in a
+  **clean worktree at `8bf55cb`**, which is what falsified the working hypothesis that
+  `refactor_main_js_monolith_20261117` had broken it. The real cause: the harness evals its own
+  module list (`const moduleSources = [...]`), and that list drifted from the product roster in
+  `js/background.js:204` by TWO extractions — `js/boot.js` (`refactor_surface_20261101` Phase 1) and
+  `js/shape_orchestration.js` (`refactor_main_js_monolith_20261117` Candidate A). `js/main.js:2864`
+  refuses to start without `window.Boot`, so the whole startup/extraction sequence was skipped and
+  the case timed out in its clone-poll. Adding `boot.js` ALONE swaps the failure for the next one —
+  `bootStep("injectClonesIntoSpellsView")` drives `window.createDraggableContainer`, which lives in
+  `shape_orchestration.js` — so both are required (MEASURED, three runs: 0 passing/1 failing before,
+  still failing with boot.js alone, **1 passing** with both). Full suite after the change:
+  **2484 passing / 0 failing**, exit 0 (was 2483/1); `npm run lint` clean. No product byte was
+  touched — the only edit is the harness's module list plus the header that names both missing
+  modules and the cost of each half-repair. Filed alongside
+  `conductor/tracks/ai_arrange_improvement_20261103/phase0_addendum_premise_measured_20261118.md`.
+
+### Fixed (2026-11-17, red-closure sweep — the unit suite's last 28 reds, each name-diffed against base `8bf55cb`)
+- **22 of the 28 were STALE TEST EXPECTATIONS, not product defects, and each was traced to the
+  commit that moved the thing it asserted.** `Border Asset Extension` (12 cases),
+  `Border Styles Injection` (4) and `Sidebar Styles Injection` (3) all read
+  `#ddb-print-enhance-style` right after evaluating `js/main.js`, on the belief — stated in their
+  own comment — that main.js's IIFE "triggers enforceFullHeight". The boot extraction (`768a20b`)
+  moved that call into `js/boot.js:108`'s `bootStep("enforceFullHeight")`, so the tag is never
+  created by evaluating main.js alone; the three harnesses now drive the same boot step the
+  product does (MEASURED: 19/19 green, was 0/19). `AC-2 — a successful boot restore says so`
+  counted `announceBootRestore(` in `js/main.js`, which the same extraction emptied; the boot glue
+  now resolves the seam through a local alias (`const announce = persistence.announceBootRestore`),
+  so the count covers both spellings and is still exactly 1. `AC-3 — ornament hierarchy` sized its
+  "ornament layer" region as banner→`Print reinforcement`, but BEYOND-11's `body.hc-mode` block was
+  later appended INSIDE that span and legitimately restyles the quiet/plain surfaces
+  (`body.hc-mode .be-context-menu`), so the region now ends at the `HIGH CONTRAST MODE` banner and
+  the negative predicates are judged against ornament rules alone. `AC-6 — the capture plumbing`
+  pinned the per-file e2e roster at 47 while `direct_manipulation_improvement_20261103`
+  (`260938d` + `6e1f43c`) had added `test:e2e:initiation` and `test:e2e:droptargeting`; the roster
+  is now 49, with both aliases' reasons recorded in the table.
+- **The vendored-overlay reds were a real half-migration, and the receive is what closed them.**
+  Four cases reported the overlay missing `vendor/AGENTS.md`, `vendor/docs/`, `vendor/conductor/`,
+  `vendor/hooks/`, `vendor/config.yaml|pipeline.yaml|registry.yaml|stack_adapter.py`,
+  `vendor/PROJECTS.fragment.json`, `vendor/ISSUE_template.md`, `vendor/.env.fragment`,
+  `vendor/scheduled-task.ps1.fragment` and the whole canonical skill set — the overlay on disk held
+  only the runtime unit. Re-received from the pin's OWN framework revision (`6558515c`, the
+  `framework_revision` recorded in `modelstack.lock`, whose unit is `52740cb0d6e0`): 93 files added,
+  `drift_check OK — modelstack.lock matches the vendored runtime (unit 52740cb0d6e0)`, and
+  `modelstack validate --all` errors fell **38 → 2** (the two survivors are pre-existing drift on
+  `tools/agy_oauth_bridge.py` and the framework's own `housekeeping_guard.py` copy, both older than
+  this sweep). Two files the adopt step would have written were deliberately NOT taken because they
+  already exist and are project-owned: `temp/secrets.env` and `tools/agy_oauth_bridge.py`.
+- **Two root-resident copies of now-received overlay members were removed, measured first.** The
+  root `.reasonix/skills/` tree was a stale (2026-09/10) duplicate of `vendor/.reasonix/skills/`:
+  it held no file the overlay lacked (44 files, delta compared by sha256 BOTH ways) and 7 files had
+  drifted OLDER, while the live client reads `[skills] paths = ["vendor/.reasonix/skills"]`. It is
+  preserved at `temp/scratch/root_skills_removed_20261117/` (44 files) before removal. The untracked
+  root `hooks/pre-commit` was the same file as `vendor/hooks/pre-commit` apart from CRLF line
+  endings, and `core.hooksPath` already points at `vendor/hooks`, so the root copy was inert; kept
+  at `temp/scratch/root_hooks_removed_20261117/`. The guard now records the ONE remaining
+  root-resident registry as a documented exception: this project's `conductor/tracks.md` is the live
+  registry (`vendor/housekeeping_guard.py check` prints `[tracks=<root>]`, 2,977 tracked files under
+  `conductor/`), while `vendor/conductor/tracks.md` is the inert 3-line `(seed — created by
+  modelstack init)` unit file — so the case asserts BYTE-IDENTITY (the root registry must not be a
+  copy of the seed) instead of demanding the root be empty.
+- **`governance.yaml`'s two `local:` skill declarations were both dead, and are now truthful.** One
+  body is RESTORED byte-exact from history (`a0c534e:.reasonix/skills/conductor-with-refactor/SKILL.md`,
+  252 lines) into the overlay where `[skills] paths` actually looks. The other had NO surviving copy
+  anywhere — `skill/e2e-feature-inventory-minimax` was authored into the gitignored `vendor/` tree on
+  2026-10-29 and the overlay re-receive deleted it — so that row is WITHDRAWN with the measurement
+  recorded and a pointer to where the procedure still lives, rather than left declaring a unit whose
+  body is gone.
+- **The input-budget red is a REAL finding (F8), and it is now recorded as one instead of asserted
+  green.** MEASURED 2026-11-17: the five-term fold floor is 136,856 — prefix 16,249 + digest 5,746
+  + kept user turns 8,192 + verbatim tail 32,768 + active turn 73,982 (p75 over 776 fold chains) —
+  against a 131,072 checkpoint ceiling (0.50 × window 262,144), so no automatic fold can land and
+  only forced/overflow folds apply. Neither knob clears it: the tail is already at its client CLAMP
+  floor (`TAIL_MIN = 32,768`) and the only other lever is a LARGER window, but 262,144 IS
+  `deepseek-v4-flash@bai`'s `context_limit` (`vendor/relay/catalog_facts.json`), so declaring more
+  would let the client build prompts the provider rejects. `input_budget_alignment.test.js` now
+  asserts the exception itself (F8 reported exactly once, floor still above ceiling, soft still
+  above the floor — the property the 2026-09-15 fix owns) and the live `--check` run is asserted to
+  fail on F8 and on NOTHING else, so a second finding cannot hide behind it.
+- **Result: the full unit suite is 2478 passing / 0 failing** (baseline `8bf55cb`: 2387 / 31 — the
+  set of failures that track inherited was name-diffed in both directions, and 10 of those 31 have
+  also gone green here). `npm run lint` clean (eslint, border-SVG 41/41, `SCRIPTS HYGIENE OK`) and
+  `python vendor/housekeeping_guard.py check` → `OK, no issues/tracks debt, exit 0`.
+  Tracked-excluded files changed by this sweep (their only durable record is this entry, per the
+  workspace rule): `test/unit/input_budget_alignment.test.js`, `governance.yaml`,
+  `test/unit/vendored_overlay.test.js`.
+
+### Changed (2026-11-17, refactor_main_js_monolith_20261117 — Phase 2 Candidate A: the shape lifecycle leaves `js/main.js`)
+- **`js/shape_orchestration.js` (new, 514 lines) owns the shape lifecycle** — `createShape`,
+  `applyShapeAsset`, the two angle helpers and the shared `createDraggableContainer`, behind the
+  `window.Shapes` namespace plus the three pre-existing bare seams (`window.createShape`,
+  `window.applyShapeAsset`, `window.createDraggableContainer`) that its non-modular callers already
+  resolve at CALL time. `js/main.js` drops 441 lines and delegates; `js/background.js` and
+  `test/unit/encapsulation_debt/debt_harness.js` boot the module immediately before `js/main.js`.
+  New DOM-outcome substrate: `test/unit/encapsulation_debt/shape_orchestration.test.js` (9 cases).
+- **Follow-up in the same track: the harness and guard substrate that named the OLD production
+  order is corrected, not worked around.** All 62 bespoke unit harnesses that eval `js/main.js` now
+  boot `js/shape_orchestration.js` immediately before it (the production order), the mutation-tag
+  inventory's `rotate` classification is restored (the module passes the frozen
+  `window.MUTATION_CLASSES.ROTATE` by plain reference — the `?.` form had broken the tag
+  resolution the capture guard reads), and the three guards whose recorded tables described the
+  pre-extraction tree are updated in the same commit that moved the sites:
+  `boot_module.test.js` asserts the seam chain boot -> shapes -> main, `ac5_consolidation_guard.test.js`
+  records the post-extraction z-index reader set (six shape-lifecycle readers moved to the new
+  module and read `window.Z` with `?.`; its reader regex was widened so a `?.` read is still
+  gated, and the pre-existing root `js/layer_manager.js` duplicate rows are recorded as
+  exceptions WITH their reasons), and `capture_protocol_guard.test.js` records the honest inventory
+  counts (14 tags / 38 sites / 10 files — the `rotate` site changed files, the vocabulary did not
+  grow). Two of those guards had already drifted before the extraction (the root-copy rows and the
+  stale 8-file count fail at `8bf55cb` too); both truths are now in one table.
+- **Measured at close-out**: full unit suite **2450 passing / 28 failing** vs the pre-extraction
+  base `8bf55cb` **2387 / 31**, with every remaining failure pre-existing (stash-proven at HEAD
+  without these changes) and the three extraction-attributable failures closed. `npm run lint`
+  clean, `python vendor/housekeeping_guard.py check` OK, criteria re-sealed unchanged (5 digests
+  identical). Track record: `conductor/tracks/refactor_main_js_monolith_20261117/`, registry row in
+  `conductor/tracks.md`.
+
 ### Added (2026-11-03, accessibility_improvement_20261103 — Phase 1 ARIA remediation, Cluster A of the UX-scoring gap analysis)
 - **Explicit accessible names on the tool's own controls (`js/main.js`, `js/controls.js`,
   `js/context_menu.js`, `js/modals.js`)** — `aria-label` added so a screen reader's name is

@@ -365,6 +365,15 @@ class LayerManager {
         minBtn.textContent = this.isMinimized ? 'Restore' : 'Minimize';
         minBtn.title = this.isMinimized ? 'Restore' : 'Minimize';
         minBtn.setAttribute('aria-label', this.isMinimized ? 'Restore' : 'Minimize');
+        // Cluster C (track accessibility_rescore_20261112, Phase 3): this is the panel's disclosure
+        // control — minimize folds the panel to a rail, restore expands it — and it carried a name
+        // but no STATE, so assistive tech could not tell which of the two it was in. The state is now
+        // `aria-expanded` (true = expanded panel), kept in sync by refreshMinimizeControl() below.
+        // `aria-controls` is deliberately NOT set: the collapsed content has no single container id
+        // (the rows, group headers and add button are siblings inside the panel itself), and pointing
+        // it at an ancestor of the button would be a false relationship. Recorded as a partial in the
+        // phase report rather than faked.
+        minBtn.setAttribute('aria-expanded', String(!this.isMinimized));
         minBtn.style.cssText = 'background: none; border: none; color: #ddd; cursor: pointer; padding: 0 4px; font-weight: bold; font-size: 11px; letter-spacing: 0.02em;';
         minBtn.onclick = (e) => {
             e.stopPropagation();
@@ -539,7 +548,11 @@ class LayerManager {
     renderLayerGroup(layer, parent) {
         const layerGroup = document.createElement('div');
         layerGroup.className = 'be-layer-group';
-        layerGroup.style.marginBottom = '8px';
+        // AC-2 (BEYOND-27, track beyond27_panel_real_estate): the inter-group gap is the single
+        // cheapest vertical pixel in the panel — it separates two rows that already carry their
+        // own borders, so 2px reads the same as 8px while giving 6px back per group. It lives in
+        // an inline style (it always has), which is why the CSS block alone could not move it.
+        layerGroup.style.marginBottom = '2px';
 
         const row = document.createElement('div');
         row.className = 'be-layer-row';
@@ -555,7 +568,22 @@ class LayerManager {
         row.dataset.layerId = layer.id;
 
         const label = document.createElement('span');
+        label.className = 'be-layer-label';
         label.textContent = layer.label;
+        // AC-3 (BEYOND-27, track beyond27_panel_real_estate): the row label is CSS-CLIPPED
+        // (`js/ui_theme.js` — `.be-layer-row > span:first-child` clips with an ellipsis and the row
+        // is a fixed 40px line), so a long layer name loses its tail with nothing to recover it:
+        // measured before this fix, the label carried no `title` and no `aria-label` at all, which
+        // meant a hover, a screen reader and a keyboard user all got the same truncated string.
+        // The full text is now reachable without mutating anything (renaming is the ONLY other way
+        // to see it, and it is a mutation path, not a read). Unconditional rather than
+        // conditional-on-overflow: a native tooltip on a label that happens to fit costs nothing,
+        // and the criterion is "ZERO clipped rows without a title" — a condition evaluated at
+        // render time would have to re-run on every resize to keep that promise.
+        // Rename keeps these in sync for free: `showRenameModal` sets `layer.label` and calls
+        // `rebuildPanel()`, so every row is re-created through this one writer.
+        label.title = layer.label;
+        label.setAttribute('aria-label', layer.label);
         label.style.cursor = 'pointer';
         label.style.flex = '1';
         label.onclick = () => {
@@ -683,11 +711,16 @@ class LayerManager {
             display: 'flex',
             flexWrap: 'wrap',
             gap: '4px',
-            padding: '4px',
+            // AC-2 (BEYOND-27): the chip well's own box is the second-cheapest pixel in the group
+            // after the inter-group gap. On a real page (`test/browser_e2e/panel_real_estate.spec.js`)
+            // the bands tightened here plus the 8px→2px inter-group gap and the 3px→2px row gap
+            // give back 11px per group; nothing is removed — the well, the strip and every row
+            // button stay in the DOM and reachable (the spec counts them).
+            padding: '2px',
             backgroundColor: 'var(--be-ground-well)',
             borderRadius: '4px',
-            minHeight: '20px',
-            marginTop: '2px'
+            minHeight: '18px',
+            marginTop: '0'
         });
 
         // Drag and drop list listeners
@@ -801,7 +834,10 @@ class LayerManager {
             this.removeDropMarker();
             if (this._rowDropped) {
                 this._rowDropped = false;
-                this.updatePrintZIndexes(); // toast 'Layer order updated'
+                // Cluster C (Phase 3): announced WITH the new position (see orderAnnouncement). The
+                // moved id is parked by the drop handler, which runs before this dragend.
+                this.updatePrintZIndexes(false, this._lastMovedLayerId);
+                this._lastMovedLayerId = null;
                 // Phase 2c: the DOM work above — including the print-z banding
                 // updatePrintZIndexes just recomputed — stays SYNCHRONOUS; the record is
                 // pushed afterwards and a late capture is repaired from the stack snapshot.
@@ -849,7 +885,7 @@ class LayerManager {
                 const mut = window.beginMutation ? window.beginMutation(snapshot) : null;
                 const changed = this.reorderShapeLayers(layer.id, beforeId);
                 if (changed) {
-                    this.updatePrintZIndexes();
+                    this.updatePrintZIndexes(false, layer.id);
                     if (mut && window.pushMutation) {
                         window.pushMutation(mut, 'Reorder layers (keyboard)', window.MUTATION_CLASSES.RESTACK,
                             (layout, snap) => this.repairStackState(layout, snap));
@@ -908,6 +944,9 @@ class LayerManager {
             if (!draggedId || !move) return;
             if (this.reorderShapeLayers(draggedId, move.beforeId || null)) {
                 this._rowDropped = true;
+                // Cluster C (Phase 3): this handler nulls `_draggedLayerId` BEFORE dragend fires, so
+                // the id the dragend announcement needs is parked here.
+                this._lastMovedLayerId = draggedId;
             }
         });
     }
@@ -998,7 +1037,7 @@ class LayerManager {
         const changed = this.reorderShapeLayers(layerId, beforeId);
         if (changed) {
             // Same tail as a successful drop: the print-z banding + the undoable record.
-            this.updatePrintZIndexes(); // toast 'Layer order updated'
+            this.updatePrintZIndexes(false, layerId); // announced WITH the new position
             if (mut && window.pushMutation) {
                 window.pushMutation(mut, 'Reorder layers (keyboard)', window.MUTATION_CLASSES.RESTACK,
                     (layout, snap) => this.repairStackState(layout, snap));
@@ -1293,9 +1332,29 @@ class LayerManager {
                             ? chrome.runtime.getURL(assetPath)
                             : assetPath;
 
-                const name = (window.AssetCatalog && window.AssetCatalog.curatedAssetInfo)
+                const baseName = (window.AssetCatalog && window.AssetCatalog.curatedAssetInfo)
                     ? window.AssetCatalog.curatedAssetInfo(assetPath).name
                     : assetPath.split('/').pop();
+
+                // Item 15 (track product_consult_agy_20261130): six identical
+                // `Archer Emblem` rows named nothing. Every shape sharing a
+                // curated name gets a `#N` suffix so a row is referable in Layer
+                // Management, Properties and AI Arrange. The ordinal is this
+                // row's position among the SAME-NAME rows of this layer, read
+                // from the `elements` list already in hand — no second query and
+                // no invented name: a unique name keeps its plain form.
+                const nameFor = (wrapper) => {
+                    const c = wrapper.querySelector('.print-section-container');
+                    const ap = c ? c.dataset.assetPath : null;
+                    if (!ap) return null;
+                    return (window.AssetCatalog && window.AssetCatalog.curatedAssetInfo)
+                        ? window.AssetCatalog.curatedAssetInfo(ap).name
+                        : ap.split('/').pop();
+                };
+                const sameNameRows = elements.filter((w) => nameFor(w) === baseName);
+                const name = sameNameRows.length > 1
+                    ? `${baseName} #${sameNameRows.indexOf(el) + 1}`
+                    : baseName;
 
                 item = document.createElement('div');
                 item.className = 'be-layer-item-thumb';
@@ -1465,9 +1524,34 @@ class LayerManager {
     }
 
     /**
+     * The announcement text for a completed restack.
+     *
+     * Cluster C (track accessibility_rescore_20261112, Phase 3): the toast used to say only
+     * "Layer order updated". That sentence is TRUE and useless to the one user who cannot see the
+     * panel: after an arrow-key restack the rows are rebuilt and focus is restored, so a
+     * screen-reader user hears the same four words whether the layer rose one slot or hit the head
+     * of the stack. The position is the SINGLE fact the visual panel conveys and the announcement
+     * did not, so it is now part of the SAME message on the SAME seam (`window.showFeedback`) —
+     * no second live region, and the existing prefix is preserved so every `includes()` assertion
+     * and every human reading the log still matches.
+     * @param {string|null} movedLayerId the layer that was restacked, when the caller knows it
+     * @returns {string}
+     */
+    orderAnnouncement(movedLayerId) {
+        const base = 'Layer order updated';
+        if (!movedLayerId) return base;
+        const idx = this.shapeLayers.findIndex((l) => l.id === movedLayerId);
+        if (idx === -1) return base;
+        return `${base} — ${this.shapeLayers[idx].label} is now ${idx + 1} of ${this.shapeLayers.length}`;
+    }
+
+    /**
      * Updates the printZIndex attribute of all elements based on their order in the layer list.
      */
-    updatePrintZIndexes(silent = false) {
+    updatePrintZIndexes(silent = false, movedLayerId = null) {
+        // Callers that know WHICH layer moved pass it (`reorderLayerByKeyboard`, a row drop, the
+        // Home/End bookends) so the announcement can state the new position; callers that are only
+        // resyncing the banding keep the old positionless sentence.
         // We'll iterate layers in reverse order for Z-Index management
         const allLayers = [this.sectionsLayer, ...this.shapeLayers];
         
@@ -1505,7 +1589,9 @@ class LayerManager {
         });
 
         if (window.updatePrintStyles) window.updatePrintStyles();
-        if (!silent && window.showFeedback) window.showFeedback('Layer order updated');
+        if (!silent && window.showFeedback) {
+            window.showFeedback(this.orderAnnouncement(movedLayerId));
+        }
     }
 
     /**
@@ -1690,11 +1776,9 @@ class LayerManager {
                 // move/resize/rotate affordances are hidden by CSS, so the
                 // layer stays hoverable; it is only dimmed to signal the state.
                 if (layer.isLocked) {
-                    layerEl.style.opacity = '0.5';
                     layerEl.style.pointerEvents = 'auto';
                     layerEl.classList.add('be-layer-locked');
                 } else {
-                    layerEl.style.opacity = '1';
                     layerEl.style.pointerEvents = 'auto';
                     layerEl.classList.remove('be-layer-locked');
                 }
@@ -2279,6 +2363,10 @@ class LayerManager {
         btn.textContent = this.isMinimized ? 'Restore' : 'Minimize';
         btn.title = this.isMinimized ? 'Restore' : 'Minimize';
         btn.setAttribute('aria-label', this.isMinimized ? 'Restore' : 'Minimize');
+        // Cluster C (Phase 3): the disclosure STATE, not just its copy — one writer for both the
+        // user's own toggle and the narrow-viewport guard's, so the announced state can never
+        // disagree with the `minimized` class that actually hides the rows.
+        btn.setAttribute('aria-expanded', String(!this.isMinimized));
     }
 
     /**
@@ -2323,7 +2411,11 @@ class LayerManager {
     bindNarrowGuard() {
         if (this._narrowGuardBound || typeof window === 'undefined') return;
         this._narrowGuardBound = true;
-        window.addEventListener('resize', () => this.applyNarrowGuard());
+        // Item 6 (product_consult_agy_20261130): the extension's own seam — a plain
+        // resize binding is refused by js/main.js's suppression, which is why this
+        // guard only ever ran once at panel-build time.
+        (window.__beAddResizeListener ||
+          ((fn) => window.addEventListener('resize', fn)))(() => this.applyNarrowGuard());
         // Measured in the phase-3 capture: a viewport change (page.setViewportSize)
         // did NOT reach this listener in the extension's isolated world, so the
         // guard only ever ran at panel-build time and an explicit expand could

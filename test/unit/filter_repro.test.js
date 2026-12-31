@@ -6,6 +6,8 @@ require("fake-indexeddb/auto");
 
 const mainJsPath = path.resolve(__dirname, '../../js/main.js');
 const mainJsContent = fs.readFileSync(mainJsPath, 'utf8');
+const shapeOrchestrationPath = path.resolve(__dirname, '../../js/shape_orchestration.js');
+const shapeOrchestrationContent = fs.readFileSync(shapeOrchestrationPath, 'utf8');
 const sectionUtilsPath = path.resolve(__dirname, '../../js/section_utils.js');
 const sectionUtilsContent = fs.readFileSync(sectionUtilsPath, 'utf8');
 const sectionCloningPath = path.resolve(__dirname, '../../js/section_cloning.js');
@@ -70,6 +72,7 @@ describe('Filter Inversion Reproduction', function() {
     window.eval(filtersContent);
     window.eval(layoutOpsContent);
     window.eval(sectionCloningContent);
+    window.eval(shapeOrchestrationContent);
     window.eval(mainJsContent);
   });
 

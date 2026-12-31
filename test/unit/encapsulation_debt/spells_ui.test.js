@@ -206,15 +206,22 @@ describe("feature_11_spells_ui — injectSpellDetailTriggers (js/spells_ui.js)",
 // Part 3 — getCharacterId
 // ---------------------------------------------------------------------------
 describe("feature_11_spells_ui — getCharacterId (js/spells_ui.js)", function () {
-  it("returns the last path segment and sentinel 'characters'", function () {
+  it("returns the NUMERIC character id from /characters/<id> and nothing else", function () {
+    // Item 17 (track product_consult_agy_20261130): the old shape was
+    // `pathname.split("/").pop()`, which returned "" for a trailing slash and the
+    // literal word "characters" on the sentinel route — both of which then keyed
+    // per-character storage to a bucket that is not a character. The id is now the
+    // numeric segment, MATCHED rather than assumed to be last.
     const { window, cleanup } = boot(`<!DOCTYPE html><html><body></body></html>`);
     try {
       window.history.pushState({}, "", "/characters/98765");
       assert.strictEqual(window.getCharacterId(), "98765");
+      window.history.pushState({}, "", "/characters/98765/builder");
+      assert.strictEqual(window.getCharacterId(), "98765", "sub-routes keep the id");
       window.history.pushState({}, "", "/characters/");
       assert.strictEqual(window.getCharacterId(), "");
       window.history.pushState({}, "", "/characters/characters");
-      assert.strictEqual(window.getCharacterId(), "characters");
+      assert.strictEqual(window.getCharacterId(), "", "a non-numeric segment is not an id");
       window.history.pushState({}, "", "/");
       assert.strictEqual(window.getCharacterId(), "");
     } finally { cleanup(); }

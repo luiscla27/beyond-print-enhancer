@@ -1,0 +1,40 @@
+feat(beyond20): state the settings Save confirmation, and name the download (BEYOND-20)
+
+The sealed judge's class (archive .../minimax_control/feature_07_persistence.json,
+v3 CONTROL, video 1) has two halves and this commit answers both:
+
+  "No visible success feedback follows a Save action in the settings dialog."
+  "No visible download progress or download-success confirmation appears."
+
+The settings dialog already wrote the right WORDS into a live region, which is why the
+finding survived every "is a message present?" test: `.be-modal-hint be-ai-status` is
+taupe 13px, typographically identical to the dialog's static promises. The fix is STATE,
+not wording. `setStatus()` is now the single writer for that line; it stamps
+`data-be-save-state` plus `be-ai-status-{success,error}`, and flips role/aria-live the way
+js/modals.js:619-620 does for toasts (success = status/polite, failure = alert/assertive).
+The two theme rules mirror the existing `.be-modal-message-error` recipe with the theme's
+own success ink (goldHi — the token the success toast tick uses), and the HC reading gets
+its twin because hc-mode is a second reading of the same role families, never a subset.
+The toast lane was NOT used: `.be-feedback` sits at z-index 800 while `.be-modal-overlay`
+sits at 100000 (js/print_styles.js:1596), so a toast raised inside an open modal is
+painted behind a 70%-black blurred overlay.
+
+Copy now names the outcome (provider / model / where the key went when one was typed) and
+a failure always drops to "Not saved" — a rejected key write, a rejected settings write and
+the no-provider rejection all reach the same state, so no stale "Saved" can survive a
+failure. Remove-key clears it, and the handler's own post-save re-render leaves a standing
+confirmation standing (only an EMPTY line resets to idle).
+
+js/persistence.js names the artifact it hands to the browser: filename (the same value
+assigned to a.download) plus payload size. "started" stays the verb — a.click() starts a
+download and does not prove the browser wrote it, and the progress half of the class is
+BEYOND-19's, deliberately not claimed here.
+
+Verification (commands, not inferences):
+  npx mocha test/unit/beyond20_save_confirmation.test.js      8 passing  (0 passing / 8 failing against the pre-fix code)
+  npx mocha test/unit/persistence.test.js                    32 passing  (31 + the new case failing pre-fix)
+  npx mocha test/unit/byok_ai_settings.test.js               55 passing  (class whitelist extended, not relaxed)
+  npm run lint                                                PASS (37 injection checks, scripts hygiene)
+  npx mocha test/browser_e2e/byok_settings_storage.spec.js   11 passing  (real extension, real store)
+
+Local commit only; nothing pushed.

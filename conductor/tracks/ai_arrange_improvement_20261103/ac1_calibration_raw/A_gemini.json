@@ -1,0 +1,9 @@
+{
+ "status": "OK",
+ "arm": "A",
+ "label": "gemini",
+ "model": "gemini-3.8-flash",
+ "finish_reason": "stop",
+ "raw": "```json\n{\n  \"SC-D1\": {\n    \"time_efficiency\": 4,\n    \"click_interaction_count\": 4,\n    \"error_resistance\": 4,\n    \"cognitive_load\": 4,\n    \"visual_feedback\": 4,\n    \"accessibility\": \"refuse\",\n    \"reliability\": \"refuse\"\n  },\n  \"SC-D2\": {\n    \"time_efficiency\": 4,\n    \"click_interaction_count\": 4,\n    \"error_resistance\": 4,\n    \"cognitive_load\": 4,\n    \"visual_feedback\": 4,\n    \"accessibility\": \"refuse\",\n    \"reliability\": \"refuse\"\n  },\n  \"SC-J2\": {\n    \"time_efficiency\": 3,\n    \"click_interaction_count\": 3,\n    \"error_resistance\": 4,\n    \"cognitive_load\": 3,\n    \"visual_feedback\": 4,\n    \"accessibility\": \"refuse\",\n    \"reliability\": \"refuse\"\n  }\n}\n```\nSC-D1: reliability has no executed repetition receipts or byte/schema comparison runs, which is insufficient evidence under A3 and requires refuse.\nSC-D2: reliability provides only parameter-effect prose describing the refine loop existing in code without executed case receipts or output measurement, which matches A4 insufficient and requires refuse.\nSC-J2: visual_feedback is capped at 4 because the 429 response is classified non-retryable and the countdown label is unreachable due to the Headers object mismatch; a 5 requires real-header countdown rendering and bounded re-dial execution receipts.",
+ "prompt_sha": "1f65707dddb8e8e6"
+}

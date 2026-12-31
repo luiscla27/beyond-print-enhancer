@@ -177,7 +177,13 @@ async function applyLayout(layout) {
   }
 
   for (const [id, styles] of Object.entries(layout.sections)) {
-    const section = document.getElementById(id);
+    // Item 8 (track product_consult_agy_20261130): a layout saved before section
+    // ids were slugified names the OLD spelling. `resolveSectionElement` tries the
+    // recorded id first and then the documented legacy alias, so an existing saved
+    // layout keeps restoring instead of silently losing that section.
+    const section =
+      window.SectionUtils?.resolveSectionElement?.(id) ??
+      document.getElementById(id);
     if (!section) continue;
 
     const wrapper = section.closest(".be-section-wrapper") || section;

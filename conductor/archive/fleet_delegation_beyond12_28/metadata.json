@@ -1,0 +1,172 @@
+{
+  "name": "fleet_delegation_beyond12_28",
+  "id": "fleet_delegation_beyond12_28",
+  "msf_key": "BEYOND-FLEET-20261107",
+  "parent": null,
+  "tracked_issue": "BEYOND-12..28 (12 distinct: 12,13,14,15,20,21,22,23,24,25,26,27 â€” BEYOND-28 is a dup of BEYOND-12)",
+  "type": "orchestration",
+  "deliberation": "required",
+  "created": "2026-11-07",
+  "completed": null,
+  "status": "PHASE-5-INTEGRATED",
+  "goal": "Deliver BEYOND-12..28 (12 distinct issues) via a three-level external-agent fleet: this orchestrator steers 12 external Reasonix Manager agents (one per issue, each in its own git worktree off master_nov04), each Manager spawns Builders per work unit; every agent with subordinates watches subordinate token budgets and on YELLOW (>=80% soft) interrupts the subordinate, generates a handoff MD, and hands a fresh session the resume; RED (>=100% hard) interrupts immediately. Filing an MSF YouTrack issue making this fleet delegation the default behavior of msf vendor consumers is in scope; its resolution is not. Phase 1 worktrees created and verified at 4f42ce3 (87 checks, 0 failures); removed 2026-11-07 when Phase 2 (Manager spawn) did not start. **Worktrees re-created 2026-11-07 at a47f87a off master_nov04; all 12 Manager track folders copied to worktrees with full vendor/ and lane config; verify_lanes.py passes in all 12 worktrees. Phase 2 launch pending operator go-ahead; lane budget config resolved via vendor/lanes.yaml with fleet-orchestrator/fleet-manager/fleet-builder lanes at soft 150000/hard 240000.** **Phase 5 integration DONE 2026-11-08 (local commits only, nothing pushed): all 12 Manager heads merged into master_nov04 in a measured landing order (2b5cc48 M-20, 5826a8f M-14, 9d4c59d M-15, 39002c9 M-26, f5e00b3 M-13, 3b623c8 M-22, ef87eba M-25, a743894 M-24, a3e1765 M-12, a8abb10 M-21, f19c43a M-23, 125d0b6 M-27), 228 files / +20454 / -321, rollback anchor backup/pre-fleet-integration-20261108 = 3270021. Four files needed hand resolution (spec_inventory.json, dead_exports.test.js, e2e_plumbing_guard.test.js, tracks.md); the spec inventory was regenerated from the merged tree after two hand unions were measured to be incomplete (95/473 vs the real 100/491). Post-integration suite: 2348 passing / 29 failing, and the failing set is IDENTICAL by (suite,test) name to the 3270021 baseline — zero regressions. Open: 5.4 (re-measure each BEYOND track's ACs on the integrated tree), 5.5 (worktree removal), 5.6 (archive).**",
+  "issues": [
+    {
+      "id": "BEYOND-12",
+      "title": "settings export/import",
+      "dup_of": null,
+      "note": "BEYOND-28 is a duplicate of this issue"
+    },
+    {
+      "id": "BEYOND-13",
+      "title": "AI network error handling",
+      "dup_of": null
+    },
+    {
+      "id": "BEYOND-14",
+      "title": "extension reload persistence",
+      "dup_of": null
+    },
+    {
+      "id": "BEYOND-15",
+      "title": "layer reorder drag-and-drop",
+      "dup_of": null
+    },
+    {
+      "id": "BEYOND-20",
+      "title": "success confirmation after Save",
+      "dup_of": null
+    },
+    {
+      "id": "BEYOND-21",
+      "title": "print path e2e",
+      "dup_of": null
+    },
+    {
+      "id": "BEYOND-22",
+      "title": "Canvas Filters surface",
+      "dup_of": null
+    },
+    {
+      "id": "BEYOND-23",
+      "title": "undo stack depth/history",
+      "dup_of": null
+    },
+    {
+      "id": "BEYOND-24",
+      "title": "rotate + keyboard-nudge",
+      "dup_of": null
+    },
+    {
+      "id": "BEYOND-25",
+      "title": "upload lifecycle states",
+      "dup_of": null
+    },
+    {
+      "id": "BEYOND-26",
+      "title": "Spells UI Details",
+      "dup_of": null
+    },
+    {
+      "id": "BEYOND-27",
+      "title": "panel real-estate",
+      "dup_of": null
+    }
+  ],
+  "hierarchy": {
+    "orchestrator": "fleet_delegation_beyond12_28 (this track)",
+    "managers": 12,
+    "builder_policy": "each Manager spawns Builders per work unit; Manager decides granularity per its own deliberation",
+    "external_only": "all subordinate agents are external Reasonix processes (reasonix CLI), never in-context subagents"
+  },
+  "budget_protocol": {
+    "monitor": "scripts/input_budget_report.py (5-term fold_floor, 8 findings F1-F8) + lane config from vendor/lanes.yaml",
+    "yellow": ">= 80% of lane soft limit -> interrupt subordinate (SIGTERM, escalate to kill), THEN the INTERRUPTER generates prompts/handoff_<agent>_<timestamp>.md from the structured log (never the degraded subordinate), and a fresh session resumes",
+    "red": ">= 100% of lane hard limit -> immediate interrupt (no grace), handoff marked RED-INTERRUPT, fleet paused until Orchestrator authorizes resume",
+    "poll_interval": "Orchestrator polls Managers every 5 turns; Manager polls Builders every 3 turns"
+  },
+  "acceptance_criteria": {
+    "track": "fleet_delegation_beyond12_28",
+    "criteria": {
+      "[ORCH-1]": "All 12 Manager tracks created and registered in conductor/tracks.md",
+      "[ORCH-2]": "12 git worktrees created off master_nov04",
+      "[ORCH-3]": "Orchestrator token budget monitor running (polls Managers)",
+      "[ORCH-4]": "Manager token budget monitors running (polls Builders)",
+      "[ORCH-5]": "YELLOW interrupt + handoff generation tested on at least one fleet",
+      "[ORCH-6]": "MSF YouTrack issue filed with template for default fleet behavior",
+      "[ORCH-7]": "At least 3 BEYOND issues delivered to integration-ready state",
+      "[ORCH-8]": "All fleets cleaned up (worktrees removed) on track completion"
+    }
+  },
+  "evidence": {
+    "registry": "conductor/tracks.md entry fleet_delegation_beyond12_28",
+    "youtrack_template": "conductor/tracks/fleet_delegation_beyond12_28/reports/msf_youtrack_issue.md",
+    "deliberation": "conductor/tracks/fleet_delegation_beyond12_28/deliberation/ (candidates.md index, 6 candidate_*.md, evaluation_matrix.md, counterfactual_ledger.md â€” verdicts 6/6 ADOPTED)",
+    "phase1_verification": "conductor/tracks/fleet_delegation_beyond12_28/verification.md + temp/verify_phase1.sh (87 checks, 0 failures, 2026-11-07)"
+  },
+  "non_goals": [
+    "This track does NOT implement any BEYOND feature directly",
+    "This track does NOT modify product code (js/, test/, scripts/)",
+    "This track does NOT run unit/e2e tests for BEYOND features (Managers do)",
+    "MSF YouTrack issue is filed but resolution is out of scope"
+  ],
+  "delivery": {
+    "commits": [],
+    "pushed": false
+  },
+  "environment": {
+    "os": "windows/amd64",
+    "python": "python3",
+    "npm": "npm",
+    "node": "node"
+  },
+  "metadata_version": "1.0",
+  "integration": {
+    "date": "2026-11-08",
+    "branch": "master_nov04",
+    "pushed": false,
+    "rollback_anchor": "backup/pre-fleet-integration-20261108 (3270021)",
+    "merge_commits": {
+      "M-20": "2b5cc48",
+      "M-14": "5826a8f",
+      "M-15": "9d4c59d",
+      "M-26": "39002c9",
+      "M-13": "f5e00b3",
+      "M-22": "3b623c8",
+      "M-25": "ef87eba",
+      "M-24": "a743894",
+      "M-12": "a3e1765",
+      "M-21": "a8abb10",
+      "M-23": "f19c43a",
+      "M-27": "125d0b6"
+    },
+    "resolution_commits": [
+      "2f6be59",
+      "b134949",
+      "7e7a3e0",
+      "b13c4ed"
+    ],
+    "files_changed": 228,
+    "insertions": 20454,
+    "deletions": 321,
+    "conflicting_files": [
+      "test/browser_e2e/spec_inventory.json",
+      "test/unit/dead_exports.test.js",
+      "test/unit/e2e_plumbing_guard.test.js",
+      "conductor/tracks.md"
+    ],
+    "suite": {
+      "baseline": {
+        "commit": "3270021",
+        "passing": 2288,
+        "failing": 29
+      },
+      "post_integration": {
+        "passing": 2348,
+        "failing": 29
+      },
+      "regressions": 0,
+      "fixed_accidentally": 0
+    }
+  }
+}

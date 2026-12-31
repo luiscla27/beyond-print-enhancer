@@ -1,0 +1,29 @@
+BEYOND-12: track record — deliberation, budget instrument, verification, report
+
+Track folder `conductor/tracks/beyond12_settings_export/` gains the evidence for
+Manager AC-1..AC-7 (see verification.md §2 for the per-AC table):
+
+- deliberation/ (7 files): the manager track was described as inheriting the
+  orchestrator's deliberation ("nothing to deliberate"). Checking that against the
+  tree falsified it — the product code already shipped, so the live question was the
+  SCOPE of "all user customizations", which has four defensible answers. Four
+  candidates, a 9-row evaluation matrix, a counterfactual ledger of three rejection
+  costs. Adopted B (optional additive member, no version bump); D (bump) recorded
+  with why it would break every previously exported file; C (new module) rejected as
+  a second owner of one contract.
+- tools/fleet_budget_watch.js + temp/ fixtures: the interrupter-side instrument the
+  fleet's §3-§5 protocol requires. `--self-test` → 19/19 checks with negative
+  controls (79% of soft is GREEN, exactly 80% is YELLOW, 100% of hard is RED, a line
+  with no `used` is UNKNOWN and never GREEN, a GREEN-only log writes NO handoff, a
+  YELLOW handoff must quote the command WITH its count, a RED handoff is titled
+  RED-INTERRUPT and says the fleet is paused, a malformed log line is counted).
+- prompts/handoff_B-BEYOND-12_20261108T1200.md (YELLOW, exit 2) and
+  ..._T1205.md (RED, exit 3) — generated from a SIMULATED builder log, since no
+  external Builder process existed this session (recorded as a deviation, not
+  smoothed over).
+- verification.md: command + count per AC, the base-vs-after suite comparison as a
+  set diff, and the unverified list. final_report.md: what the issue actually was,
+  the two deviations, and the two cross-track surfaces an integrator must know about
+  (dead_exports' export count and the eslint.config block).
+- plan.md: Phase 0-3 boxes flipped where the command was RUN; Phase 1.4 (spawn
+  external Builders) left unchecked with the reason, because it was not done.

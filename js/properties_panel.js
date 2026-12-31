@@ -111,7 +111,9 @@ function bindSelectionRingTracking() {
   if (typeof window === "undefined" || selectionRingTrackingBound) return;
   selectionRingTrackingBound = true;
   const reposition = () => positionSelectionRing();
-  window.addEventListener("resize", reposition);
+  // Item 6 (product_consult_agy_20261130): our seam, not the suppressed one.
+  (window.__beAddResizeListener ||
+    ((fn) => window.addEventListener("resize", fn)))(reposition);
   window.addEventListener("scroll", reposition, true);
   window.addEventListener("be-layout-moved", reposition);
 }
@@ -503,9 +505,11 @@ function updatePropertiesPanel(panelElement = null) {
       "bottom is cut off (marked in red on the sheet). Drag it taller to show more, " +
       "or turn Auto-scale off.";
     // A token, not a literal: AC-7 of issue ia_consistency_kept_promises_20260910 locks
-    // `properties_panel.js` at ZERO 6-digit hex, and `--be-ember-dim` is the palette's
-    // error-hairline colour (js/ui_theme.js).
-    note.style.color = "var(--be-ember-dim)";
+    // `properties_panel.js` at ZERO 6-digit hex, and `--be-ember` is the palette's
+    // error ink (js/ui_theme.js). `--be-ember-dim` was the error-HAIRLINE colour and
+    // measured 2.71:1 on the well ground — below the AA text floor this note sits on —
+    // so the note takes the ink value, not the decorative one (accessibility_rescore_20261112).
+    note.style.color = "var(--be-ember)";
     note.style.fontSize = "11px";
     note.style.lineHeight = "1.4";
     note.style.padding = "2px 0 6px 0";
@@ -583,6 +587,14 @@ function updatePropertiesPanel(panelElement = null) {
   borderBtn.style.justifyContent = "center";
   borderBtn.style.position = "relative";
   borderBtn.title = "Change Border Style";
+  // Cluster C (track accessibility_rescore_20261112, Phase 3): this control's only CONTENT is the
+  // `.be-border-preview` div below — a painted swatch with no text — so before this line its
+  // accessible name was the EMPTY STRING and a screen reader announced a bare "button" (measured:
+  // `title` was present, which is at best a last-resort description source, never a reliable name).
+  // The name states the action, not the swatch; `aria-haspopup` states where it goes, because the
+  // click opens the asset picker's style mode in a modal (`showAssetPickerModal`, below).
+  borderBtn.setAttribute("aria-label", "Change border style");
+  borderBtn.setAttribute("aria-haspopup", "dialog");
 
   const currentBorderStyle =
     (window.AssetCatalog.ALL_BORDER_STYLES || ["no-border"]).find((style) =>
@@ -707,6 +719,21 @@ function updateControlsState() {
     addShapeBtn.title = !hasActiveLayer
       ? "Select a layer in Layer Management to enable"
       : "Add a decorative shape";
+    // Cluster C (Phase 3): the disabled REASON used to live only in `title`, so a screen-reader user
+    // met a control announced as "dimmed" with no statement of what would enable it. The reason now
+    // rides on the accessible NAME (the visible label "Add Shape" stays a prefix, so the visible
+    // label is contained in the name — WCAG 2.5.3), and `aria-disabled` states the state explicitly
+    // rather than relying on the native `disabled` property alone.
+    if (hasActiveLayer) {
+      addShapeBtn.removeAttribute("aria-disabled");
+      addShapeBtn.setAttribute("aria-label", "Add Shape");
+    } else {
+      addShapeBtn.setAttribute("aria-disabled", "true");
+      addShapeBtn.setAttribute(
+        "aria-label",
+        "Add Shape — select a layer in Layer Management to enable",
+      );
+    }
   }
 }
 

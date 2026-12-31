@@ -1,0 +1,18 @@
+{
+  "track_id": "ux_feature_fleet_20261029",
+  "created": "2026-10-29",
+  "status": "in-progress",
+  "title": "UX feature fleet deck (2026-10-29) \u2014 unit roster + final checkpoint",
+  "owner": "operator (fleet decks are operator-spawned; units were dispatched as external sessions)",
+  "type": "deck",
+  "deliberation": "not-required",
+  "deliberation_reason": "This folder is a dispatch deck: units.json is the unit roster and FINAL_CHECKPOINT.md is a checkpoint, not a close-out verdict. There is no plan.md, no spec.md and no AC seal to deliberate over.",
+  "analysis": "conductor/tracks/ux_feature_fleet_20261029/units.json (unit roster) + FINAL_CHECKPOINT.md",
+  "closing_condition": "Every unit in units.json carries a terminal disposition AND FINAL_CHECKPOINT.md records the fleet's close, OR the deck is retired with a dated entry naming what was dropped \u2014 receipt = units.json with zero non-terminal units plus the checkpoint/retirement entry.",
+  "holder": "operator",
+  "registered": {
+    "date": "2026-11-19",
+    "by": "closeout_sweep_20261119 Phase 1",
+    "what_changed": "The registry row was a literal `### ux_feature_fleet_20261029 \u2014 ...` placeholder with no status, no owner and no closing condition (debt index: `unregistered, no unticked box \u2026 (no closing condition)`, 20 days). Phase 1 wrote a full registry entry and created this metadata file. NO completion is claimed: FINAL_CHECKPOINT.md is not a close-out verdict and nothing in the folder named what would end the deck."
+  }
+}

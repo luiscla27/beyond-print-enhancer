@@ -148,6 +148,61 @@ const Z = Object.freeze({
   }
 
   /**
+   * Item 15 (track product_consult_agy_20261130): opaque section labels.
+   *
+   * MEASURED on the 2026 D&D Beyond DOM: 14 of 22 section chips read
+   * `Section 1..6` / `Ability 1..6` / `Box 1..2`, and the Shapes list shows six
+   * identical `Archer Emblem` rows. Both are "no useful name", so every surface
+   * that REFERS to a section (Layer Management, Properties, AI Arrange) is
+   * guesswork.
+   *
+   * This is the ONE label resolver: a prioritised list of sources, first hit
+   * wins, current `.ddbc-*` selectors before legacy `.ct-*` ones (the sheet
+   * migrated, so a legacy hit is a weaker signal than a current one), then a
+   * text fallback. It never invents an index — an unnamed section gets the
+   * caller's own fallback, because `Section 3` is exactly the opaque label this
+   * exists to remove.
+   */
+  const LABEL_SOURCES = [
+    // current 2026 sheet
+    ".ddbc-ability-summary__label",
+    ".ct-content-group__header-content",
+    ".ddbc-character-tidbits__heading h1",
+    ".ddbc-creature-summary__name",
+    // legacy sheet (still served to some characters)
+    ".ct-quick-info__ability-name",
+    ".ct-quick-info__box-label",
+    ".ct-section__title",
+    // generic headers last: they are the widest net, so they lose to a named source
+    "h1",
+    "h2",
+    "h3",
+    "[class*=\"head\"]",
+    "[data-testid*=\"header\"]",
+    "[data-testid*=\"heading\"]",
+  ];
+
+  /**
+   * Resolve a human-meaningful label for a live sheet section / wrapper.
+   * @param {HTMLElement} el the element (or its wrapper) to name
+   * @param {string} [fallback] returned only when nothing readable exists
+   * @returns {string} the label, trimmed; never an empty string when `fallback` is given
+   */
+  function resolveSectionLabel(el, fallback) {
+    if (!el || typeof el.querySelector !== "function") return fallback || "";
+    for (const sel of LABEL_SOURCES) {
+      const found = el.querySelector(sel);
+      const text = found && found.textContent ? found.textContent.trim() : "";
+      if (text) return text;
+    }
+    // The slug is a last readable resort: `ct-content-group--proficiencies` is at
+    // least the sheet's own word for the section, unlike a positional index.
+    const slug = getSectionSlug(el);
+    if (slug) return slug.replace(/[-_]+/g, " ").trim();
+    return fallback || "";
+  }
+
+  /**
    * Sanitizes a content node by removing extension UI elements and preventing header duplication.
    * @param {HTMLElement} node The node to sanitize.
    * @returns {HTMLElement} A sanitized clone of the node.
@@ -230,7 +285,93 @@ const Z = Object.freeze({
     }
   }
 
+  /**
+   * Item 8 (track product_consult_agy_20261130): generated section ids are built
+   * from LIVE sheet text (ability labels, sheet titles) and from `Date.now()`.
+   * Raw text produces ids that are not valid in a CSS selector — the shipped
+   * template already carries `section-Features_&_Traits`, whose `&` silently
+   * dropped every rule that named it. `slugifySectionId` is the ONE producer:
+   * same shape every time, so a selector built from an id always parses.
+   *
+   * The transformation is deliberately lossless-in-practice: lowercase, every
+   * run of non-[a-z0-9] becomes a single `-`, and leading/trailing `-` are cut.
+   * Two different labels CAN collapse to the same slug; `uniqueSectionId`
+   * below is what keeps them apart.
+   */
+  function slugifySectionId(raw, prefix) {
+    const body = String(raw == null ? "" : raw)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    const base = body || "section";
+    return prefix ? `${prefix}-${base}` : base;
+  }
+
+  /**
+   * The same slug, made unique against the ids already in the document. Used
+   * where an id is minted for a NEW element (extractions, spell details) so a
+   * slug collision cannot make two wrappers share one selector.
+   */
+  function uniqueSectionId(raw, prefix) {
+    const base = slugifySectionId(raw, prefix);
+    if (typeof document === "undefined") return base;
+    let candidate = base;
+    let n = 2;
+    while (document.getElementById(candidate)) {
+      candidate = `${base}-${n++}`;
+    }
+    return candidate;
+  }
+
+  /**
+   * BACKWARD-COMPAT ALIAS MAP for saved layouts.
+   *
+   * Layouts saved before item 8 carry raw ids in their `sections` map. The
+   * loader must still find the element they name, so both spellings resolve to
+   * the same DOM node: the record keeps whatever key it was saved with, and this
+   * map is the fallback lookup when `getElementById(rawId)` misses.
+   *
+   * Only the KNOWN legacy spellings are listed — a blanket "try the slug" would
+   * be a silent second definition of the id contract. A new alias is added when
+   * a new generator is migrated, not before.
+   */
+  const LEGACY_ID_ALIASES = Object.freeze({
+    // The six squares persisted as `section-Ability-Ability N` (the old generic
+    // placeholder labels) AND as `section-Ability-<LABEL>` before ids were
+    // slugified. Both spellings must still resolve.
+    "section-Ability-Ability 1": "section-ability-str",
+    "section-Ability-Ability 2": "section-ability-dex",
+    "section-Ability-Ability 3": "section-ability-con",
+    "section-Ability-Ability 4": "section-ability-int",
+    "section-Ability-Ability 5": "section-ability-wis",
+    "section-Ability-Ability 6": "section-ability-cha",
+    "section-Ability-STR": "section-ability-str",
+    "section-Ability-DEX": "section-ability-dex",
+    "section-Ability-CON": "section-ability-con",
+    "section-Ability-INT": "section-ability-int",
+    "section-Ability-WIS": "section-ability-wis",
+    "section-Ability-CHA": "section-ability-cha",
+  });
+
+  /**
+   * Resolve a possibly-legacy id to the element that currently carries it.
+   * Returns null when neither spelling exists (the caller's existing behaviour).
+   */
+  function resolveSectionElement(id) {
+    if (!id || typeof document === "undefined") return null;
+    const direct = document.getElementById(id);
+    if (direct) return direct;
+    const alias = LEGACY_ID_ALIASES[id];
+    return alias ? document.getElementById(alias) : null;
+  }
+
 const SectionUtils = {
+  resolveSectionLabel,
+  LABEL_SOURCES,
+  slugifySectionId,
+  uniqueSectionId,
+  resolveSectionElement,
+  LEGACY_ID_ALIASES,
   findSectionTitle,
   getSectionSlug,
   getSanitizedContent,

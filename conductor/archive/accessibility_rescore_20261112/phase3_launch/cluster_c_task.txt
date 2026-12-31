@@ -1,0 +1,11 @@
+Cluster C: Residual Names/States — screen-reader labels for the remaining icon-only buttons, live regions for dynamic updates (toasts, progress, layer announcements), and aria-expanded/aria-controls for collapsible sections.
+
+Scope anchors (from the track's decision_projection.md and phase3_brief.md):
+- js/controls.js, js/sidebar.js, js/layer_panel.js (or the layer-panel surface): icon-only buttons that render without an accessible name — give each an aria-label (or a visually-hidden text span) naming its action.
+- js/modals.js / js/toast*.js (or the toast surface): dynamic updates announced via a live region (the Cluster B module already exports announceFocus for focus announcements — reuse window.focusManagement.announceFocus or a sibling live-region seam; do NOT create a second competing live region per candidate_c.md's recorded failure mode).
+- Collapsible sections (filters container, layer-panel groups, any <details>/<button aria-expanded> surface): aria-expanded + aria-controls wired to the toggled region's id.
+
+Constraints:
+- No new top-level module unless the audit proves the seams cannot be placed in existing files (candidate_c.md's competing-live-region risk caps how many cells can be pushed to 5 in one phase — prefer ONE live-region seam).
+- Reuse the Cluster B seam pattern (window.focusManagement) where it already covers the need.
+- Guard disciplines must stay GREEN (injected-scope collision, dead-exports tripod, scripts hygiene, lint, smoke) and the UX matrix re-score must be re-run with an evidence file for the accessibility criterion.

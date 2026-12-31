@@ -143,6 +143,9 @@ chrome.action.onClicked.addListener(function(tab) {
       'js/filters.js',
       'js/spells_ui.js',
       'js/modals.js',
+      // Cluster B (Focus Management): extracted from js/modals.js focus utilities.
+      // Loaded AFTER js/modals.js so callers resolve `window.focusManagement` at CALL time.
+      'js/focus_management.js',
       // Track byok_ai_layout_20260915 (Phase 2): the BYOK config store and its dialog. Placed
       // AFTER js/modals.js because the dialog resolves the `Modals.__createModal` seam — at CALL
       // time, not at load — so this is tidiness, not a correctness constraint.
@@ -175,6 +178,7 @@ chrome.action.onClicked.addListener(function(tab) {
       'js/shape_picker.js',
       'js/properties_panel.js',
       'js/controls.js',
+      'js/panel_resize.js',
       'js/layout_scan.js',
       'js/layout_apply.js',
       // Split out of js/persistence.js (track refactor_surface_20260911, AC-4): the undo
@@ -198,6 +202,13 @@ chrome.action.onClicked.addListener(function(tab) {
       // in this list is tidiness rather than a correctness constraint - which is exactly what
       // makes the extraction safe for the harness, whose boot order mirrors this one.
       'js/boot.js',
+      // Track refactor_main_js_monolith_20261117 (Candidate A): the shape lifecycle extracted
+      // out of js/main.js - createShape, applyShapeAsset, the angle helpers and the shared
+      // createDraggableContainer. It loads immediately before js/main.js, whose call-time reads
+      // resolve window.Shapes; js/layout_ops.js, js/section_cloning.js, js/spells_ui.js and
+      // js/layout_apply.js reach the same seam at CALL time, so this position mirrors the
+      // dependency graph rather than constraining it.
+      'js/shape_orchestration.js',
       'js/main.js'
     ]
   }).then(function () {
@@ -292,8 +303,54 @@ chrome.contextMenus.onClicked.addListener((info) => {
 });
 
 // Handle cross-origin fetch for character data
+//
+// Item 16 (track product_consult_agy_20261130): this listener used to pass `request.url`
+// straight into `fetch()` — an OPEN, AUTHENTICATED fetch proxy inside the privileged MV3
+// worker. Any page that could reach the listener could make the extension fetch anything
+// with its cookies/CORS position. The gates below are the same three questions BYOK_CHAT
+// asks, applied to the older channel:
+//   1. `sender.id` is THIS extension (a different extension cannot borrow the proxy);
+//   2. the asking tab is a dndbeyond.com page (an AI/network request must not ride in
+//      from some other origin's content script);
+//   3. the target URL parses, is HTTPS, carries no credentials, and its HOST is on the
+//      D&D Beyond allowlist.
+// A refusal answers `{success:false, error:"disallowed_origin"}`: the same shape the
+// caller already handles on a network failure, so no consumer changes.
+const CHARACTER_DATA_ALLOWED_HOSTS = Object.freeze([
+  "character-service.dndbeyond.com",
+  "www.dndbeyond.com",
+  "dndbeyond.com",
+]);
+
+/**
+ * The FETCH_CHARACTER_DATA gate. Returns "" when the request may proceed, or the refusal
+ * code. Kept as a named function (not inline in the listener) so a unit test can drive it
+ * directly with an arbitrary `sender`/`url` pair.
+ */
+function characterDataRefusal(sender, rawUrl) {
+  if (!sender || sender.id !== chrome.runtime.id) return "sender_identity";
+  const senderUrl =
+    sender.tab && typeof sender.tab.url === "string" ? sender.tab.url : "";
+  if (senderUrl.indexOf(BYOK_PAGE_ORIGIN_PREFIX) !== 0) return "sender_origin";
+  let parsed;
+  try {
+    parsed = new URL(String(rawUrl));
+  } catch {
+    return "disallowed_origin";
+  }
+  if (parsed.protocol !== "https:") return "disallowed_origin";
+  if (parsed.username || parsed.password) return "disallowed_origin";
+  if (!CHARACTER_DATA_ALLOWED_HOSTS.includes(parsed.hostname)) return "disallowed_origin";
+  return "";
+}
+
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.type === 'FETCH_CHARACTER_DATA') {
+    const refusal = characterDataRefusal(sender, request.url);
+    if (refusal) {
+      sendResponse({ success: false, error: "disallowed_origin", reason: refusal });
+      return false;
+    }
     fetch(request.url)
       .then(response => response.json())
       .then(data => sendResponse({ success: true, data }))

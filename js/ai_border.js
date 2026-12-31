@@ -414,12 +414,110 @@ function renderBorderSvg(section, rawSvg) {
 }
 
 /**
+ * PURE half of `adjustBorderSvg` (BEYOND-30 repair): derive the refined bytes WITHOUT touching
+ * the section. Reads the section's state, applies the policy gates (capability + parameter
+ * normalization) and the PURE `transformBorderSvg`, and returns everything the apply half needs.
+ * On any `ok:false` refusal NOTHING has been mutated — the contract is derive-or-refuse.
+ *
+ * WHY THE SPLIT EXISTS: a refinement run that can be canceled must place its LAST cancellation
+ * check between the work and the write. With compute and paint fused into one synchronous call
+ * (`adjustBorderSvg`), a close queued during the compute is observable only after the call has
+ * already painted — the exact check-then-act hole the closeout council measured (M5: the fused
+ * shape applied and persisted despite a mid-compute close). Splitting lets `js/border_refine.js`
+ * await across a frame after the compute and refuse a stale run BEFORE the write happens
+ * (measured: the raf2 shape refuses at every close point, mutated=0, persisted=0).
+ *
+ * @param {Element} section
+ * @param {{weight?: number, styleIndex?: number}} params
+ * @returns {{ok: boolean, reason: string|null, adjustable: boolean, original: string|null,
+ *            transformed: string|null, weight: number, styleIndex: number, changed: boolean}}
+ */
+function computeAdjustBorderSvg(section, params) {
+  const original = readBorderSvg(section);
+  if (!original) {
+    return { ok: false, reason: "no_border", adjustable: false, original: null, transformed: null, weight: 1, styleIndex: 0, changed: false };
+  }
+  // THE DESIGN, not the painted bytes (BEYOND-10): the parameters are absolute, so every refinement
+  // re-derives from what the user picked. Falls back to the painted bytes for a border painted
+  // before this track, which is exactly "unrefined, base = what is shown".
+  const base = readBorderAdjust(section).base || original;
+  const adjustable = canAdjustBorder(base);
+  if (!adjustable) {
+    // The controls are disabled by the gate before this is reached; this is defensive — fail
+    // closed: a border we cannot transform paints NOTHING rather than painting garbage.
+    return { ok: false, reason: "not_adjustable", adjustable: false, original: null, transformed: null, weight: 1, styleIndex: 0, changed: false };
+  }
+  const normalized = normalizeAdjust(params);
+  if (!normalized.ok) {
+    // A weight the transform cannot honour (0, negative, NaN) would delete the art. Refusing here
+    // rather than letting `transformBorderSvg` skip the declaration keeps the surface honest: the
+    // record must never claim a parameter that was not applied.
+    return { ok: false, reason: normalized.reason, adjustable: true, original: base, transformed: null, weight: 1, styleIndex: 0, changed: false };
+  }
+  const transformed = transformBorderSvg(base, normalized);
+  return {
+    ok: true,
+    reason: null,
+    adjustable: true,
+    original: base, // the design, for the surface's compare view
+    transformed,
+    weight: normalized.weight,
+    styleIndex: normalized.styleIndex,
+    changed: transformed !== base,
+  };
+}
+
+/**
+ * APPLY half of `adjustBorderSvg` (BEYOND-30 repair): paint bytes a previous
+ * `computeAdjustBorderSvg` derived, through the SAME single writer (`renderBorderSvg`, whose
+ * trust root re-validates — the sanitize-then-paint invariant is untouched), then record WHAT
+ * WAS ASKED FOR beside the design it was derived from. This is the only mutating step of an
+ * adjustment, which is what makes a cancellation check placed before it honest.
+ *
+ * @param {Element} section
+ * @param {object} computed the `ok:true` result of `computeAdjustBorderSvg`
+ * @returns {{ok: boolean, error: string|null, reason: string|null, sanitized: string|null,
+ *            adjustable: boolean, original: string|null, weight: number, styleIndex: number, changed: boolean}}
+ */
+function applyComputedBorderSvg(section, computed) {
+  if (!section || !section.dataset || !computed || computed.ok !== true || typeof computed.transformed !== "string") {
+    return { ok: false, error: null, reason: "no_computed", sanitized: null, adjustable: false, original: null, weight: 1, styleIndex: 0, changed: false };
+  }
+  // Re-render through the choke point: the transformed bytes are re-validated by the trust root.
+  const res = renderBorderSvg(section, computed.transformed);
+  if (res.ok) {
+    // …and then record WHAT WAS ASKED FOR, beside the design it was derived from. `renderBorderSvg`
+    // just treated this paint as a fresh design, so the three markers are rewritten here — this is
+    // the only place in the module that writes them for an adjustment.
+    section.dataset[BORDER_ADJUST_MARKERS.base] = computed.original;
+    section.dataset[BORDER_ADJUST_MARKERS.weight] = String(computed.weight);
+    section.dataset[BORDER_ADJUST_MARKERS.styleIndex] = String(computed.styleIndex);
+  }
+  return {
+    ok: res.ok,
+    error: res.error,
+    reason: res.reason,
+    sanitized: res.sanitized,
+    adjustable: true,
+    original: computed.original,
+    weight: computed.weight,
+    styleIndex: computed.styleIndex,
+    changed: !!computed.changed,
+  };
+}
+
+/**
  * `adjustBorderSvg(section, params)` — AC-2 (option A) client-side refinement through the choke point.
  *
- * Applies the PURE `transformBorderSvg` to the section's currently-painted SVG, then re-runs the
- * result through `renderBorderSvg` — which re-validates via the trust root — so the adjusted
- * border is painted by the SAME single writer, with the SAME sanitize-then-paint invariant, and
- * the section's record (`dataset.borderRawSvg`) carries the adjusted bytes, not the original.
+ * The COMPOSED form: `computeAdjustBorderSvg` (pure, no mutation) followed immediately by
+ * `applyComputedBorderSvg` (the write). Behaviorally identical to the pre-split version — the
+ * gallery and the probe specs drive this member — while the refinement LOOP
+ * (`js/border_refine.js`) drives the two halves separately so a cancel can sit between them.
+ *
+ * Applies the PURE `transformBorderSvg` to the section's design, then re-runs the result through
+ * `renderBorderSvg` — which re-validates via the trust root — so the adjusted border is painted by
+ * the SAME single writer, with the SAME sanitize-then-paint invariant, and the section's record
+ * (`dataset.borderRawSvg`) carries the adjusted bytes, not the original.
  *
  * WHY THIS RE-RENDERS INSTEAD OF MUTATING `--border-img` DIRECTLY. The border is an SVG-as-image
  * `data:` URI (D4); `--border-img` holds the whole blob, and the weight/style knobs live inside
@@ -445,56 +543,18 @@ function renderBorderSvg(section, rawSvg) {
  * @returns {{ok: boolean, error: string|null, reason: string|null, sanitized: string|null, adjustable: boolean, original: string|null}}
  */
 function adjustBorderSvg(section, params) {
-  const original = readBorderSvg(section);
-  if (!original) {
-    return { ok: false, error: null, reason: "no_border", sanitized: null, adjustable: false, original: null };
-  }
-  // THE DESIGN, not the painted bytes (BEYOND-10): the parameters are absolute, so every refinement
-  // re-derives from what the user picked. Falls back to the painted bytes for a border painted
-  // before this track, which is exactly "unrefined, base = what is shown".
-  const base = readBorderAdjust(section).base || original;
-  const adjustable = canAdjustBorder(base);
-  if (!adjustable) {
-    // The controls are disabled by the gate before this is reached; this is defensive — fail
-    // closed: a border we cannot transform paints NOTHING rather than painting garbage.
-    return { ok: false, error: null, reason: "not_adjustable", sanitized: null, adjustable: false, original: null };
-  }
-  const normalized = normalizeAdjust(params);
-  if (!normalized.ok) {
-    // A weight the transform cannot honour (0, negative, NaN) would delete the art. Refusing here
-    // rather than letting `transformBorderSvg` skip the declaration keeps the surface honest: the
-    // record must never claim a parameter that was not applied.
+  const computed = computeAdjustBorderSvg(section, params);
+  if (!computed.ok) {
     return {
       ok: false,
       error: null,
-      reason: normalized.reason,
+      reason: computed.reason,
       sanitized: null,
-      adjustable: true,
-      original: base,
+      adjustable: computed.adjustable,
+      original: computed.original,
     };
   }
-  const transformed = transformBorderSvg(base, normalized);
-  // Re-render through the choke point: the transformed bytes are re-validated by the trust root.
-  const res = renderBorderSvg(section, transformed);
-  if (res.ok) {
-    // …and then record WHAT WAS ASKED FOR, beside the design it was derived from. `renderBorderSvg`
-    // just treated this paint as a fresh design, so the three markers are rewritten here — this is
-    // the only place in the module that writes them for an adjustment.
-    section.dataset[BORDER_ADJUST_MARKERS.base] = base;
-    section.dataset[BORDER_ADJUST_MARKERS.weight] = String(normalized.weight);
-    section.dataset[BORDER_ADJUST_MARKERS.styleIndex] = String(normalized.styleIndex);
-  }
-  return {
-    ok: res.ok,
-    error: res.error,
-    reason: res.reason,
-    sanitized: res.sanitized,
-    adjustable: true,
-    original: base, // the design, for the surface's compare view
-    weight: normalized.weight,
-    styleIndex: normalized.styleIndex,
-    changed: transformed !== base,
-  };
+  return applyComputedBorderSvg(section, computed);
 }
 
 /**
@@ -677,6 +737,11 @@ const AiBorder = {
   renderBorderSvg,
   // `adjustBorderSvg` — AC-2 (option A): client-side weight/style refinement through the choke point.
   adjustBorderSvg,
+  // `computeAdjustBorderSvg` / `applyComputedBorderSvg` — BEYOND-30 repair: the adjustment split
+  // into its PURE derive half and its APPLY (write) half, so the refinement loop can put a
+  // cancellation check between the compute and the write. Composed, they ARE `adjustBorderSvg`.
+  computeAdjustBorderSvg,
+  applyComputedBorderSvg,
   // `transformBorderSvg` — AC-2 pure SVG string transform (exposed so the gallery/spec can unit-test it directly).
   transformBorderSvg,
   // `canAdjustBorder` — AC-2 capability gate: false for fill-only borders, disables the controls with a reason.

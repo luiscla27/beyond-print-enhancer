@@ -1,0 +1,1365 @@
+  [AC-V1] frames: C:\luiscla27\projects\dndbeyond-printenhance-beyond21/temp/visual_logs/byok_ai_layout_20260915/01-before.png, 02-preview-ghosts.png, 03-after.png (section section-Ability-Ability 2 travels 960px)
+busyDuring: true busyCleared: true
+{
+  "stats": {
+    "suites": 17,
+    "tests": 74,
+    "passes": 73,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-08T17:39:48.716Z",
+    "end": "2026-11-08T18:15:28.807Z",
+    "duration": 2140091
+  },
+  "tests": [
+    {
+      "title": "the Layer Management panel is hidden inside @media print",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) the Layer Management panel is hidden inside @media print",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 37815,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "locked layers are forced fully opaque on print",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) locked layers are forced fully opaque on print",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 30499,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Disable on Print marks the layer container and hides it in print CSS",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) Disable on Print marks the layer container and hides it in print CSS",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 31051,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "re-enabling a layer clears data-print-disabled and its hide rule",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) re-enabling a layer clears data-print-disabled and its hide rule",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 31527,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: every layer group carries the three-state strip, naming all three modes",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: every layer group carries the three-state strip, naming all three modes",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 30221,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: `Print only` hides the layer on screen and UNDOES that hide at print time",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: `Print only` hides the layer on screen and UNDOES that hide at print time",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 31234,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: `Screen only` stays visible now and is skipped on print",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: `Screen only` stays visible now and is skipped on print",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 30830,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: `Both` clears both flags and both print rules (the three states are ONE choice)",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: `Both` clears both flags and both print rules (the three states are ONE choice)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 31556,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: the mode survives a layout round-trip through the persisted record (G-PERSIST)",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: the mode survives a layout round-trip through the persisted record (G-PERSIST)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 31248,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: the strip costs no horizontal overflow in the real panel (G-PIX-OVERFLOW)",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: the strip costs no horizontal overflow in the real panel (G-PIX-OVERFLOW)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 30390,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: EVERY layer group carries the three-state strip, and exactly one mode is lit in each",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) BEYOND-9 certification pass — per layer, rendered print media, real reload AC-1: EVERY layer group carries the three-state strip, and exactly one mode is lit in each",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 31291,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-2: the PRINT PREVIEW renders the three states as the criterion says (emulated print media)",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) BEYOND-9 certification pass — per layer, rendered print media, real reload AC-2: the PRINT PREVIEW renders the three states as the criterion says (emulated print media)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 37503,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-3: the mode a user picks survives a RELOAD with no Save click (G-PERSIST, real reload)",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) BEYOND-9 certification pass — per layer, rendered print media, real reload AC-3: the mode a user picks survives a RELOAD with no Save click (G-PERSIST, real reload)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 46895,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: a legacy record with BOTH flags set lights no segment, and `Both` recovers it",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) BEYOND-9 certification pass — per layer, rendered print media, real reload AC-1: a legacy record with BOTH flags set lights no segment, and `Both` recovers it",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 34149,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the flow is WIRED in the live page, and its single request is served by the worker stub — so nothing leaves the machine",
+      "fullTitle": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) the flow is WIRED in the live page, and its single request is served by the worker stub — so nothing leaves the machine",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_arrange_roundtrip.spec.js",
+      "duration": 103,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-2: a rejected patch leaves the live record byte-identical, gains no undo entry, saves nothing, and applies nothing",
+      "fullTitle": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) AC-2: a rejected patch leaves the live record byte-identical, gains no undo entry, saves nothing, and applies nothing",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_arrange_roundtrip.spec.js",
+      "duration": 116,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-2's other half: Cancel on a VALID patch touches nothing, and the ghosts are gone",
+      "fullTitle": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) AC-2's other half: Cancel on a VALID patch touches nothing, and the ghosts are gone",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_arrange_roundtrip.spec.js",
+      "duration": 182,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the ghost preview is INVISIBLE to a live scanLayout: the layout is read while the overlay is on screen",
+      "fullTitle": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) the ghost preview is INVISIBLE to a live scanLayout: the layout is read while the overlay is on screen",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_arrange_roundtrip.spec.js",
+      "duration": 118,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-3: an accepted patch applies once, saves once, and ONE real Ctrl+Z keystroke restores the pre-AI layout byte for byte",
+      "fullTitle": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) AC-3: an accepted patch applies once, saves once, and ONE real Ctrl+Z keystroke restores the pre-AI layout byte for byte",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_arrange_roundtrip.spec.js",
+      "duration": 774,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "O-2: the AI Arrange row is present and DISABLED with no key, its click dials nothing, and storing a key enables it without a reload",
+      "fullTitle": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) O-2: the AI Arrange row is present and DISABLED with no key, its click dials nothing, and storing a key enables it without a reload",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_arrange_roundtrip.spec.js",
+      "duration": 717,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-V1 evidence: one real arrangement photographed before, with its ghosts, and after",
+      "fullTitle": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) AC-V1 evidence: one real arrangement photographed before, with its ghosts, and after",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_arrange_roundtrip.spec.js",
+      "duration": 1052,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "ArrowUp moves the tail layer exactly one slot toward the head — through the row's own keydown handler",
+      "fullTitle": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) ArrowUp moves the tail layer exactly one slot toward the head — through the row's own keydown handler",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_reorder_keyboard.spec.js",
+      "duration": 34451,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "ArrowDown moves a layer one slot toward the tail — the two directions write mirror-image stacks",
+      "fullTitle": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) ArrowDown moves a layer one slot toward the tail — the two directions write mirror-image stacks",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_reorder_keyboard.spec.js",
+      "duration": 31194,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "three rapid presses in a row — ↑ then ↓ then ↑ — all land on the SAME layer without a manual re-click (restoreRowFocus)",
+      "fullTitle": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) three rapid presses in a row — ↑ then ↓ then ↑ — all land on the SAME layer without a manual re-click (restoreRowFocus)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_reorder_keyboard.spec.js",
+      "duration": 30898,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Home and End bookend the stack in ONE press (Home → head, End → tail) — through the same keydown handler",
+      "fullTitle": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) Home and End bookend the stack in ONE press (Home → head, End → tail) — through the same keydown handler",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_reorder_keyboard.spec.js",
+      "duration": 30947,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a locked row's arrows are a NO-OP — the handler refuses before the manager is even called, no stack change, NO undo entry",
+      "fullTitle": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) a locked row's arrows are a NO-OP — the handler refuses before the manager is even called, no stack change, NO undo entry",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_reorder_keyboard.spec.js",
+      "duration": 30650,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "already-at-the-boundary presses are safe no-ops (tail's ArrowDown, head's ArrowUp) — depth untouched",
+      "fullTitle": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) already-at-the-boundary presses are safe no-ops (tail's ArrowDown, head's ArrowUp) — depth untouched",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_reorder_keyboard.spec.js",
+      "duration": 32244,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the stack the keyboard writes is POSITIONALLY IDENTICAL to the stack a drag drop writes for the same swap (keyboard and mouse are the same edit)",
+      "fullTitle": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) the stack the keyboard writes is POSITIONALLY IDENTICAL to the stack a drag drop writes for the same swap (keyboard and mouse are the same edit)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_reorder_keyboard.spec.js",
+      "duration": 67710,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the control panel exposes the persistence controls",
+      "fullTitle": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) the control panel exposes the persistence controls",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\persistence_panel.spec.js",
+      "duration": 33633,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Save on Browser persists without a page error",
+      "fullTitle": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) Save on Browser persists without a page error",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\persistence_panel.spec.js",
+      "duration": 33971,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Save on PC downloads the layout as a JSON file",
+      "fullTitle": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) Save on PC downloads the layout as a JSON file",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\persistence_panel.spec.js",
+      "duration": 30317,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the layout wrapper is sized to fit and page separators are drawn",
+      "fullTitle": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) the layout wrapper is sized to fit and page separators are drawn",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\persistence_panel.spec.js",
+      "duration": 30067,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the Load control is the icon-labelled action (no emoji prefix)",
+      "fullTitle": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) the Load control is the icon-labelled action (no emoji prefix)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\persistence_panel.spec.js",
+      "duration": 29992,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the relocated asks are still reachable from the action-icon menu",
+      "fullTitle": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) the relocated asks are still reachable from the action-icon menu",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\persistence_panel.spec.js",
+      "duration": 30337,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a custom shape survives a reload — IndexedDB store + the layout record both read it back",
+      "fullTitle": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) a custom shape survives a reload — IndexedDB store + the layout record both read it back",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_settings_persistence_types.spec.js",
+      "duration": 42252,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a custom border selection survives a reload — the reuse library reads it back",
+      "fullTitle": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) a custom border selection survives a reload — the reuse library reads it back",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_settings_persistence_types.spec.js",
+      "duration": 38418,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "layer state — a Screen-only mode on a shape layer — survives a reload",
+      "fullTitle": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) layer state — a Screen-only mode on a shape layer — survives a reload",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_settings_persistence_types.spec.js",
+      "duration": 38814,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a template application persists — its shapes/sections/borders are in the saved layout record after a reload",
+      "fullTitle": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) a template application persists — its shapes/sections/borders are in the saved layout record after a reload",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_settings_persistence_types.spec.js",
+      "duration": 38955,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the undo stack is 0-deep after a reload, and the boot-restore toast announces the saved record",
+      "fullTitle": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) the undo stack is 0-deep after a reload, and the boot-restore toast announces the saved record",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_settings_persistence_types.spec.js",
+      "duration": 38180,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "shape layers carry a Delete control; the Sections layer does not",
+      "fullTitle": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) shape layers carry a Delete control; the Sections layer does not",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_delete_constraints.spec.js",
+      "duration": 33486,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "unlocking a layer activates it and enables Add Shape",
+      "fullTitle": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) unlocking a layer activates it and enables Add Shape",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_delete_constraints.spec.js",
+      "duration": 31031,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "adding a Shape Layer auto-activates it with its own container",
+      "fullTitle": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) adding a Shape Layer auto-activates it with its own container",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_delete_constraints.spec.js",
+      "duration": 31140,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Delete Layer removes the layer row (confirm accepted)",
+      "fullTitle": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) Delete Layer removes the layer row (confirm accepted)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_delete_constraints.spec.js",
+      "duration": 32115,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "locking the active layer disables Add Shape (no active layer)",
+      "fullTitle": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) locking the active layer disables Add Shape (no active layer)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_delete_constraints.spec.js",
+      "duration": 30827,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "registers the five entries from onInstalled, and NOTHING from the worker's top level",
+      "fullTitle": "the action menu is registered once and survives a worker start registers the five entries from onInstalled, and NOTHING from the worker's top level",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\action_menu_registration.spec.js",
+      "duration": 1,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "the FIRST worker start leaves all five present, and its own registration is the one that created them",
+      "fullTitle": "the action menu is registered once and survives a worker start the FIRST worker start leaves all five present, and its own registration is the one that created them",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\action_menu_registration.spec.js",
+      "duration": 56,
+      "currentRetry": 0,
+      "speed": "medium",
+      "err": {}
+    },
+    {
+      "title": "a SECOND start of the same profile registers NOTHING new — asked without registering anything",
+      "fullTitle": "the action menu is registered once and survives a worker start a SECOND start of the same profile registers NOTHING new — asked without registering anything",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\action_menu_registration.spec.js",
+      "duration": 405,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a THIRD start is still quiet — the guard is not a two-boot artefact",
+      "fullTitle": "the action menu is registered once and survives a worker start a THIRD start is still quiet — the guard is not a two-boot artefact",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\action_menu_registration.spec.js",
+      "duration": 385,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "extractable elements are flagged with identification classes",
+      "fullTitle": "PR #12 Dynamic content extraction (Playwright e2e) extractable elements are flagged with identification classes",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\content_extraction.spec.js",
+      "duration": 34473,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "double-clicking an extractable creates a floating extracted section with its title",
+      "fullTitle": "PR #12 Dynamic content extraction (Playwright e2e) double-clicking an extractable creates a floating extracted section with its title",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\content_extraction.spec.js",
+      "duration": 32399,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "double-clicking again adds exactly one more (no runaway duplication)",
+      "fullTitle": "PR #12 Dynamic content extraction (Playwright e2e) double-clicking again adds exactly one more (no runaway duplication)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\content_extraction.spec.js",
+      "duration": 35576,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "undoing an extraction puts the block back on the sheet and removes the card",
+      "fullTitle": "PR #12 Dynamic content extraction (Playwright e2e) undoing an extraction puts the block back on the sheet and removes the card",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\content_extraction.spec.js",
+      "duration": 35330,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the Templates catalog lists the Archer template with a thumbnail",
+      "fullTitle": "PR #25 Premade sheets — Archer template (Playwright e2e) the Templates catalog lists the Archer template with a thumbnail",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\premade_templates.spec.js",
+      "duration": 31839,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Archer's detail modal summarizes its contents (borders + shapes)",
+      "fullTitle": "PR #25 Premade sheets — Archer template (Playwright e2e) Archer's detail modal summarizes its contents (borders + shapes)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\premade_templates.spec.js",
+      "duration": 30384,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "applying the Archer template re-styles the sheet and closes the modals",
+      "fullTitle": "PR #25 Premade sheets — Archer template (Playwright e2e) applying the Archer template re-styles the sheet and closes the modals",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\premade_templates.spec.js",
+      "duration": 30442,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "archer accent shapes are offered in the Add Shape picker (Shapes tab)",
+      "fullTitle": "PR #25 Premade sheets — Archer template (Playwright e2e) archer accent shapes are offered in the Add Shape picker (Shapes tab)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\premade_templates.spec.js",
+      "duration": 31445,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the Add Shape picker offers decorative shape assets in a grid",
+      "fullTitle": "PR #18 Shape decoration (floating shapes preview) (Playwright e2e) the Add Shape picker offers decorative shape assets in a grid",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_decoration.spec.js",
+      "duration": 33188,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "adding a shape creates an independent floating wrapper above sections",
+      "fullTitle": "PR #18 Shape decoration (floating shapes preview) (Playwright e2e) adding a shape creates an independent floating wrapper above sections",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_decoration.spec.js",
+      "duration": 31593,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "floating shapes are resizable (handle) and pointer-dragged",
+      "fullTitle": "PR #18 Shape decoration (floating shapes preview) (Playwright e2e) floating shapes are resizable (handle) and pointer-dragged",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_decoration.spec.js",
+      "duration": 31123,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the Delete control removes the decoration",
+      "fullTitle": "PR #18 Shape decoration (floating shapes preview) (Playwright e2e) the Delete control removes the decoration",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_decoration.spec.js",
+      "duration": 31459,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "spell rows expose a Details trigger",
+      "fullTitle": "PR #11 Spell detail sheets (Playwright e2e) spell rows expose a Details trigger",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\spell_detail_sections.spec.js",
+      "duration": 32216,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "clicking Details creates a floating spell detail section",
+      "fullTitle": "PR #11 Spell detail sheets (Playwright e2e) clicking Details creates a floating spell detail section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\spell_detail_sections.spec.js",
+      "duration": 30423,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "re-requesting the same spell does not duplicate the section",
+      "fullTitle": "PR #11 Spell detail sheets (Playwright e2e) re-requesting the same spell does not duplicate the section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\spell_detail_sections.spec.js",
+      "duration": 34016,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the opened spell detail eventually shows content or a retry/delete error state",
+      "fullTitle": "PR #11 Spell detail sheets (Playwright e2e) the opened spell detail eventually shows content or a retry/delete error state",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\spell_detail_sections.spec.js",
+      "duration": 36098,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Switch Shape Asset opens the picker pre-filtered to Shapes",
+      "fullTitle": "PR #21 Quick switch + print opacity (Playwright e2e) Switch Shape Asset opens the picker pre-filtered to Shapes",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\quick_switch_print.spec.js",
+      "duration": 33098,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "switching a shape's asset preserves its transform and updates the path",
+      "fullTitle": "PR #21 Quick switch + print opacity (Playwright e2e) switching a shape's asset preserves its transform and updates the path",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\quick_switch_print.spec.js",
+      "duration": 31430,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "print CSS makes shapes fully opaque and hides the UI chrome",
+      "fullTitle": "PR #21 Quick switch + print opacity (Playwright e2e) print CSS makes shapes fully opaque and hides the UI chrome",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\quick_switch_print.spec.js",
+      "duration": 30443,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Armor Class and Initiative content survive the cleanup",
+      "fullTitle": "PR #2 Targeted SVG removal + box styling (Playwright e2e) Armor Class and Initiative content survive the cleanup",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\svg_removal_styling.spec.js",
+      "duration": 34770,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "decorative/duplicated SVGs are stripped from sanitized section content",
+      "fullTitle": "PR #2 Targeted SVG removal + box styling (Playwright e2e) decorative/duplicated SVGs are stripped from sanitized section content",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\svg_removal_styling.spec.js",
+      "duration": 30406,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the armor-class box renders as a box-styled section",
+      "fullTitle": "PR #2 Targeted SVG removal + box styling (Playwright e2e) the armor-class box renders as a box-styled section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\svg_removal_styling.spec.js",
+      "duration": 30335,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "walks the Phase-0 checkpoint: artifacts, baseline, audit re-read, blast radius, scaffold",
+      "fullTitle": "Manual verification — Phase 0 (scaffold, gate, audit, baselines) walks the Phase-0 checkpoint: artifacts, baseline, audit re-read, blast radius, scaffold",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase0.spec.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "err": {
+        "stack": "Error: ENOENT: no such file or directory, open 'C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\vendor\\conductor\\archive\\selection_model_ia_20260910\\muse_review_1.md'\n    at Object.readFileSync (node:fs:440:20)\n    at read (test\\browser_e2e\\manual_verification_phase0.spec.js:35:24)\n    at C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase0.spec.js:53:20\n    at Array.forEach (<anonymous>)\n    at Context.<anonymous> (test\\browser_e2e\\manual_verification_phase0.spec.js:52:66)\n    at process.processImmediate (node:internal/timers:504:21)",
+        "message": "ENOENT: no such file or directory, open 'C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\vendor\\conductor\\archive\\selection_model_ia_20260910\\muse_review_1.md'",
+        "errno": -4058,
+        "code": "ENOENT",
+        "syscall": "open",
+        "path": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\vendor\\conductor\\archive\\selection_model_ia_20260910\\muse_review_1.md"
+      }
+    },
+    {
+      "title": "boots the extension clean and exposes the seams the blast-radius read enumerated",
+      "fullTitle": "Manual verification — Phase 0 (scaffold, gate, audit, baselines) boots the extension clean and exposes the seams the blast-radius read enumerated",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase0.spec.js",
+      "duration": 31563,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the five-step selection walkthrough behaves as documented",
+      "fullTitle": "Manual verification — Phase 1 (one selection model) the five-step selection walkthrough behaves as documented",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase1.spec.js",
+      "duration": 39538,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "shows showBusy('Generating border…') BEFORE the fetch and clears it AFTER preview/error",
+      "fullTitle": "State feedback — AI borders progress (BEYOND-19 AC-2) shows showBusy('Generating border…') BEFORE the fetch and clears it AFTER preview/error",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\state_feedback_ai_borders.spec.js",
+      "duration": 10055,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    }
+  ],
+  "pending": [],
+  "failures": [
+    {
+      "title": "walks the Phase-0 checkpoint: artifacts, baseline, audit re-read, blast radius, scaffold",
+      "fullTitle": "Manual verification — Phase 0 (scaffold, gate, audit, baselines) walks the Phase-0 checkpoint: artifacts, baseline, audit re-read, blast radius, scaffold",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase0.spec.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "err": {
+        "stack": "Error: ENOENT: no such file or directory, open 'C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\vendor\\conductor\\archive\\selection_model_ia_20260910\\muse_review_1.md'\n    at Object.readFileSync (node:fs:440:20)\n    at read (test\\browser_e2e\\manual_verification_phase0.spec.js:35:24)\n    at C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase0.spec.js:53:20\n    at Array.forEach (<anonymous>)\n    at Context.<anonymous> (test\\browser_e2e\\manual_verification_phase0.spec.js:52:66)\n    at process.processImmediate (node:internal/timers:504:21)",
+        "message": "ENOENT: no such file or directory, open 'C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\vendor\\conductor\\archive\\selection_model_ia_20260910\\muse_review_1.md'",
+        "errno": -4058,
+        "code": "ENOENT",
+        "syscall": "open",
+        "path": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\vendor\\conductor\\archive\\selection_model_ia_20260910\\muse_review_1.md"
+      }
+    }
+  ],
+  "passes": [
+    {
+      "title": "the Layer Management panel is hidden inside @media print",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) the Layer Management panel is hidden inside @media print",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 37815,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "locked layers are forced fully opaque on print",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) locked layers are forced fully opaque on print",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 30499,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Disable on Print marks the layer container and hides it in print CSS",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) Disable on Print marks the layer container and hides it in print CSS",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 31051,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "re-enabling a layer clears data-print-disabled and its hide rule",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) re-enabling a layer clears data-print-disabled and its hide rule",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 31527,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: every layer group carries the three-state strip, naming all three modes",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: every layer group carries the three-state strip, naming all three modes",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 30221,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: `Print only` hides the layer on screen and UNDOES that hide at print time",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: `Print only` hides the layer on screen and UNDOES that hide at print time",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 31234,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: `Screen only` stays visible now and is skipped on print",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: `Screen only` stays visible now and is skipped on print",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 30830,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: `Both` clears both flags and both print rules (the three states are ONE choice)",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: `Both` clears both flags and both print rules (the three states are ONE choice)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 31556,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: the mode survives a layout round-trip through the persisted record (G-PERSIST)",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: the mode survives a layout round-trip through the persisted record (G-PERSIST)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 31248,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: the strip costs no horizontal overflow in the real panel (G-PIX-OVERFLOW)",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) AC-1: the strip costs no horizontal overflow in the real panel (G-PIX-OVERFLOW)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 30390,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: EVERY layer group carries the three-state strip, and exactly one mode is lit in each",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) BEYOND-9 certification pass — per layer, rendered print media, real reload AC-1: EVERY layer group carries the three-state strip, and exactly one mode is lit in each",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 31291,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-2: the PRINT PREVIEW renders the three states as the criterion says (emulated print media)",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) BEYOND-9 certification pass — per layer, rendered print media, real reload AC-2: the PRINT PREVIEW renders the three states as the criterion says (emulated print media)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 37503,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-3: the mode a user picks survives a RELOAD with no Save click (G-PERSIST, real reload)",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) BEYOND-9 certification pass — per layer, rendered print media, real reload AC-3: the mode a user picks survives a RELOAD with no Save click (G-PERSIST, real reload)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 46895,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-1: a legacy record with BOTH flags set lights no segment, and `Both` recovers it",
+      "fullTitle": "PR #28 Layer manager hidden on print + print-disabled layers (Playwright e2e) BEYOND-9 certification pass — per layer, rendered print media, real reload AC-1: a legacy record with BOTH flags set lights no segment, and `Both` recovers it",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_print_visibility.spec.js",
+      "duration": 34149,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the flow is WIRED in the live page, and its single request is served by the worker stub — so nothing leaves the machine",
+      "fullTitle": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) the flow is WIRED in the live page, and its single request is served by the worker stub — so nothing leaves the machine",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_arrange_roundtrip.spec.js",
+      "duration": 103,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-2: a rejected patch leaves the live record byte-identical, gains no undo entry, saves nothing, and applies nothing",
+      "fullTitle": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) AC-2: a rejected patch leaves the live record byte-identical, gains no undo entry, saves nothing, and applies nothing",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_arrange_roundtrip.spec.js",
+      "duration": 116,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-2's other half: Cancel on a VALID patch touches nothing, and the ghosts are gone",
+      "fullTitle": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) AC-2's other half: Cancel on a VALID patch touches nothing, and the ghosts are gone",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_arrange_roundtrip.spec.js",
+      "duration": 182,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the ghost preview is INVISIBLE to a live scanLayout: the layout is read while the overlay is on screen",
+      "fullTitle": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) the ghost preview is INVISIBLE to a live scanLayout: the layout is read while the overlay is on screen",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_arrange_roundtrip.spec.js",
+      "duration": 118,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-3: an accepted patch applies once, saves once, and ONE real Ctrl+Z keystroke restores the pre-AI layout byte for byte",
+      "fullTitle": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) AC-3: an accepted patch applies once, saves once, and ONE real Ctrl+Z keystroke restores the pre-AI layout byte for byte",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_arrange_roundtrip.spec.js",
+      "duration": 774,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "O-2: the AI Arrange row is present and DISABLED with no key, its click dials nothing, and storing a key enables it without a reload",
+      "fullTitle": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) O-2: the AI Arrange row is present and DISABLED with no key, its click dials nothing, and storing a key enables it without a reload",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_arrange_roundtrip.spec.js",
+      "duration": 717,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "AC-V1 evidence: one real arrangement photographed before, with its ghosts, and after",
+      "fullTitle": "BYOK arrange — the apply round-trip in the real page, zero network (Phase 4) AC-V1 evidence: one real arrangement photographed before, with its ghosts, and after",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_arrange_roundtrip.spec.js",
+      "duration": 1052,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "ArrowUp moves the tail layer exactly one slot toward the head — through the row's own keydown handler",
+      "fullTitle": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) ArrowUp moves the tail layer exactly one slot toward the head — through the row's own keydown handler",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_reorder_keyboard.spec.js",
+      "duration": 34451,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "ArrowDown moves a layer one slot toward the tail — the two directions write mirror-image stacks",
+      "fullTitle": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) ArrowDown moves a layer one slot toward the tail — the two directions write mirror-image stacks",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_reorder_keyboard.spec.js",
+      "duration": 31194,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "three rapid presses in a row — ↑ then ↓ then ↑ — all land on the SAME layer without a manual re-click (restoreRowFocus)",
+      "fullTitle": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) three rapid presses in a row — ↑ then ↓ then ↑ — all land on the SAME layer without a manual re-click (restoreRowFocus)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_reorder_keyboard.spec.js",
+      "duration": 30898,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Home and End bookend the stack in ONE press (Home → head, End → tail) — through the same keydown handler",
+      "fullTitle": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) Home and End bookend the stack in ONE press (Home → head, End → tail) — through the same keydown handler",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_reorder_keyboard.spec.js",
+      "duration": 30947,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a locked row's arrows are a NO-OP — the handler refuses before the manager is even called, no stack change, NO undo entry",
+      "fullTitle": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) a locked row's arrows are a NO-OP — the handler refuses before the manager is even called, no stack change, NO undo entry",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_reorder_keyboard.spec.js",
+      "duration": 30650,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "already-at-the-boundary presses are safe no-ops (tail's ArrowDown, head's ArrowUp) — depth untouched",
+      "fullTitle": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) already-at-the-boundary presses are safe no-ops (tail's ArrowDown, head's ArrowUp) — depth untouched",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_reorder_keyboard.spec.js",
+      "duration": 32244,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the stack the keyboard writes is POSITIONALLY IDENTICAL to the stack a drag drop writes for the same swap (keyboard and mouse are the same edit)",
+      "fullTitle": "AC-6 (BEYOND-15) layer reorder polish + keyboard alternative (ux_quick_wins_20261025 Phase 5) the stack the keyboard writes is POSITIONALLY IDENTICAL to the stack a drag drop writes for the same swap (keyboard and mouse are the same edit)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_reorder_keyboard.spec.js",
+      "duration": 67710,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the control panel exposes the persistence controls",
+      "fullTitle": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) the control panel exposes the persistence controls",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\persistence_panel.spec.js",
+      "duration": 33633,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Save on Browser persists without a page error",
+      "fullTitle": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) Save on Browser persists without a page error",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\persistence_panel.spec.js",
+      "duration": 33971,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Save on PC downloads the layout as a JSON file",
+      "fullTitle": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) Save on PC downloads the layout as a JSON file",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\persistence_panel.spec.js",
+      "duration": 30317,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the layout wrapper is sized to fit and page separators are drawn",
+      "fullTitle": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) the layout wrapper is sized to fit and page separators are drawn",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\persistence_panel.spec.js",
+      "duration": 30067,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the Load control is the icon-labelled action (no emoji prefix)",
+      "fullTitle": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) the Load control is the icon-labelled action (no emoji prefix)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\persistence_panel.spec.js",
+      "duration": 29992,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the relocated asks are still reachable from the action-icon menu",
+      "fullTitle": "PR #5 Control-panel save/load templates + page separators (Playwright e2e) the relocated asks are still reachable from the action-icon menu",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\persistence_panel.spec.js",
+      "duration": 30337,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a custom shape survives a reload — IndexedDB store + the layout record both read it back",
+      "fullTitle": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) a custom shape survives a reload — IndexedDB store + the layout record both read it back",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_settings_persistence_types.spec.js",
+      "duration": 42252,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a custom border selection survives a reload — the reuse library reads it back",
+      "fullTitle": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) a custom border selection survives a reload — the reuse library reads it back",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_settings_persistence_types.spec.js",
+      "duration": 38418,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "layer state — a Screen-only mode on a shape layer — survives a reload",
+      "fullTitle": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) layer state — a Screen-only mode on a shape layer — survives a reload",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_settings_persistence_types.spec.js",
+      "duration": 38814,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a template application persists — its shapes/sections/borders are in the saved layout record after a reload",
+      "fullTitle": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) a template application persists — its shapes/sections/borders are in the saved layout record after a reload",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_settings_persistence_types.spec.js",
+      "duration": 38955,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the undo stack is 0-deep after a reload, and the boot-restore toast announces the saved record",
+      "fullTitle": "AC-5 (BEYOND-14) reload persistence for every customization type (ux_quick_wins_20261025 Phase 3) the undo stack is 0-deep after a reload, and the boot-restore toast announces the saved record",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\byok_settings_persistence_types.spec.js",
+      "duration": 38180,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "shape layers carry a Delete control; the Sections layer does not",
+      "fullTitle": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) shape layers carry a Delete control; the Sections layer does not",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_delete_constraints.spec.js",
+      "duration": 33486,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "unlocking a layer activates it and enables Add Shape",
+      "fullTitle": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) unlocking a layer activates it and enables Add Shape",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_delete_constraints.spec.js",
+      "duration": 31031,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "adding a Shape Layer auto-activates it with its own container",
+      "fullTitle": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) adding a Shape Layer auto-activates it with its own container",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_delete_constraints.spec.js",
+      "duration": 31140,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Delete Layer removes the layer row (confirm accepted)",
+      "fullTitle": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) Delete Layer removes the layer row (confirm accepted)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_delete_constraints.spec.js",
+      "duration": 32115,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "locking the active layer disables Add Shape (no active layer)",
+      "fullTitle": "PR #32 Layer delete buttons + shape-addition constraints (Playwright e2e) locking the active layer disables Add Shape (no active layer)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\layer_delete_constraints.spec.js",
+      "duration": 30827,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "registers the five entries from onInstalled, and NOTHING from the worker's top level",
+      "fullTitle": "the action menu is registered once and survives a worker start registers the five entries from onInstalled, and NOTHING from the worker's top level",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\action_menu_registration.spec.js",
+      "duration": 1,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "the FIRST worker start leaves all five present, and its own registration is the one that created them",
+      "fullTitle": "the action menu is registered once and survives a worker start the FIRST worker start leaves all five present, and its own registration is the one that created them",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\action_menu_registration.spec.js",
+      "duration": 56,
+      "currentRetry": 0,
+      "speed": "medium",
+      "err": {}
+    },
+    {
+      "title": "a SECOND start of the same profile registers NOTHING new — asked without registering anything",
+      "fullTitle": "the action menu is registered once and survives a worker start a SECOND start of the same profile registers NOTHING new — asked without registering anything",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\action_menu_registration.spec.js",
+      "duration": 405,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a THIRD start is still quiet — the guard is not a two-boot artefact",
+      "fullTitle": "the action menu is registered once and survives a worker start a THIRD start is still quiet — the guard is not a two-boot artefact",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\action_menu_registration.spec.js",
+      "duration": 385,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "extractable elements are flagged with identification classes",
+      "fullTitle": "PR #12 Dynamic content extraction (Playwright e2e) extractable elements are flagged with identification classes",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\content_extraction.spec.js",
+      "duration": 34473,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "double-clicking an extractable creates a floating extracted section with its title",
+      "fullTitle": "PR #12 Dynamic content extraction (Playwright e2e) double-clicking an extractable creates a floating extracted section with its title",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\content_extraction.spec.js",
+      "duration": 32399,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "double-clicking again adds exactly one more (no runaway duplication)",
+      "fullTitle": "PR #12 Dynamic content extraction (Playwright e2e) double-clicking again adds exactly one more (no runaway duplication)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\content_extraction.spec.js",
+      "duration": 35576,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "undoing an extraction puts the block back on the sheet and removes the card",
+      "fullTitle": "PR #12 Dynamic content extraction (Playwright e2e) undoing an extraction puts the block back on the sheet and removes the card",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\content_extraction.spec.js",
+      "duration": 35330,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the Templates catalog lists the Archer template with a thumbnail",
+      "fullTitle": "PR #25 Premade sheets — Archer template (Playwright e2e) the Templates catalog lists the Archer template with a thumbnail",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\premade_templates.spec.js",
+      "duration": 31839,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Archer's detail modal summarizes its contents (borders + shapes)",
+      "fullTitle": "PR #25 Premade sheets — Archer template (Playwright e2e) Archer's detail modal summarizes its contents (borders + shapes)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\premade_templates.spec.js",
+      "duration": 30384,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "applying the Archer template re-styles the sheet and closes the modals",
+      "fullTitle": "PR #25 Premade sheets — Archer template (Playwright e2e) applying the Archer template re-styles the sheet and closes the modals",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\premade_templates.spec.js",
+      "duration": 30442,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "archer accent shapes are offered in the Add Shape picker (Shapes tab)",
+      "fullTitle": "PR #25 Premade sheets — Archer template (Playwright e2e) archer accent shapes are offered in the Add Shape picker (Shapes tab)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\premade_templates.spec.js",
+      "duration": 31445,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the Add Shape picker offers decorative shape assets in a grid",
+      "fullTitle": "PR #18 Shape decoration (floating shapes preview) (Playwright e2e) the Add Shape picker offers decorative shape assets in a grid",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_decoration.spec.js",
+      "duration": 33188,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "adding a shape creates an independent floating wrapper above sections",
+      "fullTitle": "PR #18 Shape decoration (floating shapes preview) (Playwright e2e) adding a shape creates an independent floating wrapper above sections",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_decoration.spec.js",
+      "duration": 31593,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "floating shapes are resizable (handle) and pointer-dragged",
+      "fullTitle": "PR #18 Shape decoration (floating shapes preview) (Playwright e2e) floating shapes are resizable (handle) and pointer-dragged",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_decoration.spec.js",
+      "duration": 31123,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the Delete control removes the decoration",
+      "fullTitle": "PR #18 Shape decoration (floating shapes preview) (Playwright e2e) the Delete control removes the decoration",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shape_decoration.spec.js",
+      "duration": 31459,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "spell rows expose a Details trigger",
+      "fullTitle": "PR #11 Spell detail sheets (Playwright e2e) spell rows expose a Details trigger",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\spell_detail_sections.spec.js",
+      "duration": 32216,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "clicking Details creates a floating spell detail section",
+      "fullTitle": "PR #11 Spell detail sheets (Playwright e2e) clicking Details creates a floating spell detail section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\spell_detail_sections.spec.js",
+      "duration": 30423,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "re-requesting the same spell does not duplicate the section",
+      "fullTitle": "PR #11 Spell detail sheets (Playwright e2e) re-requesting the same spell does not duplicate the section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\spell_detail_sections.spec.js",
+      "duration": 34016,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the opened spell detail eventually shows content or a retry/delete error state",
+      "fullTitle": "PR #11 Spell detail sheets (Playwright e2e) the opened spell detail eventually shows content or a retry/delete error state",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\spell_detail_sections.spec.js",
+      "duration": 36098,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Switch Shape Asset opens the picker pre-filtered to Shapes",
+      "fullTitle": "PR #21 Quick switch + print opacity (Playwright e2e) Switch Shape Asset opens the picker pre-filtered to Shapes",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\quick_switch_print.spec.js",
+      "duration": 33098,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "switching a shape's asset preserves its transform and updates the path",
+      "fullTitle": "PR #21 Quick switch + print opacity (Playwright e2e) switching a shape's asset preserves its transform and updates the path",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\quick_switch_print.spec.js",
+      "duration": 31430,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "print CSS makes shapes fully opaque and hides the UI chrome",
+      "fullTitle": "PR #21 Quick switch + print opacity (Playwright e2e) print CSS makes shapes fully opaque and hides the UI chrome",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\quick_switch_print.spec.js",
+      "duration": 30443,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Armor Class and Initiative content survive the cleanup",
+      "fullTitle": "PR #2 Targeted SVG removal + box styling (Playwright e2e) Armor Class and Initiative content survive the cleanup",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\svg_removal_styling.spec.js",
+      "duration": 34770,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "decorative/duplicated SVGs are stripped from sanitized section content",
+      "fullTitle": "PR #2 Targeted SVG removal + box styling (Playwright e2e) decorative/duplicated SVGs are stripped from sanitized section content",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\svg_removal_styling.spec.js",
+      "duration": 30406,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the armor-class box renders as a box-styled section",
+      "fullTitle": "PR #2 Targeted SVG removal + box styling (Playwright e2e) the armor-class box renders as a box-styled section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\svg_removal_styling.spec.js",
+      "duration": 30335,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "boots the extension clean and exposes the seams the blast-radius read enumerated",
+      "fullTitle": "Manual verification — Phase 0 (scaffold, gate, audit, baselines) boots the extension clean and exposes the seams the blast-radius read enumerated",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase0.spec.js",
+      "duration": 31563,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the five-step selection walkthrough behaves as documented",
+      "fullTitle": "Manual verification — Phase 1 (one selection model) the five-step selection walkthrough behaves as documented",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase1.spec.js",
+      "duration": 39538,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "shows showBusy('Generating border…') BEFORE the fetch and clears it AFTER preview/error",
+      "fullTitle": "State feedback — AI borders progress (BEYOND-19 AC-2) shows showBusy('Generating border…') BEFORE the fetch and clears it AFTER preview/error",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\state_feedback_ai_borders.spec.js",
+      "duration": 10055,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    }
+  ]
+}

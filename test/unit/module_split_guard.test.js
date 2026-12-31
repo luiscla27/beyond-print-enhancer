@@ -46,7 +46,7 @@ function allSeams() {
 describe("AC-4 — the split's seam set and the move's fidelity", function () {
   this.timeout(20000);
 
-  it("the seam set is the FROZEN 40 names the three modules publish", function () {
+  it("the seam set is the FROZEN 42 names the three modules publish", function () {
     // The NUMBER IN THE TITLE WAS STALE before this edit: it said 35 while the list below already
     // carried 39 (`destructiveGate` + the three refusal-copy names were recorded in the list and
     // never in the prose). The list is the assertion; the title is prose, and prose that drifts is
@@ -82,6 +82,14 @@ describe("AC-4 — the split's seam set and the move's fidelity", function () {
       // what makes an invented or renamed seam visible. The generic `stripLateAdditions` it wraps
       // is deliberately NOT a seam (no outside reader; the re-rot guard deletes those).
       "repairLateExtractions",
+      // BEYOND-23 (track beyond23_undo_stack) added exactly TWO, both from ONE change: the undo
+      // stack's depth/history had to become readable outside js/undo.js. `undoHistory` is the
+      // PROJECTION (label/class/at, newest first, never a live `before` layout) and
+      // `showUndoHistory` is the surface that renders it — js/controls.js owns the panel row that
+      // opens it and needs both, and js/persistence.js mirrors both onto `window.Persistence` for
+      // the store-agnostic seam block. Recorded here rather than silently passed, for the same
+      // reason as every entry above: this list is what makes an invented or renamed seam visible.
+      "undoHistory", "showUndoHistory",
     ];
     assert.deepStrictEqual(
       [...allSeams()].sort(),

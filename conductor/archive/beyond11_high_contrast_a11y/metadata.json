@@ -1,0 +1,71 @@
+{
+  "name": "beyond11_high_contrast_a11y",
+  "id": "beyond11_high_contrast_a11y",
+  "msf_key": "BEYOND-HIGH-CONTRAST-20261101",
+  "parent": "BEYOND-11",
+  "tracked_issue": "BEYOND-11",
+  "type": "feature",
+  "deliberation": "required",
+  "created": "2026-11-01",
+  "completed": "2026-11-06",
+  "status": "COMPLETE",
+  "goal": "Close BEYOND-11 (SC-H3): add a high-contrast accessibility mode to the extension chrome \u2014 a token set that clears WCAG 2.1 AA 4.5:1 on every measured text/glyph pair, a .hc-mode toggle driven from the OUTPUT tray, a durable be.ui preference, a print path that honours the mode, a real E2E spec, and a G-CONTRAST gate that MEASURES rendered contrast in Chromium instead of asserting it in prose",
+  "card_verbatim_acs": [
+    "High contrast mode toggle in settings panel",
+    "All UI elements meet WCAG 2.1 AA (4.5:1) in high contrast mode",
+    "Print output maintains high contrast when enabled",
+    "New E2E spec high_contrast_accessibility.spec.js created",
+    "Gate G-CONTRAST passes with measured 4.5:1 minimum ratio"
+  ],
+  "accepted_findings": [
+    "No dedicated E2E spec for high contrast (grep -rin high.contrast js/ = 0 hits, re-measured at HEAD 3d77ab7)",
+    "No toggle, no preference record, no HC token set, no .hc-mode selector anywhere in js/",
+    "The base palette itself fails AA on 8 of 32 text/ground pairs (goldShadow 2.52-2.89:1, taupeFaint 3.66-4.19:1) \u2014 so AC-2 is real work, not a relabel",
+    "G-CONTRAST existed nowhere in the repo (0 files) \u2014 the card cited gate vocabulary the harness never registered"
+  ],
+  "premises_reverified": {
+    "feature_absent": "grep -rin high.contrast|highcontrast js/ -> 0 hits (2026-11-06)",
+    "variable_system_stale": "The card's 'requires CSS variable system' is STALE: js/ui_theme.js already emits 27 --be-* custom properties on :root plus component skin rules; the work is a token SET plus a TOGGLE",
+    "settings_panel_meaning": "manifest.json has no options_page/options_ui/default_popup; the product's settings surface is the injected control panel's trays (trayDefs = { layout, output }), so AC-1 lands as a row in the OUTPUT tray, precedent be-btn-print-settings",
+    "storage_precedent": "be.ai (js/ai_settings.js) is the only content-script-durable record; hintStore() in js/controls.js is the call-time resolution pattern with a localStorage fallback; there was no be.ui record yet",
+    "gate_name_unregistered": "G-CONTRAST -> grep -rl over js/ test/ scripts/ conductor/ docs/ vendor/ = 0 files; scripts/high_contrast_gcontrast.js is the real assertion that replaces the unregistered name (BEYOND-10 / G-DETECT precedent)",
+    "matrix_tension": "Card AC-2/AC-5 say 4.5:1 (AA); temp/e2e_test_matrix_scored.md:373-385 (SC-H3) says text contrast >= 7:1 (AAA). Gate floors at 4.5:1 because that is the AC's own number, and reports per-pair 7:1 status \u2014 the delta is recorded, not silently re-scored"
+  },
+  "evidence": {
+    "unit": "test/unit/ui_theme.test.js \u2014 TOKENS/EXPECTED_TOKENS extended with the 9 hc* tokens; no-new-hex, first-:root-only and 5-key exports constraints held",
+    "e2e": "test/browser_e2e/high_contrast_accessibility.spec.js \u2014 real Chromium boot of the demo sheet, toggle reachable, measured contrast lift, pref survives reload, print-media reading, off restores the base theme",
+    "gate": "scripts/high_contrast_gcontrast.js \u2014 G-CONTRAST, measured in real Chromium; report at temp/visual_logs/beyond11_gcontrast/report.json; exits non-zero on failure and refuses a vacuous all-skipped run",
+    "verification": "conductor/archive/beyond11_high_contrast_a11y/verification.md"
+  },
+  "delivery": {
+    "commits": [],
+    "pushed": false
+  },
+  "track_id": "beyond11_high_contrast_a11y",
+  "acceptance_criteria": {
+    "track": "beyond11_high_contrast_a11y",
+    "sealed_utc": "2026-11-07T05:27:29Z",
+    "criteria": {
+      "[AC-1]": {
+        "sha256": "203d40f9ceee7858b2f75c69868af2977cf7584a5dcc456332af570b5f9c9825",
+        "text": "[AC-1] High contrast mode toggle in settings panel \u2014 the `#be-btn-high-contrast` row in the OUTPUT tray toggles `body.hc-mode`; measured reachable and clickable in the AC-1 spec (226x32px row inside the 226px tray content box)"
+      },
+      "[AC-2]": {
+        "sha256": "0c4d6c1fc294778e95944929711f30d6e695b91484891ee6e9fcc85f239898d7",
+        "text": "[AC-2] All UI elements meet WCAG 2.1 AA (4.5:1) in high contrast mode \u2014 G-CONTRAST measures 41 text/glyph pairs in a real Chromium with `.hc-mode` on: minimum 6.41:1, zero pairs below 4.5:1"
+      },
+      "[AC-3]": {
+        "sha256": "f3411754f2baebaa3e511771d99721a55926697f4da429cfc1a5a1077b73403c",
+        "text": "[AC-3] Print output maintains high contrast when enabled \u2014 under `emulateMedia({ media: \"print\" })` the HC rules survive the media switch, the sheet ground simplifies to `rgb(255, 255, 255)` and the printed chrome stays hidden"
+      },
+      "[AC-4]": {
+        "sha256": "00eae0fa102fad3f65e57e98184b5f7c83e8b3dbabba16ffc2685f1d084162c9",
+        "text": "[AC-4] New E2E spec high_contrast_accessibility.spec.js created \u2014 `test/browser_e2e/high_contrast_accessibility.spec.js`, 5 tests, 5 passing in its own mocha process"
+      },
+      "[AC-5]": {
+        "sha256": "f1097c02ecad36cc4a5c41f3f4ee849425db4662c880e8721e2edae5a82ba3ee",
+        "text": "[AC-5] Gate G-CONTRAST passes with measured 4.5:1 minimum ratio \u2014 `node scripts/high_contrast_gcontrast.js` exits 0 on the shipped sheet and non-zero on the pre-implementation sheet (`MODE-IS-A-NO-OP`), so the gate can fail"
+      }
+    }
+  }
+}

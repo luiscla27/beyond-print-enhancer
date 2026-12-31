@@ -1,0 +1,25 @@
+{
+  "criterion_ratings": {
+    "print_readiness": 89,
+    "print_fidelity": 89,
+    "sidebar_information_architecture": 80,
+    "sidebar_control_quality": 83,
+    "direct_manipulation": 83,
+    "layer_visibility": 80,
+    "ai_arrange": 89,
+    "feedback_and_state": 80,
+    "accessibility": 62,
+    "error_prevention_and_recovery": 87
+  },
+  "gate_results": {
+    "zero_click_preview_success_rate": 1,
+    "data_state_safety": true,
+    "core_flow_accessibility": true
+  },
+  "severity_issues": {
+    "critical": 0,
+    "major": 1,
+    "minor": 2
+  },
+  "evidence_summary": "Zero-click measurement from 10 representative sheets (10 passed). Rate: 100.0%. Blocking defects: none. Non-blocking observations: {\"trailing_decoration_page\":6}. Paper sizes 3/3 pass; margin override holds: true. Measured 2026-11-14T15:50:13.387Z by scripts/measure_zero_click.js."
+}

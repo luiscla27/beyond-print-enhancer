@@ -1,0 +1,2 @@
+{"agent":"M-15","issue":"BEYOND-15","ac":"AC-1","status":"done","commands":[{"cmd":"ls conductor/tracks/beyond15_layer_reorder","exit":0,"counts":"4/4 files"}],"token_state":{"used":90000,"soft":150000,"hard":240000},"touched":["conductor/tracks/beyond15_layer_reorder/metadata.json"]}
+{"agent":"M-15","issue":"BEYOND-15","ac":"AC-5","status":"failed","commands":[{"cmd":"npm run lint","exit":1,"counts":"3 violations"}],"token_state":{"used":245000,"soft":150000,"hard":240000},"touched":[]}

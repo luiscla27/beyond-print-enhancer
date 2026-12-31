@@ -1,0 +1,9 @@
+{
+ "status": "OK",
+ "arm": "E",
+ "label": "mistral",
+ "model": "mistralai/mistral-medium-3-5",
+ "finish_reason": "stop",
+ "raw": "```json\n{\n  \"P-31\": {\n    \"SC-D1.error_resistance\": 5,\n    \"SC-D1.reliability\": 4,\n    \"SC-D1.visual_feedback\": 5,\n    \"SC-D2.reliability\": 4,\n    \"SC-D2.visual_feedback\": 4,\n    \"SC-J2.error_resistance\": 5,\n    \"SC-J2.visual_feedback\": 4\n  },\n  \"P-32\": {\n    \"SC-D1.error_resistance\": 5,\n    \"SC-D1.reliability\": 4,\n    \"SC-D1.visual_feedback\": 5,\n    \"SC-D2.reliability\": 4,\n    \"SC-D2.visual_feedback\": 4,\n    \"SC-J2.error_resistance\": 5,\n    \"SC-J2.visual_feedback\": 5\n  },\n  \"P-33\": {\n    \"SC-D1.error_resistance\": 5,\n    \"SC-D1.reliability\": 5,\n    \"SC-D1.visual_feedback\": 5,\n    \"SC-D2.reliability\": 4,\n    \"SC-D2.visual_feedback\": 4,\n    \"SC-J2.error_resistance\": 5,\n    \"SC-J2.visual_feedback\": 5\n  }\n}\n```",
+ "prompt_sha": "3568909c42cdad48"
+}

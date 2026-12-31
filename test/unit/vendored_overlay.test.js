@@ -108,12 +108,48 @@ describe("vendored overlay layout + public flow (issue …_vendored_overlay_layo
     // OVERLAY MEMBER, so that is what is checked: every file under the root `docs/` must be a
     // file the overlay does NOT carry. A root `docs/governance/plan-commit-gate.md` still fails
     // this case, which is the defect that matters.
-    const banned = members.filter((m) => m !== "AGENTS.md" && m !== "docs");
+    //
+    // `conductor/tracks.md` is the THIRD exception, and it is the same shape as `docs` read in
+    // the other direction. This project's registry is the ROOT one: 2,977 files under
+    // `conductor/` are tracked project history (5 live tracks + 60+ archives) and the
+    // housekeeping guard's own `_conductor_root()` resolves to the root here — MEASURED,
+    // `check` prints `[tracks=C:\…\dndbeyond-printenhance]`, because the project's conductor is
+    // tried FIRST and found. The overlay's `vendor/conductor/tracks.md` is NOT a migrated
+    // registry: it is the three-line `(seed — created by modelstack init)` unit file that
+    // `modelstack sync` re-writes on every cut, and nothing in this tree reads it. Moving the
+    // real registry under `vendor/` would delete this project's whole track record from its
+    // public history, since `/vendor/` is excluded. So the invariant asserted here is
+    // BYTE-IDENTITY, not location: the root registry must NOT be a copy of the inert seed, and
+    // the seed must stay a seed.
+    const banned = members.filter(
+      (m) => m !== "AGENTS.md" && m !== "docs" && m !== "conductor/tracks.md",
+    );
     for (const rel of banned) {
       assert.ok(
         !has(rel),
         `the root still carries ${rel}, which now lives in vendor/ — a half-migrated tree ` +
           `(spec §3.7). Remove the root copy; do not re-add it.`,
+      );
+    }
+    {
+      const rootRegistry = read(path.join("conductor", "tracks.md"));
+      const seed = read(path.join("vendor", "conductor", "tracks.md"));
+      assert.notStrictEqual(
+        rootRegistry,
+        seed,
+        "the root conductor/tracks.md IS the overlay's init seed — the real registry was " +
+          "replaced by a copy of unit content, which is data loss in the direction this case " +
+          "exists to catch. Restore from git history (`git log -- conductor/tracks.md`).",
+      );
+      assert.ok(
+        /modelstack init/.test(seed),
+        "vendor/conductor/tracks.md must stay the inert `(seed — created by modelstack init)` " +
+          "unit file; if it starts carrying track rows, the registry has been forked and the " +
+          "guard still reads the ROOT one",
+      );
+      assert.ok(
+        rootRegistry.length > seed.length,
+        "the root registry must be the SUBSTANTIAL one — it is what the housekeeping guard reads",
       );
     }
     if (has("docs")) {

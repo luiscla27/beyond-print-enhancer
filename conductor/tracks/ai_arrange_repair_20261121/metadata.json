@@ -1,0 +1,133 @@
+{
+  "track_id": "ai_arrange_repair_20261121",
+  "parent_track": "ai_arrange_improvement_20261103",
+  "type": "repair",
+  "status": "CLOSED_UNMET_DISPOSITION",
+  "created": "2026-11-21",
+  "owner_ruling": "B",
+  "description": "Repair Commit C calibration instrument: assignment layer per-cell anchors + control corpus where degraded rubric can fail",
+  "spec_freeze_hash": "corpus 3649c66a8faf18b5 + anchors aa21bba52949af66 (see phases.1_corpus_rebuild; mirror temp/scratch/repair_freeze_hashes.json)",
+  "phases": {
+    "0_spec_freeze": {
+      "status": "DONE",
+      "completed": "2026-11-21"
+    },
+    "1_corpus_rebuild": {
+      "status": "DONE",
+      "completed": "2026-11-22",
+      "deliverables": [
+        "ac1_repair_cell_anchors.md",
+        "ac1_repair_corpus.md",
+        "temp/scratch/verify_repair_corpus.py (PASS)"
+      ],
+      "packet_count": 64,
+      "carried": 22,
+      "repair": 42,
+      "corpus_sha256": "3649c66a8faf18b5b8c0ee6fffa970fe952ba730313a14d2976be08f85a929a0",
+      "anchors_sha256": "aa21bba52949af6699e231c60ca131b829542984a317dc4cd9f268b909dfff9a",
+      "frozen_before_panel_call": true
+    },
+    "2_panel_recruitment": {
+      "status": "DONE",
+      "completed": "2026-12-01",
+      "deliverables": [
+        "ac1_repair_panel_recon.md",
+        "temp/scratch/ac1_repair_calibrate.py",
+        "temp/scratch/repair_freeze_hashes_v2.json",
+        "recruitment probes temp/scratch/repair_probe_*.{py,json}"
+      ],
+      "panel": [
+        "claude-sonnet-5.5",
+        "deepseek-v4.1-flash",
+        "qwen/qwen-2.5-72b-instruct",
+        "google/gemini-2.5-pro",
+        "openai/gpt-5-mini"
+      ],
+      "excluded": "glm-5.3 (3/3 transport drops ~341s on the real 30k arm-C payload + reasoning-exhaustion empty content at every cap; C2 history 3/4 drops)",
+      "reserve": "mistralai/mistral-large (64/64 arm-C verified)",
+      "freeze_v2": "corpus 3649c66a / anchors aa21bba5 / program a488920a / vocab 77a92d62 (re-pinned: 9f76112 append-only drift dispositioned) / harness cd6e70a5 / C2 snapshot f184ab1b"
+    },
+    "3_panel_run": {
+      "status": "DONE",
+      "completed": "2026-12-01",
+      "legs_delivered": "36/36 (6 arms x 5 cold + 6 continuity), transport attempts=1 all",
+      "recorded_incomplete": "deepseek-v4.1 arm C: finish=length, 32000/32000 reasoning tokens, empty content",
+      "raws": "ac1_repair_raw/ (31 cold+cont leg files, mirrors of temp/scratch/repair_raw/)"
+    },
+    "4_metrics_validation": {
+      "status": "DONE",
+      "completed": "2026-12-01",
+      "verdicts": {
+        "AC-1": "FAIL (majority composite 74.29; complete legs 1; cell-match 4/7)",
+        "AC-2": "PASS (degraded arm 36 disagreements; exact 21<23; control binds)",
+        "AC-3": "FAIL (n=1 complete legs; spread unmeasurable)",
+        "AC-4": "FAIL (spread 1 vs pre-registered 0; 4/5 legs exact 31/32/33; 14/15 classifications)",
+        "AC-5": "FAIL (exact 23/43; refuse-correct 21/21 holds)"
+      },
+      "records": [
+        "ac1_repair_instrument_validation.md",
+        "ac1_repair_results.md",
+        "ac1_repair_raw/_metrics_computed.json"
+      ]
+    },
+    "5_filing_registry": {
+      "status": "DONE",
+      "completed": "2026-12-01",
+      "deliverables": [
+        "ac1_repair_program_20261201.md",
+        "final_report.md",
+        "tracks.md row CLOSED",
+        "parent metadata commit_C_repair outcome",
+        "CHANGELOG entry"
+      ]
+    }
+  },
+  "acceptance_criteria": {
+    "track": "ai_arrange_repair_20261121",
+    "sealed_utc": "2026-11-22T08:13:28Z",
+    "criteria": {
+      "#1": {
+        "sha256": "5c006000382f5aac7724a343883c71c907013e1ccfd22b006839df78e1cedccf",
+        "text": "**AC-1 (cold reconstruction gate):** On the IDENTICAL 2026-11-18 pass-A fixture (grid-era input), a panel of \u22653 cold independent scorers reconstructs the filed seven-cell grid (SC-D1: ER=5, VF=5, RL=4; SC-D2: RL=4, VF=4; SC-J2: ER=5, VF=5) with **majority grid composite \u2265 90.00** AND each mapped cell's majority vote matching the filed value. (The first run: 74.29 / 80\u201382.86, 1 of 7 cells at filed value with every scorer, 6 of 7 within \u00b11.)"
+      },
+      "#2": {
+        "sha256": "0ce49f9b24463322e2541fb25f76b5f7c4691c582347f68b9f6868fda8688a47",
+        "text": "**AC-2 (control can fail):** A degraded-rubric control arm on the repair corpus produces at least one disagreement vs the real anchors (i.e., the generous and strict rubrics genuinely disagree on \u22651 packet), so the control is not inert by corpus construction."
+      },
+      "#3": {
+        "sha256": "c93d56d88dfdb2b2468b820ffb06a060826dcb6af41a82af7d2f90a65e0aaad7",
+        "text": "**AC-3 (identical-input spread):** \u22653 complete cold legs on the identical pass-A fixture; spread measured and reported. (First run: only 2 complete legs, spread 2.86 on n=2.)"
+      },
+      "#4": {
+        "sha256": "a4f7a69d18e05f0c80bc24dccc42f609714ebd17c5440fb678e418578275ce0c",
+        "text": "**AC-4 (blind boundary discrimination):** P-31/P-32/P-33 boundary packets maintain spread 0 at the 90 cut (already PASS in first run; must not regress)."
+      },
+      "#5": {
+        "sha256": "6753484e30d3873cb9b77ce99e11f6ac1f1901680cf35276ce4e1389c0bb0e25",
+        "text": "**AC-5 (anchor validity):** 100% exact agreement on anchored vignettes and correct refusals (already PASS; must not regress)."
+      }
+    }
+  },
+  "inputs": {
+    "parent_program": "conductor/tracks/ai_arrange_improvement_20261103/ac1_calibration_program_20261121.md",
+    "parent_anchors": "conductor/tracks/ai_arrange_improvement_20261103/ac1_cell_anchors_20261121.md",
+    "parent_vocabulary": "conductor/tracks/ai_arrange_improvement_20261103/scenario_vocabulary_reconciled.md",
+    "parent_protocol": "conductor/tracks/ai_arrange_improvement_20261103/ac1_interpretation_and_measurement_protocol.md",
+    "parent_raw": "conductor/tracks/ai_arrange_improvement_20261103/ac1_calibration_raw/"
+  },
+  "outputs": {
+    "repair_program": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_program_20261201.md",
+    "repair_corpus": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_corpus.md",
+    "repair_panel_recon": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_panel_recon.md",
+    "repair_results": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_results.md",
+    "repair_validation": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_instrument_validation.md",
+    "repair_raw": "conductor/tracks/ai_arrange_repair_20261121/ac1_repair_raw/"
+  },
+  "closed": "2026-12-01",
+  "close_out": {
+    "final_report": "conductor/tracks/ai_arrange_repair_20261121/final_report.md",
+    "keep_live_exception": "track folder NOT archived: the frozen corpus/anchors are cited by-name in the freeze manifest, the harness and six records; archival would break digest-verifiability at the cited paths. Terminal state carried by final_report.md + tracks.md row.",
+    "ac1_claimed_met": false,
+    "commit_D": "STAYs BLOCKED (spec success definition requires all five ACs PASS)"
+  }
+}

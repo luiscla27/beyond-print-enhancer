@@ -51,6 +51,12 @@ const ICON_PATHS = {
   extract: '<path d="M2.5 3.5h11"></path><path d="M4.5 1.8L2.5 3.5l2 1.7"></path><path d="M8 3.5V6a3 3 0 0 1-3 3H3"></path><path d="M9.5 13.5h3"></path>',
   grid: '<rect x="2.5" y="2.5" width="11" height="11" rx="1"></rect><path d="M8 2.5v11M2.5 8h11"></path>',
   expand: '<path d="M3.5 6.5v-3h3M12.5 6.5v-3h-3M3.5 9.5v3h3M12.5 9.5v3h-3"></path>',
+  // Item 11 (track product_consult_agy_20261130): the Layer Management header's
+  // minimize/restore control. Words ("Minimize") were clipped to "Minimiz" by the
+  // header's 28px icon tier; a chevron states the same thing in the space the tier
+  // allows. `collapse` = fold the panel to a rail; `restore` = bring it back.
+  collapse: '<path d="M3.5 2.5v11"></path><path d="M12.5 4.5L7.5 8l5 3.5"></path>',
+  restore: '<path d="M12.5 2.5v11"></path><path d="M3.5 4.5L8.5 8l-5 3.5"></path>',
   grip: '<circle cx="5.5" cy="8" r="0.9" fill="currentColor" stroke="none"></circle><circle cx="8" cy="8" r="0.9" fill="currentColor" stroke="none"></circle><circle cx="10.5" cy="8" r="0.9" fill="currentColor" stroke="none"></circle>',
   // The centred nine-dot drag handle (ISSUE_drag_and_drop, 2026-09-14). The existing `grip`
   // is a THREE-dot horizontal strip — the same dot family, in the layout a centred

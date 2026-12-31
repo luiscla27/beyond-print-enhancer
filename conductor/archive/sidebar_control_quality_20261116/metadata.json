@@ -1,0 +1,88 @@
+{
+  "track_id": "sidebar_control_quality_20261116",
+  "created": "2026-11-16",
+  "status": "in-flight",
+  "title": "Sidebar Control Quality: remove clicks from the five mapped flows (SC-B1/B2/B3/H1/I2) to reach criterion >= 90 \u2014 recorded arithmetic QUARANTINED, see SUPERSEDED_ARITHMETIC.md",
+  "owner": "agent session (2026-11-16)",
+  "deliberation": "required",
+  "deliberation_reason": "The mechanism-set commitment has more than one defensible answer: Astra's ranked mechanisms 1+2 (exact font entry + bulk visibility) versus 1+3 (exact font entry + direct section toggle) reach the same target arithmetic through different UI surfaces and different preconditions (B2 repeated-correction probe, I2 repeated-operations probe). The decision is committed through the OSD artifacts in deliberation/ at creation, per the fleet rule (declared with the record its decision needs, not retro-fitted). The figures that reasoning used are QUARANTINED \u2014 see SUPERSEDED_ARITHMETIC.md.",
+  "analysis": "vendor/.reasonix/skills/ux-scoring-matrix/matrix.json (criterion sidebar_control_quality, six mapped pairs); predecessor honest close-out conductor/tracks/sidebar_controls_improvement_20261103/final_report.md (AC-1 NOT MET at close-out, errata E-1..E-4; its recorded rating is RETRACTED here as unmeasured \u2014 see SUPERSEDED_ARITHMETIC.md); Astra consultation deliberation/astra_consultation_20261116.md",
+  "predecessor": {
+    "track": "sidebar_controls_improvement_20261103",
+    "sealed_status": "closed-ac1-unmet",
+    "honest_baseline": "RETRACTED as a measurement \u2014 see SUPERSEDED_ARITHMETIC.md",
+    "ia_movement": "sidebar_information_architecture 80 -> 84 (out of scope here)",
+    "registry_keep_live": "its tracks.md entry names this follow-on as the unmet work item"
+  },
+  "target_arithmetic": {
+    "formula": "criterion_rating = clamp(mean(mapped_dimension_scores) * 20 - gate_caps - severity_penalties, 0, 100)",
+    "baseline_cells": "RETRACTED \u2014 see SUPERSEDED_ARITHMETIC.md",
+    "baseline": "RETRACTED as a measurement \u2014 see SUPERSEDED_ARITHMETIC.md",
+    "target": 90,
+    "minimal_paths": "RETRACTED \u2014 see SUPERSEDED_ARITHMETIC.md",
+    "verified_against": "temp/scratch/verify_astra_arithmetic.py (2026-11-16)"
+  },
+  "phases": {
+    "phase0": {
+      "status": "complete",
+      "summary": "OSD deliberation at creation (deliberation/): candidate mechanisms M1 exact font entry + live slider, M2 bulk visibility actions, M3 direct section toggle on sheet; evaluation matrix filters admissibility (mapped-cell reach, precondition falsifiability) before ranking; counterfactual ledger carries the rejected mechanisms with recall conditions. Astra consultation recorded with per-mechanism dispositions."
+    },
+    "phase1": {
+      "status": "pending",
+      "summary": "MEASUREMENT, NOT BUILD: baseline probes of the five flows' actual click paths against the unchanged scenario definitions; establish Astra's two preconditions (B2 repeated slider corrections? I2 repeated section operations?); file honest baseline grids + traces. No rating claim leaves this phase without a probe artifact."
+    },
+    "phase2": {
+      "status": "pending",
+      "summary": "Build the nominated mechanism set per the OSD verdict (expected M1+M2, or M1+M3 if M2's precondition fails). Extend the window.Controls seam following the predecessor's disclosure pattern; every mechanism test-pinned."
+    },
+    "phase3": {
+      "status": "pending",
+      "summary": "Certificates + guards: controls_panel 64, properties_panel 38, sidebar_grouping 8 stay green; new mechanism certificates; full unit suite failing set unchanged vs the 2439/30 baseline; lint clean; injected-scope collision, dead-exports tripod, scripts hygiene, smoke green."
+    },
+    "phase4": {
+      "status": "pending",
+      "summary": "Consultant verification of the delivered tree with REAL artifacts (named consultants, dated, falsifiable claims). The predecessor's E-4 retraction (consultant files claimed, never existed) is the standing warning: no consultant line without its artifact."
+    },
+    "phase5": {
+      "status": "pending",
+      "summary": "Honest score via run.py over a probed grid; seal criteria; close-out. If measured < 90, close as closed-ac1-unmet with the residual named and the next mechanism named \u2014 never adjust a grid to reach the number."
+    }
+  },
+  "context": "Follow-on named by the sealed predecessor's registry keep-live entry. The user directive: leave the predecessor sealed (it delivered real IA improvements, not the control-quality target) and open this track for the remaining gap; codex Astra on high was consulted for the what-to-do (its record is in deliberation/). Codex lane facts: preflight verdict ok (codex-cli 0.166.0, chatgpt auth, gpt-6-astra in catalogue, identity nt authority\\system matches the pin); the consultation ran READ-ONLY (its own local file reads were blocked by execution policy, so its mechanism surfaces are proposed integration points \u2014 Phase 1 verifies them against the real js/controls.js).",
+  "criteria_sealed": false,
+  "criteria_note": "SEALED AT CREATION 2026-11-16T16:48:37Z (5 criteria locked with their [AC-n] labels: [AC-1]=2c76cb40774a, [AC-2]=2227d05944a8, [AC-3]=231e854e9153, [AC-4]=3e7482441187, [AC-5]=9ebc1e690a24) via `python vendor/housekeeping_guard.py seal --track sidebar_control_quality_20261116`. The flags are STABLE LABELS, not positions, so a reorder cannot read as a change and the guard's unlabeled-by-position advisory does not apply. `criteria_sealed` stays false deliberately: it is the PHASE-5 close-out marker (the predecessor flipped it at seal-of-close-out, not at creation); the lock itself is already in force and the guard reports this track as locked. Re-seal ONLY if a criterion's wording genuinely changes \u2014 a CRITERION CHANGED finding is the intended signal, not an annoyance.",
+  "acceptance_criteria": {
+    "track": "sidebar_control_quality_20261116",
+    "sealed_utc": "2026-11-16T16:48:37Z",
+    "criteria": {
+      "[AC-1]": {
+        "sha256": "2c76cb40774ae8b3055ee6ee2ede8e7cac8afd3d0a9018c3efebd2204d0f5087",
+        "text": "[AC-1] `sidebar_control_quality` \u2265 90 on the UX scoring matrix, measured by `python vendor/.reasonix/skills/ux-scoring-matrix/run.py score --evidence <grid>` over a grid whose six mapped cells come from a real probe of the UNCHANGED scenario definitions (SC-B1/B2/B3/H1/I2), with all six cells + three gates re-measured (regression guard), filed in this track folder. Fail condition: any claimed cell lift without a probe artifact behind it, or any of the other five mapped cells regressing."
+      },
+      "[AC-2]": {
+        "sha256": "2227d05944a8243abd2934e3c0c6df8033ae5676f382b636f2df5049014fad92",
+        "text": "[AC-2] Existing certificates stay green \u2014 `controls_panel` (64), `properties_panel` (38), `sidebar_grouping` (8). Fail condition: any case failing on the delivered tree."
+      },
+      "[AC-3]": {
+        "sha256": "231e854e915317e1f842ff60ba36988e05f5ad179c6610a2f4d44afebeb9c559",
+        "text": "[AC-3] No regressions \u2014 full unit suite failing set unchanged from the 2026-11-16 measured baseline (2439 passing / 30 pre-existing environmental failures, enumerated in the predecessor's `phase3_full_suite_addendum_20261116.txt`), `npm run lint` clean. Fail condition: a new failing case attributable to this track, or a lint error."
+      },
+      "[AC-4]": {
+        "sha256": "3e748244118742c43101246524623fab0998e6471fcd43761e7e9b4a27eb987f",
+        "text": "[AC-4] Guard disciplines green on the delivered tree \u2014 injected-scope collision, dead-exports tripod, scripts hygiene, smoke. Fail condition: any discipline red."
+      },
+      "[AC-5]": {
+        "sha256": "9ebc1e690a249cc51946df0b1b138d41b871658c0355dc4b0d0e9dabad97753f",
+        "text": "[AC-5] Every claimed mechanism\u2192cell movement carries a falsifiable probe record (before/after action traces on identical fixtures, identical starting tray state) filed in this track folder; the evidence rule of `deliberation/astra_consultation_20261116.md` (Astra's measurement contract) is followed. Fail condition: a rating change asserted without a trace, or a scenario definition altered to favor the implementation."
+      }
+    }
+  },
+  "superseded_arithmetic": {
+    "dated": "2026-11-17",
+    "state": "QUARANTINED",
+    "authority": "final_report.md is the authoritative close and states NO criterion rating",
+    "effect": "VOID as a baseline, as a non-regression gate and as continuity evidence",
+    "no_figure_here": true,
+    "see": "SUPERSEDED_ARITHMETIC.md"
+  }
+}

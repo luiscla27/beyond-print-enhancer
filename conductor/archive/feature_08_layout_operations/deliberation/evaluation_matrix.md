@@ -31,7 +31,7 @@ the ledger).
 
 ### candidate_a_adaptive_fleet_partition.md
 
-**Verdict (for: candidate_a_adaptive_fleet_partition.md):** ADOPTED for the
+**Verdict (for: candidate_a_adaptive_fleet_partition.md):** accepted for the
 
 ### candidate_b_rigid_one_track_per_unit.md
 

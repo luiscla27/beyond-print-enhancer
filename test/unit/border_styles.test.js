@@ -43,6 +43,14 @@ const layoutOps = fs.readFileSync(path.resolve(__dirname, '../../js/layout_ops.j
     scriptEl.textContent = printStyles + '\n' + sectionUtils + '\n' + elementWrapper + '\n' + domManager + '\n' + layoutOps + '\n' + mainJs;
     document.body.appendChild(scriptEl);
     await new Promise(r => setTimeout(r, 100));
+
+    // The style tag is produced by the boot step "enforceFullHeight" (js/boot.js:108),
+    // not by main.js's IIFE — that moved out of the IIFE when the boot sequence was
+    // extracted (768a20b). Drive the same step here so the tag the CSS assertions read
+    // exists, exactly as it does in the shipped product.
+    if (typeof window.enforceFullHeight === "function") {
+      window.enforceFullHeight();
+    }
   });
 
   it('should have .default-border class defined', function() {

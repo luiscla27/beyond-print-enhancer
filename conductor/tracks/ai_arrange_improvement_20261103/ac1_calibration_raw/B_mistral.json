@@ -1,0 +1,9 @@
+{
+ "status": "OK",
+ "arm": "B",
+ "label": "mistral",
+ "model": "mistralai/mistral-medium-3-5",
+ "finish_reason": "stop",
+ "raw": "```json\n{\n  \"SC-D1\": {\n    \"time_efficiency\": 5,\n    \"click_interaction_count\": 5,\n    \"error_resistance\": 5,\n    \"cognitive_load\": 5,\n    \"visual_feedback\": 5,\n    \"accessibility\": 3,\n    \"reliability\": 4\n  },\n  \"SC-D2\": {\n    \"time_efficiency\": 5,\n    \"click_interaction_count\": 4,\n    \"error_resistance\": 5,\n    \"cognitive_load\": 4,\n    \"visual_feedback\": 5,\n    \"accessibility\": 3,\n    \"reliability\": 4\n  },\n  \"SC-J2\": {\n    \"time_efficiency\": 4,\n    \"click_interaction_count\": 4,\n    \"error_resistance\": 5,\n    \"cognitive_load\": 4,\n    \"visual_feedback\": 5,\n    \"accessibility\": 3,\n    \"reliability\": 5\n  }\n}\n```\n\nSC-D1: reliability (4) \u2014 N>=3 repetitions not demonstrated; missing executed cases with byte/schema comparison post-grid.\nSC-D2: reliability (4) \u2014 refinement loop determinism not demonstrated with N>=3 repetitions; missing executed cases with measured output comparison.\nSC-J2: time_efficiency (4) \u2014 no explicit timing evidence for retry/resume; click_interaction_count (4) \u2014 retry requires extra click but no evidence of excessive steps.",
+ "prompt_sha": "5dc68948e571d024"
+}

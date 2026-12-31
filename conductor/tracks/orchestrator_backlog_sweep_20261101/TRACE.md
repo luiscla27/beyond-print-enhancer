@@ -94,3 +94,41 @@ the TRACKER close (Fixed) needs verifier-adjudicated evidence, which is why Grou
      worker's; a worker must never call vendor/youtrack close/claim/accept itself.
   6. Failure loop: 6 identical failures → Muse consultation (vendor skills muse-loop / conductor-
      with-refactor), cumulative-approach review mandatory before the 7th attempt.
+
+## RETIRED (2026-11-22) — terminal entry; the deck is closed, not completed
+
+Dated terminal entry satisfying this deck's own closing condition («the deck is retired — receipt
+= the terminal entry in `TRACE.md` saying so (all deck phases landed, or a dated `RETIRED` line
+naming why the remainder was dropped)»). Recorded by the 2026-11-22 backlog drain
+(`temp/backlog_drain_20261122/`, Batch A item A2) under the operator's plan-gate approval.
+
+**What landed.** Phases 1, 2a and 2b dispatched sessions, and the two cards they were built to
+close are closed in the tracker with VERIFIED trusted-channel evidence:
+- phase 1 (BEYOND-9) — COMPLETE, `e20a02c`; BEYOND-9 = **Done / Fixed**, revision 4,
+  `temp/youtrack-close/20261101T165035Z.json`.
+- phase 2a (BEYOND-10) — COMPLETE across 3 sessions; BEYOND-10 = **Done / Fixed**, revision 4,
+  `temp/youtrack-close/20261101T191802Z.json`.
+- phase 2b (BEYOND-11) — the prompt was prepared and the card's fix landed independently:
+  `conductor/archive/beyond11_high_contrast_a11y/` (ARCHIVED 2026-11-19 by `closeout_sweep`,
+  AC-1..5 MET measured, G-CONTRAST gate `scripts/high_contrast_gcontrast.js` 41/41 pairs ≥4.5:1).
+
+**What was dropped, and why (the remainder).**
+- **Group A (the framework cards: BEYOND-2/3/4/17/37)** — SUPERSEDED BY LANDED CODE in the
+  vendored unit (drain audit Class 3: `SUPERSEDED_BY_CODE`, each with the landing commit /
+  current file:line). The cards' premises no longer describe this tree.
+- **Group A (BEYOND-5/6/7/8)** — the PUBLIC-PROJECT POSTURE or framework-owned shapes
+  (`SUPERSEDED_BY_CODE` / framework-owned). BEYOND-5/46 are the one live framework defect
+  (hooks-path class) and are owned by the framework's tracker as **MSF-246**, not by this deck.
+- **Group B (BEYOND-12..28)** — DELIVERED BY A DIFFERENT EXECUTION MODE: the fleet deck
+  `fleet_delegation_beyond12_28` (FLEET CLOSED 2026-11-10, 8 Manager tracks) plus
+  `closeout_sweep_20261119`. Nothing in Group B was awaiting this deck.
+- **The deck SHAPE itself is obsolete.** This deck is one external `reasonix run` session per
+  card, sequential, hand-supervised. The MSF-318 three-level orchestrator mandate (operator,
+  2026-11-01 — now the standing instruction, stamped into `vendor/AGENTS.md` as «THE
+  ORCHESTRATOR MANDATE») supersedes that shape: the conductor orchestrates and spans one fresh
+  session per phase with its own monitoring, budget stop-words and blind handoffs. Continuing
+  this deck would mean maintaining a second, older execution protocol beside the mandated one.
+
+**Not claimed.** No phase 3+ dispatch ever happened, so no "all phases landed" claim is made. The
+two harness findings and the close-chain recipe in the sections above remain the deck's durable
+transfer: they are the reason BEYOND-9/10 closed at all, and they are cited by later sessions.

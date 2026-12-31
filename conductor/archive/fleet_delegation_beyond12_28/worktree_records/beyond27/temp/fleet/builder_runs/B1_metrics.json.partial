@@ -1,0 +1,169 @@
+{
+  "prompt_tokens": 16587,
+  "completion_tokens": 551,
+  "cache_hit_tokens": 14080,
+  "cache_miss_tokens": 2507,
+  "steps": 3,
+  "cost": 0.0020275199999999997,
+  "currency": "USD",
+  "cost_complete": true,
+  "display_complete": true,
+  "display_status": "matched",
+  "aggregate_mode": "single_currency",
+  "original_totals": [
+    {
+      "amount": "0.00202752",
+      "currency": "USD"
+    }
+  ],
+  "original_costs": {
+    "USD": 0.0020275199999999997
+  },
+  "cost_quotes": [
+    {
+      "original": {
+        "amount": "0.000574232",
+        "currency": "USD"
+      },
+      "valuations": {
+        "USD": {
+          "money": {
+            "amount": "0.000574232",
+            "currency": "USD"
+          },
+          "basis": "identity",
+          "source": "rate_card",
+          "asOf": "2026-11-08"
+        }
+      },
+      "selected": {
+        "amount": "0.000574232",
+        "currency": "USD"
+      },
+      "billingMode": "payg",
+      "estimated": true,
+      "costComplete": true,
+      "displayComplete": true,
+      "complete": true,
+      "displayStatus": "matched",
+      "aggregateMode": "single_currency",
+      "modelRef": "deepseek-flash/deepseek-v4-flash",
+      "usageSource": "capability-router",
+      "pricingFingerprint": "5f35aab018a3af3b"
+    },
+    {
+      "original": {
+        "amount": "0.000414416",
+        "currency": "USD"
+      },
+      "valuations": {
+        "USD": {
+          "money": {
+            "amount": "0.000414416",
+            "currency": "USD"
+          },
+          "basis": "identity",
+          "source": "rate_card",
+          "asOf": "2026-11-08"
+        }
+      },
+      "selected": {
+        "amount": "0.000414416",
+        "currency": "USD"
+      },
+      "billingMode": "payg",
+      "estimated": true,
+      "costComplete": true,
+      "displayComplete": true,
+      "complete": true,
+      "displayStatus": "matched",
+      "aggregateMode": "single_currency",
+      "modelRef": "deepseek-flash/deepseek-v4-flash",
+      "usageSource": "executor",
+      "pricingFingerprint": "5f35aab018a3af3b"
+    },
+    {
+      "original": {
+        "amount": "0.001038872",
+        "currency": "USD"
+      },
+      "valuations": {
+        "USD": {
+          "money": {
+            "amount": "0.001038872",
+            "currency": "USD"
+          },
+          "basis": "identity",
+          "source": "rate_card",
+          "asOf": "2026-11-08"
+        }
+      },
+      "selected": {
+        "amount": "0.001038872",
+        "currency": "USD"
+      },
+      "billingMode": "payg",
+      "estimated": true,
+      "costComplete": true,
+      "displayComplete": true,
+      "complete": true,
+      "displayStatus": "matched",
+      "aggregateMode": "single_currency",
+      "modelRef": "deepseek-flash/deepseek-v4-flash",
+      "usageSource": "executor",
+      "pricingFingerprint": "5f35aab018a3af3b"
+    }
+  ],
+  "estimated": true,
+  "compactions": 0,
+  "readiness_checks": 0,
+  "readiness_allowed": 0,
+  "readiness_blocks": 0,
+  "readiness_recoveries": 0,
+  "readiness_errors": 0,
+  "readiness_missing_project_checks": 0,
+  "readiness_incomplete_todos": 0,
+  "readiness_command_mismatches": 0,
+  "readiness_missing_acceptance_criteria": 0,
+  "readiness_missing_verification": 0,
+  "readiness_missing_review": 0,
+  "readiness_missing_signoff": 0,
+  "readiness_missing_action_evidence": 0,
+  "readiness_missing_mutation": 0,
+  "capability_router_prompt_tokens": 661,
+  "capability_router_completion_tokens": 256,
+  "capability_router_cost": 0.000574232,
+  "complete": false,
+  "usage_by_source": {
+    "capability-router": {
+      "calls": 1,
+      "prompt_tokens": 661,
+      "completion_tokens": 256,
+      "cost": 0.000574232,
+      "original_costs": {
+        "USD": 0.000574232
+      }
+    },
+    "executor": {
+      "calls": 2,
+      "prompt_tokens": 15926,
+      "completion_tokens": 295,
+      "cost": 0.001453288,
+      "original_costs": {
+        "USD": 0.001453288
+      }
+    }
+  },
+  "arm": "",
+  "duration_ms": 0,
+  "outcome": "",
+  "tool_calls": 4,
+  "tool_failures": 0,
+  "tool_duration_ms": 925,
+  "subagent_tool_calls": 0,
+  "retries": 0,
+  "tool_calls_by_name": {
+    "bash": 3,
+    "read_file": 1
+  }
+}

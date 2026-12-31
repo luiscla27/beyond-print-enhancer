@@ -1,0 +1,1464 @@
+hovered wrapper computed filter: none
+revealed handle: {"hovered":true,"railCell":true,"firstCell":true,"position":"relative","dots":9,"visibility":"visible","opacity":"1","pointerEvents":"auto","cursor":"grab","filter":"none","boxShadow":"none","inCorner":true,"width":39,"height":32,"buttonOverlapPx":0,"buttonOverlapClass":null} topmost at grip: BUTTON|be-drag-handle
+grips grabbable on the cleared sheet: 18/18 of 22 sections
+the colliding section, with the grip revealed: {"opacity":"1","barZ":"1000000","gripZ":"700002","buttonHittableSomewhere":true,"buttonOwnsItsCentre":true,"centreOwner":"svg|be-icon be-icon-select","gripOwnsItsCentre":true,"gripCentreOwner":"BUTTON|be-drag-handle","gripWidth":39,"gripHeight":32,"gripInsideWrapper":true}
+SKIP: every candidate on the inactive layer is covered by another element
+dragging section-Section-1-wrapper from the grip at {"x":396,"y":195} before: {"left":"16px","top":"160px"}
+armed: {"dragging":true,"ghosts":1,"bodyDragging":true} mid-drag: {"left":"16px","top":"160px","ghosts":1,"handleVisibility":"hidden","cursor":"grab"}
+with hue=120: {"hasHandleRule":true,"containerFilter":"hue-rotate(120deg)","contentFilter":"hue-rotate(-120deg)","handleFilter":"none","railFilter":"hue-rotate(-120deg)"}
+SKIP: no reachable section on a locked-and-not-active layer in this boot
+active layer moved to: {"movedTo":"shapes-default","sectionsStillActive":false,"activeNow":["print-enhance-layer-shapes-default","be-layer-row be-layer-row-hidden be-active-layer"]}
+SKIP: no reachable shape wrapper on the newly active shapes layer
+panel shadow: {"inline":"","computed":"rgb(12, 9, 7) 0px 0px 0px 1px, rgb(18, 13, 10) 12px 0px 0px 0px, rgb(74, 62, 43) 13px 0px 0px 0px"}
+max blur — controls: 0 manager: 24
+
+-- the shipped PRINT control, pressed --
+   {"calls":1,"markerAtCall":1,"markerNow":1,"markerText":"Preparing your sheet for print…","modalAtCall":false}
+
+-- print settings dialog, live --
+   {"rows":["Color","Scale","Headers and footers","Background graphics"],"note":"Already handled for you: Margins (you do not need to set these), Paper size (letter, portrait)."}
+
+-- real print pipeline --
+   {"clickMs":5,"beforeprint":1,"marker":1}
+-- after the print surface closed --
+   {"marker":0,"toasts":["Print session finished","Print session finished"]}
+
+-- tool surfaces provably on screen when the print was taken --
+   {"panel row":true,"properties panel":true,"layer manager":true,"boot notice":false}
+
+-- what the printer receives --
+   bytes=8878039 pages=4 textOps=3341 imageOps=91 pathOps=12527 chars=11979
+   p1 box=612x792pt textOps=969 chars=3373
+   p2 box=612x792pt textOps=1006 chars=3755
+   p3 box=612x792pt textOps=1094 chars=3844
+   p4 box=612x792pt textOps=272 chars=1007
+-- chrome absent from the paper, having been on screen: panel row, properties panel, layer manager
+
+-- print media layout state --
+   {
+ "onScreenState": {
+  "panel": {
+   "display": "flex",
+   "visible": true
+  },
+  "sheet": {
+   "display": "block",
+   "visible": true
+  }
+ },
+ "printState": {
+  "panel": {
+   "display": "none",
+   "visible": false
+  },
+  "sheet": {
+   "display": "block",
+   "visible": true
+  },
+  "markers": [
+   {
+    "cls": "be-feedback be-feedback-info",
+    "display": "none"
+   },
+   {
+    "cls": "be-progress",
+    "display": "none"
+   }
+  ]
+ }
+}
+markers before/during/after: 0 1 0 | toast: No saved layout yet — the default template is loaded.✕ / Saved to browser!✕
+{
+  "stats": {
+    "suites": 16,
+    "tests": 74,
+    "passes": 67,
+    "pending": 4,
+    "failures": 3,
+    "start": "2026-11-08T17:39:49.814Z",
+    "end": "2026-11-08T18:09:44.064Z",
+    "duration": 1794250
+  },
+  "tests": [
+    {
+      "title": "the green hover glow no longer paints on a hovered, draggable section",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) the green hover glow no longer paints on a hovered, draggable section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 38545,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "every section wrapper carries ONE nine-dot handle in its rail's first slot, hidden and unhittable at rest",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) every section wrapper carries ONE nine-dot handle in its rail's first slot, hidden and unhittable at rest",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 31924,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "hovering the ACTIVE layer reveals the handle in the rail's first slot, grabbable, with no glow",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) hovering the ACTIVE layer reveals the handle in the rail's first slot, grabbable, with no glow",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 32930,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "with the decorative layer hidden through its own control, every revealed grip is grabbable",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) with the decorative layer hidden through its own control, every revealed grip is grabbable",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 44858,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "an INACTIVE (locked) layer's section reveals no handle even while hovered",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) an INACTIVE (locked) layer's section reveals no handle even while hovered",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 37287,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "a section can really be DRAGGED from the handle, and a click on it does not move it",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) a section can really be DRAGGED from the handle, and a click on it does not move it",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 33472,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a section hue shift does not travel into the handle's own chrome",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) a section hue shift does not travel into the handle's own chrome",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 31735,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "hovering the ACTIVE layer reveals .be-section-actions (visible and clickable)",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) hovering the ACTIVE layer reveals .be-section-actions (visible and clickable)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 32778,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "hovering an INACTIVE layer reveals NO action bar, and the hidden bar is out of the hit test",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) hovering an INACTIVE layer reveals NO action bar, and the hidden bar is out of the hit test",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 37418,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "locking a DIFFERENT layer keeps its sections bar-less while the active one still reveals",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) locking a DIFFERENT layer keeps its sections bar-less while the active one still reveals",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 33613,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "#print-enhance-controls has no inline shadow and casts no blurred shadow",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) #print-enhance-controls has no inline shadow and casts no blurred shadow",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 31816,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the layer manager keeps its lift: only the control panel was reported",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) the layer manager keeps its lift: only the control panel was reported",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 31808,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the print sheet never shows the handle, the action bars, or the panel",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) the print sheet never shows the handle, the action bars, or the panel",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 31972,
+      "currentRetry": 0,
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: a hovered active-layer section to check on paper\n    at Context.<anonymous> (test\\browser_e2e\\affordance_drag_hover_shadows.spec.js:1513:14)",
+        "message": "a hovered active-layer section to check on paper",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": null,
+        "expected": true,
+        "operator": "==",
+        "diff": "simple"
+      }
+    },
+    {
+      "title": "1. drag to move — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 1. drag to move — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2587,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "2. keyboard nudge — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 2. keyboard nudge — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2023,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "3. position fields — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 3. position fields — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2819,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "4. corner resize — round trip (REAL pointer input)",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 4. corner resize — round trip (REAL pointer input)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 3149,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "5. rotate — round trip (REAL pointer input)",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 5. rotate — round trip (REAL pointer input)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 4378,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "6. layer restack — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 6. layer restack — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2201,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "7. chip reparenting — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 7. chip reparenting — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2064,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "8. compact mode — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 8. compact mode — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2046,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "9. border style — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 9. border style — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2500,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "10. layer flags (print / visibility / lock) — round trip each",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 10. layer flags (print / visibility / lock) — round trip each",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 10351,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "11. layer rename — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 11. layer rename — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2574,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "12. structural — clone shape and add shape round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 12. structural — clone shape and add shape round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2441,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "renders the character name in its own draggable tidbit section",
+      "fullTitle": "PR #36 Character name section + Templates catalog (Playwright e2e) renders the character name in its own draggable tidbit section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\character_name_templates.spec.js",
+      "duration": 39864,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "shows a TEMPLATES button in the control panel",
+      "fullTitle": "PR #36 Character name section + Templates catalog (Playwright e2e) shows a TEMPLATES button in the control panel",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\character_name_templates.spec.js",
+      "duration": 30749,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "opens the Templates catalog listing the active templates with thumbnails",
+      "fullTitle": "PR #36 Character name section + Templates catalog (Playwright e2e) opens the Templates catalog listing the active templates with thumbnails",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\character_name_templates.spec.js",
+      "duration": 30419,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "selecting a template opens its detail modal with Apply Template + Back",
+      "fullTitle": "PR #36 Character name section + Templates catalog (Playwright e2e) selecting a template opens its detail modal with Apply Template + Back",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\character_name_templates.spec.js",
+      "duration": 30319,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Back returns from the template detail to the catalog",
+      "fullTitle": "PR #36 Character name section + Templates catalog (Playwright e2e) Back returns from the template detail to the catalog",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\character_name_templates.spec.js",
+      "duration": 30603,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Apply Template runs the apply flow (confirm) and shows success feedback",
+      "fullTitle": "PR #36 Character name section + Templates catalog (Playwright e2e) Apply Template runs the apply flow (confirm) and shows success feedback",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\character_name_templates.spec.js",
+      "duration": 37448,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the shipped PRINT control is pressed, calls window.print() exactly once, and nothing sits in front of it",
+      "fullTitle": "BEYOND-21 — the print path, exercised end to end the shipped PRINT control is pressed, calls window.print() exactly once, and nothing sits in front of it",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond21_print_path_e2e.spec.js",
+      "duration": 424,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the print settings surface opens at the moment of printing and names the settings",
+      "fullTitle": "BEYOND-21 — the print path, exercised end to end the print settings surface opens at the moment of printing and names the settings",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond21_print_path_e2e.spec.js",
+      "duration": 318,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a real press enters the browser's print pipeline, and the session is announced as finished when it closes",
+      "fullTitle": "BEYOND-21 — the print path, exercised end to end a real press enters the browser's print pipeline, and the session is announced as finished when it closes",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond21_print_path_e2e.spec.js",
+      "duration": 1227,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the printed page for that same session is measured page by page — and it is the SHEET, not the tool",
+      "fullTitle": "BEYOND-21 — the print path, exercised end to end the printed page for that same session is measured page by page — and it is the SHEET, not the tool",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond21_print_path_e2e.spec.js",
+      "duration": 2846,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "print media is a different LAYOUT: the tool's surfaces leave, and the sheet stays",
+      "fullTitle": "BEYOND-21 — the print path, exercised end to end print media is a different LAYOUT: the tool's surfaces leave, and the sheet stays",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond21_print_path_e2e.spec.js",
+      "duration": 49,
+      "currentRetry": 0,
+      "speed": "medium",
+      "err": {}
+    },
+    {
+      "title": "sections and shapes are headerless wrappers titled via data-title",
+      "fullTitle": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) sections and shapes are headerless wrappers titled via data-title",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\drag_glow_layers.spec.js",
+      "duration": 34625,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "pointer drags arm on the wrapper background but not on action bars or buttons",
+      "fullTitle": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) pointer drags arm on the wrapper background but not on action bars or buttons",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\drag_glow_layers.spec.js",
+      "duration": 30541,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "locked layers are interaction-safe (styled locked + never armed for drag)",
+      "fullTitle": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) locked layers are interaction-safe (styled locked + never armed for drag)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\drag_glow_layers.spec.js",
+      "duration": 30601,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "hover and active glow highlight styles are injected (and print strips them)",
+      "fullTitle": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) hover and active glow highlight styles are injected (and print strips them)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\drag_glow_layers.spec.js",
+      "duration": 30675,
+      "currentRetry": 0,
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: the handle exists to be revealed\n    at Context.<anonymous> (test\\browser_e2e\\drag_glow_layers.spec.js:393:16)",
+        "message": "the handle exists to be revealed",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": null,
+        "expected": true,
+        "operator": "==",
+        "diff": "simple"
+      }
+    },
+    {
+      "title": "Layer Management panel minimizes and restores",
+      "fullTitle": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) Layer Management panel minimizes and restores",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\drag_glow_layers.spec.js",
+      "duration": 31419,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "exposes a Split Skills control for the skills section (inside its ⋮ menu)",
+      "fullTitle": "PR #37 Skill splitter (Playwright e2e) exposes a Split Skills control for the skills section (inside its ⋮ menu)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\skill_splitter.spec.js",
+      "duration": 32597,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "splitting creates exactly the 5 stat sections STR/INT/WIS/CHA/DEX",
+      "fullTitle": "PR #37 Skill splitter (Playwright e2e) splitting creates exactly the 5 stat sections STR/INT/WIS/CHA/DEX",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\skill_splitter.spec.js",
+      "duration": 30937,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "each stat section keeps only skill rows matching its ability score",
+      "fullTitle": "PR #37 Skill splitter (Playwright e2e) each stat section keeps only skill rows matching its ability score",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\skill_splitter.spec.js",
+      "duration": 30732,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "generated stat sections carry no Split Skills control (no re-split)",
+      "fullTitle": "PR #37 Skill splitter (Playwright e2e) generated stat sections carry no Split Skills control (no re-split)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\skill_splitter.spec.js",
+      "duration": 30584,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "removes the original combined skills-box section from the enhancer layout",
+      "fullTitle": "PR #37 Skill splitter (Playwright e2e) removes the original combined skills-box section from the enhancer layout",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\skill_splitter.spec.js",
+      "duration": 30840,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "control panel exposes the Color Picker button and filter controls",
+      "fullTitle": "PR #23 Color picker / hue shift (Playwright e2e) control panel exposes the Color Picker button and filter controls",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\color_picker.spec.js",
+      "duration": 34538,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Color Picker opens the 2D grid (swatches + greyscale + Continue)",
+      "fullTitle": "PR #23 Color picker / hue shift (Playwright e2e) Color Picker opens the 2D grid (swatches + greyscale + Continue)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\color_picker.spec.js",
+      "duration": 31136,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "choosing a swatch previews the hue and Continue closes the picker",
+      "fullTitle": "PR #23 Color picker / hue shift (Playwright e2e) choosing a swatch previews the hue and Continue closes the picker",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\color_picker.spec.js",
+      "duration": 31948,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Reset All Filters restores default filter values",
+      "fullTitle": "PR #23 Color picker / hue shift (Playwright e2e) Reset All Filters restores default filter values",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\color_picker.spec.js",
+      "duration": 30934,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the character portrait is moved into the primary box",
+      "fullTitle": "PR #4 Portrait positioning + layout cleanup (Playwright e2e) the character portrait is moved into the primary box",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\portrait_layout.spec.js",
+      "duration": 32614,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "sections carry border styling and readable font sizing",
+      "fullTitle": "PR #4 Portrait positioning + layout cleanup (Playwright e2e) sections carry border styling and readable font sizing",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\portrait_layout.spec.js",
+      "duration": 30425,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "sections are positioned (default coordinates applied), not stacked",
+      "fullTitle": "PR #4 Portrait positioning + layout cleanup (Playwright e2e) sections are positioned (default coordinates applied), not stacked",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\portrait_layout.spec.js",
+      "duration": 30380,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the enhanced layout cleanup is active (search boxes removed)",
+      "fullTitle": "PR #4 Portrait positioning + layout cleanup (Playwright e2e) the enhanced layout cleanup is active (search boxes removed)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\portrait_layout.spec.js",
+      "duration": 30526,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "cloning prompts for a name and creates a titled clone",
+      "fullTitle": "PR #10 Section cloning (named clone, edit title, delete) (Playwright e2e) cloning prompts for a name and creates a titled clone",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\section_cloning.spec.js",
+      "duration": 33750,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "clone preserves content but excludes extension chrome and spell filters",
+      "fullTitle": "PR #10 Section cloning (named clone, edit title, delete) (Playwright e2e) clone preserves content but excludes extension chrome and spell filters",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\section_cloning.spec.js",
+      "duration": 30923,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "double-clicking the clone title renames it via the input modal",
+      "fullTitle": "PR #10 Section cloning (named clone, edit title, delete) (Playwright e2e) double-clicking the clone title renames it via the input modal",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\section_cloning.spec.js",
+      "duration": 30476,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a clone can be deleted via its visible Delete control",
+      "fullTitle": "PR #10 Section cloning (named clone, edit title, delete) (Playwright e2e) a clone can be deleted via its visible Delete control",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\section_cloning.spec.js",
+      "duration": 30936,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the panel shows sections as mini cards and shapes as thumbnails",
+      "fullTitle": "PR #26 Layer content visualization + edit mode (Playwright e2e) the panel shows sections as mini cards and shapes as thumbnails",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shapes_mode_layers.spec.js",
+      "duration": 34324,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "edit-mode toggles exist for both Sections and Shapes rows",
+      "fullTitle": "PR #26 Layer content visualization + edit mode (Playwright e2e) edit-mode toggles exist for both Sections and Shapes rows",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shapes_mode_layers.spec.js",
+      "duration": 30395,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "locking the sections layer fades it and refuses the move drag; unlock restores",
+      "fullTitle": "PR #26 Layer content visualization + edit mode (Playwright e2e) locking the sections layer fades it and refuses the move drag; unlock restores",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shapes_mode_layers.spec.js",
+      "duration": 31113,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "locking the shapes layer dims it; unlocking restores (default lock honored)",
+      "fullTitle": "PR #26 Layer content visualization + edit mode (Playwright e2e) locking the shapes layer dims it; unlocking restores (default lock honored)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shapes_mode_layers.spec.js",
+      "duration": 30498,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "all manifest-declared icons exist on disk",
+      "fullTitle": "PR #7 Icons + privacy policy surface (Playwright e2e) all manifest-declared icons exist on disk",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\icons_privacy_surface.spec.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "the privacy policy and readme are packaged",
+      "fullTitle": "PR #7 Icons + privacy policy surface (Playwright e2e) the privacy policy and readme are packaged",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\icons_privacy_surface.spec.js",
+      "duration": 1,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "the extension UI renders on a character sheet",
+      "fullTitle": "PR #7 Icons + privacy policy surface (Playwright e2e) the extension UI renders on a character sheet",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\icons_privacy_surface.spec.js",
+      "duration": 32928,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the default sheet has sections whose content actually overflows",
+      "fullTitle": "Responsive scaling in a real browser (Playwright e2e) the default sheet has sections whose content actually overflows",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\responsive_scaling.spec.js",
+      "duration": 2,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "at least one section is scaled down and carries data-scaling",
+      "fullTitle": "Responsive scaling in a real browser (Playwright e2e) at least one section is scaled down and carries data-scaling",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\responsive_scaling.spec.js",
+      "duration": 2,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "scaled content fits its container, or says so — and no observer loop was reported",
+      "fullTitle": "Responsive scaling in a real browser (Playwright e2e) scaled content fits its container, or says so — and no observer loop was reported",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\responsive_scaling.spec.js",
+      "duration": 1,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "mid-transition: the extension claims the screen with its OWN loading state",
+      "fullTitle": "BEYOND-18 closure camera — the overlay on screen mid-transition: the extension claims the screen with its OWN loading state",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond18_activation_overlay_capture.spec.js",
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "the overlay never reaches paper (print reinforcement)",
+      "fullTitle": "BEYOND-18 closure camera — the overlay on screen the overlay never reaches paper (print reinforcement)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond18_activation_overlay_capture.spec.js",
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "walks the Phase-4 checkpoint: issue, docs, version, archive, guard",
+      "fullTitle": "Manual verification — Phase 4 (docs, issue, release, close-out) walks the Phase-4 checkpoint: issue, docs, version, archive, guard",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase4.spec.js",
+      "duration": 1,
+      "currentRetry": 0,
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: the parent issue was archived (a closed issue must not stay in temp/issues/)\n    at Context.<anonymous> (test\\browser_e2e\\manual_verification_phase4.spec.js:55:12)\n    at process.processImmediate (node:internal/timers:504:21)",
+        "message": "the parent issue was archived (a closed issue must not stay in temp/issues/)",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "false",
+        "expected": "true",
+        "operator": "==",
+        "diff": "simple"
+      }
+    },
+    {
+      "title": "the released build boots — the close-out's own smoke check",
+      "fullTitle": "Manual verification — Phase 4 (docs, issue, release, close-out) the released build boots — the close-out's own smoke check",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase4.spec.js",
+      "duration": 31604,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the four-step discoverability walkthrough behaves as documented",
+      "fullTitle": "Manual verification — Phase 2 (first-run discoverability) the four-step discoverability walkthrough behaves as documented",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase2.spec.js",
+      "duration": 65943,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "raises .be-progress for the duration of the store write and clears it after",
+      "fullTitle": "State feedback — Save to browser marker (BEYOND-19 AC-5) raises .be-progress for the duration of the store write and clears it after",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\state_feedback_save_to_browser.spec.js",
+      "duration": 474,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    }
+  ],
+  "pending": [
+    {
+      "title": "an INACTIVE (locked) layer's section reveals no handle even while hovered",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) an INACTIVE (locked) layer's section reveals no handle even while hovered",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 37287,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "hovering an INACTIVE layer reveals NO action bar, and the hidden bar is out of the hit test",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) hovering an INACTIVE layer reveals NO action bar, and the hidden bar is out of the hit test",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 37418,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "mid-transition: the extension claims the screen with its OWN loading state",
+      "fullTitle": "BEYOND-18 closure camera — the overlay on screen mid-transition: the extension claims the screen with its OWN loading state",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond18_activation_overlay_capture.spec.js",
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "the overlay never reaches paper (print reinforcement)",
+      "fullTitle": "BEYOND-18 closure camera — the overlay on screen the overlay never reaches paper (print reinforcement)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond18_activation_overlay_capture.spec.js",
+      "currentRetry": 0,
+      "err": {}
+    }
+  ],
+  "failures": [
+    {
+      "title": "the print sheet never shows the handle, the action bars, or the panel",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) the print sheet never shows the handle, the action bars, or the panel",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 31972,
+      "currentRetry": 0,
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: a hovered active-layer section to check on paper\n    at Context.<anonymous> (test\\browser_e2e\\affordance_drag_hover_shadows.spec.js:1513:14)",
+        "message": "a hovered active-layer section to check on paper",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": null,
+        "expected": true,
+        "operator": "==",
+        "diff": "simple"
+      }
+    },
+    {
+      "title": "hover and active glow highlight styles are injected (and print strips them)",
+      "fullTitle": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) hover and active glow highlight styles are injected (and print strips them)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\drag_glow_layers.spec.js",
+      "duration": 30675,
+      "currentRetry": 0,
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: the handle exists to be revealed\n    at Context.<anonymous> (test\\browser_e2e\\drag_glow_layers.spec.js:393:16)",
+        "message": "the handle exists to be revealed",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": null,
+        "expected": true,
+        "operator": "==",
+        "diff": "simple"
+      }
+    },
+    {
+      "title": "walks the Phase-4 checkpoint: issue, docs, version, archive, guard",
+      "fullTitle": "Manual verification — Phase 4 (docs, issue, release, close-out) walks the Phase-4 checkpoint: issue, docs, version, archive, guard",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase4.spec.js",
+      "duration": 1,
+      "currentRetry": 0,
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: the parent issue was archived (a closed issue must not stay in temp/issues/)\n    at Context.<anonymous> (test\\browser_e2e\\manual_verification_phase4.spec.js:55:12)\n    at process.processImmediate (node:internal/timers:504:21)",
+        "message": "the parent issue was archived (a closed issue must not stay in temp/issues/)",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "false",
+        "expected": "true",
+        "operator": "==",
+        "diff": "simple"
+      }
+    }
+  ],
+  "passes": [
+    {
+      "title": "the green hover glow no longer paints on a hovered, draggable section",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) the green hover glow no longer paints on a hovered, draggable section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 38545,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "every section wrapper carries ONE nine-dot handle in its rail's first slot, hidden and unhittable at rest",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) every section wrapper carries ONE nine-dot handle in its rail's first slot, hidden and unhittable at rest",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 31924,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "hovering the ACTIVE layer reveals the handle in the rail's first slot, grabbable, with no glow",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) hovering the ACTIVE layer reveals the handle in the rail's first slot, grabbable, with no glow",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 32930,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "with the decorative layer hidden through its own control, every revealed grip is grabbable",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) with the decorative layer hidden through its own control, every revealed grip is grabbable",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 44858,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a section can really be DRAGGED from the handle, and a click on it does not move it",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) a section can really be DRAGGED from the handle, and a click on it does not move it",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 33472,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a section hue shift does not travel into the handle's own chrome",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) a section hue shift does not travel into the handle's own chrome",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 31735,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "hovering the ACTIVE layer reveals .be-section-actions (visible and clickable)",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) hovering the ACTIVE layer reveals .be-section-actions (visible and clickable)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 32778,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "locking a DIFFERENT layer keeps its sections bar-less while the active one still reveals",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) locking a DIFFERENT layer keeps its sections bar-less while the active one still reveals",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 33613,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "#print-enhance-controls has no inline shadow and casts no blurred shadow",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) #print-enhance-controls has no inline shadow and casts no blurred shadow",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 31816,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the layer manager keeps its lift: only the control panel was reported",
+      "fullTitle": "sheet affordances — drag handle, active-layer hover, panel shadow (Playwright e2e) the layer manager keeps its lift: only the control panel was reported",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\affordance_drag_hover_shadows.spec.js",
+      "duration": 31808,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "1. drag to move — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 1. drag to move — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2587,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "2. keyboard nudge — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 2. keyboard nudge — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2023,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "3. position fields — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 3. position fields — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2819,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "4. corner resize — round trip (REAL pointer input)",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 4. corner resize — round trip (REAL pointer input)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 3149,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "5. rotate — round trip (REAL pointer input)",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 5. rotate — round trip (REAL pointer input)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 4378,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "6. layer restack — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 6. layer restack — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2201,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "7. chip reparenting — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 7. chip reparenting — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2064,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "8. compact mode — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 8. compact mode — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2046,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "9. border style — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 9. border style — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2500,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "10. layer flags (print / visibility / lock) — round trip each",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 10. layer flags (print / visibility / lock) — round trip each",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 10351,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "11. layer rename — round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 11. layer rename — round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2574,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "12. structural — clone shape and add shape round trip",
+      "fullTitle": "undo stack — per-class round trip in a real browser (AC-3) 12. structural — clone shape and add shape round trip",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\undo_stack_class_verification.spec.js",
+      "duration": 2441,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "renders the character name in its own draggable tidbit section",
+      "fullTitle": "PR #36 Character name section + Templates catalog (Playwright e2e) renders the character name in its own draggable tidbit section",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\character_name_templates.spec.js",
+      "duration": 39864,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "shows a TEMPLATES button in the control panel",
+      "fullTitle": "PR #36 Character name section + Templates catalog (Playwright e2e) shows a TEMPLATES button in the control panel",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\character_name_templates.spec.js",
+      "duration": 30749,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "opens the Templates catalog listing the active templates with thumbnails",
+      "fullTitle": "PR #36 Character name section + Templates catalog (Playwright e2e) opens the Templates catalog listing the active templates with thumbnails",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\character_name_templates.spec.js",
+      "duration": 30419,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "selecting a template opens its detail modal with Apply Template + Back",
+      "fullTitle": "PR #36 Character name section + Templates catalog (Playwright e2e) selecting a template opens its detail modal with Apply Template + Back",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\character_name_templates.spec.js",
+      "duration": 30319,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Back returns from the template detail to the catalog",
+      "fullTitle": "PR #36 Character name section + Templates catalog (Playwright e2e) Back returns from the template detail to the catalog",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\character_name_templates.spec.js",
+      "duration": 30603,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Apply Template runs the apply flow (confirm) and shows success feedback",
+      "fullTitle": "PR #36 Character name section + Templates catalog (Playwright e2e) Apply Template runs the apply flow (confirm) and shows success feedback",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\character_name_templates.spec.js",
+      "duration": 37448,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the shipped PRINT control is pressed, calls window.print() exactly once, and nothing sits in front of it",
+      "fullTitle": "BEYOND-21 — the print path, exercised end to end the shipped PRINT control is pressed, calls window.print() exactly once, and nothing sits in front of it",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond21_print_path_e2e.spec.js",
+      "duration": 424,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the print settings surface opens at the moment of printing and names the settings",
+      "fullTitle": "BEYOND-21 — the print path, exercised end to end the print settings surface opens at the moment of printing and names the settings",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond21_print_path_e2e.spec.js",
+      "duration": 318,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a real press enters the browser's print pipeline, and the session is announced as finished when it closes",
+      "fullTitle": "BEYOND-21 — the print path, exercised end to end a real press enters the browser's print pipeline, and the session is announced as finished when it closes",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond21_print_path_e2e.spec.js",
+      "duration": 1227,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the printed page for that same session is measured page by page — and it is the SHEET, not the tool",
+      "fullTitle": "BEYOND-21 — the print path, exercised end to end the printed page for that same session is measured page by page — and it is the SHEET, not the tool",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond21_print_path_e2e.spec.js",
+      "duration": 2846,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "print media is a different LAYOUT: the tool's surfaces leave, and the sheet stays",
+      "fullTitle": "BEYOND-21 — the print path, exercised end to end print media is a different LAYOUT: the tool's surfaces leave, and the sheet stays",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\beyond21_print_path_e2e.spec.js",
+      "duration": 49,
+      "currentRetry": 0,
+      "speed": "medium",
+      "err": {}
+    },
+    {
+      "title": "sections and shapes are headerless wrappers titled via data-title",
+      "fullTitle": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) sections and shapes are headerless wrappers titled via data-title",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\drag_glow_layers.spec.js",
+      "duration": 34625,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "pointer drags arm on the wrapper background but not on action bars or buttons",
+      "fullTitle": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) pointer drags arm on the wrapper background but not on action bars or buttons",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\drag_glow_layers.spec.js",
+      "duration": 30541,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "locked layers are interaction-safe (styled locked + never armed for drag)",
+      "fullTitle": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) locked layers are interaction-safe (styled locked + never armed for drag)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\drag_glow_layers.spec.js",
+      "duration": 30601,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Layer Management panel minimizes and restores",
+      "fullTitle": "PR #33 Shape glow / wrapper dragging + layer safety (Playwright e2e) Layer Management panel minimizes and restores",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\drag_glow_layers.spec.js",
+      "duration": 31419,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "exposes a Split Skills control for the skills section (inside its ⋮ menu)",
+      "fullTitle": "PR #37 Skill splitter (Playwright e2e) exposes a Split Skills control for the skills section (inside its ⋮ menu)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\skill_splitter.spec.js",
+      "duration": 32597,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "splitting creates exactly the 5 stat sections STR/INT/WIS/CHA/DEX",
+      "fullTitle": "PR #37 Skill splitter (Playwright e2e) splitting creates exactly the 5 stat sections STR/INT/WIS/CHA/DEX",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\skill_splitter.spec.js",
+      "duration": 30937,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "each stat section keeps only skill rows matching its ability score",
+      "fullTitle": "PR #37 Skill splitter (Playwright e2e) each stat section keeps only skill rows matching its ability score",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\skill_splitter.spec.js",
+      "duration": 30732,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "generated stat sections carry no Split Skills control (no re-split)",
+      "fullTitle": "PR #37 Skill splitter (Playwright e2e) generated stat sections carry no Split Skills control (no re-split)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\skill_splitter.spec.js",
+      "duration": 30584,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "removes the original combined skills-box section from the enhancer layout",
+      "fullTitle": "PR #37 Skill splitter (Playwright e2e) removes the original combined skills-box section from the enhancer layout",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\skill_splitter.spec.js",
+      "duration": 30840,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "control panel exposes the Color Picker button and filter controls",
+      "fullTitle": "PR #23 Color picker / hue shift (Playwright e2e) control panel exposes the Color Picker button and filter controls",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\color_picker.spec.js",
+      "duration": 34538,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Color Picker opens the 2D grid (swatches + greyscale + Continue)",
+      "fullTitle": "PR #23 Color picker / hue shift (Playwright e2e) Color Picker opens the 2D grid (swatches + greyscale + Continue)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\color_picker.spec.js",
+      "duration": 31136,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "choosing a swatch previews the hue and Continue closes the picker",
+      "fullTitle": "PR #23 Color picker / hue shift (Playwright e2e) choosing a swatch previews the hue and Continue closes the picker",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\color_picker.spec.js",
+      "duration": 31948,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "Reset All Filters restores default filter values",
+      "fullTitle": "PR #23 Color picker / hue shift (Playwright e2e) Reset All Filters restores default filter values",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\color_picker.spec.js",
+      "duration": 30934,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the character portrait is moved into the primary box",
+      "fullTitle": "PR #4 Portrait positioning + layout cleanup (Playwright e2e) the character portrait is moved into the primary box",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\portrait_layout.spec.js",
+      "duration": 32614,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "sections carry border styling and readable font sizing",
+      "fullTitle": "PR #4 Portrait positioning + layout cleanup (Playwright e2e) sections carry border styling and readable font sizing",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\portrait_layout.spec.js",
+      "duration": 30425,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "sections are positioned (default coordinates applied), not stacked",
+      "fullTitle": "PR #4 Portrait positioning + layout cleanup (Playwright e2e) sections are positioned (default coordinates applied), not stacked",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\portrait_layout.spec.js",
+      "duration": 30380,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the enhanced layout cleanup is active (search boxes removed)",
+      "fullTitle": "PR #4 Portrait positioning + layout cleanup (Playwright e2e) the enhanced layout cleanup is active (search boxes removed)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\portrait_layout.spec.js",
+      "duration": 30526,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "cloning prompts for a name and creates a titled clone",
+      "fullTitle": "PR #10 Section cloning (named clone, edit title, delete) (Playwright e2e) cloning prompts for a name and creates a titled clone",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\section_cloning.spec.js",
+      "duration": 33750,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "clone preserves content but excludes extension chrome and spell filters",
+      "fullTitle": "PR #10 Section cloning (named clone, edit title, delete) (Playwright e2e) clone preserves content but excludes extension chrome and spell filters",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\section_cloning.spec.js",
+      "duration": 30923,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "double-clicking the clone title renames it via the input modal",
+      "fullTitle": "PR #10 Section cloning (named clone, edit title, delete) (Playwright e2e) double-clicking the clone title renames it via the input modal",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\section_cloning.spec.js",
+      "duration": 30476,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "a clone can be deleted via its visible Delete control",
+      "fullTitle": "PR #10 Section cloning (named clone, edit title, delete) (Playwright e2e) a clone can be deleted via its visible Delete control",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\section_cloning.spec.js",
+      "duration": 30936,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the panel shows sections as mini cards and shapes as thumbnails",
+      "fullTitle": "PR #26 Layer content visualization + edit mode (Playwright e2e) the panel shows sections as mini cards and shapes as thumbnails",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shapes_mode_layers.spec.js",
+      "duration": 34324,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "edit-mode toggles exist for both Sections and Shapes rows",
+      "fullTitle": "PR #26 Layer content visualization + edit mode (Playwright e2e) edit-mode toggles exist for both Sections and Shapes rows",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shapes_mode_layers.spec.js",
+      "duration": 30395,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "locking the sections layer fades it and refuses the move drag; unlock restores",
+      "fullTitle": "PR #26 Layer content visualization + edit mode (Playwright e2e) locking the sections layer fades it and refuses the move drag; unlock restores",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shapes_mode_layers.spec.js",
+      "duration": 31113,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "locking the shapes layer dims it; unlocking restores (default lock honored)",
+      "fullTitle": "PR #26 Layer content visualization + edit mode (Playwright e2e) locking the shapes layer dims it; unlocking restores (default lock honored)",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\shapes_mode_layers.spec.js",
+      "duration": 30498,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "all manifest-declared icons exist on disk",
+      "fullTitle": "PR #7 Icons + privacy policy surface (Playwright e2e) all manifest-declared icons exist on disk",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\icons_privacy_surface.spec.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "the privacy policy and readme are packaged",
+      "fullTitle": "PR #7 Icons + privacy policy surface (Playwright e2e) the privacy policy and readme are packaged",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\icons_privacy_surface.spec.js",
+      "duration": 1,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "the extension UI renders on a character sheet",
+      "fullTitle": "PR #7 Icons + privacy policy surface (Playwright e2e) the extension UI renders on a character sheet",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\icons_privacy_surface.spec.js",
+      "duration": 32928,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the default sheet has sections whose content actually overflows",
+      "fullTitle": "Responsive scaling in a real browser (Playwright e2e) the default sheet has sections whose content actually overflows",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\responsive_scaling.spec.js",
+      "duration": 2,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "at least one section is scaled down and carries data-scaling",
+      "fullTitle": "Responsive scaling in a real browser (Playwright e2e) at least one section is scaled down and carries data-scaling",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\responsive_scaling.spec.js",
+      "duration": 2,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "scaled content fits its container, or says so — and no observer loop was reported",
+      "fullTitle": "Responsive scaling in a real browser (Playwright e2e) scaled content fits its container, or says so — and no observer loop was reported",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\responsive_scaling.spec.js",
+      "duration": 1,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "the released build boots — the close-out's own smoke check",
+      "fullTitle": "Manual verification — Phase 4 (docs, issue, release, close-out) the released build boots — the close-out's own smoke check",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase4.spec.js",
+      "duration": 31604,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "the four-step discoverability walkthrough behaves as documented",
+      "fullTitle": "Manual verification — Phase 2 (first-run discoverability) the four-step discoverability walkthrough behaves as documented",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\manual_verification_phase2.spec.js",
+      "duration": 65943,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "raises .be-progress for the duration of the store write and clears it after",
+      "fullTitle": "State feedback — Save to browser marker (BEYOND-19 AC-5) raises .be-progress for the duration of the store write and clears it after",
+      "file": "C:\\luiscla27\\projects\\dndbeyond-printenhance-beyond21\\test\\browser_e2e\\state_feedback_save_to_browser.spec.js",
+      "duration": 474,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    }
+  ]
+}

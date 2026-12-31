@@ -1,0 +1,17 @@
+BEYOND-15 / M-15: Phase 2 delivered — measured verification, final report, plan flips
+
+Card certified without a product edit: test/browser_e2e/layer_reorder_keyboard.spec.js
+7/7 passing through the row's own keydown handler (js/dom/layer_manager.js:827);
+git diff --name-only a47f87a HEAD -- js/ test/ scripts/ -> 0 files.
+
+- verification.md: every criterion as a command + count; the 30 unit failures and the one
+  e2e failure attributed to the pre-existing tree three ways (0 product files changed;
+  8 of 9 failing specs never read conductor; the messages name absent vendored assets),
+  and five residuals recorded instead of being converted into passes.
+- final_report.md: verdict (6/7 MET, AC-5 OPEN with its measured reason), deliberation
+  dispositions, the budget instrument's real-log run (GREEN, 76.7% of soft, 6/7 units),
+  the cross-track registry edit found and reverted, and the handoff for the integrator.
+- tools/append_progress.js: schema-validated append-only writer for the JSONL contract.
+- plan.md: boxes flipped ONLY where a command ran; 3.1 (guard suite green) left open.
+- metadata.json: acceptance_status per AC, instruments/evidence paths, worktree fix.
+- conductor/tracks.md: beyond15 entry status set to the measured delivery truth.

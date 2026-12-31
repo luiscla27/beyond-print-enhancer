@@ -6,6 +6,8 @@ require("fake-indexeddb/auto");
 
 const mainJsPath = path.resolve(__dirname, '../../js/main.js');
 const mainJsContent = fs.readFileSync(mainJsPath, 'utf8');
+const shapeOrchestrationPath = path.resolve(__dirname, '../../js/shape_orchestration.js');
+const shapeOrchestrationContent = fs.readFileSync(shapeOrchestrationPath, 'utf8');
 
 const contextMenuPath = path.resolve(__dirname, '../../js/context_menu.js');
 const contextMenuContent = fs.readFileSync(contextMenuPath, 'utf8');
@@ -115,6 +117,7 @@ window.eval(sectionUtilsContent);
     window.eval(filtersContent);
     window.eval(layoutOpsContent);
     window.eval(sectionCloningContent);
+    window.eval(shapeOrchestrationContent);
     window.eval(mainJsContent);
   });
 

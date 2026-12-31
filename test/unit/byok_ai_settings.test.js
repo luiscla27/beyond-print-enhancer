@@ -1073,6 +1073,11 @@ describe("AC-V1-lite support — the dialog uses the shared shell and theme clas
       "be-modal-cancel be-ai-cancel",
       "be-modal-ok be-ai-save",
       "be-modal-hint be-ai-status",
+      // BEYOND-20 (track beyond20_success_confirmation): the confirmation's STATE pair. The
+      // whitelist is the guard that keeps raw styling out of this dialog, so a theme-vocabulary
+      // state class belongs IN it — the strings are added deliberately, not the case relaxed.
+      "be-modal-hint be-ai-status be-ai-status-success",
+      "be-modal-hint be-ai-status be-ai-status-error",
       "be-modal-hint",
     ]);
     const offenders = [];

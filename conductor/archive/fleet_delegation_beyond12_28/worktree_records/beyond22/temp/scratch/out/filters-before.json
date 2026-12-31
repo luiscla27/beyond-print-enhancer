@@ -1,0 +1,146 @@
+{
+  "viewport": {
+    "w": 1280,
+    "h": 720
+  },
+  "panel": {
+    "top": 10,
+    "bottom": 710,
+    "h": 700,
+    "w": 248
+  },
+  "scrollport": {
+    "clientHeight": 586,
+    "scrollHeight": 1300,
+    "scrollTop": 0
+  },
+  "band": {
+    "top": 1054,
+    "bottom": 1413,
+    "h": 359,
+    "w": 226
+  },
+  "bandFolded": false,
+  "bandHeadAriaExpanded": "true",
+  "headText": "CANVAS FILTERS",
+  "hueRowRect": {
+    "top": 1121,
+    "bottom": 1183,
+    "h": 62,
+    "w": 210
+  },
+  "ranges": [
+    {
+      "min": "0",
+      "max": "360",
+      "value": "0",
+      "display": "none",
+      "rect": {
+        "top": 0,
+        "bottom": 0,
+        "h": 0,
+        "w": 0
+      },
+      "label": "🎨 Hue Shift: 0°"
+    },
+    {
+      "min": "0",
+      "max": "200",
+      "value": "100",
+      "display": "block",
+      "rect": {
+        "top": 1223,
+        "bottom": 1226,
+        "h": 3,
+        "w": 210
+      },
+      "label": "🌓 Contrast: 100%"
+    },
+    {
+      "min": "0",
+      "max": "200",
+      "value": "100",
+      "display": "block",
+      "rect": {
+        "top": 1266,
+        "bottom": 1269,
+        "h": 3,
+        "w": 210
+      },
+      "label": "🌈 Saturate: 100%"
+    },
+    {
+      "min": "0",
+      "max": "100",
+      "value": "100",
+      "display": "block",
+      "rect": {
+        "top": 1309,
+        "bottom": 1312,
+        "h": 3,
+        "w": 210
+      },
+      "label": "🌑 Greyscale: 100%"
+    },
+    {
+      "min": "0",
+      "max": "100",
+      "value": "0",
+      "display": "block",
+      "rect": {
+        "top": 1352,
+        "bottom": 1355,
+        "h": 3,
+        "w": 210
+      },
+      "label": "📜 Sepia: 0%"
+    }
+  ],
+  "buttons": [
+    {
+      "id": "be-ctl-band-filters-head",
+      "text": "CANVAS FILTERS",
+      "aria": "CANVAS FILTERS"
+    },
+    {
+      "id": null,
+      "text": "↺",
+      "aria": "Reset 🎨 Hue Shift"
+    },
+    {
+      "id": null,
+      "text": "🎨 Color Picker",
+      "aria": "Color Picker"
+    },
+    {
+      "id": null,
+      "text": "↺",
+      "aria": "Reset 🌓 Contrast"
+    },
+    {
+      "id": null,
+      "text": "↺",
+      "aria": "Reset 🌈 Saturate"
+    },
+    {
+      "id": null,
+      "text": "↺",
+      "aria": "Reset 🌑 Greyscale"
+    },
+    {
+      "id": null,
+      "text": "↺",
+      "aria": "Reset 📜 Sepia"
+    },
+    {
+      "id": "be-reset-all-filters",
+      "text": "Reset Filters",
+      "aria": "Reset All Filters (excl. Hue)"
+    }
+  ],
+  "rootsVars": {
+    "full": "hue-rotate(0deg) contrast(100%) saturate(100%) grayscale(100%) sepia(0%)",
+    "decoration": "contrast(100%) saturate(100%) grayscale(100%) sepia(0%)",
+    "hue": "none"
+  }
+}

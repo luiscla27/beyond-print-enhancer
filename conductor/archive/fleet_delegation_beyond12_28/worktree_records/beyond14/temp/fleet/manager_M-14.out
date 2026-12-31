@@ -1,0 +1,30 @@
+**M-14 / BEYOND-14 — delivered to integration-ready, local commits only.**
+
+## Verdict per AC (command + count, all in `verification.md`)
+
+| AC | Verdict | Number |
+|---|---|---|
+| AC-1 track folder | MET | `ls …{metadata,spec,plan} \| wc -l` → 3 |
+| AC-2 registered in `conductor/tracks.md` | MET | `grep -c` → 3 |
+| AC-3 Builders per unit + JSONL | MET (units re-cut, ledger C5) | 3 external Builders, **12** log lines, 0 malformed |
+| AC-4 budgets + YELLOW/RED interrupt & handoff | MET | `self-test` 6/6; YELLOW exit 10, RED exit 20; SIGTERM exit 0, escalation exit 4 |
+| AC-5 guard suite | **PARTIAL** | lint exit 0; e2e **5 passing**; unit **2236 passing / 7 pending / 30 failing** |
+| AC-6 BEYOND ACs measured | MET | card **4/4** criteria measured |
+| AC-7 local commits only | MET | 0 remote branches contain HEAD |
+
+Card: 5 passing whole-file → custom shape, border selection, layer state, template each green after a real reload + re-inject; undo stack correctly cleared with the boot-restore toast captured; **G-PERSIST is now selectable by name** (`--grep "G-PERSIST"` → 4 passing, 2m39s), added as four title markers (`grep -c` → 4, `git diff --stat` → 4/4, eslint exit 0).
+
+## Two things the Orchestrator must know
+
+1. **AC-5 is not green and I did not tick it.** The 30 unit failures are checkout-conditioned, not track-caused: `git ls-files vendor | wc -l` → **0**, so `vendor/AGENTS.md`, `vendor/hooks/pre-commit`, `modelstack.lock`, `governance.yaml` don't exist in any worktree; and **0** of M-14's changed files lie under `js/`, `test/unit/`, `test/e2e/`, `scripts/`. This will bite every Manager's AC-5 the same way.
+2. **The fleet's write-unit shape does not work in this host configuration.** `B-AC4b` was refused with *"Another session is writing to this workspace"* (Manager holds the lease) and `B-AC5` was refused because `npm`/`npx` are outside the Builders' `dontAsk` allow-list. Only read-only measurement units ran (`B-AC12`, counts 3/3/6 @14,545 tok GREEN). Recorded as ledger **C5**, with the AC-4b override, rather than papered over.
+
+## Fleet-facing deliverables
+
+- `deliberation/` — 7-file OSD record (A measure-only + C gate-naming adopted; B literal merge + D full matrix rejected with recall conditions; C1–C5 deviations).
+- `tools/fleet_budget.js` — exit-coded `status | handoff | interrupt | self-test` (`0/10/20/2/3/4`), all four interrupt branches exercised; real YELLOW handoff generated from the log alone: `temp/fleet/prompts/handoff_M-14_2026-11-08T17-26-11-457Z.md`.
+- `verification.md`, `plan.md` (boxes flipped only where a command ran — §3.1 deliberately left unticked), `metadata.json` → `INTEGRATION_READY` + per-AC vehicles + delivery block, `final_report.md`.
+- **5 local commits** on `beyond14_extension_reload` off `a47f87a` (`e0e095c`, `a59a9f0`, `f094013`, `fc8abcc`, `33c9c7e`); `git branch -r --contains HEAD` → 0. No push.
+- Phase-5 collision set: the four `(G-PERSIST)` title strings in `byok_settings_persistence_types.spec.js` (neighbours: BEYOND-23, BEYOND-15), plus `conductor/tracks.md`. No `js/**` change, so no ordering constraint there.
+
+Left untouched (not mine): the Orchestrator's `fleet_delegation_beyond12_28/` files and the pre-existing CRLF-only diffs under `scripts/`. My lane is **YELLOW** (~195,000 of 150,000 soft / 240,000 hard) — hence finishing with a log-derived handoff instead of starting new work.

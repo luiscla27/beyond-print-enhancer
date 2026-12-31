@@ -94,6 +94,11 @@ describe('Shape Layers Persistence', function() {
         eval(fs.readFileSync(layoutApplyPath, 'utf8'));
         const persistencePath = path.resolve(__dirname, '../../js/persistence.js');
         eval(fs.readFileSync(persistencePath, 'utf8'));
+        // js/shape_orchestration.js owns createShape / createDraggableContainer since track
+        // refactor_main_js_monolith_20261117; main.js resolves window.Shapes at CALL time, so this
+        // module must be eval'd immediately before main.js here (js/background.js production order).
+        const shapeOrchestrationPath = path.resolve(__dirname, '../../js/shape_orchestration.js');
+        eval(fs.readFileSync(shapeOrchestrationPath, 'utf8'));
 
         const scriptPath = path.resolve(__dirname, '../../js/main.js');
         const scriptContent = fs.readFileSync(scriptPath, 'utf8');

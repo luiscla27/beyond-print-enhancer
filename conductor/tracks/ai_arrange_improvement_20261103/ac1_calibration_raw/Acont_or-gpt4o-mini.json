@@ -1,0 +1,9 @@
+{
+ "status": "OK",
+ "arm": "A",
+ "label": "or-gpt4o-mini",
+ "model": "openai/gpt-4o-mini",
+ "finish_reason": "stop",
+ "raw": "```json\n{\n  \"SC-D1\": {\n    \"time_efficiency\": 5,\n    \"click_interaction_count\": 5,\n    \"error_resistance\": 5,\n    \"cognitive_load\": 5,\n    \"visual_feedback\": 5,\n    \"accessibility\": 5,\n    \"reliability\": 5\n  },\n  \"SC-D2\": {\n    \"time_efficiency\": 5,\n    \"click_interaction_count\": 5,\n    \"error_resistance\": 5,\n    \"cognitive_load\": 5,\n    \"visual_feedback\": 5,\n    \"accessibility\": 5,\n    \"reliability\": 5\n  },\n  \"SC-J2\": {\n    \"time_efficiency\": 5,\n    \"click_interaction_count\": 5,\n    \"error_resistance\": 4,\n    \"cognitive_load\": 5,\n    \"visual_feedback\": 2,\n    \"accessibility\": 5,\n    \"reliability\": 5\n  }\n}\n```\n\nSC-D1: All dimensions are supported by executed cases demonstrating non-destructive apply, clear visual feedback, and reliable performance.\n\nSC-D2: All dimensions are supported by executed cases demonstrating effective generation and refinement processes with clear visual feedback.\n\nSC-J2: visual_feedback: The \"Retry in <n>s\" countdown label never appears due to the helper reading the provider's `Retry-After` header incorrectly, which prevents it from achieving a score of 5.",
+ "prompt_sha": "1f65707dddb8e8e6"
+}

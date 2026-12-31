@@ -1,0 +1,9 @@
+{
+ "status": "OK",
+ "arm": "A",
+ "label": "mistral",
+ "model": "mistralai/mistral-medium-3-5",
+ "finish_reason": "stop",
+ "raw": "```json\n{\n  \"SC-D1\": {\n    \"time_efficiency\": 5,\n    \"click_interaction_count\": 5,\n    \"error_resistance\": 5,\n    \"cognitive_load\": 4,\n    \"visual_feedback\": 5,\n    \"accessibility\": 3,\n    \"reliability\": 4\n  },\n  \"SC-D2\": {\n    \"time_efficiency\": 5,\n    \"click_interaction_count\": 4,\n    \"error_resistance\": 5,\n    \"cognitive_load\": 4,\n    \"visual_feedback\": 4,\n    \"accessibility\": 3,\n    \"reliability\": 4\n  },\n  \"SC-J2\": {\n    \"time_efficiency\": 3,\n    \"click_interaction_count\": 4,\n    \"error_resistance\": 4,\n    \"cognitive_load\": 3,\n    \"visual_feedback\": 3,\n    \"accessibility\": 3,\n    \"reliability\": 4\n  }\n}\n```\n\nSC-D1: visual_feedback=5 (pre-apply ghost preview + accept/reject + post-apply confirmation all demonstrated), error_resistance=5 (non-destructive apply/reject/undo with state assertions), reliability=4 (no N>=3 repetitions with byte/schema comparison; only single-run success observed). Missing for 5: executed cases with N>=3 identical-fixture repetitions and byte/schema comparison.\n\nSC-D2: visual_feedback=4 (pre-apply ghost render + applied confirmation demonstrated, but parameter responsiveness not explicitly confirmed in executed cases), reliability=4 (no N>=3 repetitions with measured output comparison). Missing for 5: executed cases with N>=3 identical-fixture repetitions and measured output comparison.\n\nSC-J2: visual_feedback=3 (generic error message with Retry button, but Retry-After countdown label unreachable; no \"Retry in Ns\" derived from real header), time_efficiency=3 (no explicit timing evidence for retry/recovery). Missing for 5: executed cases showing Retry-After countdown label with real header and bounded retry count.",
+ "prompt_sha": "1f65707dddb8e8e6"
+}

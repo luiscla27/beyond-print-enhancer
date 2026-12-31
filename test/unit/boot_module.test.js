@@ -88,7 +88,27 @@ describe("AC-1/AC-2 — js/boot.js exposes the orchestration seam and nothing el
     const files = Array.from(match[1].matchAll(/'([^']+)'/g), (x) => x[1]);
     const iBoot = files.indexOf("js/boot.js");
     assert.ok(iBoot > 0, "js/boot.js is in the injected list");
-    assert.strictEqual(files[iBoot + 1], "js/main.js", "it sits immediately before its only caller");
+    // Track refactor_main_js_monolith_20261117 (Candidate A) inserted
+    // js/shape_orchestration.js between boot.js and its caller: the shape module owns the
+    // lifecycle main.js resolves through window.Shapes at CALL time, and it must be booted before
+    // the module that calls it. The adjacency this case pins is therefore the PAIR: boot.js sits
+    // before its caller with the shape module between them, and the shape module sits immediately
+    // before js/main.js (its only caller). Both halves of the original invariant — "boot.js before
+    // main.js, nothing of main.js before boot.js" — still hold.
+    assert.ok(
+      iBoot < files.indexOf("js/main.js"),
+      "js/boot.js still loads before its only caller js/main.js",
+    );
+    assert.strictEqual(
+      files[files.indexOf("js/main.js") - 1],
+      "js/shape_orchestration.js",
+      "the shape module sits immediately before js/main.js, its only caller",
+    );
+    assert.strictEqual(
+      files[files.indexOf("js/shape_orchestration.js") - 1],
+      "js/boot.js",
+      "and js/boot.js immediately before IT — the seam chain boot -> shapes -> main",
+    );
   });
 
   it("main.js delegates instead of keeping a second copy of the sequence", function () {
