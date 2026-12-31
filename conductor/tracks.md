@@ -9,21 +9,24 @@
 
 - **Registration**: (repo_history_cleanup_20261231) — added 2026-12-31, shell authored
 - **Created**: 2026-12-31
-- **Status**: [ ] **OPEN — shell authored; Phases 1–6 gated on operator approval.** Removes `./temp`
+- **Status**: [x] **CLOSED 2026-12-31 — Phases 0–6 complete; operator go received, history rewritten + force-pushed.** Removed `./temp`
   (50 tracked scratch), `./tools` (`agy_oauth_bridge.py`), `./prompts` (2 handoffs) + gitignore;
-  removes the enumerated `test/` cruft and root probes (`test_z.js`, `test_z2.js`) while KEEPING the
-  real `test/unit` + `test/browser_e2e` + `test/e2e` suite (operator correction 2026-12-31); adds the
-  tool-home + temporal-tools→`temp/` guideline rules; refactors `docs/` into
-  `runbooks/` + `reviews/` + `records/` + `governance/`; re-homes 13 framework/fleet utilities to
-  `msf` / `telegram_orchestrator` via filed tracker issues; and — as the final OPERATOR-GATED phase —
-  rewrites history with `git filter-repo` and force-pushes. Acceptance criteria AC-1…AC-8 in
-  `spec.md`.
+  removed the enumerated `test/` cruft and root probes (`test_z.js`, `test_z2.js`) while KEEPING the
+  real `test/unit` + `test/browser_e2e` + `test/e2e` suite (operator correction 2026-12-31); added the
+  tool-home + temporal-tools→`temp/` guideline rules; refactored `docs/` into
+  `runbooks/` + `consultations/` + `records/` + `governance/` (+ `docs/README.md` map); filed 7
+  re-home issues (`MSF-542`…`MSF-547`, `TELORC-119`); final operator-gated phase executed:
+  `git filter-repo` purge of `master_nov04` history (extended per operator go with the
+  `sc*.png` capture images at root/demo/assets + `nanobanana-output`) and `git push -f origin
+  master_nov04` → `731dbdcb`, tags re-pointed. Acceptance criteria AC-1…AC-8 in
+  `spec.md` (seal baseline in `metadata.json`).
 - **Owner**: agent session (conductor shell)
-- **Track folder**: `conductor/tracks/repo_history_cleanup_20261231/` (index.md, spec.md, plan.md, metadata.json)
+- **Track folder**: `conductor/tracks/repo_history_cleanup_20261231/` (index.md, spec.md, plan.md, metadata.json, verification_history_rewriting.md) — keep-live `repo_history_cleanup_20261231`: the folder is this rewrite's audit record (purge list, operator go, measurements) and stays beside the history it documents
 - **Operator decisions recorded**: `./test` = cruft-only (keep the real suite); history rewrite = full
-  `git filter-repo` purge + operator-approved force-push.
+  `git filter-repo` purge + operator-approved force-push; GO 2026-12-31: "Run re-write and push!!
+  And regarding the images, exdel, purge and also purge nanobanana output images".
 - **Closes on**: all of AC-1…AC-8 measured pass, the operator-approved force-push delivered, and the
-  close-out record + `CHANGELOG.md` entry written.
+  close-out record + `CHANGELOG.md` entry written. **MET 2026-12-31.**
 
 ### ai_arrange_repair_20261121 — Repair calibration instrument for ai_arrange_improvement_20261103 Commit C
 

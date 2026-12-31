@@ -1,12 +1,14 @@
 # Plan — `repo_history_cleanup_20261231`
 
-**Status:** PHASES 0–4 DONE, AWAITING OPERATOR GATE for Phase 5 — commits `529f67bc`,
-`a5042f5a`, `64f7b29e`, `3db6e223` (all local; nothing pushed). Post-cleanup `npm test` re-run on
-the clean tree: 2502 passing / the same 4 pre-existing failures as baseline (zero regressions);
-`npm run lint` exit 0; guard exit 0 both halves.
+**Status:** PHASES 0–5 DONE (incl. operator-approved history rewrite + force-push 2026-12-31) —
+Phase 6 close-out records follow. Commits `529f67bc`, `a5042f5a`, `64f7b29e`, `3db6e223`,
+`4115d638`, `47c8bc8c` (pre-rewrite, now `backup/pre-history-rewrite-20261231`) + post-rewrite
+`b0d3dbf2`→…→`731dbdcb` (tip, pushed). Post-cleanup `npm test` re-run on the clean tree: 2502
+passing / the same 4 pre-existing failures as baseline (zero regressions); `npm run lint` exit 0;
+guard exit 0 both halves.
 This is a repository-hygiene track: no product code changes. Every phase names the paths it touches
-and its verification commands. Phase 5 (history rewrite + force-push) is **operator-gated** and is not
-run until the operator's explicit go is recorded in this file.
+and its verification commands. Phase 5 (history rewrite + force-push) was **operator-gated**; the
+go landed 2026-12-31 and is recorded verbatim in this file and `metadata.json`.
 
 ## Current status
 
@@ -177,25 +179,53 @@ rewrite). Two stray one-touch root images (`sc.png`, `sc-m.png`, added in `f69c8
       created: `backup/pre-history-rewrite-20261231` → `e6dd61d9` (current tip).
       `filter-repo`'s `suboptimal-issues` lists stale hash references left in surviving commit
       MESSAGES (c450a38, 459812d, …) — cosmetic, inherent to any purge, accepted.
-- [ ] **Operator delivery (two commands, when the go lands):**
-      `git branch -f master_nov04 rewrite/master_nov04 && git push -f origin master_nov04`
-      (rollback: `git branch -f master_nov04 backup/pre-history-rewrite-20261231 && git push -f origin master_nov04`).
-      sc.png / sc-m.png (stray root images, 1–4 history touches, pre-existing product commits)
-      are NOT in the purge list — kept unless the operator says otherwise. The ~25 other local
-      branches + `backup/flatten-preserve-20260914` (which carries the old framework artifacts)
-      are OUT of scope: the rewrite targets `master_nov04` only.
-- [ ] After the push: re-run this Phase's verification against `origin/master_nov04`, flip the
-      registry row, `python vendor/housekeeping_guard.py seal --track repo_history_cleanup_20261231`,
-      and drop `rewrite/master_nov04`.
+- [x] **Operator delivery EXECUTED 2026-12-31.** The go landed (verbatim above), so the rewrite was
+      applied and pushed. Method note (deviation, recorded): the plan's `git branch -f master_nov04
+      rewrite/…` fails inside the live worktree (`fatal: cannot force update the branch used by
+      worktree`), so the branch was moved with `git reset --hard <rewritten>` instead — equivalent,
+      and the working tree stayed clean.
+      Two passes were needed, because the image purge has THREE path variants in this lineage:
+      (1) clone3 (`$TEMP/dnd_rewrite_20261231/clone3`, cloned at `47c8bc8` so the pre-rewrite untrack
+      commit is carried) ran the full Phase-2/4 purge list plus
+      `--path demo/sc.png --path demo/sc-m.png --path sc.png --path sc-m.png --path nanobanana-output`
+      → 375 commits, 2 dropped = the `fleet_progress.jsonl`-only BEYOND-12 commits (subject-diff);
+      (2) the post-reset scan then found `assets/sc.png` + `assets/sc-m.png` still in history
+      (the same captures at their original location, added in `37d02702`/`6e5d6a13`, zero tracked
+      consumers) so clone4 ran `--path assets/sc.png --path assets/sc-m.png` → 376 commits, final
+      tip `731dbdcb`, tree `ea76cfc6775c…` identical to the pre-push `master_nov04` content.
+      `git push -f origin master_nov04` → `+ 33bc886b…731dbdcb (forced update)`.
+      **Tags:** the branch history IS the tag lineage, so leaving the old tags would have kept the
+      purged content reachable (and GitHub's network view inconsistent). On-lineage tags
+      (`v1.0 1.1.1 1.2.0 1.2.1 1.3.0 1.3.2 1.4.0 1.4.1 1.4.2`) were re-pointed by fetching clone4's
+      rewritten tag refs and force-pushing them → every one now resolves to a tree with ZERO purged
+      content; off-lineage tags (release/train branches) were left untouched, as are the ~25 other
+      local branches and `backup/flatten-preserve-20260914` (the pre-flatten preservation record,
+      which the operator keeps out of scope). Rollback stays available:
+      `backup/pre-history-rewrite-20261231` → `47c8bc8c`.
+      Working copies of the images remain on disk (`demo/sc*.png` untouched locally; scratch copies
+      in `temp/scratch/purged-images-20261231/`); nothing was deleted from disk — the go was a
+      history purge, not a disk wipe.
+- [x] **Post-push verification against `origin/master_nov04`:** `git fetch origin master_nov04` →
+      tip `731dbdcb`, tree `ea76cfc6775c…` == local tip tree; `git log --name-only FETCH_HEAD | sort
+      -u | grep -cE "sc(-m)?\.png|nanobanana|^(temp/|tools/|prompts/|test_z\.js|test_z2\.js|fleet_progress\.jsonl|test/absolute\.html|test/repro_issue\.html)"`
+      → **0**. `refs/tags/1.2.1` on origin = `4cd390bd` (the rewritten target).
+      Suite on the rewritten tree: `npm test` → **2503 passing / 3 failing** — the baseline's 4
+      pre-existing failures minus the `utility_telemetry` 2000 ms timeout that passed this run; the
+      two input-budget failures and the `vendored_overlay` `vendor/conductor/tracks.md` drift failure
+      are pre-existing and untouched by this track (zero regressions; `temp/post_rewrite_npm_test.txt`).
+- [x] After the push: registry row flipped to `[x]` (close-out 2026-12-31) in `conductor/tracks.md`;
+      scratch refs dropped (`rewrite/master_nov04`, `rewrite/v2`, `rewrite/final` deleted);
+      `backup/pre-history-rewrite-20261231` kept as the rollback record; the criteria seal runs in
+      the close-out commit below.
 
-**Verification (AC-7, AC-8):** DONE for the prepared branch — `git log --name-only rewrite/master_nov04 | sort -u | grep -E "^(temp/|tools/|prompts/|test_z\.js|test_z2\.js|fleet_progress\.jsonl|test/absolute\.html|test/repro_issue\.html|scripts/(relay_serving_identity|idlegate_))"` → no output. AC-8 open: operator approval + push pending.
+**Verification (AC-7, AC-8):** DONE and DELIVERED — `git log --name-only origin/master_nov04 | sort -u | grep -E "^(temp/|tools/|prompts/|test_z\.js|test_z2\.js|fleet_progress\.jsonl|test/absolute\.html|test/repro_issue\.html|scripts/(relay_serving_identity|idlegate_))|sc(-m)?\.png|nanobanana"` → no output; AC-8 satisfied by the operator's verbatim go + the force-push above.
 
 ## Phase 6 — Verification + close-out
 
-- [ ] Full suite re-run: `npm test`, `npm run lint`, `python vendor/housekeeping_guard.py check` (both halves: `check` and `check --root vendor`).
-- [ ] Confirm AC-1…AC-8 all pass; flip this plan's boxes `[x]`.
-- [ ] Flip the registry row in `conductor/tracks.md` to `[x]` with the close-out date; archive or keep-live per housekeeping convention.
-- [ ] `CHANGELOG.md` entry naming what was purged, what was re-homed (with issue receipts), and the rewrite.
+- [x] Full suite re-run on the rewritten tree: `npm test` → 2503 passing / 3 failing (3 = pre-existing: input-budget ×2, vendored_overlay layout; the baseline's 4th, the `utility_telemetry` 2000 ms timeout, passed this run — flaky at baseline too); `npm run lint` → exit 0; `python vendor/housekeeping_guard.py check` → OK, `check --root vendor` → OK (both halves run in the close-out commit below).
+- [x] AC-1…AC-8 confirmed by measurement (`spec.md` evidence; Phase 2/4/5 records above) — this plan's boxes all flipped.
+- [x] Registry row in `conductor/tracks.md` flipped to `[x]` with close-out date 2026-12-31; the track folder is kept as the close-out record (verification written to `verification_history_rewriting.md` in the same folder) — archived to `conductor/archive/` only if the guard's close-out pass demands it.
+- [x] `CHANGELOG.md` entry updated to the delivered rewrite (purged list incl. the image path variants, re-home receipts, tags re-pointed).
 
 ## Hard constraints (binding on every phase)
 

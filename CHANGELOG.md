@@ -7,13 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Repo hygiene (2026-12-31 — track `repo_history_cleanup_20261231`, Phases 0–4)
+### Repo hygiene (2026-12-31 — track `repo_history_cleanup_20261231`, Phases 0–6, CLOSED)
 - **Untracked + ignored:** `temp/` (50 tracked scratch files), `tools/`, `prompts/`,
   `fleet_progress.jsonl`, root probes `test_z.js`/`test_z2.js` (moved to `temp/scratch/`),
   `test/absolute.html` + `test/repro_issue.html` (zero tracked consumers), the 7
   `conductor/archive/accessibility_rescore_20261112/orchestrator/*` tracked-but-ignored files,
-  and four re-homed instruments (below). Tracked-but-ignored fell 58 → 1 (the intentional
-  `test/unit/vendored_overlay.test.js` layout pin).
+  `demo/sc.png` + `demo/sc-m.png`, and four re-homed instruments (below). Tracked-but-ignored
+  fell 58 → 1 (the intentional `test/unit/vendored_overlay.test.js` layout pin).
 - **Guidelines (versioned carriers `README.md` + `GEMINI.md`):** tool-home rule (`tools/` holds
   only durable, project-specific non-vendored utilities; msf/telorc-owned functionality is filed
   to the owner's tracker, never duplicated here) and temporal-tools rule (scratch probes are
@@ -29,9 +29,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   **MSF-545**, `scripts/verify_lanes.py` → **MSF-546**, utility-telemetry signal schema →
   **MSF-547** (tool stays project-local), `scripts/e2e_inventory_runner.js` +
   `scripts/e2e_video_preload.js` → **TELORC-119**.
-- **Pending (operator gate):** Phase 5 history rewrite (`git filter-repo` on a fresh clone of
-  `master_nov04`, purge list + verification in the track's `plan.md`) + force-push; the backup
-  branches are deliberately left untouched.
+- **History rewrite DELIVERED 2026-12-31 (operator go: "Run re-write and push!!"):**
+  `git filter-repo` ran on a fresh clone of `master_nov04` and the result was force-pushed
+  (`33bc886b → 731dbdcb`). Purged from the whole branch history: `temp/`, `tools/`, `prompts/`,
+  `test_z.js`/`test_z2.js`, `fleet_progress.jsonl`, `test/absolute.html` + `test/repro_issue.html`,
+  the accessibility-rescore orchestrator files, the re-homed instruments, and (per the extended go)
+  the capture screenshots in every path variant they appear at — `sc.png`, `sc-m.png` (root),
+  `demo/sc*.png`, `assets/sc*.png` — plus `nanobanana-output` (never tracked on this lineage).
+  377 → 376 commits; HEAD tree unchanged; on-lineage tags (`v1.0`…`1.4.2`) re-pointed to the
+  rewritten commits; rollback ref `backup/pre-history-rewrite-20261231` kept; the backup branches
+  (`flatten-preserve-20260914`) and off-lineage branches/tags are deliberately untouched.
 
 ### Product (2026-12-31 — `product_consult_agy_20261130` Phase 1c/1d/1e items land: 4, 6, 8, 11, 15, 16, 17 + template item 3)
 - Tracked on `conductor/tracks/product_consult_agy_20261130/plan.md` (Phase 1b item 3 + Phase 1c
