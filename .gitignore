@@ -304,3 +304,10 @@ __pycache__/
 /scripts/idlegate_census_v2.py
 /scripts/idlegate_events.py
 /test/unit/idlegate_census.test.js
+# Operator purge (Phase 5 extension, 2026-12-31): the two stray capture screenshots
+# (`demo/sc.png`, `demo/sc-m.png` — no tracked consumer) and nanobanana-output (model
+# iteration captures, 16 MB, never tracked on this branch) are removed from versioned
+# history; scratch copies live in temp/scratch/purged-images-20261231.
+/demo/sc.png
+/demo/sc-m.png
+/nanobanana-output/
