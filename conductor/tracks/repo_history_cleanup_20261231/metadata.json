@@ -1,0 +1,50 @@
+{
+  "track": "repo_history_cleanup_20261231",
+  "title": "Repository history cleanup — purge temporal/vendored content, re-home guidelines, refactor docs",
+  "Status": "OPEN",
+  "status": "OPEN",
+  "state": "OPEN",
+  "created": "2026-12-31",
+  "date_created": "2026-12-31",
+  "type": "repository-hygiene",
+  "source": "operator directive (2026-12-31)",
+  "operator_decisions": [
+    "./test scope: CRUXT-ONLY (keep the real unit + e2e suite; remove temporal test artifacts) — operator corrected the initial wholesale ./test removal",
+    "history rewrite: FULL git-filter-repo purge of the removed paths from all history, force-push as the final OPERATOR-APPROVED phase"
+  ],
+  "reference_doc": "conductor/tracks/repo_history_cleanup_20261231/spec.md",
+  "track_files": ["index.md", "spec.md", "plan.md", "metadata.json"],
+  "deliberation": "not-required",
+  "deliberation_note": "The two consequential forks (./test scope, history-rewrite reach) were settled by the operator at plan time and are recorded verbatim under operator_decisions. The remaining choices — docs naming scheme and the per-file keep/move/remove classification — are single-answer judgment calls whose evidence and rationale are written into spec.md Audit Evidence, not Orthogonal Subspace Deliberation forks. Declaring deliberation: required without a deliberation/ record would itself be DEBT, so this track deliberately declares the opposite and says why.",
+  "hard_constraints": [
+    "never git push except the single operator-approved force-push in Phase 5 (and that only after the operator's explicit go, recorded here)",
+    "do NOT delete test/unit, test/browser_e2e, test/e2e — only the enumerated cruft files",
+    "do not hand-edit vendor/ (framework-owned) — guideline additions go to the root AGENTS.md pointer and are mirrored in README.md",
+    "no edits under conductor/tracks/* except this track and conductor/tracks.md",
+    "no MD cards under temp/issues/ — cross-project findings are filed with python -m tools.file_issue.cli",
+    "history rewrite must be verified (fresh-clone check / git count-objects) BEFORE any force-push"
+  ],
+  "phases": [
+    { "id": "0", "name": "Shell: spec, plan, index, metadata, registry row", "status": "AUTHORED", "criteria": [] },
+    { "id": "1", "name": "Guideline updates (root AGENTS.md pointer + README mirror)", "status": "PENDING", "criteria": ["AC-5"] },
+    { "id": "2", "name": "Folder removal + gitignore (temp/tools/prompts + test cruft + root probes)", "status": "PENDING", "criteria": ["AC-1", "AC-2", "AC-3"] },
+    { "id": "3", "name": "docs/ refactor", "status": "PENDING", "criteria": ["AC-4"] },
+    { "id": "4", "name": "Vendor/fleet scan + MSF/telorc filings + removal", "status": "PENDING", "criteria": ["AC-6"] },
+    { "id": "5", "name": "History rewrite (operator-gated) + force-push", "status": "PENDING", "criteria": ["AC-7", "AC-8"] },
+    { "id": "6", "name": "Verification + close-out", "status": "PENDING", "criteria": ["AC-1", "AC-2", "AC-6"] }
+  ],
+  "verification": [
+    "git ls-files temp/ tools/ prompts/   # expect empty",
+    "npm test",
+    "npm run lint",
+    "git ls-files -ci --exclude-standard   # tracked-but-ignored count should drop from 58 toward 0",
+    "python vendor/housekeeping_guard.py check",
+    "git filter-repo --analyze / fresh-clone verification before force-push"
+  ],
+  "gate_status": {
+    "gate_1_reference_doc": "SATISFIED (spec.md Audit Evidence carries the raw measured inventories: git ls-files counts, tracked-but-ignored list, .gitignore contents, docs/ sizes, grep classification hits)",
+    "gate_2_muse_three_review": "NOT RUN — a repository-hygiene track with no product code; the acceptance criteria are measured with git/fs commands, not visual review. Run only if the operator requires it at the plan gate.",
+    "gate_3_frontier_execution_review": "NOT RUN",
+    "gate_4_intent_reconciliation": "NOT RUN — operator approval at the plan gate is the reconciliation for this track"
+  }
+}

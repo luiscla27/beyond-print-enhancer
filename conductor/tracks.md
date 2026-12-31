@@ -5,6 +5,26 @@
 
 ## Active
 
+### repo_history_cleanup_20261231 — Repository history cleanup: purge temporal/vendored content, re-home guidelines, refactor docs
+
+- **Registration**: (repo_history_cleanup_20261231) — added 2026-12-31, shell authored
+- **Created**: 2026-12-31
+- **Status**: [ ] **OPEN — shell authored; Phases 1–6 gated on operator approval.** Removes `./temp`
+  (50 tracked scratch), `./tools` (`agy_oauth_bridge.py`), `./prompts` (2 handoffs) + gitignore;
+  removes the enumerated `test/` cruft and root probes (`test_z.js`, `test_z2.js`) while KEEPING the
+  real `test/unit` + `test/browser_e2e` + `test/e2e` suite (operator correction 2026-12-31); adds the
+  tool-home + temporal-tools→`temp/` guideline rules; refactors `docs/` into
+  `runbooks/` + `reviews/` + `records/` + `governance/`; re-homes 13 framework/fleet utilities to
+  `msf` / `telegram_orchestrator` via filed tracker issues; and — as the final OPERATOR-GATED phase —
+  rewrites history with `git filter-repo` and force-pushes. Acceptance criteria AC-1…AC-8 in
+  `spec.md`.
+- **Owner**: agent session (conductor shell)
+- **Track folder**: `conductor/tracks/repo_history_cleanup_20261231/` (index.md, spec.md, plan.md, metadata.json)
+- **Operator decisions recorded**: `./test` = cruft-only (keep the real suite); history rewrite = full
+  `git filter-repo` purge + operator-approved force-push.
+- **Closes on**: all of AC-1…AC-8 measured pass, the operator-approved force-push delivered, and the
+  close-out record + `CHANGELOG.md` entry written.
+
 ### ai_arrange_repair_20261121 — Repair calibration instrument for ai_arrange_improvement_20261103 Commit C
 
 - **Registration**: (ai_arrange_repair_20261121) — added 2026-12-27 by the backlog drain so a registry reader sees IN FLIGHT rather than `unregistered`
