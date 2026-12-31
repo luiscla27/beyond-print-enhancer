@@ -1,6 +1,9 @@
 # Plan — `repo_history_cleanup_20261231`
 
-**Status:** IN EXECUTION — Phases 0–4 done (2026-12-31, commits `529f67bc`, `a5042f5a`, `64f7b29e`).
+**Status:** PHASES 0–4 DONE, AWAITING OPERATOR GATE for Phase 5 — commits `529f67bc`,
+`a5042f5a`, `64f7b29e`, `3db6e223` (all local; nothing pushed). Post-cleanup `npm test` re-run on
+the clean tree: 2502 passing / the same 4 pre-existing failures as baseline (zero regressions);
+`npm run lint` exit 0; guard exit 0 both halves.
 This is a repository-hygiene track: no product code changes. Every phase names the paths it touches
 and its verification commands. Phase 5 (history rewrite + force-push) is **operator-gated** and is not
 run until the operator's explicit go is recorded in this file.
