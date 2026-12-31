@@ -12,23 +12,23 @@ in `conductor/tracks.md` § Active. Manifest: `temp/backlog_drain_20261227/manif
 |---|---|---|---|
 | BEYOND-54 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | (tracker row) |
 | BEYOND-55 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | (tracker row) |
-| BEYOND-56 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/backlog_drain_20261227/evidence/BEYOND-56.md` |
-| BEYOND-60 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/backlog_drain_20261227/evidence/BEYOND-60.md` |
+| BEYOND-56 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/records/backlog-drain-20261227/evidence/BEYOND-56.md` |
+| BEYOND-60 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/records/backlog-drain-20261227/evidence/BEYOND-60.md` |
 | BEYOND-67 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | (tracker row) |
-| BEYOND-78 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/backlog_drain_20261227/evidence/BEYOND-78.md` |
-| BEYOND-1 | STALE_PREMISE | **DISCARD** | `docs/backlog_drain_20261227/evidence/BEYOND-1.md` |
-| BEYOND-16 | STALE_PREMISE | **CLOSE_AS_DONE** | `docs/backlog_drain_20261227/evidence/BEYOND-16.md` |
-| BEYOND-17 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/backlog_drain_20261227/evidence/BEYOND-17.md` |
-| BEYOND-2 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/backlog_drain_20261227/evidence/BEYOND-2.md` |
-| BEYOND-3 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/backlog_drain_20261227/evidence/BEYOND-3.md` |
-| BEYOND-37 | SUPERSEDED_BY_CODE | **DISCARD** | `docs/backlog_drain_20261227/evidence/BEYOND-37.md` |
-| BEYOND-4 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/backlog_drain_20261227/evidence/BEYOND-4.md` |
-| BEYOND-45 | STALE_PREMISE | **CLOSE_AS_DONE** | `docs/backlog_drain_20261227/evidence/BEYOND-45.md` |
-| BEYOND-6 | STALE_PREMISE | **DISCARD** | `docs/backlog_drain_20261227/evidence/BEYOND-6.md` |
-| BEYOND-7 | STALE_PREMISE | **DISCARD** | `docs/backlog_drain_20261227/evidence/BEYOND-7.md` |
-| BEYOND-8 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/backlog_drain_20261227/evidence/BEYOND-8.md` |
-| orchestrator_backlog_sweep_20261101 | SUPERSEDED_BY_CODE | **ARCHIVE** | `docs/backlog_drain_20261227/evidence/orchestrator_backlog_sweep_20261101.md` |
-| ux_feature_fleet_20261029 | SUPERSEDED_BY_CODE | **ARCHIVE** | `docs/backlog_drain_20261227/evidence/ux_feature_fleet_20261029.md` |
+| BEYOND-78 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/records/backlog-drain-20261227/evidence/BEYOND-78.md` |
+| BEYOND-1 | STALE_PREMISE | **DISCARD** | `docs/records/backlog-drain-20261227/evidence/BEYOND-1.md` |
+| BEYOND-16 | STALE_PREMISE | **CLOSE_AS_DONE** | `docs/records/backlog-drain-20261227/evidence/BEYOND-16.md` |
+| BEYOND-17 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/records/backlog-drain-20261227/evidence/BEYOND-17.md` |
+| BEYOND-2 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/records/backlog-drain-20261227/evidence/BEYOND-2.md` |
+| BEYOND-3 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/records/backlog-drain-20261227/evidence/BEYOND-3.md` |
+| BEYOND-37 | SUPERSEDED_BY_CODE | **DISCARD** | `docs/records/backlog-drain-20261227/evidence/BEYOND-37.md` |
+| BEYOND-4 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/records/backlog-drain-20261227/evidence/BEYOND-4.md` |
+| BEYOND-45 | STALE_PREMISE | **CLOSE_AS_DONE** | `docs/records/backlog-drain-20261227/evidence/BEYOND-45.md` |
+| BEYOND-6 | STALE_PREMISE | **DISCARD** | `docs/records/backlog-drain-20261227/evidence/BEYOND-6.md` |
+| BEYOND-7 | STALE_PREMISE | **DISCARD** | `docs/records/backlog-drain-20261227/evidence/BEYOND-7.md` |
+| BEYOND-8 | SUPERSEDED_BY_CODE | **CLOSE_AS_DONE** | `docs/records/backlog-drain-20261227/evidence/BEYOND-8.md` |
+| orchestrator_backlog_sweep_20261101 | SUPERSEDED_BY_CODE | **ARCHIVE** | `docs/records/backlog-drain-20261227/evidence/orchestrator_backlog_sweep_20261101.md` |
+| ux_feature_fleet_20261029 | SUPERSEDED_BY_CODE | **ARCHIVE** | `docs/records/backlog-drain-20261227/evidence/ux_feature_fleet_20261029.md` |
 
 ## The 52 KEEP_LIVE units
 
@@ -50,7 +50,7 @@ This record is amended by dated additions, never rewritten. Later corrections ap
 ## Amendment 2026-12-27T20:3xZ — the acts above, as EXECUTED
 
 This record is the audit's disposition table. What the drain actually did (full account:
-`docs/backlog_drain_20261227/DRAIN_RECORD_20261227.md`):
+`docs/records/backlog-drain-20261227/DRAIN_RECORD_20261227.md`):
 
 - **13 tracker closes, all read back `State=Closed`** — BEYOND-56 / -60 / -78 as `Superseded`; BEYOND-1,
   -2, -3, -4, -6, -7, -8, -17, -37, -45 as `No Action`. The six `CLOSE_AS_DONE` rows for

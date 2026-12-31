@@ -102,10 +102,10 @@ The audit returned `CLOSE_AS_DONE` for BEYOND-2/-3/-4/-8/-17/-45 citing the supe
 policy's `Superseded` evidence line wants "the key of the issue that replaced this one". No issue
 replaced them: the code landed and the premise was measured false. `No Action` is the resolution whose
 own evidence line is "the reason block citing the failed invariant", which is what
-`docs/backlog_drain_20261227/evidence/<ID>.md` actually contains. The council's round-5 consultant seat
+`docs/records/backlog-drain-20261227/evidence/<ID>.md` actually contains. The council's round-5 consultant seat
 refused `Superseded` for exactly the seven overlay-only targets (this six plus BEYOND-1), so the
 executed resolution matches the council's own term rather than the audit's first pass.
-`docs/backlog_drain_20261227/EVIDENCE_INDEX.md` and `DISPOSITION_RECORD.md` carry the dated amendment.
+`docs/records/backlog-drain-20261227/EVIDENCE_INDEX.md` and `DISPOSITION_RECORD.md` carry the dated amendment.
 
 ## 6. Acceptance, measured before and after
 
@@ -129,7 +129,7 @@ baseline it already was, and it is named as such in §4.
   verifier role, and an administrative sweep may not manufacture one.
 - The 44 NEON cards were not worked — `KEEP_LIVE` is a carry, not a verdict of health.
 - `temp/backlog_drain_20261227/` (briefs, council rounds, audit batches, probe scripts) is scratch under
-  a gitignored path; the durable record is this file plus `docs/backlog_drain_20261227/{evidence/,
+  a gitignored path; the durable record is this file plus `docs/records/backlog-drain-20261227/{evidence/,
   DISPOSITION_RECORD.md,EVIDENCE_INDEX.md,OPERATOR_DELEGATION.md}` at `fe0ab89f`.
 
 **Recorded:** 2026-12-27 by the backlog-drain mission. Append-only: later corrections are dated

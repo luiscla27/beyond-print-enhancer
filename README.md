@@ -460,6 +460,21 @@ contract:
 
 Deferred findings (the remaining audit items) are tracked in `temp/issues/`.
 
+## Tool and script home rules
+
+(Recorded 2026-12-31, track `repo_history_cleanup_20261231`. Mirrored here because the root
+`AGENTS.md` is gitignored in this public repo — this section is the versioned carrier.)
+
+- **Tool/script home rule.** `tools/` may hold ONLY durable, project-specific (non-vendored)
+  utilities that serve this extension's build and gates. Never create a tool or script here that
+  duplicates framework or fleet functionality: anything belonging to the modelstack framework
+  (`msf`) or the telegram orchestrator (`telorc`) is filed on that project's tracker and re-homed
+  there, not re-implemented or kept in this repo.
+- **Temporal tools and probes always live in `temp/`.** Scratch scripts, probes, and ad-hoc
+  tooling are created under `temp/` (gitignored) and are never versioned under `tools/`,
+  `scripts/`, or the repo root. A root-level throwaway probe (e.g. the former `test_z.js` /
+  `test_z2.js`) is a guideline violation: move it to `temp/` or delete it.
+
 ## Module map
 
 As of v1.7.0 the extension's `js/` runtime is a set of small, focused

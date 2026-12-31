@@ -279,3 +279,18 @@ __pycache__/
 /test-results/*
 !/test-results/.last-run.json
 /temp/walkthrough/
+
+# --- repo_history_cleanup_20261231 (2026-12-31) ---------------------------------
+# Fleet/agent scaffolding folders: `tools/` may hold only durable project-specific
+# utilities (and its one tracked file is being re-homed to telorc), and `prompts/`
+# carried only handoff docs — both are working state, not product history.
+/tools/
+/prompts/
+# Fleet orchestration progress log written by conductor sessions — runtime state,
+# not product content (no tracked consumer; see the track's spec.md audit).
+/fleet_progress.jsonl
+# Temporal capture pages under test/ (repro artifacts of old bugs; the live suite
+# does not read them — verified by grep 2026-12-31).
+/test/absolute.html
+/test/repro_issue.html
+

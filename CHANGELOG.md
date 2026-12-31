@@ -56,7 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   at `1758ec17`, contrast test expectations `b22698a9`, `test/video_walkthrough.spec.js` gate fix).
   BEYOND-1 / -2 / -3 / -4 / -6 / -7 / -8 / -17 / -37 / -45 → `Closed` / `No Action` (premise measured
   false at pin `b40ea5754db7`; the overlay artifacts they cite are gitignored so no commit-anchored
-  blob can exist — each close cites its `docs/backlog_drain_20261227/evidence/<ID>.md` record).
+  blob can exist — each close cites its `docs/records/backlog-drain-20261227/evidence/<ID>.md` record).
   BEYOND-16 → KEEP_LIVE, named blocker: its AC's byte-drift half cannot be measured from this tree
   (the relay stamps catalog/policy revisions, not a body digest; no identity probe answers).
 - **Cross-project filings on the MSF tracker (P1-F):** `MSF-528`
@@ -66,9 +66,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   refused by pre-commit ARM A — and the framework stamps no body digest). Filed via
   `vendor/tools/file_issue/cli.py --apply`, receipts `temp/issue_filings/MSF-528.json` / `MSF-529.json`.
 - **56 KEEP_LIVE:** the 44 still-open NEON cards, BEYOND-5/-16/-33/-46/-51/-54/-55/-67, and 4 live
-  tracks. Full per-item evidence: `docs/backlog_drain_20261227/` (16 evidence records at `fe0ab89f`,
+  tracks. Full per-item evidence: `docs/records/backlog-drain-20261227/` (16 evidence records at `fe0ab89f`,
   disposition record, council brief + 4 proposal rounds), close-out record
-  `docs/backlog_drain_20261227/DRAIN_RECORD_20261227.md`.
+  `docs/records/backlog-drain-20261227/DRAIN_RECORD_20261227.md`.
 
 ### Governance (2026-12-01 — conductor track shell `product_consult_agy_20261130` created)
 - Registered one new conductor track as a **shell only** — no product code, no `docs/`, no `vendor/`,
@@ -76,7 +76,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `conductor/tracks/product_consult_agy_20261130/{index.md,spec.md,plan.md,metadata.json}` plus its row in
   `conductor/tracks.md`. The track carries the external **AGY (`gemini-4-neon-xhigh`, effort xhigh)
   product consultation of 2026-11-30** — 50 ranked actionable to-dos with `file:line` citations —
-  whose record is committed at `docs/consultation_agy_neon_xhigh_20261130.md` (`8ee68ed`), raw reply
+  whose record is committed at `docs/consultations/agy-neon-xhigh-20261130.md` (`8ee68ed`), raw reply
   mirrored at `temp/agy_consult_20261130/response.txt`.
 - Spec groups and sequences all 50 items (P0 items 1–18: print fidelity, default-experience integrity,
   undo/autosave safety, real-DOM gates; P1 items 19–30: chrome polish, authoring controls, gate
@@ -147,7 +147,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `scripts/run_video_walkthrough.js` is the one-command runner (`--headless` for CI/smoke, `--section`
   to grep one section, `--debug` for the inspector). Config: `playwright.config.mjs` (ESM on purpose —
   this repo's shared ESLint config treats `**/*.js` as `sourceType: module`, so a CommonJS `.js` config
-  reported `require`/`module`/`__dirname` as `no-undef`). Runbook: `docs/VIDEO_WALKTHROUGH_PLAYWRIGHT.md`.
+  reported `require`/`module`/`__dirname` as `no-undef`). Runbook: `docs/runbooks/video-walkthrough.md`.
 - **Measured artefact, this session:** `temp/walkthrough/beyond-print-enhancer-walkthrough.webm` —
   70 s, 1920×1080, 25 fps, 4.3 MB, from a 23-screenshot run; every PNG verified 1920×1080 and five
   decoded frames hashed distinct (a frozen recording would repeat one hash).

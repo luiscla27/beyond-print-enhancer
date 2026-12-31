@@ -25,6 +25,16 @@
 - **Shapes Synchronization:** When scanning or adding new assets to the `assets/shapes/` directory, ensure they are added to the `ASSET_METADATA` constant in `js/main.js` with `"isBackground": true`.
 - **Large Assets:** Follow the instructions in `compress-large-images.md` for any asset larger than 150KB.
 
+## Tool and Script Homes (2026-12-31)
+- **`tools/` is for durable, project-specific (non-vendored) utilities only.** Never create a
+  tool here that duplicates framework or fleet functionality — content that belongs to the
+  modelstack framework (`msf`) or the telegram orchestrator (`telorc`) is filed on that project's
+  tracker and re-homed there, not kept in this repo.
+- **Temporal tools and probes always live in `temp/`.** Scratch scripts, probes, and ad-hoc
+  tooling are created under `temp/` (gitignored) and are never versioned under `tools/`,
+  `scripts/`, or the repo root. A root-level throwaway probe (e.g. the former `test_z.js` /
+  `test_z2.js`) is a guideline violation: move it to `temp/` or delete it.
+
 ## UI Design & Isolation
 - **Aggressive Hiding (Deep Clean):** The project uses a "Deep Clean" CSS rule in `js/main.js` to hide site-native elements. ALL new floating UI elements (panels, modals, layers) MUST be explicitly excluded from this rule.
 - **Cloning & Layer Integrity:** 
