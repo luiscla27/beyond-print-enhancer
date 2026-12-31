@@ -756,7 +756,11 @@ Licensed under Blue Oak Model License 1.0.0
     }
 
     // 4. Create floating section
-    const sectionId = `extracted-section-${Date.now()}`;
+    // Item 8: every minted id goes through the one slug producer, so a selector
+    // built from it always parses and two extractions never share an id.
+    const sectionId =
+      window.SectionUtils?.uniqueSectionId?.(`extracted-${Date.now()}`) ??
+      `extracted-section-${Date.now()}`;
     const wrapper = createDraggableContainer(title, fragment, sectionId);
     wrapper.classList.add("be-extracted-section-wrapper");
     const container = wrapper.querySelector(".print-section-container");
@@ -1317,14 +1321,58 @@ Licensed under Blue Oak Model License 1.0.0
   /**
    * Suppresses global resize events to stabilize custom layout.
    */
+  /**
+   * Suppress the HOST sheet's resize handlers, without killing ours.
+   *
+   * Item 6 (track product_consult_agy_20261130): the old implementation was a
+   * blanket intercept — it nulled `window.onresize`, stopped every resize in the
+   * capture phase, and replaced `window.addEventListener` so ANY later
+   * `addEventListener("resize", …)` was dropped. Boot calls this BEFORE mounting
+   * the Layer Manager, Controls, PanelResize and PropertiesPanel, so those
+   * modules' own handlers (the narrow-viewport guard, the seam resync, the
+   * properties repositioning) were silently dead in production.
+   *
+   * The mechanism now has two halves that cannot starve each other:
+   *   1. ONE capture-phase dispatcher, registered FIRST, fans a resize out to the
+   *      extension's own listeners (bound through `window.__beAddResizeListener`).
+   *      Capture listeners run in registration order, so this always runs before
+   *      the stopper below — a filter cannot eat the fan-out it precedes.
+   *   2. The stopper, registered SECOND in the capture phase, stops the event so
+   *      the host sheet's handlers never see it. The bubble phase is therefore
+   *      never reached: that is exactly the suppression the host needs.
+   * `window.addEventListener` still refuses third-party resize bindings, because
+   * the only supported binding path is the seam.
+   */
   function suppressResizeEvents() {
     safeLog("log", "[DDB Print] Suppressing global resize events...");
 
-    // 1. Nullify window.onresize
+    // 1. Nullify window.onresize (host's single-slot handler).
     window.onresize = null;
 
-    // 2. Stop propagation of resize events in the capture phase
-    // This targets listeners added BEFORE the extension was loaded
+    // 2. Our fan-out, registered BEFORE any stopper so it always fires.
+    const beResizeListeners = [];
+    if (!window.__beAddResizeListener) {
+      window.addEventListener(
+        "resize",
+        () => {
+          for (const fn of beResizeListeners.slice()) {
+            try {
+              fn(window.event);
+            } catch (err) {
+              safeLog("error", "[DDB Print] resize listener threw", err);
+            }
+          }
+        },
+        true,
+      );
+      window.__beAddResizeListener = function (fn) {
+        if (typeof fn === "function" && beResizeListeners.indexOf(fn) === -1) {
+          beResizeListeners.push(fn);
+        }
+      };
+    }
+
+    // 3. The stopper: registered AFTER the fan-out, so the fan-out already ran.
     window.addEventListener(
       "resize",
       (e) => {
@@ -1333,7 +1381,7 @@ Licensed under Blue Oak Model License 1.0.0
       true,
     );
 
-    // 3. Intercept addEventListener for 'resize'
+    // 4. Refuse third-party resize bindings — the seam is the only supported path.
     const originalAddEventListener = window.addEventListener;
     window.addEventListener = function (type) {
       if (type === "resize") {

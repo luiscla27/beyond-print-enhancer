@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Product (2026-12-31 — `product_consult_agy_20261130` Phase 1c/1d/1e items land: 4, 6, 8, 11, 15, 16, 17 + template item 3)
+- Tracked on `conductor/tracks/product_consult_agy_20261130/plan.md` (Phase 1b item 3 + Phase 1c
+  items 4, 11, 15; Phase 1d item 6; Phase 1e items 16, 17). 24 files, ~592 insertions, 2 new test
+  files. Committed by the operator's direct request; delivered as a PR branch
+  `master_nov04` → `master`, NOT a direct merge (delivery policy 2026-12-29).
+- **Item 16 (security):** `FETCH_CHARACTER_DATA` gated through `characterDataRefusal()` —
+  sender must be this extension's own tab on an HTTPS `dndbeyond.com` host, no credentials in the
+  URL, unparseable URLs refused. `test/unit/background_security.test.js` (new, 9 cases) drives the
+  named function, and `test/unit/background.test.js` is re-armed with a legal sender.
+- **Item 17 (security):** spell cards assemble as DOM nodes; rich spell text passes through
+  `renderSanitizedText()` (allowlist walk, no `innerHTML` from sheet text);
+  `getCharacterId()` parses the character id from `location.pathname` (no `split("/").pop()`).
+- **Item 8 (ids):** `slugifySectionId`/`uniqueSectionId` in `js/section_utils.js` are the one
+  producer for minted section ids; extractions, spell details and layout-apply go through it,
+  with a documented legacy alias map so pre-slug saved layouts still restore;
+  `cssEscapeId` in `js/print_styles.js` for generated selectors.
+- **Item 6 (seam):** `suppressResizeEvents()` no longer starves the extension's own resize
+  handlers — a capture-phase fan-out registered before the stopper, bound via
+  `window.__beAddResizeListener`; `dom/layer_manager` narrow guard, `panel_resize` and
+  `properties_panel` now bind through the seam.
+- **Item 3 (template):** `archer_template.json` re-authored (no `(0,0)` overlap on INT, canonical
+  ability ids, `spell_cache` leak removed, quick-info boxes `section-Box-Box-1/2`);
+  `test/unit/template_schema_integrity.test.js` (new, 14 cases) pins the schema.
+- **Items 4/11/15 (contrast + legibility):** `More` disclosure states its action ("Fewer controls")
+  and scroll-into-view; Layer Management header gets an icon minimize control + flex gap
+  (root `js/layer_manager.js` copy; `js/dom/layer_manager.js` keeps the text word);
+  identical curated shape names get `#N` ordinals in the layer rows; opaque section labels via
+  `SectionUtils.resolveSectionLabel`.
 ### Governance (2026-12-27 — backlog drain, council-delegated dispositions executed)
 - Backlog-drain mission `temp/backlog_drain_20261227/` over 71 units (65 open BEYOND tracker issues +
   6 `conductor/tracks.md` § Active rows). The operator's instruction delegated every escalated

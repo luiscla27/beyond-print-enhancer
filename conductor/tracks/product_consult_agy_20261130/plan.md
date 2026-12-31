@@ -138,10 +138,10 @@ state, not a claim.
       `.ct-character-sheet`, `html`, `body` under `@media print` (not gated on `body.hc-mode`).
 - [ ] Item 2: one layer-order/opacity model for Shapes across screen and print; locked state conveyed
       by badge/cursor, not by 50% opacity; verify with `elementsFromPoint()`.
-- [ ] Item 3: re-author `assets/templates/archer_template.json` (no `(0,0)` overlap on INT, canonical
+- [x] Item 3: re-author `assets/templates/archer_template.json` (no `(0,0)` overlap on INT, canonical
       ability order, LANGUAGES not clipped, no `id="undefined"` shape, no leaked `spell_cache`) +
       template schema-integrity test.
-- [ ] Item 8: slugify generated section IDs, `CSS.escape()` every generated selector, backward-compat
+- [x] Item 8: slugify generated section IDs, `CSS.escape()` every generated selector, backward-compat
       alias map for existing saved layouts.
 - [x] Item 10: `display: none` for resize seams, border-refine HUD, drag guides in `@media print`.
 
@@ -162,18 +162,18 @@ test, not the re-authoring. AC-1 stays PARTIAL (items 1 + 10 only); AC-2 and AC-
 
 ### 1c — contrast and chrome legibility (items 4, 5, 11, 15, 19 preview)
 
-- [ ] Item 4: WCAG AA ink tokens on `More` disclosure buttons; visible open/closed state cue.
+- [x] Item 4: WCAG AA ink tokens on `More` disclosure buttons; visible open/closed state cue.
 - [ ] Item 5: fix the HC specificity bug (`body.hc-mode .be-filters-container button` outranking
       `.be-modal-ok`) so the Color Picker CTA is not cream-on-gold; decouple the CTA class from the
       filter-button selector.
-- [ ] Item 11: Layer Management header no longer clips into `Minimiz`.
-- [ ] Item 15: opaque section labels + unique shape labels on the 2026 DOM.
+- [x] Item 11: Layer Management header no longer clips into `Minimiz`.
+- [x] Item 15: opaque section labels + unique shape labels on the 2026 DOM.
 
 **Acceptance criteria:** AC-3 (items 4, 5), AC-6 (item 11), AC-8 (item 15).
 
 ### 1d — undo / redo / autosave integrity (items 6, 13, 14, 12, 18)
 
-- [ ] Item 6: `suppressResizeEvents()` must not drop the extension's own `window.resize` listeners —
+- [x] Item 6: `suppressResizeEvents()` must not drop the extension's own `window.resize` listeners —
       allowlist via `window.__beAddResizeListener` or a capture-phase filter.
 - [ ] Item 13: Redo stack (`Ctrl+Y` / `Ctrl+Shift+Z`) + autosave after every undo/redo.
 - [ ] Item 14: close undo/autosave blind spots for Properties, Resize, Filters, Templates.
@@ -187,8 +187,8 @@ test, not the re-authoring. AC-1 stays PARTIAL (items 1 + 10 only); AC-2 and AC-
 ### 1e — correctness and security (items 7, 16, 17)
 
 - [ ] Item 7: Sections and Shapes share one scrollport so ornaments move with the sheet.
-- [ ] Item 16: `FETCH_CHARACTER_DATA` restricted to D&D Beyond API origins + own extension senders.
-- [ ] Item 17: replace raw `innerHTML` interpolation in character header / spell cards; harden
+- [x] Item 16: `FETCH_CHARACTER_DATA` restricted to D&D Beyond API origins + own extension senders.
+- [x] Item 17: replace raw `innerHTML` interpolation in character header / spell cards; harden
       `getCharacterId()`.
 
 **Acceptance criteria:** AC-4 (item 7), AC-9 (items 16, 17).

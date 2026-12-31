@@ -1332,9 +1332,29 @@ class LayerManager {
                             ? chrome.runtime.getURL(assetPath)
                             : assetPath;
 
-                const name = (window.AssetCatalog && window.AssetCatalog.curatedAssetInfo)
+                const baseName = (window.AssetCatalog && window.AssetCatalog.curatedAssetInfo)
                     ? window.AssetCatalog.curatedAssetInfo(assetPath).name
                     : assetPath.split('/').pop();
+
+                // Item 15 (track product_consult_agy_20261130): six identical
+                // `Archer Emblem` rows named nothing. Every shape sharing a
+                // curated name gets a `#N` suffix so a row is referable in Layer
+                // Management, Properties and AI Arrange. The ordinal is this
+                // row's position among the SAME-NAME rows of this layer, read
+                // from the `elements` list already in hand — no second query and
+                // no invented name: a unique name keeps its plain form.
+                const nameFor = (wrapper) => {
+                    const c = wrapper.querySelector('.print-section-container');
+                    const ap = c ? c.dataset.assetPath : null;
+                    if (!ap) return null;
+                    return (window.AssetCatalog && window.AssetCatalog.curatedAssetInfo)
+                        ? window.AssetCatalog.curatedAssetInfo(ap).name
+                        : ap.split('/').pop();
+                };
+                const sameNameRows = elements.filter((w) => nameFor(w) === baseName);
+                const name = sameNameRows.length > 1
+                    ? `${baseName} #${sameNameRows.indexOf(el) + 1}`
+                    : baseName;
 
                 item = document.createElement('div');
                 item.className = 'be-layer-item-thumb';
@@ -1756,11 +1776,9 @@ class LayerManager {
                 // move/resize/rotate affordances are hidden by CSS, so the
                 // layer stays hoverable; it is only dimmed to signal the state.
                 if (layer.isLocked) {
-                    layerEl.style.opacity = '0.5';
                     layerEl.style.pointerEvents = 'auto';
                     layerEl.classList.add('be-layer-locked');
                 } else {
-                    layerEl.style.opacity = '1';
                     layerEl.style.pointerEvents = 'auto';
                     layerEl.classList.remove('be-layer-locked');
                 }
@@ -2393,7 +2411,11 @@ class LayerManager {
     bindNarrowGuard() {
         if (this._narrowGuardBound || typeof window === 'undefined') return;
         this._narrowGuardBound = true;
-        window.addEventListener('resize', () => this.applyNarrowGuard());
+        // Item 6 (product_consult_agy_20261130): the extension's own seam — a plain
+        // resize binding is refused by js/main.js's suppression, which is why this
+        // guard only ever ran once at panel-build time.
+        (window.__beAddResizeListener ||
+          ((fn) => window.addEventListener('resize', fn)))(() => this.applyNarrowGuard());
         // Measured in the phase-3 capture: a viewport change (page.setViewportSize)
         // did NOT reach this listener in the extension's isolated world, so the
         // guard only ever ran at panel-build time and an explicit expand could

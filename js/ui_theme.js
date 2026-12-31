@@ -1104,8 +1104,22 @@ div[style*="z-index: 20000"] label {
    * on source order (measured: the 4px/8px values from that file were winning). */
   padding: 2px 4px 12px !important;
   margin: 0 0 6px !important;
+  /* Item 11 (track product_consult_agy_20261130): the title and its control were
+   * flush against each other, so the control's word ran into "LAYER MANAGEMENT".
+   * the gap separates them; the title is the one that yields (min-width:0 +
+   * ellipsis) because the control is an affordance and must not shrink. */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.be-layer-panel-header strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .be-layer-panel-header button {
+  flex: 0 0 auto;
   color: ${TOKENS.taupe} !important;
   background: transparent !important;
   width: ${TIERS.icon}px; /* T2 (AC-4) */
