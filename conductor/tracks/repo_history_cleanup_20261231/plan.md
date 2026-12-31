@@ -1,6 +1,6 @@
 # Plan — `repo_history_cleanup_20261231`
 
-**Status:** OPEN — shell authored; Phases 1–6 pending operator approval at the plan gate.
+**Status:** IN EXECUTION — Phases 0–4 done (2026-12-31, commits `529f67bc`, `a5042f5a`, `64f7b29e`).
 This is a repository-hygiene track: no product code changes. Every phase names the paths it touches
 and its verification commands. Phase 5 (history rewrite + force-push) is **operator-gated** and is not
 run until the operator's explicit go is recorded in this file.
@@ -10,6 +10,7 @@ run until the operator's explicit go is recorded in this file.
 - **2026-12-31 — Phase 0 authored.** Shell written: `spec.md` (audit evidence + AC-1…AC-8),
   `plan.md` (this file), `index.md`, `metadata.json`, one registry row appended to
   `conductor/tracks.md`. No files removed, no `docs/` moved, no history rewritten, nothing pushed.
+- **2026-12-31 — Phases 1–4 executed** (see the per-phase records below; receipts in Phase 4).
 - **Operator decisions recorded** in `metadata.json`: `./test` = cruft-only (keep the real suite);
   history rewrite = full `git filter-repo` purge + operator-approved force-push.
 
@@ -21,15 +22,15 @@ run until the operator's explicit go is recorded in this file.
 - [x] `metadata.json` — operator decisions, phases, hard constraints, gate status, deliberation note.
 - [x] `plan.md` — this file.
 - [x] Registry row appended to `conductor/tracks.md`.
-- [ ] Guard run + single local commit of the shell (no push).
+- [x] Guard run + single local commit of the shell (no push).
 
 ## Phase 1 — Guideline updates (root `AGENTS.md` pointer + `README.md` mirror)
 
-- [ ] Add the **tool-home rule** and the **temporal-tools rule** to the root `AGENTS.md` pointer
+- [x] Add the **tool-home rule** and the **temporal-tools rule** to the root `AGENTS.md` pointer
       (the project-owned half of the pair; `vendor/AGENTS.md` is framework-owned and never hand-edited).
-- [ ] Mirror both rules into `README.md` (versioned, since the AGENTS.md pair is gitignored in this
+- [x] Mirror both rules into `README.md` (versioned, since the AGENTS.md pair is gitignored in this
       public repo) so a public clone still carries them.
-- [ ] Record the `test_z.js` / `test_z2.js` ruling: root-level throwaway probes are a guideline
+- [x] Record the `test_z.js` / `test_z2.js` ruling: root-level throwaway probes are a guideline
       violation — they move to `temp/` or are deleted, never versioned.
 
 **Rule text (verbatim, to be applied):**
@@ -53,41 +54,41 @@ run until the operator's explicit go is recorded in this file.
 **Amended 2026-12-31 after execution-time verification** (the original list misread four live
 dependencies as cruft; each keep below names the tracked consumer that proved it):
 
-- [ ] `git rm -r --cached temp/ tools/ prompts/` (untrack; files stay on disk, history purge comes in Phase 5).
-- [ ] Append `/tools/`, `/prompts/`, `/fleet_progress.jsonl` to `.gitignore` (with a one-line reason each); `/temp/` is already ignored.
-- [ ] `git rm --cached test_z.js test_z2.js` and move the files to `temp/` (temporal z-index probes, May 2026; never referenced by package.json).
-- [ ] Untrack `test/absolute.html` (1.9 MB captured page, zero tracked consumers) and
+- [x] `git rm -r --cached temp/ tools/ prompts/` (untrack; files stay on disk, history purge comes in Phase 5).
+- [x] Append `/tools/`, `/prompts/`, `/fleet_progress.jsonl` to `.gitignore` (with a one-line reason each); `/temp/` is already ignored.
+- [x] `git rm --cached test_z.js test_z2.js` and move the files to `temp/` (temporal z-index probes, May 2026; never referenced by package.json).
+- [x] Untrack `test/absolute.html` (1.9 MB captured page, zero tracked consumers) and
       `test/repro_issue.html` (2.8 KB, zero tracked consumers); add per-file `.gitignore` rules.
-- [ ] KEEP (amended — live suite dependencies, not cruft): `test/test-subject.html`
+- [x] KEEP (amended — live suite dependencies, not cruft): `test/test-subject.html`
       (read by `test/unit/site_main_visibility.test.js:11`), `test/browser_e2e/zz_border_diag.spec.js`
       (live diagnostic spec listed in the committed `spec_inventory.json:421` — untracking it would
       fail the browser gate on a fresh clone), `test/fixtures/smoke/page-{a,b}-01.png`
       (consumed by `scripts/smoke_low_risk.js` CASES), `test/browser_e2e/spec_pending.json` +
       `spec_inventory.json` (the gate's committed cause-map/manifest, read by
       `scripts/browser_gate.js:58`).
-- [ ] Untrack the 7 `conductor/archive/accessibility_rescore_20261112/orchestrator/*` tracked-but-ignored files
+- [x] Untrack the 7 `conductor/archive/accessibility_rescore_20261112/orchestrator/*` tracked-but-ignored files
       (already covered by the `/conductor/archive/*/orchestrator/…` ignore rules).
 
 **Verification (AC-1, AC-2, AC-3):** `git ls-files temp/ tools/ prompts/` → empty; `git ls-files test_z.js test_z2.js` → empty; `npm test` and `npm run lint` → exit 0 (baseline 2502 pass / 4 pre-existing failures); `git ls-files -ci --exclude-standard` drops from 58 toward 0 (minus the intentional `vendored_overlay.test.js` keep).
 
 ## Phase 3 — docs/ refactor
 
-- [ ] Create the target structure and `git mv` (or re-add) each file:
+- [x] Create the target structure and `git mv` (or re-add) each file:
   - `docs/VIDEO_WALKTHROUGH_PLAYWRIGHT.md` → `docs/runbooks/video-walkthrough.md`
   - `docs/consultation_agy_neon_xhigh_20261130.md` → `docs/reviews/agy-neon-xhigh-20261130.md`
   - `docs/backlog_drain_20261227/` → `docs/records/backlog-drain-20261227/`
   - `docs/governance/MSF-482_ceo_mission_unattended_filing_20261113.md` → `docs/governance/msf-482-ceo-mission-unattended-filing.md`
   - `docs/governance/ODR-20261110-master_nov04-integration-ref.md` → `docs/governance/odr-20261110-master-nov04-integration-ref.md`
   - `docs/governance/msf_live_attestations.jsonl` and `msf_restamp_receipt_20260924.json` keep their names.
-- [ ] Add `docs/README.md` mapping the tree (so the grouping is self-documenting).
-- [ ] Grep tracked files for the old paths and fix any dangling references
+- [x] Add `docs/README.md` mapping the tree (so the grouping is self-documenting).
+- [x] Grep tracked files for the old paths and fix any dangling references
       (`VIDEO_WALKTHROUGH_PLAYWRIGHT`, `consultation_agy_neon_xhigh`, `backlog_drain_20261227`).
 
 **Verification (AC-4):** `git ls-files docs/` shows the new structure; `grep -rn "VIDEO_WALKTHROUGH_PLAYWRIGHT\|consultation_agy_neon_xhigh\|backlog_drain_20261227" --include=*.md --include=*.json .` (excluding `.git`, `node_modules`, `vendor`) → no hits.
 
 ## Phase 4 — Vendor/fleet scan + MSF/telorc filings + removal
 
-- [ ] Fill the classification table below (confirm ownership against each owner repo before filing).
+- [x] Fill the classification table below (confirm ownership against each owner repo before filing).
 
 | Path | Proposed owner | Action |
 | --- | --- | --- |
@@ -108,10 +109,10 @@ would break (`npm test` runs `model_call_telemetry.test.js`, which `require`s
 `scripts/perf/model_call_telemetry.js` at :39-40). None of the three classes has history impact
 (ignored already, or project product).
 
-- [ ] For each `move` row, file a tracker issue on the owner with verbatim evidence, root cause
+- [x] For each `move` row, file a tracker issue on the owner with verbatim evidence, root cause
       (`file:line` in the owner tree), fix options and `acceptance_criteria`, via
       `python vendor/tools/file_issue/cli.py <spec>.json --apply`; record each receipt here.
-- [ ] Untrack each moved file here (`git rm --cached` + a `/scripts/<name>` ignore rule so a clone
+- [x] Untrack each moved file here (`git rm --cached` + a `/scripts/<name>` ignore rule so a clone
       does not expect it); the on-disk working copy retires when the unit tool lands re-stamped.
 
 **Filed 2026-12-31 (all PLAN-then-APPLY through `vendor/tools/file_issue/cli.py`, duplicate guard

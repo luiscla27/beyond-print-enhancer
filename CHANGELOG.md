@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Repo hygiene (2026-12-31 — track `repo_history_cleanup_20261231`, Phases 0–4)
+- **Untracked + ignored:** `temp/` (50 tracked scratch files), `tools/`, `prompts/`,
+  `fleet_progress.jsonl`, root probes `test_z.js`/`test_z2.js` (moved to `temp/scratch/`),
+  `test/absolute.html` + `test/repro_issue.html` (zero tracked consumers), the 7
+  `conductor/archive/accessibility_rescore_20261112/orchestrator/*` tracked-but-ignored files,
+  and four re-homed instruments (below). Tracked-but-ignored fell 58 → 1 (the intentional
+  `test/unit/vendored_overlay.test.js` layout pin).
+- **Guidelines (versioned carriers `README.md` + `GEMINI.md`):** tool-home rule (`tools/` holds
+  only durable, project-specific non-vendored utilities; msf/telorc-owned functionality is filed
+  to the owner's tracker, never duplicated here) and temporal-tools rule (scratch probes are
+  created under `temp/` and are never versioned under `tools/`, `scripts/` or the root).
+- **`docs/` refactored:** `docs/runbooks/video-walkthrough.md`,
+  `docs/consultations/agy-neon-xhigh-20261130.md`, `docs/records/backlog-drain-20261227/`,
+  kebab-case `docs/governance/` names, plus a new `docs/README.md` tree map; old-path references
+  fixed in this file and in the moved records.
+- **Re-homed fleet tooling via tracker filings** (working copies stay until the unit tools land):
+  `tools/agy_oauth_bridge.py` → **MSF-542** (three drifted copies of `policy/agy-oauth-bridge`),
+  `scripts/relay_serving_identity.py` → **MSF-543**, `scripts/idlegate_{events,census_v2}.py` +
+  `test/unit/idlegate_census.test.js` → **MSF-544**, `scripts/input_budget_report.py` →
+  **MSF-545**, `scripts/verify_lanes.py` → **MSF-546**, utility-telemetry signal schema →
+  **MSF-547** (tool stays project-local), `scripts/e2e_inventory_runner.js` +
+  `scripts/e2e_video_preload.js` → **TELORC-119**.
+- **Pending (operator gate):** Phase 5 history rewrite (`git filter-repo` on a fresh clone of
+  `master_nov04`, purge list + verification in the track's `plan.md`) + force-push; the backup
+  branches are deliberately left untouched.
+
 ### Product (2026-12-31 — `product_consult_agy_20261130` Phase 1c/1d/1e items land: 4, 6, 8, 11, 15, 16, 17 + template item 3)
 - Tracked on `conductor/tracks/product_consult_agy_20261130/plan.md` (Phase 1b item 3 + Phase 1c
   items 4, 11, 15; Phase 1d item 6; Phase 1e items 16, 17). 24 files, ~592 insertions, 2 new test
