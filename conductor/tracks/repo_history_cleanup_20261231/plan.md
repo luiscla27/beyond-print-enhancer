@@ -151,26 +151,39 @@ rewrite). Two stray one-touch root images (`sc.png`, `sc-m.png`, added in `f69c8
 `8241e40c`) are named in the purge list for the operator to include or keep.
 
 - [ ] Operator approval recorded here (date + verbatim go).
-- [ ] **Prerequisite:** install `git-filter-repo` (`python -m pip install git-filter-repo`; MEASURED
-      2026-12-31: not installed, `git filter-repo` → "not a git command") or provide the operator's
-      preferred rewrite tool. Verify with `git filter-repo --version` before running.
-- [ ] `git filter-repo --force --invert-paths --path temp/ --path tools/ --path prompts/
+- [x] **Prerequisite DONE 2026-12-31:** `git-filter-repo` installed (`python -m pip install
+      git-filter-repo`; `git filter-repo --version` → `a40bce548d2c`). Note: cloning the worktree
+      over `file://` as the bot user needed `git config --global --add safe.directory` — recorded.
+- [x] **Rewrite PREPARED (reversibly, no branch moved) 2026-12-31.** Executed in a scratch clone
+      (`$TEMP/dnd_rewrite_20261231/clone`, fresh single-branch clone of `master_nov04`):
+      `git filter-repo --force --invert-paths --path temp/ --path tools/ --path prompts/
       --path test_z.js --path test_z2.js --path fleet_progress.jsonl --path test/absolute.html
       --path test/repro_issue.html
       --path conductor/archive/accessibility_rescore_20261112/orchestrator/
       --path scripts/relay_serving_identity.py --path scripts/idlegate_census_v2.py
-      --path scripts/idlegate_events.py --path test/unit/idlegate_census.test.js` — run on a
-      FRESH CLONE of `master_nov04` (filter-repo refuses a non-fresh clone by design), not in this
-      worktree; then re-verify and push from that clone.
-- [ ] Verify BEFORE push: `git log --all --name-only` on the rewritten clone shows none of the purged
-      paths; the tag/rename history (docs moves) still resolves; `npm test` in the clone matches the
-      baseline (2502 pass / the 4 pre-existing failures).
-- [ ] Force-push the rewritten branch to `origin/master_nov04` (the operator's delivery act); remote ref updated.
-- [ ] Operator decision recorded for the ~25 other local branches + remote branches: purge applies
-      branch-agnostically via `--refs` only if the operator wants the whole repo rewritten; default
-      here is `master_nov04` only.
+      --path scripts/idlegate_events.py --path test/unit/idlegate_census.test.js`
+      RESULT: 375 → 373 commits (the 2 dropped are the `BEYOND-12 fleet-log commits that touched
+      ONLY `fleet_progress.jsonl` — verified by `git show --name-only`); the fetched
+      result is ref `rewrite/master_nov04` (head `39ee1d9`).
+- [x] **Verified BEFORE any delivery act:** (1) `git log --name-only` on `rewrite/master_nov04`
+      shows ZERO purged paths (grep count 0); (2) HEAD tree of the rewritten branch is
+      **byte-identical** to the current `master_nov04` (`f463b0ab6579…`) — the rewrite changed
+      history, not content; (3) rename-following still resolves the docs/ moves; (4) rollback ref
+      created: `backup/pre-history-rewrite-20261231` → `e6dd61d9` (current tip).
+      `filter-repo`'s `suboptimal-issues` lists stale hash references left in surviving commit
+      MESSAGES (c450a38, 459812d, …) — cosmetic, inherent to any purge, accepted.
+- [ ] **Operator delivery (two commands, when the go lands):**
+      `git branch -f master_nov04 rewrite/master_nov04 && git push -f origin master_nov04`
+      (rollback: `git branch -f master_nov04 backup/pre-history-rewrite-20261231 && git push -f origin master_nov04`).
+      sc.png / sc-m.png (stray root images, 1–4 history touches, pre-existing product commits)
+      are NOT in the purge list — kept unless the operator says otherwise. The ~25 other local
+      branches + `backup/flatten-preserve-20260914` (which carries the old framework artifacts)
+      are OUT of scope: the rewrite targets `master_nov04` only.
+- [ ] After the push: re-run this Phase's verification against `origin/master_nov04`, flip the
+      registry row, `python vendor/housekeeping_guard.py seal --track repo_history_cleanup_20261231`,
+      and drop `rewrite/master_nov04`.
 
-**Verification (AC-7, AC-8):** on the rewritten clone, `git log --all --name-only | grep -E "^(temp/|tools/|prompts/|test_z\.js|test_z2\.js|fleet_progress\.jsonl|test/absolute\.html|test/repro_issue\.html|scripts/(relay_serving_identity|idlegate_))"` → no output; operator approval recorded above.
+**Verification (AC-7, AC-8):** DONE for the prepared branch — `git log --name-only rewrite/master_nov04 | sort -u | grep -E "^(temp/|tools/|prompts/|test_z\.js|test_z2\.js|fleet_progress\.jsonl|test/absolute\.html|test/repro_issue\.html|scripts/(relay_serving_identity|idlegate_))"` → no output. AC-8 open: operator approval + push pending.
 
 ## Phase 6 — Verification + close-out
 
