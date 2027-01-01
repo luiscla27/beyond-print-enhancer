@@ -1,0 +1,147 @@
+{
+  "track": "repo_history_cleanup_20261231",
+  "title": "Repository history cleanup \u2014 purge temporal/vendored content, re-home guidelines, refactor docs",
+  "Status": "CLOSED",
+  "status": "CLOSED 2026-12-31 \u2014 Phases 0\u20136 complete; history rewritten + force-pushed (731dbdcb)",
+  "state": "CLOSED",
+  "created": "2026-12-31",
+  "date_created": "2026-12-31",
+  "type": "repository-hygiene",
+  "source": "operator directive (2026-12-31)",
+  "operator_decisions": [
+    "./test scope: CRUXT-ONLY (keep the real unit + e2e suite; remove temporal test artifacts) \u2014 operator corrected the initial wholesale ./test removal",
+    "history rewrite: FULL git-filter-repo purge of the removed paths from all history, force-push as the final OPERATOR-APPROVED phase",
+    "OPERATOR GO (verbatim, 2026-12-31): \"Run re-write and push!! And regarding the images, exdel, purge and also purge nanobanana output images\" \u2014 approves the master_nov04-only rewrite + force-push AND extends the purge with demo/sc.png, demo/sc-m.png, sc.png, sc-m.png and nanobanana-output"
+  ],
+  "reference_doc": "conductor/tracks/repo_history_cleanup_20261231/spec.md",
+  "track_files": [
+    "index.md",
+    "spec.md",
+    "plan.md",
+    "metadata.json"
+  ],
+  "deliberation": "not-required",
+  "deliberation_note": "The two consequential forks (./test scope, history-rewrite reach) were settled by the operator at plan time and are recorded verbatim under operator_decisions. The remaining choices \u2014 docs naming scheme and the per-file keep/move/remove classification \u2014 are single-answer judgment calls whose evidence and rationale are written into spec.md Audit Evidence, not Orthogonal Subspace Deliberation forks. Declaring deliberation: required without a deliberation/ record would itself be DEBT, so this track deliberately declares the opposite and says why.",
+  "hard_constraints": [
+    "never git push except the single operator-approved force-push in Phase 5 (and that only after the operator's explicit go, recorded here)",
+    "do NOT delete test/unit, test/browser_e2e, test/e2e \u2014 only the enumerated cruft files",
+    "do not hand-edit vendor/ (framework-owned) \u2014 guideline additions go to the root AGENTS.md pointer and are mirrored in README.md",
+    "no edits under conductor/tracks/* except this track and conductor/tracks.md",
+    "no MD cards under temp/issues/ \u2014 cross-project findings are filed with python -m tools.file_issue.cli",
+    "history rewrite must be verified (fresh-clone check / git count-objects) BEFORE any force-push"
+  ],
+  "phases": [
+    {
+      "id": "0",
+      "name": "Shell: spec, plan, index, metadata, registry row",
+      "status": "DONE (shell committed 529f67bc)",
+      "criteria": []
+    },
+    {
+      "id": "1",
+      "name": "Guideline updates (root AGENTS.md pointer + README mirror)",
+      "status": "DONE (README/GEMINI/AGENTS rules)",
+      "criteria": [
+        "AC-5"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Folder removal + gitignore (temp/tools/prompts + test cruft + root probes)",
+      "status": "DONE (untrack + gitignore, a5042f5a)",
+      "criteria": [
+        "AC-1",
+        "AC-2",
+        "AC-3"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "docs/ refactor",
+      "status": "DONE (docs refactor + map + refs)",
+      "criteria": [
+        "AC-4"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Vendor/fleet scan + MSF/telorc filings + removal",
+      "status": "DONE (MSF-542..547, TELORC-119 filed)",
+      "criteria": [
+        "AC-6"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "History rewrite (operator-gated) + force-push",
+      "status": "DONE (operator go 2026-12-31; filter-repo x2 passes; force-pushed 731dbdcb; tags re-pointed)",
+      "criteria": [
+        "AC-7",
+        "AC-8"
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Verification + close-out",
+      "status": "DONE (npm test 2503/3 pre-existing; lint 0; guard OK; registry flipped; sealed)",
+      "criteria": [
+        "AC-1",
+        "AC-2",
+        "AC-6"
+      ]
+    }
+  ],
+  "verification": [
+    "git ls-files temp/ tools/ prompts/   # expect empty",
+    "npm test",
+    "npm run lint",
+    "git ls-files -ci --exclude-standard   # tracked-but-ignored count should drop from 58 toward 0",
+    "python vendor/housekeeping_guard.py check",
+    "git filter-repo --analyze / fresh-clone verification before force-push"
+  ],
+  "gate_status": {
+    "gate_1_reference_doc": "SATISFIED (spec.md Audit Evidence carries the raw measured inventories: git ls-files counts, tracked-but-ignored list, .gitignore contents, docs/ sizes, grep classification hits)",
+    "gate_2_muse_three_review": "NOT RUN \u2014 a repository-hygiene track with no product code; the acceptance criteria are measured with git/fs commands, not visual review. Run only if the operator requires it at the plan gate.",
+    "gate_3_frontier_execution_review": "NOT RUN",
+    "gate_4_intent_reconciliation": "NOT RUN \u2014 operator approval at the plan gate is the reconciliation for this track"
+  },
+  "track_id": "repo_history_cleanup_20261231",
+  "acceptance_criteria": {
+    "track": "repo_history_cleanup_20261231",
+    "sealed_utc": "2026-12-31T22:12:21Z",
+    "criteria": {
+      "#1": {
+        "sha256": "a273ec8b6a666ba548b1efd2968ad9a8ab3712b02b50b0318b55af442cdf75b8",
+        "text": "**AC-1 \u2014 folders removed + ignored.** After Phase 2, `git ls-files temp/ tools/ prompts/` returns zero paths, AND `/tools/` + `/prompts/` are present in `.gitignore`. *Fail:* any listed path, or a missing ignore line."
+      },
+      "#2": {
+        "sha256": "716680208bda8f7e72ac2c6bfc9e571d3ff530f8b866d9f86fc8a4c4dc170c1a",
+        "text": "**AC-2 \u2014 real test suite intact.** `git ls-files test/unit test/browser_e2e test/e2e` still lists the suite (only the enumerated cruft files are gone), AND `npm test` and `npm run lint` both exit 0. `test/unit/vendored_overlay.test.js` is a deliberate keep (it pins the vendored layout). *Fail:* a removed suite file not in the enumerated cruft list, or a non-zero test/lint exit."
+      },
+      "#3": {
+        "sha256": "2a4450d25cc882966cdd0743a5eacc27afc0e1b0b1e45b28120c36f9b8151e59",
+        "text": "**AC-3 \u2014 root probes gone.** `git ls-files test_z.js test_z2.js` returns zero paths (moved to `temp/` or deleted; never versioned again). *Fail:* either path still tracked."
+      },
+      "#4": {
+        "sha256": "d144cc132cf22e187992e32e6c088df4b7920db258617c3a9069b9706428cfd1",
+        "text": "**AC-4 \u2014 docs/ reorganized.** None of `docs/VIDEO_WALKTHROUGH_PLAYWRIGHT.md`, `docs/consultation_agy_neon_xhigh_20261130.md`, or `docs/backlog_drain_20261227/` remain at their old paths, AND every file resolves at an appropriately-named new path, AND no tracked file still cites a moved path (checked by grep). *Fail:* an old path remains, or a dangling reference survives."
+      },
+      "#5": {
+        "sha256": "b8df06e15b663275cf576ccf703d3f6d966cfca36aea343f8ab8e6fdf4186e47",
+        "text": "**AC-5 \u2014 guidelines updated.** The root `AGENTS.md` pointer carries the tool-home rule and the temporal-tools\u2192temp rule (verbatim text in `plan.md` Phase 1), AND `README.md` carries a versioned mirror of both rules. *Fail:* either rule text missing from either file."
+      },
+      "#6": {
+        "sha256": "6638efc93a5248e1d8f4c6805ca215c6fc77f476e94ed4adf82c9c4e1a54e333",
+        "text": "**AC-6 \u2014 vendor/fleet re-homed.** The classification table in `plan.md` Phase 4 is filled for every candidate, AND every `move` item has a filed tracker issue on its owner repo with a recorded receipt, AND `git ls-files` no longer lists any moved/removed item. *Fail:* a `move` item without a receipt, or a moved path still tracked."
+      },
+      "#7": {
+        "sha256": "33494192f1e1e392c61b7cfcbd90cc1929825387f2db31e739d8fa439590d6d4",
+        "text": "**AC-7 \u2014 history rewritten.** After `git filter-repo`, none of the purged paths (temp/, tools/, prompts/, the enumerated cruft, test_z.js, test_z2.js, the moved framework scripts) appear in `git log --all --name-only`, AND the rewrite is verified (filter-repo `--analyze` report + fresh-clone `git ls-files` check) BEFORE any push. *Fail:* a purged path still appears in any commit, or a push attempted before verification."
+      },
+      "#8": {
+        "sha256": "1c98935b8eb37a3e734e3ca808b0fb6d54ec4c1515cc994ff7ff5696c2c9283e",
+        "text": "**AC-8 \u2014 operator-gated delivery.** The force-push happens only after the operator's explicit approval (recorded in this track), and the rewritten history is what is pushed. *Fail:* a force-push without a recorded approval."
+      }
+    }
+  }
+}

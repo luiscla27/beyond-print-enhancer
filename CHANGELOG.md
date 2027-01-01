@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Repo hygiene (2026-12-31 — track `repo_history_cleanup_20261231`, Phases 0–6, CLOSED)
+- **Untracked + ignored:** `temp/` (50 tracked scratch files), `tools/`, `prompts/`,
+  `fleet_progress.jsonl`, root probes `test_z.js`/`test_z2.js` (moved to `temp/scratch/`),
+  `test/absolute.html` + `test/repro_issue.html` (zero tracked consumers), the 7
+  `conductor/archive/accessibility_rescore_20261112/orchestrator/*` tracked-but-ignored files,
+  `demo/sc.png` + `demo/sc-m.png`, and four re-homed instruments (below). Tracked-but-ignored
+  fell 58 → 1 (the intentional `test/unit/vendored_overlay.test.js` layout pin).
+- **Guidelines (versioned carriers `README.md` + `GEMINI.md`):** tool-home rule (`tools/` holds
+  only durable, project-specific non-vendored utilities; msf/telorc-owned functionality is filed
+  to the owner's tracker, never duplicated here) and temporal-tools rule (scratch probes are
+  created under `temp/` and are never versioned under `tools/`, `scripts/` or the root).
+- **`docs/` refactored:** `docs/runbooks/video-walkthrough.md`,
+  `docs/consultations/agy-neon-xhigh-20261130.md`, `docs/records/backlog-drain-20261227/`,
+  kebab-case `docs/governance/` names, plus a new `docs/README.md` tree map; old-path references
+  fixed in this file and in the moved records.
+- **Re-homed fleet tooling via tracker filings** (working copies stay until the unit tools land):
+  `tools/agy_oauth_bridge.py` → **MSF-542** (three drifted copies of `policy/agy-oauth-bridge`),
+  `scripts/relay_serving_identity.py` → **MSF-543**, `scripts/idlegate_{events,census_v2}.py` +
+  `test/unit/idlegate_census.test.js` → **MSF-544**, `scripts/input_budget_report.py` →
+  **MSF-545**, `scripts/verify_lanes.py` → **MSF-546**, utility-telemetry signal schema →
+  **MSF-547** (tool stays project-local), `scripts/e2e_inventory_runner.js` +
+  `scripts/e2e_video_preload.js` → **TELORC-119**.
+- **History rewrite DELIVERED 2026-12-31 (operator go: "Run re-write and push!!"):**
+  `git filter-repo` ran on a fresh clone of `master_nov04` and the result was force-pushed
+  (`33bc886b → 731dbdcb`). Purged from the whole branch history: `temp/`, `tools/`, `prompts/`,
+  `test_z.js`/`test_z2.js`, `fleet_progress.jsonl`, `test/absolute.html` + `test/repro_issue.html`,
+  the accessibility-rescore orchestrator files, the re-homed instruments, and (per the extended go)
+  the capture screenshots in every path variant they appear at — `sc.png`, `sc-m.png` (root),
+  `demo/sc*.png`, `assets/sc*.png` — plus `nanobanana-output` (never tracked on this lineage).
+  377 → 376 commits; HEAD tree unchanged; on-lineage tags (`v1.0`…`1.4.2`) re-pointed to the
+  rewritten commits; rollback ref `backup/pre-history-rewrite-20261231` kept; the backup branches
+  (`flatten-preserve-20260914`) and off-lineage branches/tags are deliberately untouched.
+
 ### Product (2026-12-31 — `product_consult_agy_20261130` Phase 1c/1d/1e items land: 4, 6, 8, 11, 15, 16, 17 + template item 3)
 - Tracked on `conductor/tracks/product_consult_agy_20261130/plan.md` (Phase 1b item 3 + Phase 1c
   items 4, 11, 15; Phase 1d item 6; Phase 1e items 16, 17). 24 files, ~592 insertions, 2 new test
@@ -56,7 +89,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   at `1758ec17`, contrast test expectations `b22698a9`, `test/video_walkthrough.spec.js` gate fix).
   BEYOND-1 / -2 / -3 / -4 / -6 / -7 / -8 / -17 / -37 / -45 → `Closed` / `No Action` (premise measured
   false at pin `b40ea5754db7`; the overlay artifacts they cite are gitignored so no commit-anchored
-  blob can exist — each close cites its `docs/backlog_drain_20261227/evidence/<ID>.md` record).
+  blob can exist — each close cites its `docs/records/backlog-drain-20261227/evidence/<ID>.md` record).
   BEYOND-16 → KEEP_LIVE, named blocker: its AC's byte-drift half cannot be measured from this tree
   (the relay stamps catalog/policy revisions, not a body digest; no identity probe answers).
 - **Cross-project filings on the MSF tracker (P1-F):** `MSF-528`
@@ -66,9 +99,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   refused by pre-commit ARM A — and the framework stamps no body digest). Filed via
   `vendor/tools/file_issue/cli.py --apply`, receipts `temp/issue_filings/MSF-528.json` / `MSF-529.json`.
 - **56 KEEP_LIVE:** the 44 still-open NEON cards, BEYOND-5/-16/-33/-46/-51/-54/-55/-67, and 4 live
-  tracks. Full per-item evidence: `docs/backlog_drain_20261227/` (16 evidence records at `fe0ab89f`,
+  tracks. Full per-item evidence: `docs/records/backlog-drain-20261227/` (16 evidence records at `fe0ab89f`,
   disposition record, council brief + 4 proposal rounds), close-out record
-  `docs/backlog_drain_20261227/DRAIN_RECORD_20261227.md`.
+  `docs/records/backlog-drain-20261227/DRAIN_RECORD_20261227.md`.
 
 ### Governance (2026-12-01 — conductor track shell `product_consult_agy_20261130` created)
 - Registered one new conductor track as a **shell only** — no product code, no `docs/`, no `vendor/`,
@@ -76,7 +109,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `conductor/tracks/product_consult_agy_20261130/{index.md,spec.md,plan.md,metadata.json}` plus its row in
   `conductor/tracks.md`. The track carries the external **AGY (`gemini-4-neon-xhigh`, effort xhigh)
   product consultation of 2026-11-30** — 50 ranked actionable to-dos with `file:line` citations —
-  whose record is committed at `docs/consultation_agy_neon_xhigh_20261130.md` (`8ee68ed`), raw reply
+  whose record is committed at `docs/consultations/agy-neon-xhigh-20261130.md` (`8ee68ed`), raw reply
   mirrored at `temp/agy_consult_20261130/response.txt`.
 - Spec groups and sequences all 50 items (P0 items 1–18: print fidelity, default-experience integrity,
   undo/autosave safety, real-DOM gates; P1 items 19–30: chrome polish, authoring controls, gate
@@ -147,7 +180,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `scripts/run_video_walkthrough.js` is the one-command runner (`--headless` for CI/smoke, `--section`
   to grep one section, `--debug` for the inspector). Config: `playwright.config.mjs` (ESM on purpose —
   this repo's shared ESLint config treats `**/*.js` as `sourceType: module`, so a CommonJS `.js` config
-  reported `require`/`module`/`__dirname` as `no-undef`). Runbook: `docs/VIDEO_WALKTHROUGH_PLAYWRIGHT.md`.
+  reported `require`/`module`/`__dirname` as `no-undef`). Runbook: `docs/runbooks/video-walkthrough.md`.
 - **Measured artefact, this session:** `temp/walkthrough/beyond-print-enhancer-walkthrough.webm` —
   70 s, 1920×1080, 25 fps, 4.3 MB, from a 23-screenshot run; every PNG verified 1920×1080 and five
   decoded frames hashed distinct (a frozen recording would repeat one hash).
